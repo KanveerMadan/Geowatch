@@ -114,3 +114,20 @@
 - As pre-registered (2026-11-27): the M8 snowmelt bid for spatial skill stops at experimental (ARCHITECTURE_V2 item 5). No snowmelt reserve unit is opened. Its 254 sealed reserve groups stay sealed and unused. The scenario mode stays scenario.
 - Still bidding: M7 (primary and small-dam strata) and M8 ice jam.
 - 33 corridor unit attempts failed on Earth Engine memory or timeouts. The worker waited 5 times for the quota to recover. Round 3 was never seen using EE during the run.
+
+## 2026-11-29: first M7 physics and the M7 DEV comparison (method fixed before any M7 table or score)
+- `m7_tables.py` covers every usable M7 DEV label. Domain: box + 2 km. Terrain as in `dev_tables`.
+- **Levee breach:** river stage from per-reach GEOGloWS discharge on the breach day, spread by connected routing. No levee crest data is used, because none is verified at these sites. So this is river-stage spreading with the barrier open. Ablation: seasonal median discharge.
+- **Reservoir breach:** the stored volume is released from the channel cell nearest the dam (within 1 km), at most up to the dam's height above that cell (10 m if the height is unknown). The level is the one at which the connected stored volume equals the storage. Score = that level minus the minimax spill elevation. Ablation: no volume limit.
+- Compared against elevation and HAND by AUC on the box. With 1 primary and 1 counting small-dam DEV unit, this is a description, not an estimate of gain.
+
+## 2026-11-29: M8 ice-jam DEV comparison (existing tables, 5 usable units)
+- AUC per unit (elev / HAND / physics):
+  - 05AC003: 0.56 / 0.86 / 0.60;
+  - 07FB001: 0.96 / 0.71 / 0.92;
+  - 07HA001: 0.90 / 0.69 / 0.76;
+  - 07QD007: 0.91 / 0.88 / 0.83;
+  - 10EA003: 0.86 / 0.72 / 0.86.
+- Means: elevation 0.835, HAND 0.773, physics 0.792. Physics beats the stronger baseline (elevation) in 1 of 5 units, by 0.002.
+- Physics with seasonal forcing is identical in every unit. This physics is open-water routing; the jam backwater mechanism is not built.
+- Reading: on DEV, only a baseline survives for ice jams. By BUILD_PLAN step 4 ("if only a baseline survives, stop this type at experimental"), the ice-jam bid stops at experimental, pending a jam-backwater method.

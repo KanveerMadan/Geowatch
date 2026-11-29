@@ -65,7 +65,8 @@ def rgb(ee, sc, t, shape, crs):
     import labels_m678 as LM
     import susceptibility.hydro_rasters as HR
     if sc["family"] == "radar":
-        im = ee.Image(f"COPERNICUS/S1_GRD/{sc['scene']}").select("VV").rename("vv")
+        im = ee.Image(ee.ImageCollection("COPERNICUS/S1_GRD").filter(
+            ee.Filter.stringStartsWith("system:index", sc["scene"][:62])).first()).select("VV").rename("vv")
         a = HR.compute_pixels(im, t, shape, crs, f"qa s1 {sc['scene'][:30]}")["vv"]
         g = np.clip((a + 25) / 25, 0, 1)
         return np.dstack([g, g, g])
