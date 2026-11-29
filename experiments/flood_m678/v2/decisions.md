@@ -104,3 +104,13 @@
 - **Part B (Earth Engine, after the corridor):**
   - κ between the optical and radar labels where both observe a cell, per event (PREREGISTRATION);
   - a seeded random visual sample of usable labels, 4 per submode, shown as true colour with the label drawn on top and no prediction.
+
+## 2026-11-29: corridor stop rule MET, so the M8 sustained-melt spatial-skill bid stops at experimental
+- Over 20 usable corridor units, real against seasonal per-reach forcing gives:
+  - median |ΔAUC| 0.000 (rule < 0.005), 90th percentile 0.0009, maximum 0.060;
+  - median Spearman 0.998 (rule > 0.99);
+  - median share of cells changing predicted wet status 0.0065 %.
+- Physics also trails both baselines on the same corridor cells. Median AUC is 0.54 for physics, against 0.68 for elevation and 0.75 for HAND. Physics beats elevation in 2 of 20 units and HAND in 1.
+- As pre-registered (2026-11-27): the M8 snowmelt bid for spatial skill stops at experimental (ARCHITECTURE_V2 item 5). No snowmelt reserve unit is opened. Its 254 sealed reserve groups stay sealed and unused. The scenario mode stays scenario.
+- Still bidding: M7 (primary and small-dam strata) and M8 ice jam.
+- 33 corridor unit attempts failed on Earth Engine memory or timeouts. The worker waited 5 times for the quota to recover. Round 3 was never seen using EE during the run.

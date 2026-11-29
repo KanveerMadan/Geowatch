@@ -101,7 +101,7 @@ def scenes_for(lead, lat, lon, ses):
     return SA.screen(ev, site, {}, ses, Path(os.path.expanduser("~/.cache/geowatch/m678v2/stac")))["scenes"], lo, hi
 
 
-def domain_labels(ee, optical, radar, lo, hi, bb, t, shape, crs):
+def domain_labels(ee, optical, radar, lo, hi, bb, t, shape, crs, keep=False):
     """v2 labels on any grid (box, search square or corridor domain), by the rules in the docstring."""
     import labels_m678 as LM
     from experiments.flood_round3 import labels_r3 as L
@@ -131,7 +131,10 @@ def domain_labels(ee, optical, radar, lo, hi, bb, t, shape, crs):
     state, fam, idx, off = nearest_merge(stacks, offs, fams)
     union = np.where(np.any([np.isin(y, (1,)) for y in stacks], axis=0), 1,
                      np.where(np.any([y == 0 for y in stacks], axis=0), 0, state)).astype(np.int8)
-    return {"state": state, "family": fam, "scene": idx, "offset": off, "union": union, "scenes": used}
+    out = {"state": state, "family": fam, "scene": idx, "offset": off, "union": union, "scenes": used}
+    if keep:                                   # label QA part B: per-family merges for optical-vs-radar kappa
+        out["stacks"], out["families"], out["offsets"] = stacks, fams, offs
+    return out
 
 
 
