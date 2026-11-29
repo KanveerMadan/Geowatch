@@ -2,6 +2,7 @@
 import json
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree
@@ -58,6 +59,35 @@ def save_levels(image, name, lossless=False):
         level.save(OUT / f"{name}-{width}.webp", quality=84, lossless=lossless, method=3)
 
 
+def water_occurrence():
+    """Reproject the JRC's published Web Mercator visualization into globe UVs."""
+    side = 8
+    atlas = np.zeros((side * 256, side * 256), dtype=np.uint8)
+    def fetch_tile(pair):
+        x, y = pair
+        url = f"https://storage.googleapis.com/global-surface-water/tiles2021/occurrence/3/{x}/{y}.png"
+        path = CACHE / f"occurrence-{x}-{y}.png"
+        if not path.exists():
+            result = subprocess.run(["curl", "-LsS", "--retry", "2", "--max-time", "45",
+                                     "-w", "%{http_code}", "-o", str(path), url], capture_output=True, check=True)
+            if result.stdout == b"404":
+                Image.new("RGBA", (256,256)).save(path)
+            elif result.stdout != b"200":
+                path.unlink()
+                raise RuntimeError(f"JRC tile returned {result.stdout!r}")
+        tile = np.asarray(Image.open(path).convert("RGBA"), dtype=np.float32)
+        return x, y, (tile[:,:,3] * (.32 + .68 * tile[:,:,2]/255)).astype(np.uint8)
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        for x,y,tile in executor.map(fetch_tile, ((x,y) for y in range(side) for x in range(side))):
+            atlas[y*256:(y+1)*256,x*256:(x+1)*256] = tile
+    lat = np.deg2rad(90 - (np.arange(1024)+.5)*180/1024)
+    row = (1 - np.arcsinh(np.tan(lat))/np.pi)*atlas.shape[0]/2
+    valid = (row>=0) & (row<atlas.shape[0])
+    output = np.zeros((1024,2048),dtype=np.uint8)
+    output[valid] = atlas[row[valid].astype(int)]
+    return Image.fromarray(output).resize((4096,2048),Image.Resampling.BILINEAR)
+
+
 if __name__ == "__main__":
     day = globe("day", "BlueMarble_ShadedRelief", 8192)
     save_levels(day, "day")
@@ -97,4 +127,5 @@ if __name__ == "__main__":
                     continue
                 phase += ((ax-bx)**2+(ay-by)**2)**.5
                 draw.line((ax,ay,bx,by), fill=(255,int(phase*5)%256,110),width=2 if feature["properties"].get("scalerank",9)<4 else 1)
+    lines = Image.merge("RGB", (*lines.split()[:2], water_occurrence()))
     lines.save(OUT / "rivers.webp",lossless=True)

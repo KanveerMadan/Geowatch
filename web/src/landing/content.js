@@ -48,6 +48,7 @@ export const credits = [
   ['Surface classes & relief', 'NASA LP DAAC, MCD12Q1 IGBP (2023) and ASTER GDEM (METI / NASA). Eight regrouped classes.', 'https://modis-land.gsfc.nasa.gov/landcover.html'],
   ['Cloud layer', 'Contains modified EUMETSAT data. Cloud composite by Matt Eason (CC0).', 'https://github.com/matteason/live-cloud-maps'],
   ['Rivers', 'Natural Earth 1:10m physical vectors. Public domain.', 'https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/'],
+  ['Surface-water occurrence', 'Source: EC JRC/Google. Copernicus Global Surface Water 1984–2021. Pekel et al., Nature 540 (2016), 418–422.', 'https://global-surface-water.appspot.com/download'],
   ['Search', 'OpenStreetMap contributors and Nominatim, ODbL.', 'https://www.openstreetmap.org/copyright'],
   ['Satellite & effects', 'Original GeoWatch geometry and illustrative animations. Lighting follows UTC. Satellite motion is illustrative.', null],
 ]

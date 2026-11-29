@@ -59,7 +59,10 @@ export default function Landing(){
   },[scene,dive,reduced])
   const enter=useCallback(()=>{
     if(dive)return
-    setDive(true);diveTimer.current=setTimeout(()=>location.assign(explorer(opts.place)),reduced?240:1330)
+    setDive(true);diveTimer.current=setTimeout(()=>{
+      try{sessionStorage.setItem('orbit-handoff',String(Date.now()))}catch{/* Storage is optional. */}
+      location.assign(explorer(opts.place))
+    },reduced?240:1330)
   },[opts.place,dive,reduced])
   function skipIntro(){remember(true);location.assign('/app')}
   async function toggleSound(){

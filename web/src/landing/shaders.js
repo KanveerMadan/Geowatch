@@ -49,14 +49,16 @@ void main(){
       color=mix(day*facingLight,classified,smoothstep(-.025,.025,edge-f.x));
       color+=vec3(.45,.94,.8)*exp(-abs(edge-f.x)*100.);
     }else if(mode<2.5){
-      vec2 river=texture2D(riverMap,geo).rg;
+      vec3 river=texture2D(riverMap,geo).rgb;
       float phase=.5+.5*sin(6.283*river.g-clock*2.6);
       float water=id==0?1.:0.;
       float waves=sin(geo.y*1300.+8.*sin(geo.x*310.)+clock*2.);
       float ripple=.5+.5*sin(clock*1.8);
       float fringe=texture2D(riverMap,geo+vec2(.00065*ripple,.0003)).r;
       color=mix(day*.3+vec3(.018,.065,.068),vec3(.018,.16,.24)+.018*waves,water)*facingLight;
-      color+=vec3(.18,.84,.95)*(river.r*(.5+.5*phase)+fringe*.32);
+      color+=vec3(.18,.84,.95)*(river.r*(.5+.5*phase)+fringe*.32+river.b*.49);
+      float coast=abs(terrain.g-texture2D(terrainMap,geo+vec2(.0012,.0006)*ripple).g);
+      color+=vec3(.05,.42,.55)*coast*ripple;
       float d=distance(n,target);
       vec2 p=(geo-vec2(atan(-target.z,target.x)/6.283185+.5,asin(target.y)/3.14159+.5))*vec2(34.,21.);
       float wave=.5+.5*sin(17.*length(p)-clock*3.);

@@ -22,3 +22,12 @@ GeoWatch is a **non-commercial research tool**. It runs on Google Earth Engine u
 | DataMeet Mumbai BMC wards | ward boundaries (Mumbai) | **to confirm** | cite the DataMeet repository |
 
 Saved results live on the free server's temporary disk and can disappear after a restart or redeploy.
+
+## ORBIT landing imagery
+
+- The globe uses NASA Blue Marble Next Generation with shaded relief and the 2016 VIIRS Black Marble via [NASA GIBS](https://www.earthdata.nasa.gov/data/tools/gibs). NASA imagery is generally public domain in the United States. The landing page uses the images under [NASA media usage guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/).
+- The eight surface classes regroup 2023 IGBP categories from the NASA LP DAAC MODIS MCD12Q1 product (Friedl and Sulla-Menashe). The relief channel derives from ASTER GDEM, a product of METI and NASA. Both are distributed via GIBS under Earthdata open data terms. [MODIS land cover](https://modis-land.gsfc.nasa.gov/landcover.html)
+- Contains modified EUMETSAT data. The bundled cloud snapshot is from Matt Eason’s CC0 processing and distribution of EUMETSAT cloud imagery. [Attribution and licence](https://github.com/matteason/live-cloud-maps#licence--attribution)
+- The river centerlines are public-domain Natural Earth data. [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
+- Source: EC JRC/Google. The water glow uses the Global Surface Water occurrence visualization for 1984–2021, supplied under the Copernicus Programme. Jean-François Pekel, Andrew Cottam, Noel Gorelick and Alan S. Belward, “High-resolution mapping of global surface water and its long-term changes,” Nature 540, 418–422 (2016). [Data and licence](https://global-surface-water.appspot.com/download) · [DOI](https://doi.org/10.1038/nature20584)
+- The Delhi patch, spacecraft, orbit rings, beacons, change examples, generated sound and rendering code are original GeoWatch material. The scene stills and sharing image include the credited source imagery. Place search uses the existing OpenStreetMap Nominatim integration.
