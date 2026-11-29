@@ -13,7 +13,7 @@ const landing = window.location.pathname === '/' && !['bbox', 'job', 'tab', 'rep
 
 applyTokens()
 
-// ?report=<result id> is the printable area report; anything else is the map.
+// Printable report URLs retain priority over both interactive routes.
 const report = parseReport(window.location.search)
 const ReportPage = lazy(() => import('./report/ReportPage.jsx'))
 
@@ -21,9 +21,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <Suspense fallback={null}>
-      {report
-        ? <ReportPage resultId={report.resultId} name={report.name} />
-         : landing ? <Landing /> : <App />}
+        {report
+          ? <ReportPage resultId={report.resultId} name={report.name} />
+          : landing ? <Landing /> : <App />}
       </Suspense>
     </MotionConfig>
   </StrictMode>,
