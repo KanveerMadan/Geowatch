@@ -1,80 +1,30 @@
 # ORBIT
 
-The root opens a five-stop orbital journey. Use the wheel, swipe vertically, press the arrow keys, Page Up, Page Down or Space, or select a scene on the rail. Start analysis flies to the final Earth. Choose a place and start analysis again to enter the explorer. Esc and Skip intro go directly to the map. Skipping makes the explorer shortcut more prominent on later visits. The ORBIT mark replays the journey.
+GeoWatch serves the journey at `/` and the explorer at `/app`. Existing `bbox`, `job`, `tab` and `report` links bypass the journey. An arrival, three observational scenes and the real explorer share one navigation rail. Deep links use `#earth`, `#land`, `#water`, `#change` and `#start`.
 
-## Routing and release
+## Camera and controls
 
-The entry module lazily loads the landing, explorer or printable report. An existing query key (`bbox`, `job`, `tab` or `report`) bypasses ORBIT, including an empty or invalid value. The explorer and report retain their own validation. The only Vercel rewrite serves `index.html` for `/app`. Scene hashes include `#earth`, `#land`, `#water`, `#change` and `#start`.
+Wheel or touch displacement accumulates as a continuous path coordinate. A time-based damper moves one perspective camera along a Catmull–Rom spline. Stopping a gesture between planets leaves the camera there. Reversing follows the same path. Rail links and keyboard navigation drive that same coordinate. Esc and Skip intro open the explorer immediately. Reduced motion removes decorative drift, streaks and bloom modulation during idle views and permits manual wipe control. A static set of portrait and landscape images supports devices without WebGL.
 
-The final search calls the explorer’s Nominatim client on submission and accepts its coordinate syntax. It hands a one-kilometre box centred on the selected point to the existing bbox route. The visitor chooses whether to submit an analysis in the explorer.
+## What the planets show
 
-## Rendering
+- **Earth.** The eye begins at a sun-relative longitude computed from UTC, solar declination and the equation of time. A moving observer reveals the revolving globe while the solar terminator stays geographically correct. NOAA ETOPO slopes light mountains, a MODIS water mask and depth-dependent roughness control the ocean reflection, and VIIRS lights illuminate the night side. A separate cloud shell samples a drifting density field at multiple depths, with local illumination and a displaced ground shadow.
+- **Atmosphere.** Seven samples through the curved atmosphere integrate altitude-dependent Rayleigh and Mie density. Four sunward samples estimate transmittance at each step, including twilight and the planet's shadow. Where floating-point colour buffers are available, the renderer applies a restrained luminance bloom and an ACES display transform to a half-float HDR target.
+- **Land.** The 2023 MODIS IGBP map is regrouped into eight classes. Weighted spatial filtering generalizes small fragments while retaining coherent wetlands and city regions. The two dominant classes and their blend weight are baked per texel. The same geographic lighting, atmosphere and relief shade the palette. Selecting a class increases its radiance and dims the others.
+- **Water.** This ocean world uses a periodic wave-normal map baked from a directional Phillips spectrum, sampled at two moving scales, a roughness-dependent microfacet reflection, subsurface tint and crest foam. Each flood control rotates a distinct local disturbance into view. The phenomena are illustrative. The ocean shader samples no geographic imagery.
+- **Change.** The sweep starts on the whole Earth. A continuous geographic zoom on the curved surface narrows to Palm Jumeirah and the nearby coast. The two aligned NASA Earth Observatory ASTER scenes are from November 2000 and April 2011. The water-to-land tint uses image differences and dark-water pixels. Coastal development is an illustrative difference overlay. The automatic wipe can also be moved directly.
+- **Explorer.** The terminal Earth faces the explorer's initial center in Africa. Its projected radius follows MapLibre's zoom, latitude and perspective. The existing app mounts underneath, requests its own Esri tiles and takes over at `/app`. A bounded wait keeps the controls accessible if a tile service is unavailable. Browser Back returns to the journey.
 
-React Three Fiber runs a perspective camera along a row of five globes. The scene index drives eased depth travel. Reversing navigation reverses the path. Paper-white typography, subdued controls and data colours keep the visible surface legible. Reduced motion cuts to the destination and suppresses streaks, pulsing and drift. The mobile layout moves controls below the planet. Hidden documents pause rendering.
+## Editing and rebuilding
 
-The solar calculation uses UTC, fractional year, solar declination and the equation of time. Geography stays fixed to the texture. A sun-relative view reveals different longitudes throughout the day. Both Earth scenes combine daylight, city lights, a relief and water mask, offset cloud shadows, a second cloud sphere and a thin atmosphere. Only illumination and the clock are current. The imagery consists of composites.
+Edit scene copy, class colour, flood names and descriptions, change legend and credits in `content.js`. Edit optical and water materials in `shaders.js`, camera framing and tile residency in `OrbitCanvas.jsx`, and the page controls in `Landing.jsx`. The interface uses Geist and the explorer's existing design dependencies. Three.js and React Three Fiber are loaded on the landing route.
 
-The land shader sweeps from true colour to a categorical index map. The legend and shader share the same palette. The illustrative Delhi inset resolves the surface into streets and patches. Footprint mode adds extruded blocks to the globe’s Delhi tile. NDVI is a greenness illustration derived from class identity.
+From `web/`, install with `npm ci`, run `npm run dev`, and build with `npm run build`. Run the Node suites from the repository root with `node --test web/tests/*.mjs tests/test_web_logic.mjs tests/test_web_geometry.mjs`. The geometry suite expects the project Python environment at `geowatch-env`.
 
-The water shader combines Natural Earth paths, a cartographic phase along each line, the EC JRC/Google occurrence map, coastal pulses and nine local effects. Event locations and times identify historical examples. Animated spread and flow are illustrative. The change surface uses a globe-space wipe, seven geographic hotspots and a two-ended year range. All summary numbers are illustrative. Building footprint comparisons end in 2023.
+To regenerate the geographic assets, install Pillow, NumPy, SciPy and rasterio and run `python3 scripts/build-orbit-textures.py` from `web/`. The script uses public NASA and NOAA downloads and curl. Cached source files stay in the system temporary directory. ETOPO's global source GeoTIFF is approximately 466 MB. The script resamples the elevation raster before calculating slopes. No Earth Engine quota or credentials are required.
 
-## Editing
+The desktop daylight mosaic is 16384 × 8192 across 32 independently compressed tiles. At most twelve nearby high-resolution surface tiles are resident per close Earth. A small global texture preserves coverage while they load. The phone atlas is 8192 × 4096 on capable GPUs. The night, topography and cloud textures are 4096 × 2048. Refresh the rendered static images and the Open Graph image when changing the composition or materials.
 
-- Edit scene names and text, the eight class colours and icons, extra layers, flood names and places, change hotspots, example values and credits in `content.js`.
-- Keep class order aligned with the documented IGBP mapping in the texture baker. Renaming a class or changing its colour requires only a content edit.
-- Edit the GLSL in `shaders.js`, the flight path and spacecraft in `OrbitCanvas.jsx`, the local city illustration in `CityPatch.jsx` and control panels in `Panels.jsx`.
-- `orbit.css` owns landing layout and reduced-motion rules. Static fallback images use separate landscape and portrait crops for each stop.
+## Design choices
 
-## Local development and assets
-
-From `web/`, run `npm ci` then `npm run dev`. Build with `npm run build`. Test with `node --test web/tests/*.mjs tests/test_web_logic.mjs tests/test_web_geometry.mjs` from the repository root. The geometry checks expect the project's Python environment at `geowatch-env`.
-
-To rebake imagery, install Pillow and NumPy for Python 3 and make curl available. From `web/` run `python3 scripts/build-orbit-textures.py`. The script downloads public sources into the system temporary directory, processes the global maps in quadrants and writes compressed assets to `public/landing/`. It requires no credentials or Earth Engine jobs. The cloud snapshot changes if its cached source is removed. Capture a clean frame of each planet at desktop and phone sizes to refresh the static images. Save the shared 1200 × 630 arrival image as `orbit-og.jpg`.
-
-Runtime additions are `three` and `@react-three/fiber`. The planet renderer loads only on the landing route. A small Earth texture and scene still provide the arrival frame, followed by an 8192-pixel desktop or 4096-pixel phone daylight map. The indexed class texture and rivers load on approach. Night, cloud and packed relief maps are 4096 pixels wide.
-
-## Design decisions
-
-- Built an opt-in synthesized hum and a short pitch sweep for flights. This works without streaming an audio file.
-- Built a sun-relative view and a UTC readout to show when the lighting is being calculated.
-- Built an original spacecraft with gridded solar cells, a lens and antenna. Its movement is illustrative. A live Sentinel tracker would require orbital elements with a freshness guarantee.
-- Kept personal location opt-in through search. A time zone can span multiple countries and gives an unreliable location marker.
-- Kept the flyby on all five stops. The land scan and change wipe each reveal the new layer on arrival.
-- Used direct Three.js geometry and shader materials inside Fiber. The halos, shadows and water shimmer render without extra post-processing passes.
-- A next improvement would be GPU timing on physical mid-range Android and iOS devices to tune texture residency and pixel ratios.
-
-## Historical references
-
-- Indus flooding and standing water in Sindh, 2022. [NASA Earth Observer](https://assets.science.nasa.gov/content/dam/science/esd/earth-observer/2023/EO%20Jan-Feb%202023-Digital%20508.pdf)
-- New York City rainfall, 2021. [National Weather Service flash flood emergency](https://www.weather.gov/media/okx/Ida/FFW40_NYC.pdf)
-- Valencia flash floods, 2024. [European Space Agency](https://www.esa.int/media/valencia-flood-disaster)
-- Hurricane Ian surge, 2022. [National Hurricane Center](https://www.nhc.noaa.gov/data/tcr/AL092022_Ian.pdf)
-- South Lhonak outburst, 2023. [ISRO imagery](https://www.isro.gov.in/ISRO_EN/Satellite_studies_South_Lhonak_Lake.html)
-- Derna dam failures, 2023. [World Meteorological Organization](https://wmo.int/sites/default/files/2024-03/Supplement_2023%20-%20Layout_v1.pdf)
-- Red River snowmelt, 1997. [National Weather Service](https://www.weather.gov/owp/oh_Dis_Svy_RedR_Apr97_Append_A)
-- Cyclone Idai at Beira, 2019. [World Meteorological Organization](https://wmo.int/media/news/tropical-cyclone-idai-hits-mozambique)
-
-## Shipped asset sizes
-
-| Asset | Size |
-| --- | ---: |
-| classes-4096.webp | 260 KiB |
-| classes-8192.webp | 852 KiB |
-| clouds.webp | 1048 KiB |
-| day-4096.webp | 566 KiB |
-| day-8192.webp | 2286 KiB |
-| day-small.webp | 39 KiB |
-| night.webp | 319 KiB |
-| orbit-og.jpg | 137 KiB |
-| phone-change.webp | 14 KiB |
-| phone-earth.webp | 24 KiB |
-| phone-land.webp | 36 KiB |
-| phone-start.webp | 24 KiB |
-| phone-water.webp | 20 KiB |
-| rivers.webp | 537 KiB |
-| still-change.webp | 55 KiB |
-| still-earth.webp | 96 KiB |
-| still-land.webp | 144 KiB |
-| still-start.webp | 88 KiB |
-| still-water.webp | 83 KiB |
-| surface.webp | 552 KiB |
+The camera supplies the satellite viewpoint. The spacecraft model, map inset, flood beacons, numerical example table and separate final search page have been retired. An optional synthesized hum stays off until requested. Personal location is never inferred. Historical source imagery, cloud data and global products are credited in the interface and in the repository licence file.

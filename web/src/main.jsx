@@ -11,12 +11,6 @@ const Landing = lazy(() => import('./landing/Landing.jsx'))
 const shared = new URLSearchParams(window.location.search)
 const landing = window.location.pathname === '/' && !['bbox', 'job', 'tab', 'report'].some(key => shared.has(key))
 
-if (window.location.pathname === '/app') {
-  try {
-    if (sessionStorage.getItem('orbit-handoff')) import('./landing/handoff.js').then(m => m.finishFlight())
-  } catch { /* Storage is optional. */ }
-}
-
 applyTokens()
 
 // Printable report URLs retain priority over both interactive routes.
