@@ -1,131 +1,143 @@
-"""Bake ORBIT's equirectangular maps. Requires Python 3, Pillow, numpy and curl."""
-import json
-import subprocess
-import tempfile
+"""Bake ORBIT's geographic materials. Requires Pillow, NumPy, SciPy, rasterio and curl."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import subprocess
+import tempfile
+import numpy as np
+import rasterio
+from rasterio.enums import Resampling
+from PIL import Image, ImageFilter
+from scipy.ndimage import gaussian_filter
 from urllib.parse import urlencode
 from xml.etree import ElementTree
-import numpy as np
-from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "public/landing"
+WEB = Path(__file__).resolve().parents[1]
+OUT = WEB / "public/landing"
 CACHE = Path(tempfile.gettempdir()) / "geowatch-orbit-sources"
 CACHE.mkdir(exist_ok=True)
-OUT.mkdir(parents=True, exist_ok=True)
+DAY = OUT / "daylight"
+DAY.mkdir(exist_ok=True)
 WMS = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?"
-COLORS = "https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_IGBP_Land_Cover_Type.xml"
+DEM = "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif"
+DUBAI = "https://assets.science.nasa.gov/content/dam/science/esd/eo/woc/images/dubai/"
 
 
-def source(name, url):
-    path = CACHE / name
-    if not path.exists():
-        tmp = path.with_suffix(".part")
-        subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
-                        "--retry", "3", "--max-time", "120", url, "-o", str(tmp)], check=True)
-        tmp.replace(path)
-    return path
+def fetch(name, url):
+    dest = CACHE / name
+    if not dest.exists():
+        tmp = dest.with_suffix(".download")
+        subprocess.run(["curl", "-fsSL", "--retry", "3", "--continue-at", "-", "--max-time", "1800", url, "-o", str(tmp)], check=True)
+        tmp.replace(dest)
+    return dest
 
 
-def globe(name, layer, size, date="", classified=False):
-    canvas = Image.new("L" if classified else "RGB", (size, size // 2))
-    for row in range(2):
-        for col in range(4):
-            width = size // 4
-            west, north = -180 + col * 90, 90 - row * 90
-            params = dict(SERVICE="WMS", VERSION="1.1.1", REQUEST="GetMap", LAYERS=layer,
-                          SRS="EPSG:4326", BBOX=f"{west},{north-90},{west+90},{north}",
-                          WIDTH=width, HEIGHT=width, FORMAT="image/png" if classified else "image/jpeg", STYLES="")
-            if date:
-                params["TIME"] = date
-            file = source(f"{name}-{size}-{col}-{row}", WMS + urlencode(params))
-            with Image.open(file) as im:
-                if im.size != (width, width):
-                    raise ValueError(file)
-                tile = im.convert("RGB")
-                if classified:
-                    # An integer index texture lets the UI and shader share one editable palette.
-                    rgb = np.asarray(tile, dtype=np.uint32)
-                    keys = (rgb[:,:,0] << 16) | (rgb[:,:,1] << 8) | rgb[:,:,2]
-                    tile = Image.fromarray(lut[keys])
-                canvas.paste(tile, (col * width, row * width))
-    return canvas
+def quadrant(layer, col, row, cols, rows, size, date="", fmt="jpeg"):
+    lon, lat = -180 + col * 360 / cols, 90 - row * 180 / rows
+    q = dict(SERVICE="WMS",VERSION="1.1.1",REQUEST="GetMap",LAYERS=layer,SRS="EPSG:4326",
+             BBOX=f"{lon},{lat-180/rows},{lon+360/cols},{lat}",WIDTH=size,HEIGHT=size,FORMAT="image/"+fmt,STYLES="")
+    if date:
+        q["TIME"] = date
+    return Image.open(fetch(f"{layer}-{date}-{cols}-{row}-{col}-{size}.{fmt}", WMS+urlencode(q)))
 
 
-def save_levels(image, name, lossless=False):
-    for width in (8192, 4096):
-        level = image if image.width == width else image.resize((width, width // 2), Image.Resampling.NEAREST if lossless else Image.Resampling.LANCZOS)
-        level.save(OUT / f"{name}-{width}.webp", quality=84, lossless=lossless, method=3)
+def daylight():
+    def make(pair):
+        x,y = pair
+        dest = DAY / f"{x}-{y}.webp"
+        if not dest.exists():
+            quadrant("BlueMarble_NextGeneration",x,y,8,4,2048).convert("RGB").save(dest,quality=88,method=4)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(make, ((x,y) for y in range(4) for x in range(8))))
+    # Phone atlas is downsampled from the same 16k mosaic, so its albedo matches.
+    phone=Image.new("RGB",(8192,4096))
+    for y in range(4):
+        for x in range(8):
+            with Image.open(DAY/f"{x}-{y}.webp") as tile:
+                phone.paste(tile.resize((1024,1024),Image.Resampling.LANCZOS),(x*1024,y*1024))
+    phone.save(OUT/"day-8192.webp",quality=84)
+    phone.resize((2048,1024),Image.Resampling.LANCZOS).save(OUT/"day-base.webp",quality=84)
 
 
-def water_occurrence():
-    """Reproject the JRC's published Web Mercator visualization into globe UVs."""
-    side = 8
-    atlas = np.zeros((side * 256, side * 256), dtype=np.uint8)
-    def fetch_tile(pair):
-        x, y = pair
-        url = f"https://storage.googleapis.com/global-surface-water/tiles2021/occurrence/3/{x}/{y}.png"
-        path = CACHE / f"occurrence-{x}-{y}.png"
-        if not path.exists():
-            result = subprocess.run(["curl", "-LsS", "--retry", "2", "--max-time", "45",
-                                     "-w", "%{http_code}", "-o", str(path), url], capture_output=True, check=True)
-            if result.stdout == b"404":
-                Image.new("RGBA", (256,256)).save(path)
-            elif result.stdout != b"200":
-                path.unlink()
-                raise RuntimeError(f"JRC tile returned {result.stdout!r}")
-        tile = np.asarray(Image.open(path).convert("RGBA"), dtype=np.float32)
-        return x, y, (tile[:,:,3] * (.32 + .68 * tile[:,:,2]/255)).astype(np.uint8)
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        for x,y,tile in executor.map(fetch_tile, ((x,y) for y in range(side) for x in range(side))):
-            atlas[y*256:(y+1)*256,x*256:(x+1)*256] = tile
-    lat = np.deg2rad(90 - (np.arange(1024)+.5)*180/1024)
-    row = (1 - np.arcsinh(np.tan(lat))/np.pi)*atlas.shape[0]/2
-    valid = (row>=0) & (row<atlas.shape[0])
-    output = np.zeros((1024,2048),dtype=np.uint8)
-    output[valid] = atlas[row[valid].astype(int)]
-    return Image.fromarray(output).resize((4096,2048),Image.Resampling.BILINEAR)
+def relief():
+    with rasterio.open(fetch("etopo60.tif", DEM)) as ds:
+        heights=ds.read(1,out_shape=(2048,4096),resampling=Resampling.average).astype("float32")
+    lat=np.deg2rad(90-(np.arange(2048)+.5)*180/2048)
+    metres=40075000/4096
+    dx=(np.roll(heights,-1,axis=1)-np.roll(heights,1,axis=1))/(2*metres*np.maximum(.15,np.cos(lat[:,None])))
+    dy=-np.gradient(heights,axis=0)/metres
+    # Tangent slopes, east and north. A multiplier retains detail after 8-bit quantization.
+    water=np.asarray(Image.open(CACHE/"surface-water-mask.png").resize((4096,2048),Image.Resampling.BILINEAR),dtype="float32")/255
+    marine=water*(.56+.44*(1-np.exp(-np.maximum(-heights,0)/650)))
+    packed=np.stack([np.clip(.5+dx*3,0,1),np.clip(.5+dy*3,0,1),marine],axis=-1)
+    Image.fromarray((packed*255).astype("uint8")).save(OUT/"topography.webp",quality=94,method=4)
+
+
+def coverage():
+    # MODIS categories in metadata order: evergreen through salt water.
+    group=[1,1,1,1,1,5,5,5,5,5,7,3,2,3,6,4,0,8,8]
+    entries=ElementTree.parse(fetch("igbp.xml","https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_IGBP_Land_Cover_Type.xml"))
+    lookup=np.full(1<<24,8,dtype="uint8")
+    for i,entry in enumerate(entries.iter("ColorMapEntry")):
+        r,g,b=map(int,entry.get("rgb").split(",")); lookup[(r<<16)|(g<<8)|b]=group[i]
+    data=np.zeros((1024,2048),dtype="uint8")
+    for y in range(2):
+        for x in range(4):
+            im=quadrant("MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual",x,y,4,2,512,"2023-01-01","png")
+            rgb=np.asarray(im.convert("RGB"),dtype=np.uint32)
+            data[y*512:(y+1)*512,x*512:(x+1)*512]=lookup[(rgb[:,:,0]<<16)|(rgb[:,:,1]<<8)|rgb[:,:,2]]
+    Image.fromarray(np.uint8(data==0)*255).save(CACHE/"surface-water-mask.png")
+    weights=[]
+    for i in range(9):
+        # Preserve coherent cities and wetlands while smoothing fragmented farmland.
+        sigma = 1.05 if i in (0,2,7) else 2.8
+        strength = 1.7 if i in (2,7) else 1
+        weights.append(gaussian_filter(np.float32(data==i),sigma=sigma,mode=("nearest","wrap"))*strength)
+    w=np.stack(weights,axis=-1); ids=np.argsort(w,axis=-1)[:,:,-2:]
+    mix=np.take_along_axis(w,ids,axis=-1)
+    packed=np.dstack((ids[:,:,1]*28, ids[:,:,0]*28,255*mix[:,:,0]/np.maximum(.0001,mix.sum(axis=-1))))
+    Image.fromarray(packed.astype("uint8")).save(OUT/"biomes.webp",lossless=True)
+
+
+def dubai():
+    for label,date in [("before","20001111"),("after","20110425")]:
+        im=Image.open(fetch(f"dubai-{date}.jpg",DUBAI+f"dubai_ast_{date}_cyl.jpg")).convert("RGB")
+        im.thumbnail((2048,2048),Image.Resampling.LANCZOS)
+        im.save(OUT/f"dubai-{label}.webp",quality=91)
+
+
+def ocean():
+    """Periodic deep-water slope and crest field from a directional Phillips spectrum."""
+    n=512
+    rng=np.random.default_rng(101)
+    k=2*np.pi*np.fft.fftfreq(n,d=180/n)
+    kx,ky=np.meshgrid(k,k)
+    k2=kx*kx+ky*ky
+    safe=np.maximum(k2,1e-9)
+    wind=(.92*kx+.39*ky)/np.sqrt(safe)
+    spectrum=np.exp(-1/(safe*22**2))*(.18+.82*wind**4)*np.exp(-safe*.24**2)/safe**2
+    spectrum[0,0]=0
+    height=np.fft.fft2(rng.normal(size=(n,n)))*np.sqrt(spectrum)
+    sx=np.fft.ifft2(1j*kx*height).real
+    sy=np.fft.ifft2(1j*ky*height).real
+    crest=np.fft.ifft2(k2*height).real
+    texture=np.dstack((.5+sx/(7*sx.std()),.5+sy/(7*sy.std()),.5+crest/(7*crest.std())))
+    Image.fromarray(np.uint8(np.clip(texture,0,1)*255)).save(OUT/"ocean-normal.webp",quality=94)
+
+
+def atmosphere_sources():
+    night=Image.new("RGB",(4096,2048))
+    for y in range(2):
+        for x in range(4):
+            night.paste(quadrant("VIIRS_Black_Marble",x,y,4,2,1024,"2016-01-01"),(x*1024,y*1024))
+    night.save(OUT/"night.webp",quality=85)
+    cloud=Image.open(fetch("clouds.jpg","https://clouds.matteason.co.uk/images/4096x2048/clouds.jpg")).convert("L")
+    cloud.save(OUT/"clouds.webp",quality=83)
 
 
 if __name__ == "__main__":
-    day = globe("day", "BlueMarble_ShadedRelief", 8192)
-    save_levels(day, "day")
-    day.resize((1024, 512)).save(OUT / "day-small.webp", quality=82)
-    del day
-    night = globe("night", "VIIRS_Black_Marble", 4096, "2016-01-01")
-    night.save(OUT / "night.webp", quality=85)
-    del night
-    clouds = source("clouds.jpg", "https://clouds.matteason.co.uk/images/4096x2048/clouds.jpg")
-    Image.open(clouds).convert("L").save(OUT / "clouds.webp", quality=83)
-    # Water, trees, built, crops, bare, other, snow, wetland. 255 is unclassified.
-    groups = {1:1,2:1,3:1,4:1,5:1,6:5,7:5,8:5,9:5,10:5,11:7,12:3,13:2,14:3,15:6,16:4,17:0,255:8}
-    lut = np.full(1 << 24, 8 * 28, dtype=np.uint8)
-    for entry in ElementTree.parse(source("igbp.xml", COLORS)).iter("ColorMapEntry"):
-        code = int(entry.get("sourceValue", "255").split(",")[-1])
-        r,g,b = map(int, entry.get("rgb").split(","))
-        lut[(r << 16) | (g << 8) | b] = groups[code] * 28
-    cover = globe("igbp2023", "MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual", 8192, "2023-01-01", True)
-    save_levels(cover, "classes", True)
-    water = cover.resize((4096,2048), Image.Resampling.NEAREST).point(lambda n: 255 if n == 0 else 0)
-    relief = globe("relief", "ASTER_GDEM_Greyscale_Shaded_Relief", 4096).convert("L")
-    # Packed terrain gradients and specular water mask.
-    Image.merge("RGB", (relief, water, water)).save(OUT / "surface.webp", quality=88)
-    url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson"
-    rivers = json.loads(source("rivers.geojson", url).read_text())
-    lines = Image.new("RGB",(4096,2048))
-    draw = ImageDraw.Draw(lines)
-    for feature in rivers["features"]:
-        geom = feature["geometry"]
-        groups = [geom["coordinates"]] if geom["type"]=="LineString" else geom["coordinates"]
-        for group in groups:
-            phase = 0
-            for a,b in zip(group, group[1:]):
-                ax,ay = (a[0]+180)*4096/360,(90-a[1])*2048/180
-                bx,by = (b[0]+180)*4096/360,(90-b[1])*2048/180
-                if abs(ax-bx) > 2048:
-                    continue
-                phase += ((ax-bx)**2+(ay-by)**2)**.5
-                draw.line((ax,ay,bx,by), fill=(255,int(phase*5)%256,110),width=2 if feature["properties"].get("scalerank",9)<4 else 1)
-    lines = Image.merge("RGB", (*lines.split()[:2], water_occurrence()))
-    lines.save(OUT / "rivers.webp",lossless=True)
+    dubai()
+    daylight()
+    coverage()
+    relief()
+    ocean()
+    atmosphere_sources()

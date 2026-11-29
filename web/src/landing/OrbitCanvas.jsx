@@ -1,293 +1,264 @@
-import { Component, useEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import {Component,useEffect,useMemo,useRef,useState} from 'react'
+import {Canvas,useFrame,useThree} from '@react-three/fiber'
 import * as T from 'three'
-import { classes, floods, hotspots, transitions } from './content.js'
-import { drawDelhi } from './CityPatch.jsx'
-import { subsolar } from './solar.js'
-import { vertex, surfaceFragment, haloFragment, cloudsFragment } from './shaders.js'
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+import {classes} from './content.js'
+import {subsolar} from './solar.js'
+import {vertex,ground,cloud,atmosphere,water} from './shaders.js'
+import {motion} from '../design/tokens.js'
 
-const R = Math.PI / 180
-const SPACING = 15
-const geoVector = (lat, lon) => new T.Vector3(Math.cos(lat*R)*Math.cos(lon*R), Math.sin(lat*R), -Math.cos(lat*R)*Math.sin(lon*R))
-const rgb = hex => new T.Color(hex).convertLinearToSRGB()
-const blank = new T.DataTexture(new Uint8Array([0,0,0,255]),1,1)
-blank.needsUpdate = true
-function angle(start, end, amount) {
-  return start + Math.atan2(Math.sin(end-start), Math.cos(end-start))*amount
-}
+const R=Math.PI/180, FOV=39, VIEW=5.6, GAP=19.2
+const blank=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1)
+blank.needsUpdate=true
+const geo=(lat,lon)=>new T.Vector3(Math.cos(lat*R)*Math.cos(lon*R),Math.sin(lat*R),-Math.cos(lat*R)*Math.sin(lon*R))
+const dubai=geo(25.115,55.135)
+const focusSites=Array.from({length:9},(_,i)=>geo(18*Math.sin(i*1.53),i*40-145))
+const tileList=Array.from({length:32},(_,i)=>({x:i%8,y:Math.floor(i/8),dir:geo(67.5-Math.floor(i/8)*45,-157.5+(i%8)*45)}))
+const dampAngle=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k
 
-function useMaps(scene, compact, fail) {
-  const maxSize = useThree(s => s.gl.capabilities.maxTextureSize)
-  const width = compact || maxSize < 8192 ? 4096 : 8192
-  const [maps, set] = useState({})
-  const cache = useRef(new Map())
-  useEffect(() => {
-    const textures = cache.current
-    return () => { textures.forEach(t => t.dispose()); textures.clear() }
-  }, [])
-  useEffect(() => {
-    const pool = cache.current
-    const loader = new T.TextureLoader()
-    function get(key, filename){
-      if(pool.has(key)) return
-      const texture=loader.load('/landing/'+filename+'.webp', loaded => {
-        if(pool.get(key)!==loaded) return
-        loaded.wrapS=T.RepeatWrapping
-        if(key==='classMap'){
-          loaded.magFilter=T.NearestFilter
-          loaded.minFilter=T.NearestFilter
-          loaded.generateMipmaps=false
-        }
-        set(old=>({...old,[key]:loaded}))
-      },undefined,()=>{if(pool.get(key)===texture) fail()})
-      pool.set(key,texture)
+function useMaps(scene,phone,onFail){
+  const maximum=useThree(s=>s.gl.capabilities.maxTextureSize)
+  const cache=useRef(new Map()),[maps,setMaps]=useState({})
+  useEffect(()=>{const pool=cache.current;return ()=>{pool.forEach(t=>t.dispose());pool.clear()}},[])
+  useEffect(()=>{
+    const pool=cache.current
+    function load(key,file,attempt=0){
+      if(pool.has(key))return
+      const t=new T.TextureLoader().load('/landing/'+file+'.webp',image=>{
+        if(pool.get(key)!==image)return
+        image.wrapS=T.RepeatWrapping
+        setMaps(old=>({...old,[key]:image}))
+      },undefined,()=>{
+        if(pool.get(key)!==t)return
+        if(attempt===1){onFail();return}
+        setTimeout(()=>{
+          if(pool.get(key)!==t)return
+          t.dispose();pool.delete(key);load(key,file,attempt+1)
+        },450)
+      })
+      pool.set(key,t)
     }
-    get('small','day-small')
-    get('dayMap','day-'+width)
-    get('nightMap','night')
-    get('cloudMap','clouds')
-    get('terrainMap','surface')
-    if(scene>=1 && scene<=3) get('classMap','classes-'+width)
-    if(scene===2) get('riverMap','rivers')
-    const timer=setTimeout(()=>{
-      if(scene===0) get('classMap','classes-'+width)
-      if(scene===1) get('riverMap','rivers')
-    },2500)
-    return ()=>clearTimeout(timer)
-  },[scene,width,fail])
+    if(scene>=1)load('oceanMap','ocean-normal')
+    load('base','day-base');load('topoMap','topography');load('cloudMap','clouds');load('nightMap','night')
+    if(phone && maximum>=8192)load('phoneMap','day-8192')
+    if(scene<=2)load('biomes','biomes')
+    if(scene>=2){load('beforeMap','dubai-before');load('afterMap','dubai-after')}
+  },[scene,phone,maximum,onFail])
   return maps
 }
 
-function Satellite({stage, reduced}) {
-  const craft=useRef()
-  const panel=useMemo(()=>{
-    const image=document.createElement('canvas')
-    image.width=128; image.height=192
-    const ctx=image.getContext('2d')
-    ctx.fillStyle='#263e65';ctx.fillRect(0,0,128,192)
-    for(let y=0;y<192;y+=24){
-      for(let x=0;x<128;x+=32){
-        ctx.fillStyle=(x+y)%3?'#35537e':'#405b83'
-        ctx.fillRect(x+1,y+1,30,22)
-        ctx.fillStyle='#8b98ac'
-        for(let j=3;j<22;j+=4)ctx.fillRect(x+2,y+j,28,.55)
-      }
-    }
-    const map=new T.CanvasTexture(image);map.colorSpace=T.SRGBColorSpace;return map
-  },[])
-  useEffect(()=>()=>panel.dispose(),[panel])
+// Keep only the nearest visible high-resolution tiles resident. The lower-detail
+// global surface remains behind them while each tile is fetched or evicted.
+function DayTiles({enabled,uniforms,travel,index}){
+  const [wanted,setWanted]=useState([])
+  const last=useRef(-2),key=useRef('')
   useFrame(({clock})=>{
-    const t=reduced?0:clock.elapsedTime
-    craft.current.position.set(-1.06+Math.sin(t*.11)*.12,1.06+Math.sin(t*.13)*.065,1.72)
-    craft.current.rotation.set(.34,-.41+.12*Math.sin(t*.13),-.37)
+    if(clock.elapsedTime-last.current<.7)return
+    last.current=clock.elapsedTime
+    const v=uniforms.eye.value, near=Math.abs(travel.current.position-index)<.82
+    const visible=enabled && near?tileList.map(t=>({t,score:t.dir.dot(v)/Math.max(1,v.length())}))
+      .filter(o=>o.score>.08).sort((a,b)=>b.score-a.score).slice(0,12).map(o=>o.t):[]
+    const id=visible.map(t=>t.x+'-'+t.y).sort().join('/')
+    if(id!==key.current){key.current=id;setWanted(visible)}
   })
-  return <group ref={craft} visible={stage===0} scale={.42}>
-    <mesh><boxGeometry args={[.42,.35,.42]}/><meshStandardMaterial color="#ad8954" metalness={.65} roughness={.36}/></mesh>
-    <mesh position={[0,.21,0]}><cylinderGeometry args={[.15,.21,.13,16]}/><meshStandardMaterial color="#cbd1d3"/></mesh>
-    <mesh position={[0,0,.25]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.1,.14,.13,24]}/><meshStandardMaterial color="#495865" metalness={.5}/></mesh>
-    <mesh position={[.08,.1,.29]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.056,.059,.13,24]}/><meshStandardMaterial color="#152430" metalness={.8}/></mesh>
-    <mesh position={[-.12,.34,0]}><cylinderGeometry args={[.007,.012,.31,8]}/><meshStandardMaterial color="#c9c5bb"/></mesh>
-    {[-.14,-.08,-.02,.04,.10,.16].map(x=><mesh key={x} position={[x,.01,.213]}><boxGeometry args={[.014,.28,.012]}/><meshStandardMaterial color="#e2bb76" metalness={.6}/></mesh>)}
-    {[-1,1].map(sign=><group key={sign} position={[sign*.82,0,0]}>
-      <mesh><boxGeometry args={[1.25,.035,.45]}/><meshStandardMaterial color="#a5b7bf" metalness={.6}/></mesh>
-      {Array.from({length:6},(_,i)=><mesh key={i} position={[(i-2.5)*.182,.022,0]}>
-        <boxGeometry args={[.17,.014,.423]}/><meshStandardMaterial map={panel} metalness={.42} roughness={.36}/>
-      </mesh>)}
-    </group>)}
-  </group>
+  return wanted.map(tile=><DayTile key={tile.x+'-'+tile.y} tile={tile} uniforms={uniforms}/>)
 }
-
-function Starfield({compact,reduced,travel}) {
-  const points=useRef(), trails=useRef()
-  const [stars,streaks]=useMemo(()=>{
-    let seed=4759
-    const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
-    const coords=[],lines=[]
-    for(let i=0;i<(compact?1250:3200);i++){
-      const x=(random()-.5)*55,y=(random()-.5)*32,z=4-random()*108
-      coords.push(x,y,z)
-      if(i%4===0) lines.push(x,y,z,x,y,z-.85)
-    }
-    return [new Float32Array(coords),new Float32Array(lines)]
-  },[compact])
-  useFrame(({clock})=>{
-    points.current.material.opacity=reduced?.6:.65+Math.sin(clock.elapsedTime*.6)*.08
-    trails.current.material.opacity=reduced?0:travel.current*.55
-  })
-  return <><points ref={points}><bufferGeometry><bufferAttribute attach="attributes-position" args={[stars,3]}/></bufferGeometry>
-    <pointsMaterial color="#bed3e5" size={.022} transparent depthWrite={false}/></points>
-    <lineSegments ref={trails}><bufferGeometry><bufferAttribute attach="attributes-position" args={[streaks,3]}/></bufferGeometry>
-    <lineBasicMaterial color="#a2ccd9" transparent opacity={0} depthWrite={false}/></lineSegments></>
-}
-
-function OrbitRing(){
-  const coords=useMemo(()=>{
-    const p=[]
-    for(let i=0;i<=256;i++){const a=i*Math.PI/128; p.push(1.36*Math.cos(a),0,1.36*Math.sin(a))}
-    return new Float32Array(p)
-  },[])
-  return <lineLoop rotation={[-.23,.05,-.31]}><bufferGeometry><bufferAttribute attach="attributes-position" args={[coords,3]}/></bufferGeometry>
-    <lineBasicMaterial color="#97bfc8" transparent opacity={.35}/></lineLoop>
-}
-
-function DelhiTile({ui}){
-  const blocks=useRef()
-  const texture=useMemo(()=>{
-    const canvas=document.createElement('canvas');canvas.width=640;canvas.height=300
-    const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;return map
-  },[])
+function DayTile({tile,uniforms}){
+  const [texture,setTexture]=useState(null)
   useEffect(()=>{
-    drawDelhi(texture.image,{green:ui.green,buildings:false,focus:ui.focus})
-    texture.needsUpdate=true
-  },[texture,ui.green,ui.focus])
-  useEffect(()=>()=>texture.dispose(),[texture])
-  useEffect(()=>{
-    let seed=2345
-    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
-    const block=new T.Object3D()
-    for(let i=0;i<120;i++){
-      const column=i%12,row=Math.floor(i/12),h=.005+rand()*.013
-      block.position.set(-.16+column*.014,-.075+row*.016,h/2)
-      block.scale.set(.007+rand()*.003,.006+rand()*.004,h)
-      block.updateMatrix();blocks.current.setMatrixAt(i,block.matrix)
-    }
-    blocks.current.instanceMatrix.needsUpdate=true
-  },[])
-  const normal=useMemo(()=>geoVector(28.61,77.21),[])
-  const rotation=useMemo(()=>new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal),[normal])
-  return <group visible={ui.detail} position={normal.clone().multiplyScalar(1.017)} quaternion={rotation}>
-    <mesh><planeGeometry args={[.34,.16]}/><meshBasicMaterial map={texture}/></mesh>
-    <instancedMesh ref={blocks} args={[null,null,120]} visible={ui.buildings}>
-      <boxGeometry/><meshStandardMaterial color="#dfb897"/>
-    </instancedMesh>
-  </group>
+    let live=true
+    const t=new T.TextureLoader().load('/landing/daylight/'+tile.x+'-'+tile.y+'.webp',image=>{if(live)setTexture(image)})
+    return ()=>{live=false;t.dispose()}
+  },[tile])
+  const material=useMemo(()=>({...uniforms,highTile:{value:1},dayMap:{value:texture}}),[uniforms,texture])
+  if(!texture)return null
+  return <mesh scale={1.00006} renderOrder={1}><sphereGeometry args={[1,40,32,tile.x*Math.PI/4,Math.PI/4,tile.y*Math.PI/4,Math.PI/4]}/>
+    <shaderMaterial ref={m=>{if(m)m.uniforms=material}} vertexShader={vertex} fragmentShader={ground} depthWrite={false} polygonOffset polygonOffsetFactor={-2}/></mesh>
+}
+function lane(index,phone){
+  return new T.Vector3(index*(phone?2.1:11.7),index*(phone?6.3:4.9),-index*GAP)
+}
+function layout(index,w,h){
+  const height=2*VIEW*Math.tan(FOV*R/2),width=height*w/h,phone=w<=720
+  if(index===4){
+    const mapRadius=512*2**motion.globe.idleZoom/(2*Math.PI*Math.cos(12*R))
+    const focalMap=h*1.5
+    const projected=focalMap*mapRadius/Math.sqrt((focalMap+mapRadius)**2-mapRadius**2)
+    const focal=h/(2*Math.tan(FOV*R/2))
+    return {x:0,y:0,r:VIEW*projected/Math.sqrt(focal*focal+projected*projected)}
+  }
+  if(index===0)return {x:0,y:0,r:Math.min(width*(phone?.46:.42),height*.43)}
+  return {x:width*(phone?-.12:-.205),y:phone?height*.16:0,r:Math.min(width*(phone?.48:.265),height*.405)}
 }
 
-function Planet({index, maps, ui, compact, progress}) {
-  const group=useRef(), globe=useRef(), root=useRef(), beacon=useRef()
-  const orient=useRef({init:false,x:0,y:0,scan:0,zoom:1})
-  const uniforms=useMemo(()=>{
-    const fields={dayMap:blank,nightMap:blank,cloudMap:blank,classMap:blank,riverMap:blank,terrainMap:blank,
-      sunshine:new T.Vector3(),palette:[...classes.map(c=>rgb(c[1])),rgb('#707c87')],target:new T.Vector3(),
-      changes:hotspots.map(h=>rgb(transitions[h[3]][1])),sites:hotspots.map(h=>geoVector(h[1],h[2])),
-      mode:index===4?0:index,clock:0,scan:0,activeClass:-1,greenness:0,split:0,span:1,kind:0,cheap:0}
+function Planet({index,ui,travel,maps,phone}){
+  const root=useRef(),tilt=useRef(),spin=useRef()
+  const state=useRef({lat:null,lon:null,zoom:0,entered:0,hold:0})
+  const u=useMemo(()=>{
+    const fields={eye:new T.Vector3(0,0,4),sun:new T.Vector3(0,0,1),clock:0,exposureScale:1,mode:index===4?0:index,
+      dayMap:blank,topoMap:blank,nightMap:blank,cloudMap:blank,biomes:blank,beforeMap:blank,afterMap:blank,oceanMap:blank,
+      selected:-1,highTile:0,kind:0,focus:new T.Vector3(),dubai,palette:[...classes.map(c=>new T.Color(c[1])),new T.Color('#75828c')],zoom:0,wipe:0}
     return Object.fromEntries(Object.entries(fields).map(([k,value])=>[k,{value}]))
   },[index])
-  useFrame(({clock,viewport,camera,size},delta)=>{
-    const {scene,selected,focus,split,start,end,green,dive,reduced,place,hotspot}=ui
-    const state=orient.current
-    const offset=Math.abs(progress.current-index)
-    root.current.visible=offset<1.85 || (index>progress.current && index-progress.current<3.1)
-    if(!root.current.visible){state.scan=0;return}
-    const mobile=size.width<=720
-    const atDistance=2*Math.tan(camera.fov*R/2)*4.8
-    const ww=atDistance*viewport.aspect
-    const scale=mobile?Math.min(ww*.49,1.43):Math.min(atDistance*.445,ww*.298)
-    root.current.position.set(mobile?0:ww*(index===0?.205:.19),mobile?atDistance*(index===0?.095:.195):.04,-index*SPACING)
-    root.current.rotation.y=Math.atan2(-root.current.position.x,4.8)
-    root.current.rotation.x=Math.atan2(root.current.position.y,4.8)
-    const detail=index===1 && ui.detail && scene===1
-    state.zoom=T.MathUtils.damp(state.zoom,detail?1.28:1,2,delta)
-    root.current.scale.setScalar(scale*state.zoom*(index===4?1.04:1))
-    const solar=subsolar()
-    const target=floods[selected], spot=hotspots[hotspot]
-    let lat=solar.lat+9,lon=solar.lon+48
-    if(index===1){lat=detail?28.61:25;lon=detail?77.21:72}
-    if(index===2){lat=target[4];lon=target[5]}
-    if(index===3){lat=spot[1];lon=spot[2]}
-    if(index===4 && place){lat=place.lat;lon=place.lon}
-    const tx=lat*R, ty=-Math.PI/2-lon*R
-    const k=state.init?1-Math.exp(-Math.min(delta,.12)*3.2):1
-    state.x=angle(state.x,tx,k);state.y=angle(state.y,ty,k);state.init=true
-    group.current.rotation.x=state.x
-    globe.current.rotation.y=state.y
-    const u=uniforms
-    u.sunshine.value.copy(geoVector(solar.lat,solar.lon))
-    u.target.value.copy(geoVector(target[4],target[5]))
-    for(const key of ['dayMap','nightMap','cloudMap','classMap','riverMap','terrainMap']) u[key].value=maps[key] || (key==='dayMap' && maps.small) || blank
-    if(index===1 && scene===1 && offset<.25 && maps.classMap) state.scan=Math.min(1,state.scan+delta*(reduced?5:.53))
-    else if(index===1 && scene!==1) state.scan=0
-    u.clock.value=reduced?0:clock.elapsedTime; u.scan.value=state.scan
-    u.kind.value=selected; u.cheap.value=compact?1:0; u.activeClass.value=focus;u.greenness.value=green?1:0
-    u.split.value=split; u.span.value=(end-start)/9
-    if(beacon.current){
-      const v=index===2?u.target.value:geoVector(spot[1],spot[2])
-      beacon.current.position.copy(v).multiplyScalar(1.014)
-      beacon.current.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),v)
-      beacon.current.scale.setScalar(reduced?1:.92+.14*Math.sin(clock.elapsedTime*3))
+  useFrame(({clock,camera,size},dt)=>{
+    const p=travel.current.position,t=clock.elapsedTime,s=state.current,seat=layout(index,size.width,size.height)
+    root.current.visible=index>=Math.floor(p)-1
+    if(!root.current.visible)return
+    const frameSubsolar=travel.current.solar
+    const localTime=ui.reduced?0:t
+    const distance=Math.abs(index-p)
+    if(index===3 && distance<.24 && maps.beforeMap && maps.afterMap){
+      s.hold+=Math.min(dt,.12)
+    }else{s.hold=0}
+    const zoomGoal=ui.reduced?(index===3?.97:0):T.MathUtils.smoothstep(s.hold,1.7,6.6)
+    s.zoom=T.MathUtils.damp(s.zoom,zoomGoal,3.2,dt)
+    root.current.position.copy(lane(index,phone));root.current.position.x+=seat.x;root.current.position.y+=seat.y
+    root.current.scale.setScalar(seat.r*(index===3?1+s.zoom*.1:1))
+    root.current.rotation.set(Math.atan2(seat.y,VIEW),Math.atan2(-seat.x,VIEW),0,'YXZ')
+    let lat=frameSubsolar.lat+7,lon=frameSubsolar.lon+47+localTime*.70
+    if(index===1){lon=frameSubsolar.lon+28+localTime*.29;lat=Math.max(-12,frameSubsolar.lat+16)}
+    if(index===2){lat=18*Math.sin(ui.flood*1.53);lon=ui.flood*40-145}
+    if(index===3){lat=25.115;lon=55.135}
+    if(index===4){
+      lat=12;lon=20-5*Math.min(1,distance)
+      if(travel.current.mapStart && !ui.reduced)lon=20+motion.globe.degPerSecond*(performance.now()-travel.current.mapStart)/1000
     }
+    const step=s.lat===null?1:1-Math.exp(-dt*2.65)
+    s.lat=dampAngle(s.lat??0,lat*R,step);s.lon=dampAngle(s.lon??0,-Math.PI/2-lon*R,step)
+    tilt.current.rotation.x=s.lat;spin.current.rotation.y=s.lon
+    spin.current.updateWorldMatrix(true,false)
+    spin.current.worldToLocal(u.eye.value.copy(camera.position))
+    u.sun.value.copy(travel.current.sun)
+    if(index===2){
+      // The fictional ocean has its own sun-relative observing orbit; maintain a
+      // raking reflection as each local disturbance rotates into view.
+      const oceanSun=geo(lat+20,lon-51)
+      u.sun.value.copy(oceanSun)
+    }
+    u.exposureScale.value=1-.977*T.MathUtils.smoothstep(distance,.23,.98);u.clock.value=localTime;u.kind.value=ui.flood;u.focus.value.copy(focusSites[ui.flood])
+    u.selected.value=ui.land;u.zoom.value=s.zoom
+    u.wipe.value=ui.wipe??(.82*Math.sin((ui.reduced?0:t)*.54))
+    u.dayMap.value=maps.phoneMap||maps.base||blank
+    for(const k of ['nightMap','topoMap','cloudMap','biomes','beforeMap','afterMap','oceanMap'])u[k].value=maps[k]||blank
   })
-  const bindMaterial = material => { if(material) material.uniforms=uniforms }
-  return <group ref={root}>
-    <group ref={group}><group ref={globe}>
-      <mesh><sphereGeometry args={[1,compact?72:112,compact?48:72]}/><shaderMaterial ref={bindMaterial} vertexShader={vertex} fragmentShader={surfaceFragment}/></mesh>
-      {(index===0 || index===4) && <mesh scale={1.006}><sphereGeometry args={[1,72,48]}/><shaderMaterial ref={bindMaterial} vertexShader={vertex} fragmentShader={cloudsFragment} transparent depthWrite={false}/></mesh>}
-      <mesh scale={1.022}><sphereGeometry args={[1,80,48]}/><shaderMaterial ref={bindMaterial} vertexShader={vertex} fragmentShader={haloFragment} transparent depthWrite={false} side={T.BackSide} blending={T.AdditiveBlending}/></mesh>
-      {(index===2 || index===3) && <group ref={beacon}><mesh><ringGeometry args={[.026,.033,40]}/><meshBasicMaterial color="#e4fff5"/></mesh>
-        <mesh position={[0,0,.001]}><circleGeometry args={[.008,16]}/><meshBasicMaterial color="#fff8ce"/></mesh></group>}
-      {index===1 && <DelhiTile ui={ui}/>}
-      {index===2 && floods.map((f,i)=><mesh key={f[0]} position={geoVector(f[4],f[5]).multiplyScalar(1.012)}><sphereGeometry args={[.007,8,6]}/><meshBasicMaterial color={i===ui.selected?'#fff2c8':'#77ddd3'}/></mesh>)}
-    </group></group>
-    {(index===0 || index===4) && <OrbitRing/>}
-  </group>
+  const bind=m=>{if(m)m.uniforms=u}
+  return <group ref={root}><group ref={tilt}><group ref={spin}>
+    <mesh><sphereGeometry args={[1,phone?96:144,phone?64:96]}/>
+      <shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={index===2?water:ground}/></mesh>
+    {(index===0||index===4) && <>
+      <DayTiles enabled={!phone} uniforms={u} travel={travel} index={index}/>
+      <mesh scale={1.0021} renderOrder={2}><sphereGeometry args={[1,128,88]}/><shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={cloud} transparent depthWrite={false}/></mesh>
+    </>}
+    <mesh scale={1.016} renderOrder={3}><sphereGeometry args={[1,112,72]}/>
+      <shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={atmosphere} transparent depthWrite={false}
+        blending={T.CustomBlending} blendSrc={T.OneFactor} blendDst={T.OneMinusSrcAlphaFactor}/></mesh>
+  </group></group></group>
 }
 
-function Space({ui,ready,fail}){
-  const compact=useThree(s=>s.size.width<=720)
-  const maps=useMaps(ui.scene,compact,fail)
-  const progress=useRef(ui.scene), travel=useRef(0)
-  const flight=useRef({to:ui.scene,from:ui.scene,at:0})
-  const arrived=useRef(false), diveAt=useRef(null)
-  useFrame(({camera,clock,pointer,size})=>{
-    if(!arrived.current && maps.small){arrived.current=true;ready()}
-    const time=clock.elapsedTime
-    const f=flight.current
-    if(f.to!==ui.scene){f.from=progress.current;f.to=ui.scene;f.at=time}
-    const t=Math.min(1,(time-f.at)/(ui.reduced?.22:1.55))
-    const ease=ui.reduced?1:t*t*(3-2*t)
-    progress.current=T.MathUtils.lerp(f.from,f.to,ease)
-    const streak=f.from===f.to?0:Math.sin(t*Math.PI)
-    travel.current=streak
-    const mobile=size.width<=720
-    const drift=ui.reduced?0:Math.sin(time*.17)*.018+pointer.x*.022
-    const bend=ui.reduced?0:streak*(mobile?2.1:1.85)
-    camera.position.set(drift-bend,ui.reduced?0:Math.cos(time*.14)*.013,4.8-SPACING*progress.current)
-    if(ui.dive){
-      diveAt.current??=time
-      const p=Math.min(1,(time-diveAt.current)/(ui.reduced?.22:1.28))
-      const targetX=mobile?0:2*Math.tan(camera.fov*R/2)*4.8*(size.width/size.height)*.19
-      camera.position.x+=targetX*p*p
-      camera.position.y+=mobile?.75*p*p:0
-      camera.position.z-=3.6*p*p
-    }else diveAt.current=null
+function Stars({phone,travel,reduced}){
+  const streak=useRef()
+  const [points,lines]=useMemo(()=>{
+    let seed=1113;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+    const p=[],l=[]
+    for(let i=0;i<(phone?1200:3000);i++){
+      const x=(rand()-.5)*75,y=(rand()-.5)*47,z=4-rand()*110
+      p.push(x,y,z);if(i%3===0)l.push(x,y,z,x,y,z-.6-rand()*.9)
+    }
+    return [new Float32Array(p),new Float32Array(l)]
+  },[phone])
+  useFrame(()=>{streak.current.material.opacity=reduced?0:Math.min(.48,Math.abs(travel.current.speed)*.22)})
+  return <><points><bufferGeometry><bufferAttribute attach="attributes-position" args={[points,3]}/></bufferGeometry><pointsMaterial size={.025} color="#92a2ae" transparent opacity={.76} depthWrite={false}/></points>
+    <lineSegments ref={streak}><bufferGeometry><bufferAttribute attach="attributes-position" args={[lines,3]}/></bufferGeometry><lineBasicMaterial color="#9fbdc9" transparent opacity={0} depthWrite={false}/></lineSegments></>
+}
+
+function Film({phone,travel}){
+  const {gl,scene,camera,size,viewport,setDpr}=useThree()
+  const sample=useRef({frames:0,elapsed:0})
+  const passes=useMemo(()=>{
+    if(!gl.extensions.has('EXT_color_buffer_float'))return null
+    const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType})
+    const composer=new EffectComposer(gl,target)
+    const bloom=new UnrealBloomPass(new T.Vector2(1,1),.16,.28,1.1)
+    const output=new OutputPass()
+    composer.addPass(new RenderPass(scene,camera));composer.addPass(bloom);composer.addPass(output)
+    return {composer,bloom,output}
+  },[gl,scene,camera])
+  useEffect(()=>{
+    if(!passes)return
+    passes.composer.setPixelRatio(Math.min(gl.getPixelRatio(),phone?1.25:1.5))
+    passes.composer.setSize(size.width,size.height)
+  },[gl,passes,phone,size,viewport.dpr])
+  useEffect(()=>()=>{if(passes){passes.bloom.dispose();passes.output.dispose();passes.composer.dispose()}},[passes])
+  useFrame((_,dt)=>{
+    // Adapt only after a sustained slow window. A single asset decode or tab
+    // restore should not lower the resolution of the entire journey.
+    const perf=sample.current
+    if(dt<.25){perf.frames++;perf.elapsed+=dt}
+    if(perf.frames>=80){
+      if(perf.elapsed/perf.frames>.04 && viewport.dpr>1)setDpr(Math.max(1,viewport.dpr-.25))
+      perf.frames=0;perf.elapsed=0
+    }
+    if(passes){passes.bloom.strength=.14+.055*Math.min(2,Math.abs(travel.current.speed));passes.composer.render()}
+    else gl.render(scene,camera)
+  },1)
+  return null
+}
+
+function World({ui,travel,ready,fail}){
+  const size=useThree(s=>s.size),phone=size.width<=720,maps=useMaps(ui.scene,phone,fail)
+  const loaded=useRef(false),lastSun=useRef(-100)
+  const path=useMemo(()=>{
+    const nodes=[]
+    for(let i=0;i<5;i++){
+      const seat=lane(i,phone);seat.z+=VIEW;nodes.push(seat)
+      if(i<4){
+        const way=layout(i,size.width,size.height)
+        const pass=lane(i+.53,phone);pass.x+=Math.max(.9,way.x+way.r+.55);pass.y-=.12;pass.z+=VIEW;nodes.push(pass)
+      }
+    }
+    return new T.CatmullRomCurve3(nodes,false,'centripetal')
+  },[size.width,size.height])
+  useFrame(({camera,clock})=>{
+    const a=travel.current,p=a.position,t=clock.elapsedTime
+    if(t-lastSun.current>1 || !a.solar){
+      a.solar=subsolar();a.sun=geo(a.solar.lat,a.solar.lon);lastSun.current=t
+    }
+    path.getPoint(Math.min(1,Math.max(0,p/4)),camera.position)
+    if(!ui.reduced){
+      const strength=1-T.MathUtils.smoothstep(p,3.4,4)
+      camera.position.x+=.075*Math.sin(t*.087)*strength
+      camera.position.y+=.046*Math.sin(t*.11)*strength
+      camera.rotation.z=.009*Math.sin(t*.07)*strength
+    }
+    const sceneReady=ui.scene===3?maps.beforeMap&&maps.afterMap:ui.scene===2?maps.oceanMap:ui.scene===1?maps.biomes:true
+    if(!loaded.current && sceneReady && maps.base && maps.topoMap && maps.cloudMap && maps.nightMap){loaded.current=true;ready()}
   },-1)
-  return <><ambientLight intensity={1.5}/><directionalLight position={[-3,4,5]} intensity={3}/>
-    <Starfield compact={compact} reduced={ui.reduced} travel={travel}/>
-    {[0,1,2,3,4].map(i=><Planet key={i} index={i} ui={ui} progress={progress} maps={maps} compact={compact}/>)}
-    <Satellite stage={ui.scene} reduced={ui.reduced}/></>
+  return <><color attach="background" args={['#04080c']}/><Stars travel={travel} phone={phone} reduced={ui.reduced}/>
+    {[0,1,2,3,4].map(i=><Planet key={i} index={i} ui={ui} maps={maps} travel={travel} phone={phone}/>)}
+    <Film phone={phone} travel={travel}/></>
 }
 
-class Boundary extends Component {
+class Boundary extends Component{
   state={failed:false}
   static getDerivedStateFromError(){return {failed:true}}
   componentDidCatch(){this.props.fail()}
   render(){return this.state.failed?null:this.props.children}
 }
-export default function OrbitCanvas({ui,ready,fail}){
-  const [hidden,setHidden]=useState(document.hidden)
-  useEffect(()=>{const onChange=()=>setHidden(document.hidden);document.addEventListener('visibilitychange',onChange);return ()=>document.removeEventListener('visibilitychange',onChange)},[])
-  const [supported,setSupported]=useState(false)
+export default function OrbitCanvas({ui,travel,ready,fail}){
+  const [supported,setSupported]=useState(false),[visible,setVisible]=useState(!document.hidden)
   useEffect(()=>{
     const probe=document.createElement('canvas').getContext('webgl2')
     if(!probe){fail();return}
-    probe.getExtension('WEBGL_lose_context')?.loseContext()
-    setSupported(true)
+    probe.getExtension('WEBGL_lose_context')?.loseContext();setSupported(true)
+    const update=()=>setVisible(!document.hidden)
+    document.addEventListener('visibilitychange',update);return ()=>document.removeEventListener('visibilitychange',update)
   },[fail])
   if(!supported)return null
-  return <Boundary fail={fail}><Canvas aria-hidden="true" dpr={[1,innerWidth<=720?1.45:1.65]} camera={{fov:44,near:.04,far:130,position:[0,0,4.8]}}
-    gl={{alpha:true,antialias:true,powerPreference:'high-performance'}} frameloop={hidden?'never':'always'}
-    onCreated={({gl})=>gl.domElement.addEventListener('webglcontextlost',fail,{once:true})}
-    >
-    <Space ui={ui} ready={ready} fail={fail}/>
-  </Canvas></Boundary>
+  return <Boundary fail={fail}><Canvas aria-hidden="true" dpr={[1,innerWidth<=720?1.3:1.5]} camera={{fov:FOV,near:.06,far:150,position:[0,0,VIEW]}}
+    gl={{alpha:false,antialias:true,powerPreference:'high-performance',toneMapping:T.ACESFilmicToneMapping}}
+    onCreated={({gl})=>{gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.08;gl.domElement.addEventListener('webglcontextlost',fail,{once:true})}}
+    frameloop={visible?'always':'never'}><World ui={ui} travel={travel} ready={ready} fail={fail}/></Canvas></Boundary>
 }
