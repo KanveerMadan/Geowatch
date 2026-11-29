@@ -2,6 +2,26 @@
 
 Branch `exp/flood-round3` (from `07e9920`, round 2's result), worktree gw-floodproto. Read this first on any restart, and never redo a phase marked done. Judgement calls are in DECISIONS.md (R18 onwards). The diagnosis is in DIAGNOSIS.md.
 
+<!-- NOW-R3:BEGIN -->
+## Where things stand (2026-11-28), in plain words
+- **The reserve is sealed.** Commit `1aae79a`, tag `r3-reserve-seal`. It was chosen from metadata only, from sources that need no login (you decided: no EMS login):
+  - **waterlogging:** 40 units, 8 km squares in flat plains (Sindh, Punjab, Bangladesh, South Sudan, Nigeria), 2022–2025, labelled by our own Sentinel-1 rule;
+  - **rain:** 12 storms in New York City, labelled by FloodNet street sensors (the 12 rainiest that pass the rules; more would take ~270 h of flood simulation);
+  - **river:** 2 public EMS areas, for information only.
+- **What each type can still achieve:**
+  - **Waterlogging and rain** are real tests. Their methods were picked on DEV (waterlogging: the ponding/soil/canal learner; rain: the 311-history/lidar/drainage learner).
+  - **Flash:** not testable in round 3. Without the EMS login, no reserve flood with an accepted label exists (the two public EMS flash areas fail the size and distance rules, and radar labels are not accepted for flash). Its good DEV result (0.72) stays DEV-only.
+  - **River, coastal, compound:** cannot pass. On DEV no method beat elevation, and a baseline can never pass (R35).
+- **GFM:** checked against EMS maps on DEV. It agrees with them for river only; for rain, flash and coastal it misses the floods (κ 0). So GFM labels nothing in this round.
+- **Pre-registration:** `PREREGISTRATION_R3.md`, written after the seal and before any reserve label.
+- **Running now (unattended chain):**
+  1. freeze (final models, hashes, tag `r3-freeze`);
+  2. labels and features for the 40 + 2 units and the 12 storms × NYC boxes (likely 1–2 days, mostly flood simulations);
+  3. score once;
+  4. results written here, then commit and push.
+- Log: `~/.cache/geowatch/flood_round3/run_chain_r3test.log`. The result appears below in "Held-out test" when the chain finishes.
+<!-- NOW-R3:END -->
+
 <!-- PINNED (not auto-updated) -->
 ## Pinned results
 - **Flash, MRMS candidate (`anc_elev_lgbm_mrms`), DEV only, 2026-11-27 12:14 (local).**
