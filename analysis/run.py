@@ -75,6 +75,8 @@ def change_epochs(window: dict) -> dict:
 # ── default external dependencies ───────────────────────────────────────
 
 def _default_deps():
+    from analysis.annual_change import comparison
+
     def init_ee():
         from ingestion.gee_client import initialize_gee
         initialize_gee()
@@ -103,7 +105,7 @@ def _default_deps():
         from analysis.observability import fetch_cause_counts as f
         return f(layer, transform, shape, window, cloud_cover_threshold)
 
-    return {"init_ee": init_ee, "load_layer": load_layer, "context_fns": None,
+    return {"annual_comparison": comparison, "init_ee": init_ee, "load_layer": load_layer, "context_fns": None,
             "fetch_dem": fetch_dem, "fetch_waterways": fetch_waterways,
             "run_change": run_change, "fetch_cause_counts": fetch_cause_counts,
             "fetch_hydro_rasters": fetch_hydro_rasters}
@@ -283,9 +285,9 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     t0 = time.time()
     producer = producer or StandInFractions()
     # Injected providers keep offline analyses independent of live Earth Engine.
-    from analysis.annual_change import comparison
-    annual_provider = comparison if deps is None else deps.get("annual_comparison")
-    deps = {**_default_deps(), **(deps or {})}
+    defaults = _default_deps()
+    annual_provider = (defaults if deps is None else deps).get("annual_comparison")
+    deps = {**defaults, **(deps or {})}
     verdicts = C.flood_verdicts() if verdicts is None else verdicts
     art = producer.artifact()
     mv = version_for(producer, commit)

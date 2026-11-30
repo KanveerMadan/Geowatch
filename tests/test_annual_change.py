@@ -75,3 +75,20 @@ def test_pair_cache_includes_dates_and_version(tmp_path):
         annual.comparison(*args[:3], "version-b", tmp_path)
         annual.comparison(args[0], YEARS, date(2026,12,1), "version-b", tmp_path)
         assert fetch.call_count == 3
+
+
+def test_custom_years_use_idle_worker_and_cache_hits_do_not_queue(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    other_job = Event()
+    a, b = epoch("water"), epoch("trees")
+    args = ([77, 28, 77.01, 28.01], YEARS, TODAY, "v", tmp_path)
+    with ThreadPoolExecutor(1) as pool, patch.object(annual.pixels, "fetch", return_value=(a,b,np.ones((2,2)))) as fetch:
+        existing = pool.submit(other_job.wait, 2)
+        with pytest.raises(annual.Busy):
+            annual.comparison(*args, executor=pool, admit=lambda: None)
+        other_job.set()
+        existing.result()
+        data = annual.comparison(*args, executor=pool, admit=lambda: None)
+        assert annual.comparison(*args, executor=pool, admit=lambda: pytest.fail("cache miss")) == data
+        assert fetch.call_count == 1

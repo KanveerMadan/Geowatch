@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Buildings, Drop, Tree, House, Grains, Mountains, Leaf, Plant, Snowflake, Waves, DownloadSimple } from '@phosphor-icons/react'
 import { getAnnualChange } from '../lib/api.js'
 import { buildingKey, csv, drawRaster, greenKey, names, readCells, transitions, views } from '../lib/annualChange.js'
+import { dynamicWorldCredit } from '../lib/changeHistory.js'
 import { toUnit } from '../lib/overlay.js'
 import { TimeScrubber } from './ChangeDock.jsx'
 import SwipeOverlay from './SwipeOverlay.jsx'
@@ -37,8 +38,13 @@ function useAnnual(id, pair) {
   return { data: cache.get(key), error: state?.key === key && state.error,
     retry: () => { setState(null); retry(n => n + 1) } }
 }
-const digits = (v, unit) => v == null ? '—' : v.toLocaleString(undefined, {
-  maximumFractionDigits: unit === 'buildings' ? 0 : 3, minimumFractionDigits: unit === 'NDVI' ? 2 : 0 })
+function digits(v, unit) {
+  if (v == null) return '—'
+  const resolution = unit === 'buildings' ? 1 : .001
+  if (v !== 0 && Math.abs(v) < resolution) return (v < 0 ? '−' : '') + '<' + resolution
+  return v.toLocaleString(undefined, { maximumFractionDigits: unit === 'buildings' ? 0 : 3,
+    minimumFractionDigits: unit === 'NDVI' ? 2 : 0 })
+}
 const signed = n => n > 0 ? '+' : ''
 const isBuilding = key => key === 'foot' || key === 'buildings'
 const month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -77,8 +83,7 @@ function Top({ data }) {
     <p className="caption">No clear transitions in the observed area.</p>}</section>
 }
 function Credit({ data }) {
-  return <p className="caption annual-credit">Land cover from Dynamic World (Google and World Resources Institute, CC BY 4.0).
-    Contains modified Copernicus Sentinel-2 data. Building estimates from Google Open Buildings 2.5D Temporal (CC BY 4.0).
+  return <p className="caption annual-credit">{dynamicWorldCredit} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Building estimates from Google Open Buildings 2.5D Temporal (CC BY 4.0).
     Land shares use the {digits(data.measured_km2)} km² observed in both years.</p>
 }
 function Download({ data }) {
