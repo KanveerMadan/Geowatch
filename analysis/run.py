@@ -264,7 +264,7 @@ def version_for(producer, commit: dict | None = None) -> dict:
 
 def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: str | None = None,
                  verdicts: dict | None = None, deps: dict | None = None,
-                 commit: dict | None = None, progress=None) -> tuple:
+                 commit: dict | None = None, progress=None, results_root=None) -> tuple:
     """Run the whole chain. Returns (result, unit_sets).
 
     `progress(event)`, if given, is told as the run goes: {"stage", "status":
@@ -282,6 +282,9 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
 
     t0 = time.time()
     producer = producer or StandInFractions()
+    # Injected providers keep offline analyses independent of live Earth Engine.
+    from analysis.annual_change import comparison
+    annual_provider = comparison if deps is None else deps.get("annual_comparison")
     deps = {**_default_deps(), **(deps or {})}
     verdicts = C.flood_verdicts() if verdicts is None else verdicts
     art = producer.artifact()
@@ -429,6 +432,19 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
             if C.sha256_json(configuration) != mv["artifacts"]["change_history"]:
                 raise RuntimeError("change source or model configuration changed during the run; retry")
             result["_change_archive"] = change["archive"]
+    if annual_provider:
+        from analysis.store import RESULTS_ROOT
+        as_of = date.fromisoformat(result["created_utc"][:10])
+        years = [as_of.year - 5, as_of.year]
+        annual = run_stage("annual_change", annual_provider, bbox, years, as_of, mv["version_id"],
+                           results_root or RESULTS_ROOT, timeout_s=STAGE_TIMEOUT_S["context"])
+        import resource
+        import sys
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        result["process_peak_rss_mib"] = round(rss / (1048576 if sys.platform == "darwin" else 1024), 1)
+        result["annual_change"] = {"status": annual["status"], "elapsed_s": annual["elapsed_s"], "years": years}
+        if annual["status"] == "ok":
+            result["annual_change"].update({k: v for k, v in annual["value"].items() if k not in ("cells", "pictures")})
     C.check_result(result)
     result["validation_summary"] = C.label_summary(result)
     result["runtime_s"] = round(time.time() - t0, 1)

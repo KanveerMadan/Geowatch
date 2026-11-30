@@ -10,6 +10,8 @@ import SurveyMeasures from '../components/SurveyMeasures.jsx'
 import { bboxAreaKm2, fmtKm2 } from '../lib/geo.js'
 import { areaNotes, sourcesOf } from '../lib/notes.js'
 import { getChangeFeatures, getFeatures, getResult } from '../lib/api.js'
+import { AnnualReport, defaultPair } from '../components/AnnualChange.jsx'
+import { yearPair } from '../lib/link.js'
 import StaticMap from './StaticMap.jsx'
 import '../styles/report.css'
 
@@ -75,6 +77,9 @@ export default function ReportPage({ resultId, name }) {
   }
 
   const { r, grid, change, wards, wardType } = state
+  const year = Number(r.created_utc.slice(0, 4))
+  const requested = yearPair(window.location.search)
+  const pair = requested && requested[1] <= year ? requested : defaultPair(year)
   const o = r.outputs
   const bbox = r.request.bbox
   const title = name ?? r.request.aoi_label.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
@@ -207,6 +212,8 @@ export default function ReportPage({ resultId, name }) {
 
       <section className="rsec">
         <SectionHead title="Change over time" />
+        <AnnualReport id={resultId} pair={pair} />
+        <h3>Monitoring history</h3>
         {history ? <>
           <p className="rlead">{historyText(history)} <Badge of={history} /></p>
           {summary && <>

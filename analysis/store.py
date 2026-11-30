@@ -186,6 +186,8 @@ def analyze(bbox, start, end, *, name: str, boundary_id: str | None = None, prod
         hit = get(rid, root)
         if hit is not None:
             return {"result_id": rid, "cached": True, "stored": True, "result": hit}
+        if runner is run_analysis:
+            run_kwargs = {**(run_kwargs or {}), "results_root": root}
         result, units = runner(bbox, window, name=name, producer=producer,
                                boundary_id=boundary_id, commit=commit, **(run_kwargs or {}))
         if result["model_version"]["version_id"] != mv["version_id"]:
