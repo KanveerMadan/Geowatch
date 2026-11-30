@@ -36,4 +36,8 @@ One authenticated Earth Engine pixel request returns both years of probabilities
 
 A Dwarka box at 77.03000–77.05042° E and 28.57100–28.58902° N covered 3.990 km². The cold 2021–2026 acquisition produced 200 × 201 cells in **35.27 s wall time** with **241.2 MiB peak process RSS** on the development Mac, including Python startup, Earth Engine initialization and writing the benchmark array. Median clear Dynamic World counts were 43 and 49. Hosted whole-job timing and process high-water memory are recorded separately during release verification.
 
+### Production verification
+
+The production deployment at commit `34c8fdb` was verified on 30 November 2026 with the same 3.990 km² Dwarka box. The complete GeoWatch analysis took **787.5 s** and reported **263.3 MiB** peak application-process RSS. Its cached default 2021–2026 annual comparison returned in **0.44 s**. A new 2017–2025 pair took **34.63 s**, returning ten rows and five ranked transitions. Chrome checks covered desktop and 390 px phone layouts, the table, category selection, every map view, cell inspection, slider imagery, Advanced details, the year picker and the area report. The phone and desktop captures are stored beside this document in `docs/change-redesign/`.
+
 Sources include [Dynamic World](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1), [Sentinel-2 surface reflectance](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED), [Sentinel-2 top-of-atmosphere reflectance](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_HARMONIZED), and [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/).
