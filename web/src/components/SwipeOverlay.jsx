@@ -12,7 +12,7 @@ const STEP = 0.02
  *  one square laid on the map by its four projected corners (lib/overlay.js),
  *  repositioned on every map frame without a React render. */
 export default function SwipeOverlay({ map, bbox, cells, fraction, before, after, split, onSplit, hoverId,
-  classify, selectedId, pictures = true }) {
+  classify, selectedId, pictures = true, single = false }) {
   const root = useRef(null)
   const side = useRef(1024)
   const [px, setPx] = useState(1 / 1024) // one screen pixel in the square's units, once settled
@@ -88,7 +88,7 @@ export default function SwipeOverlay({ map, bbox, cells, fraction, before, after
   return (
     <div ref={root} className="swipe-root" style={{ width: side.current, height: side.current }}>
       {pictures && half(before, 'swipe-img')}
-      {pictures && <div className="swipe-after" style={{ clipPath: `inset(0 0 0 ${split * 100}%)` }}>{half(after, 'swipe-img')}</div>}
+      {pictures && !single && <div className="swipe-after" style={{ clipPath: `inset(0 0 0 ${split * 100}%)` }}>{half(after, 'swipe-img')}</div>}
       <svg className="swipe-cells" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <pattern id={`down-${pid}`} patternUnits="userSpaceOnUse" width={px * 6} height={px * 6} patternTransform="rotate(45)">
@@ -106,7 +106,7 @@ export default function SwipeOverlay({ map, bbox, cells, fraction, before, after
         {selectedPath && <path d={selectedPath} fill="none" stroke={color.select} strokeWidth="3" vectorEffect="non-scaling-stroke" />}
         {hoverPath && <path d={hoverPath} fill="none" stroke={color.select} strokeWidth="2" vectorEffect="non-scaling-stroke" />}
       </svg>
-      {pictures && <div className="swipe-line" style={{ left: `${split * 100}%` }}>
+      {pictures && !single && <div className="swipe-line" style={{ left: `${split * 100}%` }}>
         <span className="swipe-tag swipe-tag-l">{before?.year}</span>
         <span className="swipe-tag swipe-tag-r">{after?.year}</span>
         <button type="button" className="swipe-handle" role="slider" aria-label="Swipe between the before and after pictures"

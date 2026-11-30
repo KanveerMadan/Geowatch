@@ -6,7 +6,7 @@ import { orderPair } from '../lib/change.js'
 /** Two thumbs on a row of years: the before and after pictures. The years
  *  the change test compared are marked, so a scrub away from them is never
  *  mistaken for the analysis. */
-function TimeScrubber({ years, pair, compared, status, onPair }) {
+export function TimeScrubber({ years, pair, compared, status, onPair }) {
   const track = useRef(null)
   const dragging = useRef(null)
   const at = (y) => (years.length > 1 ? (years.indexOf(y) / (years.length - 1)) * 100 : 50)

@@ -21,6 +21,7 @@ import DrawTool from './components/DrawTool.jsx'
 import AreaStatus from './components/AreaStatus.jsx'
 import GroundPanel from './components/GroundPanel.jsx'
 import FloodPanel from './components/FloodPanel.jsx'
+import AnnualChange, { defaultPair } from './components/AnnualChange.jsx'
 import ChangePanel from './components/ChangePanel.jsx'
 import ChangeHistory from './components/ChangeHistory.jsx'
 import HoverCard from './components/HoverCard.jsx'
@@ -116,7 +117,12 @@ export default function App() {
   const result = job?.result ?? null
   const outputs = outputsOf(job)
   const history = outputs.change?.history
-  const { imagery, pair, setPair, imgs } = useYearPictures(resultId, tab === 'change' && !history)
+  const [advanced, setAdvanced] = useState(false)
+  const [annualHost, setAnnualHost] = useState(null)
+  const endYear = Number(result?.created_utc?.slice(0, 4)) || new Date().getUTCFullYear()
+  const [chosenYears, setChosenYears] = useState(link.current.years)
+  const annualYears = useMemo(() => chosenYears && chosenYears[1] <= endYear ? chosenYears : defaultPair(endYear), [chosenYears, endYear])
+  const { imagery, pair, setPair, imgs } = useYearPictures(resultId, tab === 'change' && advanced && !history)
   const [historyHost, setHistoryHost] = useState(null)
 
   // ── service limits and the ward layers it holds ──
@@ -144,7 +150,7 @@ export default function App() {
   }, [map, reduce])
 
   const resetArea = useCallback(() => {
-    setJob(null); setFeaturesState(null); setCell(null); setCellsNote(null); setStartNote(null); setHoverCell(null)
+    setAdvanced(false); setJob(null); setFeaturesState(null); setCell(null); setCellsNote(null); setStartNote(null); setHoverCell(null)
     setFloodLayer(null); setChangeFraction(null); setWards(null); setChangeCells(null); setChangeNote(null)
     setChangeHover(null); setSplit(0.5)
   }, [])
@@ -208,9 +214,9 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map])
   useEffect(() => {
-    const q = linkQuery({ bbox, jobId: job?.job_id, jobDone: job?.status === 'complete', tab })
+    const q = linkQuery({ bbox, jobId: job?.job_id, jobDone: job?.status === 'complete', tab, years: annualYears })
     window.history.replaceState(null, '', q || window.location.pathname)
-  }, [bbox, job?.job_id, job?.status, tab])
+  }, [bbox, job?.job_id, job?.status, tab, annualYears])
 
   // ── analysis job ──
   const analyse = useCallback(async () => {
@@ -460,7 +466,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', key)
   }, [paletteOpen, drawMode, clearArea])
 
-  const report = resultId ? reportHref(resultId, place?.name) : null
+  const report = resultId ? reportHref(resultId, place?.name, annualYears) : null
   const actions = useMemo(() => [
     { id: 'search', label: 'Search a place', icon: MagnifyingGlass, kbd: '/', run: () => setTimeout(() => searchInput.current?.focus(), 0) },
     { id: 'rect', label: 'Draw a rectangle', icon: Square, run: () => setDrawMode('rect') },
@@ -495,7 +501,7 @@ export default function App() {
       onChoose={setFraction} footprints={tilted ? buildings : 'none'} />
   } else if (tab === 'flood' && features && floodLayer) {
     dock = <FloodLegend rows={fRows} layerKey={floodLayer} onLayer={setFloodLayer} />
-  } else if (tab === 'change' && !history && resultId && changeFraction && pair) {
+  } else if (tab === 'change' && advanced && !history && resultId && changeFraction && pair) {
     dock = <ChangeDock choices={changeChoices} fraction={changeFraction} onFraction={setChangeFraction}
       years={imagery?.years} pair={pair} compared={imagery?.compared} status={imgStatus}
       onPair={setPair} analysedPair={analysedPair} />
@@ -517,8 +523,12 @@ export default function App() {
     ground: <GroundPanel job={job} fraction={fraction} onFraction={setFraction}
       cell={cell} onCloseCell={closeCell} cellsNote={cellsNote} />,
     flood: <FloodPanel job={job} layerKey={floodLayer} onLayer={setFloodLayer} wards={wards} />,
-    change: history ? <div ref={setHistoryHost} /> : <ChangePanel job={job} fraction={changeFraction} onFraction={setChangeFraction}
-      cellsNote={changeNote ?? (imagery?.failed ? 'The before and after pictures could not be listed. Reload the page to try again.' : null)} />,
+    change: resultId ? <div ref={setAnnualHost} /> : (job && <section className="annual">
+      <p className="caption">Annual land cover, greenness and building footprints appear when the analysis is ready.</p>
+      {outputs.change && <details open={advanced} onToggle={e => setAdvanced(e.currentTarget.open)}><summary>Advanced details</summary>
+        {advanced && (history ? <div ref={setHistoryHost} /> : <ChangePanel job={job} fraction={changeFraction} onFraction={setChangeFraction}
+      cellsNote={changeNote ?? (imagery?.failed ? 'The before and after pictures could not be listed. Reload the page to try again.' : null)} />)}</details>}
+    </section>),
   }[tab]
 
   return (
@@ -526,13 +536,18 @@ export default function App() {
       <h1 className="sr-only">GeoWatch</h1>
       <MapView onReady={setMap} spinning={!bbox && !drawMode} reducedMotion={reduce} basemap={basemap} />
 
-      {tab === 'change' && history && (
+      {tab === 'change' && resultId && <AnnualChange key={resultId} id={resultId} host={annualHost} map={map}
+        bbox={changeBbox} place={place?.name} report={report} onClear={clearArea} pair={annualYears} endYear={endYear} onPair={setChosenYears}
+        advanced={advanced} onAdvanced={setAdvanced}>
+        {history ? <div ref={setHistoryHost} /> : <ChangePanel job={job} fraction={changeFraction} onFraction={setChangeFraction}
+      cellsNote={changeNote ?? (imagery?.failed ? 'The before and after pictures could not be listed. Reload the page to try again.' : null)} />}</AnnualChange>}
+      {tab === 'change' && advanced && history && (
         <ChangeHistory key={resultId ?? jobId} host={historyHost} wrapper={history} resultId={resultId}
           bbox={changeBbox} window={result?.request?.window} map={map} mobile={mobile}
           zoneTypes={Object.entries(result?.wards ?? {}).filter(([, v]) => v.n_units > 0).map(([k]) => k)}
           onInspect={() => { setPanelOpen(true); if (mobile) setSheet('full') }} />
       )}
-      {tab === 'change' && !history && map && changeBbox && pair && (
+      {tab === 'change' && advanced && !history && map && changeBbox && pair && (
         <SwipeOverlay map={map} bbox={changeBbox} cells={pair[0] === analysedPair?.[0] && pair[1] === analysedPair?.[1] ? changeCells : null} fraction={changeFraction}
           before={{ year: pair[0], ...imgs[pair[0]] }} after={{ year: pair[1], ...imgs[pair[1]] }}
           split={split} onSplit={setSplit} hoverId={changeHover?.id} />
@@ -562,7 +577,7 @@ export default function App() {
             id="panel"
             role="tabpanel"
             aria-label={`${tabLabel} panel`}
-            className={`panel${mobile ? ` sheet sheet-${sheet}` : ''}`}
+            className={`panel${tab === 'change' && resultId ? ' annual-panel' : ''}${mobile ? ` sheet sheet-${sheet}` : ''}`}
             initial={reduce ? { opacity: 0 } : mobile ? { y: 48, opacity: 0 } : { x: 32, opacity: 0 }}
             animate={{ x: 0, y: 0, opacity: 1 }}
             exit={reduce ? { opacity: 0 } : mobile ? { y: 48, opacity: 0 } : { x: 32, opacity: 0 }}
@@ -581,9 +596,9 @@ export default function App() {
               <p className="callout callout-warn" role="status">The GeoWatch service is not answering. Search still works; analysis resumes when it is back.</p>
             )}
             {startNote && <p className="callout callout-danger" role="alert">{startNote}</p>}
-            <AreaStatus place={place} bbox={bbox} maxKm2={maxKm2} job={job} wards={!job ? wardLayer : null}
+            {!(tab === 'change' && resultId) && <AreaStatus place={place} bbox={bbox} maxKm2={maxKm2} job={job} wards={!job ? wardLayer : null}
               onAnalyse={analyse} onRetry={analyse} onRedraw={() => setDrawMode('rect')} onClear={clearArea}
-              reportHref={report} />
+              reportHref={report} />}
             {mobile && dock && <div className="dock-inline">{dock}</div>}
             <AnimatePresence mode="wait" initial={false}>
               <m.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -625,7 +640,7 @@ export default function App() {
 
       <HoverCard cell={cellsShown ? hoverCell : null} keys={measuredChoices} x={hx} y={hy}
         flood={tab === 'flood' ? fRows.find((r) => r.key === floodLayer) : null}
-        change={tab === 'change' && !history && changeHover && pair && pair[0] === analysedPair?.[0] && pair[1] === analysedPair?.[1] ? { props: changeHover.props, fraction: changeFraction, rows: chRows } : null} />
+        change={tab === 'change' && advanced && !history && changeHover && pair && pair[0] === analysedPair?.[0] && pair[1] === analysedPair?.[1] ? { props: changeHover.props, fraction: changeFraction, rows: chRows } : null} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} actions={actions}
         onSearch={(q) => setSearchCmd({ q, n: Date.now() })} />
     </div>

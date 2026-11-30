@@ -91,3 +91,6 @@ export const getChangeZone = (resultId, type, id, signal) =>
 
 export const getUnitPage = (resultId, type, offset, limit, signal) =>
   call(`/api/results/${resultId}/wards/${encodeURIComponent(type)}?offset=${offset}&limit=${limit}`, { signal })
+
+export const getAnnualChange = (id, years, signal) =>
+  call(`/api/imagery/${id}/${years[1]}?compare_from=${years[0]}`, { signal, timeoutMs: IMAGERY_TIMEOUT_MS })

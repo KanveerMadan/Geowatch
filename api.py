@@ -900,6 +900,23 @@ IMAGERY_ROOT = Path("data/imagery")
 BOUNDARY_ROOT = Path("data/boundaries")
 
 
+# A cache miss for a custom pair uses the protected imagery route and its per-client
+# limit. Bound total daily misses as well. Cached views and the job default are free.
+from collections import deque
+from time import monotonic
+_annual_misses = deque()
+
+
+def _admit_annual():
+    # Called while the comparison worker holds its single admission slot.
+    now = monotonic()
+    while _annual_misses and _annual_misses[0] <= now - 86400:
+        _annual_misses.popleft()
+    if len(_annual_misses) >= int(os.getenv("GEOWATCH_ANALYSIS_PER_DAY", "20")):
+        raise HTTPException(status_code=429, detail="Daily comparison limit reached.")
+    _annual_misses.append(now)
+
+
 @app.get("/api/imagery/{result_id}")
 def get_imagery_years(result_id: str):
     """The years the Change tab's swipe can show, and the two the change test
@@ -915,7 +932,7 @@ def get_imagery_years(result_id: str):
 
 
 @app.get("/api/imagery/{result_id}/{year}")
-def get_imagery_year(result_id: str, year: int):
+def get_imagery_year(result_id: str, year: int, compare_from: int | None = None):
     """True-colour Sentinel-2 of the result's bbox for one year's window, as
     PNG in Web Mercator (analysis/imagery.py). 404 with a reason when that
     window has no usable scene."""
@@ -923,6 +940,25 @@ def get_imagery_year(result_id: str, year: int):
     from analysis import imagery
     from analysis.stages import STAGE_TIMEOUT_S, run_stage
     r = _load_result(result_id)
+    if compare_from is not None:
+        from analysis import jobs
+        from analysis.annual_change import Busy, comparison
+        from datetime import date
+        # Anchor today's rolling window to the analysis, so a shared report is reproducible.
+        as_of = date.fromisoformat(r["created_utc"][:10])
+        if not 2016 <= compare_from < year <= as_of.year:
+            raise HTTPException(status_code=400, detail="Choose two years within this result's range.")
+        try:
+            return comparison(r["request"]["bbox"], [compare_from, year], as_of,
+                              r["model_version"]["version_id"], RESULTS_ROOT, admit=_admit_annual, executor=jobs._pool)
+        except Busy:
+            raise HTTPException(status_code=429, detail="Another comparison is running. Try again shortly.")
+        except ValueError:
+            raise HTTPException(status_code=400, detail="This area exceeds the 10 m comparison limit.")
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=f"Annual imagery unavailable ({type(exc).__name__}).")
     if year not in imagery.years_for(r["request"]["window"]):
         raise HTTPException(status_code=400, detail="Year outside the imagery range.")
     o = run_stage("imagery", imagery.get_year, result_id, r, year, root=str(IMAGERY_ROOT),
