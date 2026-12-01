@@ -23,6 +23,8 @@ services:
         value: "1"
       - key: GEOWATCH_JOB_QUEUE
         value: "5"
+      - key: GEOWATCH_RATE_ANALYSIS_PER_HOUR
+        value: "10"
       - key: GEOWATCH_JOB_TIMEOUT_S
         value: "900"
       - key: GEOWATCH_JOB_HEARTBEAT_S

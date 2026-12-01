@@ -64,7 +64,7 @@ def limits_from_env() -> dict:
         "read": (_int("GEOWATCH_RATE_READ_PER_MIN", 240), 60),
         "poll": (_int("GEOWATCH_RATE_POLL_PER_MIN", 120), 60),
         "imagery": (_int("GEOWATCH_RATE_IMAGERY_PER_HOUR", 60), 3600),
-        "analysis": (_int("GEOWATCH_RATE_ANALYSIS_PER_HOUR", 4), 3600),
+        "analysis": (_int("GEOWATCH_RATE_ANALYSIS_PER_HOUR", 10), 3600),
         # 2026-11-26 (fix/deploy-urgent): 100 -> 20 public analyses a day in total, to bound
         # Earth Engine use on the project while access is keyless.
         "analysis_global_day": (_int("GEOWATCH_ANALYSIS_PER_DAY", 20), 86400),
@@ -198,7 +198,10 @@ class GeoWatchGateway:
         if not retry and bucket == "analysis":
             retry = self.limiter.hit("analysis_global_day", "all")
         if retry:
-            await self._json(send, 429, {"detail": "Too many requests. Try again later."},
+            minutes = max(1, (retry + 59) // 60)
+            detail = ("The satellite service is busy right now. Please try again in "
+                      f"about {minutes} minute{'s' if minutes != 1 else ''}.")
+            await self._json(send, 429, {"detail": detail},
                              [*cors, (b"retry-after", str(retry).encode())])
             return done(429)
 
