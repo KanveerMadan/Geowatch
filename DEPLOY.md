@@ -15,8 +15,9 @@ Earth Engine Resource Viewer and Service Usage Consumer on that project.
 The Render build installs the registered DataMeet Mumbai ward boundaries,
 checks their source checksum, and runs the existing geometry validation.
 
-The free deployment starts with one analysis at a time and a provisional
-4 km² area cap to limit memory use. Stored results live on the instance's
+The free deployment starts one analysis at a time, holds at most five queued
+requests, stops a job after 15 minutes or five minutes without progress, and
+has a provisional 4 km² area cap to limit memory use. Stored results live on the instance's
 ephemeral disk. Old report links can expire after sleep, restart, or deploy.
 The server returns the active area cap to the map.
 

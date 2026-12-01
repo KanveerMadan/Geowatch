@@ -296,12 +296,15 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
 
     def stage(key, fn, *a, timeout_key=None):
         emit({"stage": key, "status": "running"})
-        o = run_stage(key, fn, *a, timeout_s=STAGE_TIMEOUT_S[timeout_key or key])
+        o = run_stage(key, fn, *a, timeout_s=STAGE_TIMEOUT_S[timeout_key or key],
+                      heartbeat=lambda: emit({"stage": key, "status": "running", "heartbeat": True}))
         stages[key] = summary(o)
         emit(stages[key])
         return o
 
-    stage("ee_init", deps["init_ee"], timeout_key="context")
+    ee = stage("ee_init", deps["init_ee"], timeout_key="context")
+    if ee["status"] != "ok":
+        raise RuntimeError(f"satellite archive {ee['status']}: {ee.get('error')}")
 
     # 1. item 19: the vector layer. Everything downstream reads it.
     lo = stage("road_layer", deps["load_layer"], name, tuple(bbox))

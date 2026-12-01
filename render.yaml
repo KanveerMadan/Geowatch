@@ -21,6 +21,12 @@ services:
         sync: false
       - key: GEOWATCH_JOB_WORKERS
         value: "1"
+      - key: GEOWATCH_JOB_QUEUE
+        value: "5"
+      - key: GEOWATCH_JOB_TIMEOUT_S
+        value: "900"
+      - key: GEOWATCH_JOB_HEARTBEAT_S
+        value: "300"
       - key: GEOWATCH_MAX_AREA_KM2
         value: "4"
       - key: OPENBLAS_NUM_THREADS

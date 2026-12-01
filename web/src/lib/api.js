@@ -39,6 +39,9 @@ const call = async (path, opts) => (await request(path, opts)).json()
 
 export const getLimits = () => call('/')
 
+/** Start a sleeping free API while the explorer itself is still loading. */
+export const wakeApi = () => request('/health').catch(() => null)
+
 /** `boundaryId`: an ingested ward layer covering the area, so the result
  *  carries ward units for the Flood tab's ranking. */
 export const startJob = ([west, south, east, north], label, boundaryId = null) =>
@@ -46,6 +49,7 @@ export const startJob = ([west, south, east, north], label, boundaryId = null) =
     ...(boundaryId ? { boundary_layer_id: boundaryId } : {}) } })
 
 export const getJob = (id, signal) => call(`/api/jobs/${id}`, { signal })
+export const cancelJob = (id) => call(`/api/jobs/${id}`, { method: 'DELETE' })
 
 export const getFeatures = (resultId, unitType, signal) =>
   call(`/api/results/${resultId}/features/${unitType}`, { signal })

@@ -43,6 +43,7 @@ PUBLIC_WITH_KEY = [
     ("GET", re.compile(r"/"), "read"),
     ("GET", re.compile(r"/api/boundaries"), "read"),
     ("GET", re.compile(r"/api/jobs/j[0-9a-f]{24}"), "poll"),
+    ("DELETE", re.compile(r"/api/jobs/j[0-9a-f]{24}"), "analysis"),
     ("POST", re.compile(r"/api/jobs"), "analysis"),
     ("GET", re.compile(rf"/api/imagery/{RESULT_ID}(/\d{{4}})?"), "imagery"),
 ]
@@ -188,7 +189,7 @@ class GeoWatchGateway:
                 await self._json(send, 403, {"detail": "Origin not allowed."})
                 return done(403)
             await send({"type": "http.response.start", "status": 204, "headers": [
-                *cors, (b"access-control-allow-methods", b"GET, POST, OPTIONS"),
+                *cors, (b"access-control-allow-methods", b"GET, POST, DELETE, OPTIONS"),
                 (b"access-control-allow-headers", b"content-type, x-api-key"),
                 (b"access-control-max-age", b"600")]})
             await send({"type": "http.response.body", "body": b""})
@@ -226,10 +227,12 @@ def health_check(info: dict):
         ok_results = os.path.isdir(results) and os.access(results, os.R_OK | os.W_OK)
         ee_mode = runtime.ee_credentials_mode()
         ok = ok_results and ee_mode != "service_account_missing"
+        from analysis import jobs
         return (200 if ok else 503), {
             "status": "ok" if ok else "degraded",
             "code_commit": info.get("code_commit", "unknown")[:12],
             "checks": {"results_store_writable": ok_results, "earth_engine_credentials": ee_mode},
+            "jobs": {"workers": jobs.MAX_CONCURRENT_RUNS, "queue_limit": jobs.MAX_QUEUE},
         }
     return check
 

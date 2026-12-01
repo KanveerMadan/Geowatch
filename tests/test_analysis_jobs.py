@@ -45,7 +45,15 @@ def _wait(jid, until, timeout=60):
 
 
 def _done(j):
-    return j["status"] in ("complete", "failed")
+    return j["status"] in ("complete", "failed", "cancelled")
+
+
+def _hang_forever(*args, **kwargs):
+    time.sleep(30)
+
+
+def _quota_error(*args, **kwargs):
+    raise RuntimeError("429 Quota exceeded")
 
 
 def test_lifecycle_queued_running_stages_partial_complete(tmp_path):
@@ -153,6 +161,58 @@ def test_progress_never_changes_the_result():
 def test_job_ids_are_validated():
     assert not jobs.valid_id("../x") and not jobs.valid_id("j" + "0" * 23)
     assert jobs.valid_id("j" + "0" * 24)
+
+
+def test_cancel_queued_job_removes_it_from_the_worker_queue(tmp_path):
+    gate = threading.Event()
+    pool = ThreadPoolExecutor(1)
+    first = _submit(tmp_path, [], executor=pool, run_change=lambda *a: (gate.wait(30), S.fake_change(*a))[1])
+    _wait(first["job_id"], lambda j: j["status"] == "running")
+    second = jobs.submit((BBOX[0], BBOX[1], BBOX[2], BBOX[3] + 1e-4), START, END, name="queued",
+                         root=str(tmp_path), executor=pool, producer=S.SynthProducer(),
+                         commit=S.COMMIT, runner=_runner([]))
+    assert jobs.get(second["job_id"])["queue_position"] == 1
+    assert jobs.cancel(second["job_id"])["status"] == "cancelled"
+    gate.set()
+    assert _wait(first["job_id"], _done)["status"] == "complete"
+    pool.shutdown()
+
+
+def test_quota_error_fails_fast_and_cools_down_submission(tmp_path):
+    try:
+        job = _submit(tmp_path, [], init_ee=_quota_error)
+        done = _wait(job["job_id"], _done)
+        assert done["status"] == "failed"
+        assert "satellite service is busy" in done["error"]["message"].lower()
+        with pytest.raises(RuntimeError, match="satellite service is busy"):
+            _submit(tmp_path, [])
+    finally:
+        jobs._quota_until = 0
+
+
+def test_process_supervisor_terminates_a_hanging_live_worker(tmp_path, monkeypatch):
+    """The default production path can terminate an EE call that ignores threads."""
+    monkeypatch.setattr(jobs, "JOB_TIMEOUT_S", 1)
+    monkeypatch.setattr(jobs, "HEARTBEAT_TIMEOUT_S", 1)
+    monkeypatch.setenv("GEOWATCH_ENV", "production")
+    monkeypatch.setattr(store, "analyze", _hang_forever)
+    # cached is outside the child and must not touch real configuration here.
+    monkeypatch.setattr(store, "cached", lambda *a, **kw: (None, None))
+    job = jobs.submit(BBOX, START, END, name="hang", root=str(tmp_path))
+    done = _wait(job["job_id"], _done, timeout=10)
+    assert done["status"] == "failed"
+    assert done["error"]["exception_class"] in ("JobTimeout", "HeartbeatTimeout")
+
+
+def test_process_supervisor_cancels_a_running_live_worker(tmp_path, monkeypatch):
+    monkeypatch.setenv("GEOWATCH_ENV", "production")
+    monkeypatch.setattr(store, "analyze", _hang_forever)
+    monkeypatch.setattr(store, "cached", lambda *a, **kw: (None, None))
+    job = jobs.submit(BBOX, START, END, name="cancel", root=str(tmp_path))
+    _wait(job["job_id"], lambda j: j["status"] == "running")
+    assert jobs.cancel(job["job_id"])["status"] == "running"
+    done = _wait(job["job_id"], _done, timeout=10)
+    assert done["status"] == "cancelled"
 
 
 # ── API ──

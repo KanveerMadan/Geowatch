@@ -65,7 +65,7 @@ def _set_ee_deadline(ms: int) -> None:
         pass
 
 
-def run_stage(name: str, fn, *args, timeout_s: float, **kwargs) -> dict:
+def run_stage(name: str, fn, *args, timeout_s: float, heartbeat=None, **kwargs) -> dict:
     """Run fn(*args, **kwargs) under both limits. Never raises for the
     callee's failure: the outcome is returned."""
     box = {}
@@ -80,7 +80,14 @@ def run_stage(name: str, fn, *args, timeout_s: float, **kwargs) -> dict:
     t0 = time.time()
     th = threading.Thread(target=target, daemon=True, name=f"stage:{name}")
     th.start()
-    th.join(timeout_s)
+    remaining = timeout_s
+    while th.is_alive() and remaining > 0:
+        step = min(15.0, remaining)
+        t_wait = time.monotonic()
+        th.join(step)
+        remaining -= time.monotonic() - t_wait
+        if th.is_alive() and heartbeat:
+            heartbeat()
     elapsed = round(time.time() - t0, 1)
     # The deadline is left in place after the stage: the next stage sets its
     # own, and a bounded deadline is the safer leftover.

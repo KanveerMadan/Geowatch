@@ -72,6 +72,9 @@ export function outputsOf(job) {
 
 /** Plain-language reason a job stopped, from its stages. Never the raw error. */
 export function failureText(job) {
+  if (job?.error?.exception_class === 'Cancelled') return 'Analysis cancelled.'
+  if (job?.error?.exception_class === 'JobTimeout' || job?.error?.exception_class === 'HeartbeatTimeout') return 'The analysis took too long and was stopped. Try again in a little while.'
+  if (/satellite service is busy/i.test(job?.error?.message ?? '')) return 'The satellite service is busy right now. Please try again in a little while.'
   const st = job?.stages ?? {}
   const bad = (k) => st[k] && (st[k].status === 'failed' || st[k].status === 'timeout')
   if (bad('ee_init')) return 'The satellite archive did not answer. Try again in a minute.'
