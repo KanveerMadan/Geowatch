@@ -44,3 +44,11 @@ Set Render's `GEE_PROJECT_ID` to the new project and redeploy.
 
 Jobs no longer hold the web queue indefinitely. The site reports a real queue
 state, can cancel work, and fails fast while the satellite provider is busy.
+
+## Production verification
+
+The deployed API at commit `40731eb` reported one worker and a five-job queue.
+Two small Delhi analyses were submitted together. The second reported queued
+position 1. Cancelling the first while it was running changed it to
+`cancelled`, and the second entered `running` in 0.61 seconds. The second was
+then cancelled too, leaving no live analysis running.
