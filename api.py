@@ -525,9 +525,12 @@ def start_job(req: AnalysisRequest):
     a job id. A stored area comes back already complete."""
     validate_analysis_request(req)
     from analysis import jobs
-    return jobs.submit((req.west, req.south, req.east, req.north), req.start_date, req.end_date,
-                       name=req.aoi_label, boundary_id=req.boundary_layer_id,
-                       root=str(RESULTS_ROOT))
+    try:
+        return jobs.submit((req.west, req.south, req.east, req.north), req.start_date, req.end_date,
+                           name=req.aoi_label, boundary_id=req.boundary_layer_id,
+                           root=str(RESULTS_ROOT))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=429, detail=str(exc))
 
 
 @app.get("/api/jobs/{job_id}")
@@ -541,6 +544,18 @@ def get_job(job_id: str):
     if j is None:
         raise HTTPException(status_code=404, detail="Unknown job (jobs are kept in memory only).")
     return j
+
+
+@app.delete("/api/jobs/{job_id}")
+def cancel_job(job_id: str):
+    """Stop a queued or running public analysis and release its worker."""
+    from analysis import jobs
+    if not jobs.valid_id(job_id):
+        raise HTTPException(status_code=400, detail="Invalid job id.")
+    job = jobs.cancel(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Unknown job (jobs are kept in memory only).")
+    return job
 
 
 @app.post("/api/legacy/analyze")

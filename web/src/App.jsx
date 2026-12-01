@@ -7,7 +7,7 @@ import { motion, breakpoint } from './design/tokens.js'
 import MapView from './map/MapView.jsx'
 import { clearScan, paintCells, scanFrame, setAoi, setCells, setFootprints, showFootprints } from './map/layers.js'
 import {
-  ApiError, JOB_POLL_MS, aoiLabel, getBoundaries, getBuildings, getChangeFeatures, getFeatures, getJob, getLimits, getWard, startJob,
+  ApiError, JOB_POLL_MS, aoiLabel, cancelJob, getBoundaries, getBuildings, getChangeFeatures, getFeatures, getJob, getLimits, getWard, startJob, wakeApi,
 } from './lib/api.js'
 import { DEFAULT_POINT_BOX_KM, boundaryFor, boxForPlace, maxBoxKm } from './lib/geo.js'
 import { linkPlace, linkQuery, parseLink, reportHref } from './lib/link.js'
@@ -127,6 +127,7 @@ export default function App() {
 
   // ── service limits and the ward layers it holds ──
   useEffect(() => {
+    wakeApi()
     getLimits().then((r) => {
       setMaxKm2(r.max_aoi_area_km2)
       setBoxKm((k) => Math.min(k, maxBoxKm(r.max_aoi_area_km2)))
@@ -228,9 +229,20 @@ export default function App() {
     } catch (e) {
       if (e instanceof ApiError && e.status === 400) setStartNote('The service refused this area. It may be over the size limit; draw a smaller one.')
       else if (e instanceof ApiError && e.status === 401) setStartNote('This app is not allowed to start analyses: its access key is missing or wrong.')
+      else if (e instanceof ApiError && e.status === 429) setStartNote(e.detail || 'The server is busy right now. Please try again in a few minutes.')
       else { setService('down'); setStartNote('The analysis could not start: the GeoWatch service is not answering. Try again shortly.') }
     }
   }, [bbox, place, resetArea, wardLayer])
+
+  const cancelAnalysis = useCallback(async () => {
+    if (!job?.job_id) return
+    try {
+      setJob(await cancelJob(job.job_id))
+      setStartNote('Analysis cancelled.')
+    } catch {
+      setStartNote('The analysis could not be cancelled. Reload to check its status.')
+    }
+  }, [job?.job_id])
 
   const jobId = job?.job_id
   const jobLive = job && (job.status === 'queued' || job.status === 'running')
@@ -597,7 +609,7 @@ export default function App() {
             )}
             {startNote && <p className="callout callout-danger" role="alert">{startNote}</p>}
             {!(tab === 'change' && resultId) && <AreaStatus place={place} bbox={bbox} maxKm2={maxKm2} job={job} wards={!job ? wardLayer : null}
-              onAnalyse={analyse} onRetry={analyse} onRedraw={() => setDrawMode('rect')} onClear={clearArea}
+              onAnalyse={analyse} onRetry={analyse} onCancel={cancelAnalysis} onRedraw={() => setDrawMode('rect')} onClear={clearArea}
               reportHref={report} />}
             {mobile && dock && <div className="dock-inline">{dock}</div>}
             <AnimatePresence mode="wait" initial={false}>

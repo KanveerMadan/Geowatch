@@ -5,7 +5,7 @@ import { Disclosure, StageList } from './PanelBits.jsx'
 
 /** The top of every tab: the place, its area against the limit, the one
  *  action, and the job's state while it runs or if it stopped. */
-export default function AreaStatus({ place, bbox, maxKm2, job, wards, onAnalyse, onRetry, onRedraw, onClear, reportHref }) {
+export default function AreaStatus({ place, bbox, maxKm2, job, wards, onAnalyse, onRetry, onCancel, onRedraw, onClear, reportHref }) {
   if (!bbox) {
     return (
       <div className="panel-empty">
@@ -61,11 +61,15 @@ export default function AreaStatus({ place, bbox, maxKm2, job, wards, onAnalyse,
 
       {running && (
         <section aria-live="polite">
-          <p className="lead">{job.status === 'queued' ? 'Waiting for a free slot…' : 'Analysing this area…'}</p>
+          <p className="lead">{job.status === 'queued'
+            ? `You're #${job.queue_position ?? 1} in line${job.estimated_wait_s ? `, about ${Math.ceil(job.estimated_wait_s / 60)} minutes` : ''}.`
+            : 'Analysing this area…'}</p>
+          {job.status === 'queued' && <p className="caption">The server may be waking up. It will start automatically.</p>}
           <StageList job={job} />
+          <button type="button" className="btn-clear" onClick={onCancel}>Cancel analysis</button>
         </section>
       )}
-      {job?.status === 'failed' && (
+      {(job?.status === 'failed' || job?.status === 'cancelled' || job?.status === 'interrupted') && (
         <section className="callout callout-danger" role="alert">
           <p>{failureText(job)}</p>
           <button type="button" className="btn" onClick={onRetry}><ArrowClockwise size={14} aria-hidden="true" /> Retry</button>
