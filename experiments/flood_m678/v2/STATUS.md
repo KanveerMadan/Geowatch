@@ -422,3 +422,5 @@ All v2 jobs, chains and watchers are stopped. Nothing is running, and no Earth E
 - **Amendment 7:** my four proposals are marked as mine, checked on DEV, and all removed. Until a validity rule is tested and frozen, no small-dam label counts as survived.
 - **Drive:** this Mac syncs Google Drive and the Earth Engine login has Drive access. The test itself has not run.
 - **Withdrawn:** the earlier odds of reaching 5 usable units (13 %, 33 %, 0.1 %), which rested on these labels.
+
+## STOPPED 2026-12-03 by the owner: see STOPPED.md. No new jobs.
