@@ -88,7 +88,7 @@ void main(){
 
 export const ground=common+`
 uniform sampler2D dayMap,nightMap,cloudMap,topoMap,biomes,beforeMap,afterMap;
-uniform float mode,selected,zoom,wipe,highTile;
+uniform float mode,selected,zoom,wipe,highTile,cloudAmount;
 uniform vec3 palette[9],dubai;
 void main(){
  vec3 n=normalize(pos);vec3 e=east(n),north=cross(n,e);vec2 uv=uvFor(n);
@@ -102,7 +102,7 @@ void main(){
  vec3 albedo=linearRGB(texture2D(dayMap,highTile>.5?tileUv:uv).rgb);
  vec3 shadowUV=vec3(dot(sun,e),dot(sun,north),0.);
  vec2 cuv=uv+vec2(clock*.00011,0.)+shadowUV.xy*.0014/max(.28,dot(n,sun));
- float shade=smoothstep(.51,.97,texture2D(cloudMap,cuv).r);
+ float shade=smoothstep(.51,.97,texture2D(cloudMap,cuv).r)*cloudAmount;
  float diffuse=.017+daylight*(.15+1.18*max(ndl,0.));
  vec3 light=vec3(1.06,.99,.91);
  float stars=pow(max(0.,texture2D(nightMap,uv).r-.095),1.4);
@@ -111,9 +111,33 @@ void main(){
  col+=ocean*(1.-shade)*specular(norm,sun,view,rough)*light*1.8;
  if(mode>.5 && mode<1.5){
    vec3 c=texture2D(biomes,uv).rgb;int a=int(clamp(floor(c.r*255./28.+.5),0.,8.)),b=int(clamp(floor(c.g*255./28.+.5),0.,8.));
-   vec3 p=mix(palette[a],palette[b],c.b);float chosen=mix(1.-step(.1,abs(float(a)-selected)),1.-step(.1,abs(float(b)-selected)),c.b);
-   col=p*(.13+diffuse*1.08)*mix(.86,1.16,dot(albedo,vec3(.333)));
-   col+=ocean*light*specular(norm,sun,view,.25)*.75;
+   vec3 p=mix(palette[a],palette[b],c.b);float id=mix(float(a),float(b),c.b);
+   float waterClass=1.-smoothstep(.30,.72,abs(id));
+   float trees=1.-smoothstep(.30,.72,abs(id-1.));
+   float built=1.-smoothstep(.30,.72,abs(id-2.));
+   float farms=1.-smoothstep(.30,.72,abs(id-3.));
+   float bare=1.-smoothstep(.30,.72,abs(id-4.));
+   float grass=1.-smoothstep(.30,.72,abs(id-5.));
+   float snow=1.-smoothstep(.30,.72,abs(id-6.));
+   float wetland=1.-smoothstep(.30,.72,abs(id-7.));
+   float canopy=detailNoise(uv*420.+vec2(13.,-7.));
+   float grit=detailNoise(uv*520.-vec2(4.,17.));
+   float rows=.5+.5*sin((uv.x*.72+uv.y*1.34)*980.+detailNoise(uv*25.)*3.);
+   float blocks=(smoothstep(.84,.96,fract(uv.x*390.))+smoothstep(.86,.97,fract(uv.y*410.)))*.5;
+   vec3 material=p;
+   material=mix(material,mix(vec3(.018,.14,.25),vec3(.07,.34,.48),detailNoise(uv*150.)),waterClass);
+   material=mix(material,p*mix(.58,1.16,canopy),trees);
+   material=mix(material,p*mix(.70,1.13,blocks),built);
+   material=mix(material,p*mix(.70,1.12,rows),farms);
+   material=mix(material,p*mix(.65,1.16,grit),bare);
+   material=mix(material,p*mix(.74,1.12,detailNoise(uv*310.)),grass);
+   material=mix(material,mix(vec3(.36,.49,.55),p,light*.72+.28),snow);
+   material=mix(material,mix(vec3(.025,.19,.19),p,detailNoise(uv*250.)),wetland);
+   col=material*(.13+diffuse*1.08)*mix(.86,1.16,dot(albedo,vec3(.333)));
+   vec3 classNormal=normalize(mix(terrainN,seaN,waterClass*.9+wetland*.34));
+   col+=(waterClass*.9+wetland*.24)*light*specular(classNormal,sun,view,.22)*1.15;
+   col+=snow*specular(terrainN,sun,view,.46)*light*.18;
+   float chosen=mix(1.-step(.1,abs(float(a)-selected)),1.-step(.1,abs(float(b)-selected)),c.b);
    if(selected>=0.)col=col*mix(.24,1.18,chosen)+p*chosen*.24;
  }
  if(mode>2.5){

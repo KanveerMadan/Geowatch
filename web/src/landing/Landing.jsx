@@ -26,15 +26,24 @@ function Water({active,select}){
     onFocus={()=>select(i)} onPointerEnter={e=>{if(e.pointerType==='mouse')select(i)}} onClick={()=>select(i)}>{name}</button>)}</div>
     <p className="orb-phenomenon" aria-live="polite">{floods[active][1]}</p></>
 }
+function GlobeControls({turn,reset}){
+  return <div className="orb-globe-controls" aria-label="Globe controls">
+    <span>Drag the globe to explore</span>
+    <button type="button" onClick={()=>turn(-1)}>Turn left</button>
+    <button type="button" onClick={reset}>Reset view</button>
+    <button type="button" onClick={()=>turn(1)}>Turn right</button>
+  </div>
+}
 
 export default function Landing(){
   const first=useRef(hashScene())
   const travel=useRef({position:Math.min(first.current,3.5),target:first.current,speed:0})
-  const [scene,setScene]=useState(Math.min(3,first.current)),[land,setLand]=useState(-1),[flood,setFlood]=useState(0),[wipe,setWipe]=useState(null)
+  const [scene,setScene]=useState(Math.min(3,first.current)),[land,setLand]=useState(-1),[flood,setFlood]=useState(0),[wipe,setWipe]=useState(null),[changeFocus,setChangeFocus]=useState(false)
   const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[creditsOpen,setCredits]=useState(false)
   const [sound,setSound]=useState(false),[returning,setReturning]=useState(isReturning)
   const [handoff,setHandoff]=useState('orbit')
   const reduced=!!useReducedMotion(),audio=useRef(null),finger=useRef(null),root=useRef(null)
+  const orbit=useRef({rotations:Array.from({length:4},()=>({yaw:0,pitch:0})),dragging:false,lastInteraction:0})
   const readyFn=useCallback(()=>setReady(true),[])
   const fail=useCallback(()=>{setFailed(true);setReady(true)},[])
   const aim=useCallback(n=>{travel.current.target=clamp(n)},[])
@@ -59,7 +68,7 @@ export default function Landing(){
       const nearest=Math.min(3,Math.round(next))
       root.current?.style.setProperty('--panel-opacity',String(Math.max(0,Math.min(1,(.52-Math.abs(next-nearest))*3.25))))
       if(nearest!==previousScene){
-        previousScene=nearest;setScene(nearest);setWipe(null)
+        previousScene=nearest;setScene(nearest);setWipe(null);setChangeFocus(false)
         history.replaceState(null,'',nearest===0?location.pathname:'#'+scenes[nearest].hash)
       }
       if(a.target===4 && next>3.993){a.position=4;a.speed=0;beginMap();return}
@@ -126,18 +135,28 @@ export default function Landing(){
     const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return
     const a=new Audio();await a.resume();const g=a.createGain(),osc=a.createOscillator();g.gain.value=.012;osc.frequency.value=48;osc.connect(g).connect(a.destination);osc.start();audio.current=a;setSound(true)
   }
-  const item=scenes[scene],poster=handoff==='orbit'?item.hash:'start',ui={scene,land,flood,wipe,reduced}
+  const turn=useCallback(direction=>{
+    const rotation=orbit.current.rotations[scene]
+    rotation.yaw+=direction*.56
+    orbit.current.lastInteraction=performance.now()
+  },[scene])
+  const resetOrbit=useCallback(()=>{
+    const rotation=orbit.current.rotations[scene]
+    rotation.yaw=0;rotation.pitch=0
+    orbit.current.lastInteraction=performance.now()
+  },[scene])
+  const item=scenes[scene],poster=handoff==='orbit'?item.hash:'start',ui={scene,land,flood,wipe,reduced,changeFocus}
   return <>{handoff!=='orbit' && <div className={'orb-map-stage '+handoff}><Suspense fallback={null}><Explorer/></Suspense></div>}
     {handoff!=='app' && <main ref={root} data-scene={item.hash} data-handoff={handoff}
       className={'orbit scene-'+item.hash+(failed?' static':'')+(handoff==='blend'?' orb-blending':'')}
-      onTouchStart={e=>{if(creditsOpen||handoff!=='orbit')return;finger.current={x:e.touches[0].clientX,y:e.touches[0].clientY,base:travel.current.target};}}
-      onTouchMove={e=>{if(!finger.current || e.target.closest('input,dialog'))return
+      onTouchStart={e=>{if(creditsOpen||handoff!=='orbit'||e.target.closest?.('canvas'))return;finger.current={x:e.touches[0].clientX,y:e.touches[0].clientY,base:travel.current.target};}}
+      onTouchMove={e=>{if(!finger.current || e.target.closest('input,dialog,canvas'))return
         const f=finger.current,dy=f.y-e.touches[0].clientY,dx=f.x-e.touches[0].clientX
         if(Math.abs(dy)>Math.abs(dx)*1.1)aim(f.base+dy/Math.max(230,innerHeight*.43))
       }} onTouchEnd={()=>{finger.current=null}} onTouchCancel={()=>{finger.current=null}}>
       <div className="orb-space" aria-hidden="true">
         {(!ready||failed) && <picture className="orb-poster"><source media="(max-width:720px)" srcSet={'/landing/phone-'+poster+'.webp'}/><img src={'/landing/still-'+poster+'.webp'} alt=""/></picture>}
-        {!failed && <Suspense fallback={null}><Space ui={ui} travel={travel} ready={readyFn} fail={fail}/></Suspense>}
+        {!failed && <Suspense fallback={null}><Space ui={ui} orbit={orbit} travel={travel} ready={readyFn} fail={fail}/></Suspense>}
       </div>
       {handoff==='orbit' && <><header className="orb-header"><button className="orb-brand" aria-label="Replay Orbit" onClick={()=>{setReturning(false);aim(0)}}><GlobeHemisphereEast weight="thin"/> ORBIT</button>
         <a href="/app" onClick={()=>{try{localStorage.setItem('geowatch-skip','1')}catch{}}}>{returning?'Open explorer':'Skip intro'}</a></header>
@@ -146,6 +165,8 @@ export default function Landing(){
         {scene===2 && <Water active={flood} select={setFlood}/>}
         {scene===3 && <><div className="orb-change-key">{transitions.map(([name,col])=><span key={name}><i style={{background:col}}/>{name}</span>)}</div>
           <label className="orb-compare"><span>Before</span><input aria-label="Compare the Dubai coast" type="range" min="-100" max="100" value={Math.round((wipe??0)*100)} onChange={e=>setWipe(+e.target.value/100)}/><span>After</span></label></>}
+        {scene>0 && scene<4 && <GlobeControls turn={turn} reset={resetOrbit}/>}
+        {scene===3 && <button type="button" className="orb-focus" onClick={()=>setChangeFocus(v=>!v)}>{changeFocus?'Return to global view':'Focus Palm Jumeirah'}</button>}
       </section>
       <nav className="orb-rail" aria-label="Orbit scenes">{scenes.map((s,i)=><button key={s.hash} aria-label={s.name} onClick={()=>aim(i)} aria-current={scene===i?'step':undefined}><i/><span>{s.name}</span></button>)}</nav>
       <footer className="orb-footer"><button onClick={()=>setCredits(true)}>Credits</button><button className="orb-continue" onClick={()=>aim(scene+1)}><ArrowDown size={16}/>{scene===3?'Continue to explorer':scene===0?'Enter orbit':'Continue'}</button>
