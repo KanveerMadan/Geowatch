@@ -108,6 +108,7 @@ def main():
     rows = lead_rows()
     done = json.load(open(OUT)) if os.path.exists(OUT) else {"kappa": {}, "visual": {}, "selection": {}}
     done["selection"] = {"kappa": kap, "visual": vis, "seed": SEED}
+    B.wait_for_round3()                     # before the first Earth Engine call too
     ee = LM.init_ee()
     B.install(ee, os.environ.get("GEE_PROJECT_ID"))
     os.makedirs(CHIPS, exist_ok=True)
@@ -154,7 +155,7 @@ def main():
                 img = rgb(ee, sc, t, shape, crs)
                 p = os.path.join(CHIPS, lid.replace(":", "__") + ".png")
                 chip(p, img, z["y"], f"{lid} ({meta['submode']}, {meta['date']}); scene {sc['scene'][:40]} offset {sc['offset_h']} h")
-                done["visual"][lid] = {"png": p, "scene": sc["scene"], "family": fam, "verdict": None}
+                done["visual"][lid] = {"png": p.replace(os.path.expanduser("~"), "~"), "scene": sc["scene"], "family": fam, "verdict": None}
                 print(lid, "chip", p, flush=True)
         except Exception as e:      # noqa: BLE001
             print(lid, "ERROR", type(e).__name__, str(e)[:200], flush=True)

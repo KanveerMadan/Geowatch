@@ -1,0 +1,10 @@
+lead,submode,verdict,what the picture shows
+asdso:GA00000-3345,reservoir_breach,not plausible,"clear same-day image with no flood; 'flooded' cells are scattered specks in fields; optical-radar kappa 0.0 over 3492 cells"
+asdso:VA04173-2447,reservoir_breach,not plausible,"flooded cells sit on the arms of an existing lake"
+npdp:INC_2014611_00035,reservoir_breach,not plausible,"same failure and same label as asdso:VA04173-2447"
+crid:05AC003:2008-2009,ice_jam,not plausible,"flooded cells are a dark patch among cloud shadows at the box edge, away from the river (shadow or standing water)"
+crid:10EA003:2020-2021,ice_jam,not plausible,"mostly cloud and Landsat-7 gaps; the few flooded cells sit in cloud or shadow"
+wsc_melt:05AB044:2006-06-15T14:45,sustained_melt,doubtful,"sparse specks, partly beside existing ponds"
+wsc_melt:05ME005:2017-04-03T15:50,sustained_melt,plausible,"connected dark patches in low ground"
+wsc_melt:07CD005:2020-04-29T16:30,sustained_melt,doubtful,"cells follow the river channel itself"
+wsc_melt:08LB047:2017-06-02T03:15,sustained_melt,doubtful,"few specks on the river and at cloud edges"

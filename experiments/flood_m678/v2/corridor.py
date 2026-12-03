@@ -117,6 +117,7 @@ def run(limit=None, until=None):
     from scipy.stats import spearmanr
     from experiments.flood_validation import references as Rf
     S.init()
+    B.wait_for_round3()                     # before the first Earth Engine call too
     ee = LM.init_ee()
     qtab = DT.wsc_discharge()
     tables = S.dev_path("tables")

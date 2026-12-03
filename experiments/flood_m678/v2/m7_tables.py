@@ -74,6 +74,7 @@ def main():
     from pyproj import Transformer
     from susceptibility.hydro_rasters import utm_grid
     S.init()
+    B.wait_for_round3()                     # before the first Earth Engine call too
     ee = LM.init_ee()
     B.install(ee, os.environ.get("GEE_PROJECT_ID"))
     leads = {r["lead_id"]: r for r in csv.DictReader(open(os.path.join(V2, "leads.csv")))}

@@ -112,12 +112,13 @@ def install(ee, project):
 
 def round3_active() -> bool:
     """True while round 3 uses Earth Engine: a round-3 process runs, or another client holds the shared lock."""
-    try:
-        out = subprocess.run(["pgrep", "-f", "[Pp]ython.*flood_round3"], capture_output=True, text=True).stdout.split()
-        if [p for p in out if int(p) != os.getpid()]:
-            return True
+    try:                        # a round-3 Python worker OR its chain script (so no slipping in between two steps)
+        for ln in subprocess.run(["ps", "-axo", "command="], capture_output=True, text=True).stdout.splitlines():
+            exe = os.path.basename(ln.split(" ", 1)[0]).lower()
+            if "flood_round3" in ln and " -c " not in ln and (exe in ("sh", "bash", "caffeinate") or exe.startswith("python")):
+                return True
     except Exception:            # noqa: BLE001
-        pass
+        return True             # cannot tell: assume active
     with open(LOCK, "a") as fh:
         try:
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)

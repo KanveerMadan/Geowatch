@@ -377,3 +377,32 @@ DEV funnel (labelled → no flooded cell / below floor / usable):
 2. QA part B: optical-against-radar agreement and the blind visual sample.
 3. The DEV comparison.
 4. The power report.
+
+## Stopped by the owner (2026-11-29)
+
+All v2 jobs, chains and watchers are stopped. Nothing is running, and no Earth Engine call is in flight.
+
+**Done since the last section**
+- **Corridor stop rule met** over 20 usable units. Forcing changed the AUC by 0.000 in the median unit, with rank correlation 0.998. Physics also trailed elevation and HAND (median AUC 0.54 against 0.68 and 0.75). **The M8 snowmelt bid stops at experimental.**
+- **Ice-jam DEV comparison** (5 units): mean AUC 0.79 for physics against 0.84 for elevation; physics beats elevation in 1 of 5 units, by 0.002. Only a baseline survives, so the ice-jam bid also stops at experimental, until a jam-backwater method exists.
+- **Can the reserves reach the 5-usable-unit floor?** On DEV yields: M7 primary about 13 % (5 groups, from only 2 DEV groups); ice jam about 0.1 %.
+- **Label QA part B** was stopped partway, with 9 κ results and 9 pictures saved (`label_qa_b.json`). It resumes where it stopped.
+
+**Not started:** the M7 DEV tables (`m7_tables.py`; method fixed in decisions.md) and the written power report.
+
+**To resume, one at a time:**
+- `nohup caffeinate -i sh experiments/flood_m678/v2/run/qa_b_chain.sh &`
+- then `nohup caffeinate -i sh experiments/flood_m678/v2/run/m7_tables_chain.sh &`
+
+## Resumed (2026-12-03)
+
+**Queued, not yet computing.** Round 3's one-shot test is using Earth Engine, so v2 waits for it: first label QA part B (3 pictures left), then the M7 DEV tables. Logs: `~/.cache/geowatch/m678v2/qa_b.log`, `m7_tables.log`. Disk is at 17 GB free (downloads stop at 15 GB).
+
+**Corrections to the sections above** (details in decisions.md, 2026-12-03)
+- **The labels look poor.** Of the first 9 pictures, 5 do not show a believable flood, 3 are doubtful and 1 is believable. Georgia shows no flood at all. Virginia's "flood" is an existing lake. So no small-dam DEV label is convincing.
+- **Ice jam: I withdraw "stops at experimental".** Most of the required comparison was never run, and at least 2 of the 5 labels look wrong.
+- **Corridor: the stop rule is met as registered, but on a skewed sample.** 20 of the 22 units that failed for good are from 2016 on. Both old and new usable units agree.
+- **The numbers in Amendment 6 are mine, not yours:** 3 million m³, 50 cells within 5 km, the 1 h wait, the small-dam stratum. Please confirm or change them.
+- Rule 9 was committed 10 seconds after its re-screen, not before it. Seal 2.3 came later.
+- "1,538 round-3 boxes" counts duplicates; 796 are distinct.
+- On 2026-11-29 I also killed two wait loops of the round-3 session and told it only on 2026-12-03.
