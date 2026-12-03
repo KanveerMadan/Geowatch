@@ -67,7 +67,7 @@ void main(){
 }`
 
 export const cloud=common+`
-uniform sampler2D cloudMap;
+uniform sampler2D cloudMap;uniform float cloudOpacity;
 float density(vec2 uv){return smoothstep(.51,.965,texture2D(cloudMap,uv).r);}
 void main(){
  vec3 n=normalize(pos);vec2 uv=uvFor(n)+vec2(clock*.00011,0.);
@@ -82,7 +82,7 @@ void main(){
  float thick=1.-exp(-column*1.53/max(.41,dot(n,view)));
  vec3 illumination=tint*(.14+light*(.35+.85*max(dot(n,sun),0.)+relief));
  illumination+=vec3(1.,.53,.23)*.17*exp(-abs(dot(n,sun))/.11)*max(0.,cs-back);
- gl_FragColor=vec4(illumination*exposureScale,thick*.85*(1.-.43*smoothstep(.63,.99,abs(n.y))));
+ gl_FragColor=vec4(illumination*exposureScale,thick*.85*cloudOpacity*(1.-.43*smoothstep(.63,.99,abs(n.y))));
  `+closing+`
 }`
 
@@ -120,22 +120,24 @@ void main(){
    float grass=1.-smoothstep(.30,.72,abs(id-5.));
    float snow=1.-smoothstep(.30,.72,abs(id-6.));
    float wetland=1.-smoothstep(.30,.72,abs(id-7.));
-   float canopy=detailNoise(uv*420.+vec2(13.,-7.));
-   float grit=detailNoise(uv*520.-vec2(4.,17.));
-   float rows=.5+.5*sin((uv.x*.72+uv.y*1.34)*980.+detailNoise(uv*25.)*3.);
-   float blocks=(smoothstep(.84,.96,fract(uv.x*390.))+smoothstep(.86,.97,fract(uv.y*410.)))*.5;
+   float canopy=detailNoise(uv*105.+vec2(13.,-7.));
+   float grit=detailNoise(uv*135.-vec2(4.,17.));
+   float rows=.5+.5*sin((uv.x*.72+uv.y*1.34)*175.+detailNoise(uv*25.)*3.);
+   float blocks=(smoothstep(.82,.98,fract(uv.x*76.))+smoothstep(.84,.98,fract(uv.y*68.)))*.5;
    vec3 material=p;
-   material=mix(material,mix(vec3(.018,.14,.25),vec3(.07,.34,.48),detailNoise(uv*150.)),waterClass);
-   material=mix(material,p*mix(.58,1.16,canopy),trees);
-   material=mix(material,p*mix(.70,1.13,blocks),built);
-   material=mix(material,p*mix(.70,1.12,rows),farms);
-   material=mix(material,p*mix(.65,1.16,grit),bare);
-   material=mix(material,p*mix(.74,1.12,detailNoise(uv*310.)),grass);
+   // Water keeps its photographic satellite texture; land gets broad, readable material grain.
+   material=mix(material,albedo,waterClass);
+   material=mix(material,p*mix(.70,1.07,canopy),trees);
+   material=mix(material,p*mix(.84,1.08,blocks),built);
+   material=mix(material,p*mix(.78,1.13,rows),farms);
+   material=mix(material,p*mix(.78,1.12,grit),bare);
+   material=mix(material,p*mix(.76,1.10,detailNoise(uv*95.)),grass);
    material=mix(material,mix(vec3(.36,.49,.55),p,light*.72+.28),snow);
    material=mix(material,mix(vec3(.025,.19,.19),p,detailNoise(uv*250.)),wetland);
-   col=material*(.13+diffuse*1.08)*mix(.86,1.16,dot(albedo,vec3(.333)));
+   float reliefTone=mix(.72,1.24,dot(albedo,vec3(.299,.587,.114)));
+   col=material*(.13+diffuse*1.08)*mix(.86,1.16,dot(albedo,vec3(.333)))*mix(1.,reliefTone,.34);
    vec3 classNormal=normalize(mix(terrainN,seaN,waterClass*.9+wetland*.34));
-   col+=(waterClass*.9+wetland*.24)*light*specular(classNormal,sun,view,.22)*1.15;
+   col+=(waterClass*1.2+wetland*.24)*light*specular(mix(classNormal,seaN,waterClass),sun,view,.22)*1.15;
    col+=snow*specular(terrainN,sun,view,.46)*light*.18;
    float chosen=mix(1.-step(.1,abs(float(a)-selected)),1.-step(.1,abs(float(b)-selected)),c.b);
    if(selected>=0.)col=col*mix(.24,1.18,chosen)+p*chosen*.24;
@@ -181,7 +183,7 @@ void main(){
  vec2 slope=(broad.rg-.5)*.58+(chopMap.rg-.5)*.25;
  float wx=slope.x,wy=slope.y;
  vec3 fe=east(focus),fb=cross(focus,fe);vec2 s=vec2(dot(n,fe),dot(n,fb));
- float r=length(s),envelope=exp(-r*r*11.)*smoothstep(.55,.86,dot(focus,n));
+ float r=length(s),envelope=exp(-r*r*32.)*smoothstep(.42,.76,dot(focus,n));
  float pulse=.5+.5*cos(8.*s.x-t*1.1);
  float field=0.,ice=0.;
  if(kind<.5)field=exp(-abs(s.y-.12*sin(6.*s.x+t*.4))*18.)*pulse;
@@ -193,6 +195,8 @@ void main(){
  else if(kind<6.5)field=smoothstep(-.12,.0,s.x)*exp(-abs(s.y)/(max(.02,.08+s.x*.4)))*pulse;
  else if(kind<7.5){ice=smoothstep(.51,.6,detailNoise(s*32.+t*.06));field=ice;}
  else field=.5*pow(.5+.5*cos(28.*s.y+9.*s.x-t*1.7),4.)+.5*pow(.5+.5*cos(23.*s.x-12.*s.y+t),4.);
+ float ripplePhase=r*175.-t*4.2+detailNoise(p*1.9)*8.;
+ float localCrest=smoothstep(.78,.97,.5+.5*sin(ripplePhase))*envelope;
  float effect=field*envelope;
  vec3 normal=normalize(n+e*(wx+effect*.10)+b*(wy+effect*.13));
  float nl=dot(normal,sun),nv=max(dot(v,normal),0.),light=smoothstep(-.13,.31,nl);
@@ -203,7 +207,7 @@ void main(){
  float chop=detailNoise(q*.42+vec2(t*.04,-t*.015));
  float crest=smoothstep(.74,.95,broad.b+.12*(chopMap.b-.5));
  col+=vec3(.006,.024,.031)*chop*(.35+.65*light);
- float foam=clamp(crest*.065+effect*(.33+.5*detailNoise(p*1.9))+ice*envelope*.4,0.,.86);
+ float foam=clamp(crest*.045+localCrest*(.16+.14*field)+effect*(.08+.12*detailNoise(p*1.9))+ice*envelope*.4,0.,.64);
  col=mix(col,vec3(.42,.66,.68)*(.2+.8*light),foam);
  gl_FragColor=vec4(col*exposureScale,1.);
  `+closing+`

@@ -100,7 +100,7 @@ function Planet({index,ui,orbit,travel,maps,phone}){
   const u=useMemo(()=>{
     const fields={eye:new T.Vector3(0,0,4),sun:new T.Vector3(0,0,1),clock:0,exposureScale:1,mode:index===4?0:index,
       dayMap:blank,topoMap:blank,nightMap:blank,cloudMap:blank,biomes:blank,beforeMap:blank,afterMap:blank,oceanMap:blank,
-      selected:-1,highTile:0,kind:0,focus:new T.Vector3(),dubai,palette:[...classes.map(c=>new T.Color(c[1])),new T.Color('#75828c')],zoom:0,wipe:0,cloudAmount:index===4?1:0}
+      selected:-1,highTile:0,kind:0,focus:new T.Vector3(),dubai,palette:[...classes.map(c=>new T.Color(c[1])),new T.Color('#75828c')],zoom:0,wipe:0,cloudAmount:index===0?.14:index===4?1:0,cloudOpacity:index===0?.24:index===4?1:0}
     return Object.fromEntries(Object.entries(fields).map(([k,value])=>[k,{value}]))
   },[index])
   useFrame(({clock,camera,size},dt)=>{
@@ -144,7 +144,7 @@ function Planet({index,ui,orbit,travel,maps,phone}){
     }
     u.exposureScale.value=1-.977*T.MathUtils.smoothstep(distance,.23,.98);u.clock.value=localTime;u.kind.value=ui.flood;u.focus.value.copy(focusSites[ui.flood])
     u.selected.value=ui.land;u.zoom.value=s.zoom
-    u.wipe.value=ui.wipe??(.82*Math.sin((ui.reduced?0:t)*.54));u.cloudAmount.value=index===4?1:0
+    u.wipe.value=ui.wipe??(.82*Math.sin((ui.reduced?0:t)*.54));u.cloudAmount.value=index===0?.14:index===4?1:0;u.cloudOpacity.value=index===0?.24:index===4?1:0
     u.dayMap.value=maps.phoneMap||maps.base||blank
     for(const k of ['nightMap','topoMap','cloudMap','biomes','beforeMap','afterMap','oceanMap'])u[k].value=maps[k]||blank
   })
@@ -154,7 +154,7 @@ function Planet({index,ui,orbit,travel,maps,phone}){
       <shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={index===2?water:ground}/></mesh>
     {(index===0||index===4) && <>
       <DayTiles enabled={!phone} uniforms={u} travel={travel} index={index}/>
-      {index===4 && <mesh scale={1.0021} renderOrder={2}><sphereGeometry args={[1,128,88]}/><shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={cloud} transparent depthWrite={false}/></mesh>}
+      <mesh scale={1.0021} renderOrder={2}><sphereGeometry args={[1,128,88]}/><shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={cloud} transparent depthWrite={false}/></mesh>
     </>}
     <mesh scale={1.016} renderOrder={3}><sphereGeometry args={[1,112,72]}/>
       <shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={atmosphere} transparent depthWrite={false}
