@@ -50,7 +50,7 @@ def mock_open_elevation_failure(monkeypatch):
 def mock_gee_proxy_success(monkeypatch):
     def mock_proxy(west, south, east, north):
         return {
-            "status": "experimental",
+            "status": "available",
             "score": 0.4581,
             "method": "aoi_relative_p10_p90_inverted",
             "true_hand": False,

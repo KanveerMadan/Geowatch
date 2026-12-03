@@ -44,7 +44,7 @@ hydrology grid locally (nearest_from_native): asking Earth Engine for a
 HAND is MERIT's, not derived from FABDEM: MERIT's is routed by its authors,
 and a FABDEM HAND needs a stream network this project does not have.
 
-All `experimental`. Every Earth Engine call has a hard client deadline
+All `unvalidated`. Every Earth Engine call has a hard client deadline
 (ee_timeout.call) on top of ee.data.setDeadline.
 """
 from __future__ import annotations
@@ -106,30 +106,48 @@ def clip01(a) -> np.ndarray:
     return np.clip(np.asarray(a, dtype=np.float64), 0.0, 1.0)
 
 
+# Physically possible values per layer. A value outside is not a measurement:
+# the cell is missing, never clipped into range (FLOOD_FINAL_PLAN.md rule 4).
+VALID_RANGE = {
+    "hand_m": (-100.0, 9000.0), "upa_near_km2": (0.0, 1e8), "upa_flash_km2": (0.0, 1e8),
+    "slope_deg": (0.0, 90.0), "relief_slope_deg": (0.0, 90.0),
+    "rain_annual_mm": (0.0, 30000.0), "rain_intensity_mm_h": (0.0, 1000.0),
+    "rain_design_day_mm": (0.0, 3000.0), "clay_pct": (0.0, 100.0),
+    "jrc_water_freq": (0.0, 1.0), "s1_water_freq": (0.0, 1.0),
+}
+
+
+def in_range(a, lo: float, hi: float) -> np.ndarray:
+    """`a` with every value that is not finite or outside [lo, hi] as NaN."""
+    a = np.asarray(a, dtype=np.float64)
+    with np.errstate(invalid="ignore"):
+        return np.where(np.isfinite(a) & (a >= lo) & (a <= hi), a, np.nan)
+
+
 def layer(rasters: dict | None, name: str):
-    """The raster of a declared layer, or None if absent or all-NaN."""
+    """The raster of a declared layer, or None if absent or with no usable
+    cell. Out-of-range cells are NaN."""
     if not rasters or name not in rasters.get("layers", {}):
         return None
-    r = np.asarray(check_surface(rasters["layers"][name], name)["raster"], dtype=np.float64)
+    r = in_range(check_surface(rasters["layers"][name], name)["raster"],
+                 *VALID_RANGE.get(name, (-np.inf, np.inf)))
     return r if np.isfinite(r).any() else None
 
 
 def weighted_map(components: dict, weights: dict) -> np.ndarray | None:
-    """Per-pixel weighted mean of the available components. A component
-    that is NaN at a pixel drops out there; zero total weight -> NaN."""
-    num = den = None
+    """Per-pixel weighted mean of every component with a weight. All of them
+    are required: one missing component -> None, one NaN at a pixel -> NaN
+    there. A score from part of the inputs is not a score."""
+    num, total = None, 0.0
     for name, comp in components.items():
         w = float(weights.get(name, 0.0))
-        if comp is None or w == 0.0:
+        if w == 0.0:
             continue
-        c = np.asarray(comp, dtype=np.float64)
-        ok = np.isfinite(c)
-        n, d = np.where(ok, w * c, 0.0), np.where(ok, w, 0.0)
-        num, den = (n, d) if num is None else (num + n, den + d)
-    if num is None:
-        return None
-    with np.errstate(invalid="ignore", divide="ignore"):
-        return np.where(den > 0, num / den, np.nan)
+        if comp is None:
+            return None
+        c = w * np.asarray(comp, dtype=np.float64)
+        num, total = (c if num is None else num + c), total + w
+    return None if num is None else num / total
 
 
 def map_summary(m: np.ndarray, classify) -> dict:
@@ -397,7 +415,7 @@ def fetch_hydro_rasters(bbox, transform, shape, crs: str, ref_year: int,
         except Exception as e:   # noqa: BLE001 -- recorded, component excluded
             errors[name] = f"{type(e).__name__}: {e}"
     layers = {k: surface(bands[k], source=SOURCES[k][0], method=SOURCES[k][1],
-                         validation_status="experimental")
+                         validation_status="unvalidated")
               for k in LAYERS if k in bands}
     return {"status": "available", "transform": transform, "shape": tuple(shape), "crs": crs,
             "ref_year": ref_year, "layers": layers, "errors": errors}

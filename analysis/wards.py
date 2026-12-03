@@ -6,11 +6,10 @@ Unit types:
     ward:<boundary_id>      an ingested boundary layer (boundaries/ingestion.py),
                             each ward clipped to the AOI
 
-Per unit, every producer fraction and every per-pixel flood susceptibility
-(pluvial; since Phase 4 Step B also fluvial, flash flood and waterlogging)
-are aggregated by vector.units.aggregate (area-weighted over the unit's
-observed part). A flood type with no per-pixel map (coastal) is an AOI-wide
-scalar, applied to every unit and labelled as such.
+Per unit, every producer fraction is aggregated by vector.units.aggregate
+(area-weighted over the unit's observed part). Flood types carry what their
+signed record says (analysis/flood_records.py); a unit stored by an earlier
+version never has its old flood scores served.
 
 Units are STORED compact (units.json beside result.json): footprint units
 number in the tens of thousands, and repeating the full contract in each
@@ -28,25 +27,6 @@ from analysis import contract as C
 
 VECTOR_UNIT_TYPES = ("grid", "footprint", "path")
 BOUNDARY_ROOT = os.path.join("data", "boundaries")
-PLUVIAL = "pluvial_susceptibility"
-HAZARDS = ("pluvial", "fluvial", "coastal", "flash_flood", "waterlogging")
-
-
-def hazard_key(h: str) -> str:
-    """A flood type's per-unit key (and map name)."""
-    return f"{h}_susceptibility"
-
-
-def classify_pluvial(score):
-    """A score's tier. The five modules share one set of breaks (checked in
-    tests/test_flood_layers.py), so this classifies every flood type."""
-    from configs.pluvial_constants import SUSCEPTIBILITY_CLASS_BREAKS
-    if score is None:
-        return None
-    for label, (lo, hi) in SUSCEPTIBILITY_CLASS_BREAKS.items():
-        if lo <= score < hi:
-            return label
-    return "very_high"
 
 
 def load_boundary_units(layer, boundary_id: str, root: str = BOUNDARY_ROOT) -> list:
@@ -82,20 +62,13 @@ def _to_geojson(geom, crs):
     return mapping(shapely.set_precision(shp_transform(to_ll, geom), 1e-6))
 
 
-def build_unit_sets(layer, fset: dict, osm_regime: dict, hazards_10m: dict | None = None,
-                    boundary_id: str | None = None, boundary_root: str = BOUNDARY_ROOT) -> dict:
-    """{unit_type: {"status", "n_units", "units": [compact unit], ...}}
-
-    `hazards_10m`: {hazard_key(h): per-pixel score on the fraction grid} for
-    every flood type with a per-pixel map."""
+def build_unit_sets(layer, fset: dict, osm_regime: dict, boundary_id: str | None = None,
+                    boundary_root: str = BOUNDARY_ROOT) -> dict:
+    """{unit_type: {"status", "n_units", "units": [compact unit], ...}}"""
     from vector import units as vu
     fr = {"rasters": dict(fset["rasters"]), "observed": dict(fset["observed"]),
           "transform": fset["transform"], "shape": fset["shape"]}
     fractions = list(fset["fractions"])
-    for key, m in (hazards_10m or {}).items():
-        fr["rasters"][key] = m
-        fr["observed"][key] = np.isfinite(m)
-        fractions.append(key)
     not_computed = tuple(fset["not_computed"])
 
     makers = {"grid": lambda: [(None, None, p) for p in vu.grid_units(layer, fset["transform"])],
@@ -175,29 +148,16 @@ def observation_per_unit(polys, fset: dict) -> list:
 
 # ── serving ─────────────────────────────────────────────────────────────
 
-def spatial_hazards(result: dict) -> tuple:
-    """The flood types whose values were aggregated per unit. Results stored
-    before Phase 4 Step B carry only pluvial's (it has no `per_unit` flag)."""
-    s = result["outputs"]["susceptibility"]
-    return tuple(h for h in HAZARDS if s[h].get("per_unit") or h == "pluvial")
-
-
 def ward_context(result: dict) -> dict:
     """What materialize() needs from a stored result."""
     o = result["outputs"]
     fr = o["fractions"]
-    spatial = spatial_hazards(result)
     return {"model_version": result["model_version"],
             "fractions": {f: {"validation_status": v["validation_status"],
                               "data_sources": v["data_sources"]} for f, v in fr.items()},
-            "hazards": {h: {"validation_status": o["susceptibility"][h]["validation_status"],
-                            "status": o["susceptibility"][h]["status"],
-                            "data_sources": o["susceptibility"][h]["data_sources"],
-                            "validated_scope": o["susceptibility"][h].get("validated_scope")}
-                        for h in spatial},
-            "scalar_hazards": {h: o["susceptibility"][h] for h in HAZARDS if h not in spatial},
+            "hazards": o.get("susceptibility", {}),
             "observability_label": o.get("observability", {}).get(
-                "observed_fraction", {}).get("validation_status", "experimental")}
+                "observed_fraction", {}).get("validation_status", "unvalidated")}
 
 
 def _value_status(cell: dict) -> tuple:
@@ -218,14 +178,8 @@ def feature(unit: dict, ctx: dict) -> dict:
         props[f], props[f"{f}_status"] = _value_status(
             unit.get(f) or {"value": None, "status": "not_computed"})
     for h, meta in ctx["hazards"].items():
-        # flood_<type>: the unit's mean score where measured, else null with
-        # the status (an AOI-level timeout withholds every unit's, item 38).
-        if meta["status"] != "available":
-            v, st = None, meta["status"]
-        else:
-            v, st = _value_status(unit.get(hazard_key(h)) or {"value": None,
-                                                              "status": "not_computed"})
-        props[f"flood_{h}"], props[f"flood_{h}_status"] = v, st
+        # No flood type has a per-unit value: the status says why.
+        props[f"flood_{h}"], props[f"flood_{h}_status"] = None, meta["status"]
     return {"type": "Feature", "id": unit["unit_index"], "geometry": unit.get("geometry"),
             "properties": props}
 
@@ -256,7 +210,7 @@ def materialize(unit: dict, unit_type: str, ctx: dict) -> dict:
     ob = unit.get("observation")
     if ob is not None:
         src = ["COPERNICUS/S2_SR_HARMONIZED SCL / clear-observation count"]
-        lab = ctx.get("observability_label", "experimental")
+        lab = ctx.get("observability_label", "unvalidated")
         cov = C.coverage(ob["observed_fraction"], "share of the unit's area observed")
         outputs["observability"] = {
             "observed_fraction": C.output(ob["observed_fraction"], validation_status=lab,
@@ -267,38 +221,9 @@ def materialize(unit: dict, unit_type: str, ctx: dict) -> dict:
                                           unit="observed 10 m pixels (centre in unit)",
                                           pixel_count=ob["pixel_count"]),
         }
-    hz = {}
-    for h, meta in ctx["hazards"].items():
-        key = hazard_key(h)
-        st = meta.get("status", "available")
-        # C70: a validated output carries its scope, per unit as for the AOI.
-        scope = {"validated_scope": meta["validated_scope"]} if meta.get("validated_scope") else {}
-        if st in ("timeout", "failed") or (st != "available" and key in unit):
-            # Item 38: the AOI-level module did not finish (timeout / failed)
-            # or was withheld; no unit gets a value or tier from it, and every
-            # unit says why (since flood round 4 a DEM timeout leaves no map
-            # at all to sample).
-            hz[h] = C.output(None, status=st, validation_status=meta["validation_status"],
-                             coverage=C.coverage(0.0, f"AOI-level {h} did not finish"),
-                             data_sources=meta["data_sources"], model_version=mv, tier=None,
-                             **scope)
-            continue
-        if key not in unit:
-            continue
-        p = _cell(unit[key], label=meta["validation_status"], sources=meta["data_sources"],
-                  mv=mv, basis=basis, **scope)
-        p["tier"] = classify_pluvial(p["value"])
-        p["spatial"] = True
-        hz[h] = p
-    for h, aoi_out in ctx["scalar_hazards"].items():
-        o = {k: v for k, v in aoi_out.items()
-             if k in C.OUTPUT_KEYS or k in ("tier", "reason", "tier2_verdict",
-                                            "incomplete_inputs", "validated_scope")}
-        o["coverage"] = C.coverage(aoi_out["coverage"]["observed_fraction"],
-                                   "AOI-wide scalar applied uniformly to every unit; "
-                                   "it carries no within-AOI variation")
-        o["spatial"] = False
-        hz[h] = o
+    hz = {h: {k: v for k, v in o.items()
+              if k in C.OUTPUT_KEYS or k in ("tier", "reason", "flood_type", "spatial", "offered")}
+          for h, o in ctx["hazards"].items()}
     if hz:
         outputs["susceptibility"] = hz
     out = {"unit_type": unit_type, "unit_index": unit["unit_index"],

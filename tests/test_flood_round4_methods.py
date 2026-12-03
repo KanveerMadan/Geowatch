@@ -34,7 +34,7 @@ def _two_bowls():
 def _rasters(**vals):
     shape = next(iter(vals.values())).shape
     return {"status": "available", "shape": shape, "errors": {},
-            "layers": {k: surface(v, *SOURCES[k], "experimental") for k, v in vals.items()}}
+            "layers": {k: surface(v, *SOURCES[k], "unvalidated") for k, v in vals.items()}}
 
 
 # ── bluespots and fill-and-spill ──
@@ -117,12 +117,17 @@ def test_no_data_cells_are_outside_the_domain():
 # ── pluvial ──
 
 def _dem(z):
-    return surface(z, "FABDEM", "bilinear", "experimental")
+    return surface(z, "FABDEM", "bilinear", "unvalidated")
+
+
+def _share(z, v=0.0):
+    return surface(np.full(z.shape, v), "OB", "area_fraction", "placeholder")
 
 
 def test_pluvial_ranks_the_bottom_of_a_hollow_highest():
     z = _bowl()
-    r = P.compute_pluvial_susceptibility(dem=_dem(z), design_storm_mm=100.0)
+    r = P.compute_pluvial_susceptibility(dem=_dem(z), design_storm_mm=100.0, impervious=_share(z),
+                                         conduits=_share(z))
     m = r["susceptibility_map"]
     c = z.shape[0] // 2
     assert m[c, c] == pytest.approx(np.nanmax(m))
@@ -143,12 +148,12 @@ def test_pluvial_reads_the_design_storm_layer_and_takes_its_inputs_label():
     z = _bowl()
     imp = surface(np.full(z.shape, 0.5), "OB", "footprint_union_area_fraction", "placeholder")
     r = P.compute_pluvial_susceptibility(
-        dem=_dem(z), impervious=imp,
+        dem=_dem(z), impervious=imp, conduits=_share(z),
         rasters=_rasters(rain_design_day_mm=np.full(z.shape, 120.0)))
     assert r["design_storm_mm"] == 120.0
     assert r["validation_status"] == "failed"         # round 4; outranks the placeholder input
     assert r["inputs"]["impervious"]["validation_status"] == "placeholder"
-    assert set(r["inputs"]) == {"dem", "impervious", "rain_design_day_mm"}
+    assert set(r["inputs"]) == {"dem", "impervious", "conduits", "rain_design_day_mm"}
 
 
 def test_pluvial_without_dem_or_storm_is_insufficient_evidence():
@@ -204,17 +209,13 @@ def test_response_time_grows_with_catchment_size():
     assert t[0] < t[1] < t[2]
 
 
-def test_without_imerg_the_fallback_is_used_and_said():
+def test_without_imerg_there_is_no_score():
     hand, upa = _valley()
     rel = np.full(hand.shape, 20.0)
-    with_rain = FF.compute_flash_flood_susceptibility(_rasters(
-        hand_m=hand, upa_flash_km2=upa, relief_slope_deg=rel,
-        rain_intensity_mm_h=np.full(hand.shape, ffc.FLASH_POWER_INTENSITY_FALLBACK_MM_H)))
     rasters = _rasters(hand_m=hand, upa_flash_km2=upa, relief_slope_deg=rel)
     rasters["errors"] = {"rain_intensity_mm_h": "EEException: computation timed out"}
     without = FF.compute_flash_flood_susceptibility(rasters)
-    assert np.allclose(with_rain["susceptibility_map"], without["susceptibility_map"])
-    assert any("IMERG unavailable" in e for e in without["components_excluded"])
+    assert without["status"] == "insufficient_evidence" and "aoi_mean_score" not in without
 
 
 def test_flash_flood_without_terrain_is_insufficient_evidence():
@@ -249,13 +250,12 @@ def test_clay_raises_the_score_and_low_land_beside_a_big_river_is_backwater():
     assert bw[0] == pytest.approx(0.8) and bw[1] == pytest.approx(0.4) and bw[2] == 0.0
 
 
-def test_persistence_averages_whichever_history_exists_per_cell():
+def test_persistence_needs_both_histories():
     jrc = np.array([[0.2, np.nan, np.nan]])
     s1 = np.array([[0.6, 0.4, np.nan]])
     p = WL.persistence(jrc, s1)
-    assert p[0, 0] == pytest.approx(0.4) and p[0, 1] == pytest.approx(0.4)
-    assert np.isnan(p[0, 2])
-    assert WL.persistence(None, None) is None
+    assert p[0, 0] == pytest.approx(0.4) and np.isnan(p[0, 1:]).all()
+    assert WL.persistence(None, None) is None and WL.persistence(jrc, None) is None
 
 
 def test_water_history_reads_only_years_before_the_event():

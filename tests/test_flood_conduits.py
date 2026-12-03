@@ -33,7 +33,7 @@ def test_conduits_declare_item19_and_are_experimental(grid_layer):
     t, shape = hydrology_grid(grid_layer)
     c = road_conduits(grid_layer, t, shape)
     assert grid_layer.layer_id in c["source"]
-    assert c["validation_status"] == "experimental"
+    assert c["validation_status"] == "unvalidated"
 
 
 def test_footprint_negative_space_is_not_a_conduit():
@@ -44,9 +44,9 @@ def test_footprint_negative_space_is_not_a_conduit():
 
 def test_pluvial_scores_road_conduits():
     imp = surface(np.zeros((1, 2)), "s", "m", "placeholder")
-    roads = surface(np.array([[0.0, 1.0]]), "OSM", "road_space_area_fraction", "experimental")
+    roads = surface(np.array([[0.0, 1.0]]), "OSM", "road_space_area_fraction", "unvalidated")
     r = compute_pluvial_susceptibility(impervious=imp, conduits=roads)
     assert "road_conduit" in r["components_used"]
-    assert r["inputs"]["conduits"]["validation_status"] == "experimental"
+    assert r["inputs"]["conduits"]["validation_status"] == "unvalidated"
     m = r["susceptibility_map"]
     assert m[0, 1] > m[0, 0]

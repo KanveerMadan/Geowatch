@@ -3,7 +3,7 @@ Fluvial, coastal, flash flood and waterlogging carry a validation_status on
 every output, and it follows the latest stored held-out verdict: round 3
 (result_round3_2026-10-29.json) where it gave one, else round 2 (item 26
 Phase 1a, experiments/flood_validation/result_round2_2026-10-28.json):
-validated -> "validated", failed -> "failed", not-run -> "experimental"
+validated -> "validated", failed -> "failed", not-run -> "unvalidated"
 (the decided meaning: a real method, not yet validated). The tuned weights
 in configs are the ones round 2 chose on its tuning events.
 """
@@ -24,16 +24,17 @@ from susceptibility.retired_methods.waterlogging_round2 import compute_waterlogg
 RESULT = (pathlib.Path(__file__).resolve().parent.parent
           / "experiments/flood_validation/result_round2_2026-10-28.json")
 RESULT3 = RESULT.with_name("result_round3_2026-10-29.json")
-VERDICT_TO_LABEL = {"validated": "validated", "failed": "failed", "not-run": "experimental"}
+VERDICT_TO_LABEL = {"validated": "validated", "failed": "failed", "not-run": "unvalidated"}
 
 HAND = {"status": "available", "mean_hnd_m": 4.0, "min_hnd_m": 0.5, "max_hnd_m": 20.0,
         "river_connectivity": True, "max_upstream_area_km2": 120.0, "buffer_km": 2}
 COAST = {"status": "available", "distance_km": 2.0, "coastal_connectivity": True,
          "search_radius_km": 50}
 RASTERS = {"status": "available", "shape": (1, 2), "errors": {}, "layers": {
-    k: surface(np.array([[v, v * 2]]), "test", "test", "experimental")
+    k: surface(np.array([[v, v * 2]]), "test", "test", "unvalidated")
     for k, v in (("hand_m", 4.0), ("upa_near_km2", 120.0), ("relief_slope_deg", 3.2),
-                 ("rain_intensity_mm_h", 10.0))}}
+                 ("rain_intensity_mm_h", 10.0), ("slope_deg", 1.0),
+                 ("rain_annual_mm", 2000.0))}}
 
 PATHS = {
     "fluvial": [lambda: compute_fluvial_susceptibility(RASTERS, HAND),

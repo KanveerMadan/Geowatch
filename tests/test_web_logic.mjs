@@ -21,14 +21,14 @@ const O = await lib('overlay.js')
 let n = 0
 const test = (name, fn) => { fn(); n += 1 }
 
-const out = (value, status = 'available', label = 'experimental', extra = {}) => ({
+const out = (value, status = 'available', label = 'unvalidated', extra = {}) => ({
   value, status, validation_status: label, coverage: { observed_fraction: 1, basis: 'x' },
   data_sources: ['s'], model_version: {}, ...extra,
 })
 
 // ── trust badges ──
 test('every pipeline label maps to its own badge', () => {
-  for (const k of ['validated', 'experimental', 'placeholder', 'failed', 'retired']) {
+  for (const k of ['validated', 'unvalidated', 'placeholder', 'failed', 'retired']) {
     const t = C.trustOf(out(0.1, 'available', k))
     assert.equal(t.key, k)
     assert.ok(t.label && t.explain.length > 20)
@@ -211,10 +211,10 @@ test('a box opened from a link is never called "Drawn area"', () => {
 // ── Flood tab (Step B) ──
 const hz = {
   pluvial: out(0.33, 'available', 'failed', { tier: 'low', per_unit: true, map: {} }),
-  fluvial: out(0.41, 'available', 'experimental', { tier: 'moderate', per_unit: true }),
+  fluvial: out(0.41, 'available', 'unvalidated', { tier: 'moderate', per_unit: true }),
   coastal: out(null, 'not_applicable', 'failed'),
-  flash_flood: out(0.29, 'available', 'experimental', { tier: 'low', per_unit: true }),
-  waterlogging: out(null, 'timeout', 'experimental'),
+  flash_flood: out(0.29, 'available', 'unvalidated', { tier: 'low', per_unit: true }),
+  waterlogging: out(null, 'timeout', 'unvalidated'),
 }
 test('one flood row per type in the result, absent never a number', () => {
   const rows = F.floodRows(hz)
@@ -254,7 +254,7 @@ test('wards rank by score, unmeasured wards follow unranked', () => {
 
 // ── Change tab (Step B) ──
 const chg = {
-  built: out({ increase: 10, decrease: 25, no_detectable_change: 815 }, 'available', 'experimental',
+  built: out({ increase: 10, decrease: 25, no_detectable_change: 815 }, 'available', 'unvalidated',
     { counts_all: { increase: 10, decrease: 25, no_detectable_change: 815, insufficient_observation: 5, epoch_unreliable: 0 }, epochs: { a: 2021, b: 2023 } }),
   vegetation: out({ increase: 48, decrease: 24, no_detectable_change: 778 }, 'available', 'placeholder',
     { epochs: { a: { window: ['2021-07-30', '2021-10-28'] }, b: { window: ['2026-07-30', '2026-10-28'] } } }),
@@ -327,7 +327,7 @@ test('a fraction with every cell unjudged is never "no change"', () => {
   assert.match(s, /Vegetation: could not be judged \(one of the two years was too cloudy to compare\)\./)
 })
 test('flood summary sentences start with a capital and nothing else does', () => {
-  const s = F.floodSummary({ fluvial: hz.fluvial, flash_flood: out(0.7, 'available', 'experimental', { tier: 'high' }), waterlogging: out(0.9, 'available', 'experimental', { tier: 'very_high' }) })
+  const s = F.floodSummary({ fluvial: hz.fluvial, flash_flood: out(0.7, 'available', 'unvalidated', { tier: 'high' }), waterlogging: out(0.9, 'available', 'unvalidated', { tier: 'very_high' }) })
   assert.match(s, /^Waterlogging is the highest here, at very high\. Flash flooding high; river flooding moderate\.$/)
 })
 

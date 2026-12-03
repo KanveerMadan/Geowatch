@@ -123,13 +123,13 @@ def test_waiver_string_is_not_hardcoded_at_the_call_site():
 
 RISK_PATHS = [
     pytest.param({}, id="no-hazard"),
-    pytest.param({"hazard": {"status": "experimental"}}, id="no-exposure"),
+    pytest.param({"hazard": {"status": "available"}}, id="no-exposure"),
     pytest.param(
-        {"hazard": {"status": "experimental"},
+        {"hazard": {"status": "available"},
          "exposure": {"status": "available", "product_validation_status": GATE_C_STATUS}},
         id="no-vulnerability"),
     pytest.param(
-        {"hazard": {"status": "experimental"},
+        {"hazard": {"status": "available"},
          "exposure": {"status": "available", "product_validation_status": GATE_C_STATUS},
          "vulnerability": {"status": "available"}},
         id="all-available"),
@@ -152,7 +152,7 @@ def test_every_risk_path_reports_gate_c(kwargs):
 
 def test_risk_propagates_the_real_waiver_when_exposure_has_one():
     result = compute_risk(
-        hazard={"status": "experimental"},
+        hazard={"status": "available"},
         exposure={"status": "available", "product_validation_status": GATE_C_STATUS},
         vulnerability=None,
     )
@@ -187,5 +187,5 @@ def test_the_three_gate_c_values_are_all_distinct():
 
 def test_risk_does_not_crash_when_exposure_is_none():
     """The pre-fix success path called exposure.get() directly; None would raise."""
-    result = compute_risk(hazard={"status": "experimental"}, exposure=None)
+    result = compute_risk(hazard={"status": "available"}, exposure=None)
     assert result["status"] == "not_calculated"

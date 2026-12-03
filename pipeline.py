@@ -649,7 +649,7 @@ def run_pipeline(
     print("\n[7/7] Assembling structured output...")
 
     elev_available = elevation.get("status") == "available"
-    proxy_available = relative_elevation.get("status") == "experimental"
+    proxy_available = relative_elevation.get("status") == "available"
 
     if not elev_available and not proxy_available:
         flood_assessment = {
@@ -658,7 +658,7 @@ def run_pipeline(
         }
     else:
         flood_assessment = {
-            "status": "experimental_screening_only",
+            "status": "unvalidated_screening_only",
             "terrain_context": {
                 "absolute_elevation": {
                     "status": elevation.get("status"),

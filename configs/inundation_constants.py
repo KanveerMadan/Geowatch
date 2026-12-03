@@ -38,5 +38,5 @@ S1_POLARIZATION = "VV"
 
 # Minimum number of source images required in EACH window (pre-event,
 # event) before a change result is trusted enough to report as
-# "experimental" rather than "insufficient_evidence".
+# "unvalidated" rather than "insufficient_evidence".
 S1_MIN_IMAGES_PER_WINDOW = 1

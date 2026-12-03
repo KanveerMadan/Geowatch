@@ -6,7 +6,7 @@ susceptibility module reads it. Every spatial input is a dict that declares
 where it came from, so a producer is swapped by building a different dict:
 
     {"raster": ndarray in [0, 1] (NaN = unobserved), "source": str,
-     "method": str, "validation_status": "validated" | "experimental" | "placeholder"}
+     "method": str, "validation_status": "validated" | "unvalidated" | "placeholder"}
 
 Producers here, all on the hydrology grid (HYDROLOGY_PIXEL_M, the layer's UTM CRS):
 
@@ -20,7 +20,7 @@ Producers here, all on the hydrology grid (HYDROLOGY_PIXEL_M, the layer's UTM CR
                   is the decided producer and is not built.
     conduits      roads as rasterised vector conduits: item 19's road space
                   (OSM centrelines at default class widths, no footprint
-                  negative space) as an area fraction per cell. `experimental`.
+                  negative space) as an area fraction per cell. `unvalidated`.
     terrain       DEM hydrology from FABDEM (susceptibility/terrain.py).
 """
 from __future__ import annotations
@@ -31,11 +31,13 @@ import numpy as np
 
 from configs.pluvial_constants import HYDROLOGY_PIXEL_M
 
-VALIDATION_ORDER = ("placeholder", "experimental", "validated")
+VALIDATION_ORDER = ("placeholder", "unvalidated", "validated")
 SURFACE_KEYS = ("raster", "source", "method", "validation_status")
 
 
 def surface(raster, source: str, method: str, validation_status: str) -> dict:
+    if validation_status == "experimental":       # archived harness code's word
+        validation_status = "unvalidated"
     if validation_status not in VALIDATION_ORDER:
         raise ValueError(f"validation_status {validation_status!r} not in {VALIDATION_ORDER}")
     return {"raster": np.asarray(raster, dtype=np.float32), "source": source,
@@ -97,11 +99,14 @@ def impervious_built_area(layer, transform, shape) -> dict:
 def road_conduits(layer, transform, shape) -> dict:
     """Item 19's road space as an area fraction per hydrology cell. Negative
     space between footprints is left out: it is open ground, not a conduit."""
+    if layer.fetch.get("unavailable"):
+        # A failed OSM clause is missing road evidence, never "no roads".
+        raise ValueError(f"OSM lookup failed for {sorted(layer.fetch['unavailable'])}")
     sub = max(1, int(round(abs(transform.a) / 2.0)))
     r = layer.rasterize(transform, shape, supersample=sub, include_negative_space=False)
     return surface(r["fraction"], source=f"OSM highways, item 19 layer {layer.layer_id}",
                    method=f"road_space_area_fraction ({r['width_basis']})",
-                   validation_status="experimental")
+                   validation_status="unvalidated")
 
 
 def infiltration_vegetation(vegetation) -> dict:

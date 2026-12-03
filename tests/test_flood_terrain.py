@@ -60,7 +60,7 @@ def test_terrain_surfaces_are_scored_experimental_and_bounded():
     out = terrain_surfaces(_bowl(), PX)
     assert set(out) == set(TERRAIN_COMPONENTS)
     for name, s in out.items():
-        assert s["validation_status"] == "experimental"
+        assert s["validation_status"] == "unvalidated"
         r = s["raster"]
         assert np.nanmin(r) >= 0 and np.nanmax(r) <= 1, name
     assert out["drainage_disconnection"]["raster"][3, 3] == 1.0
@@ -89,4 +89,4 @@ def test_pluvial_uses_terrain_and_ranks_the_pit_highest():
     assert set(TERRAIN_COMPONENTS) <= set(r["components_used"])
     m = r["susceptibility_map"]
     assert m[3, 3] == pytest.approx(m.max())
-    assert r["inputs"]["flow_accumulation"]["validation_status"] == "experimental"
+    assert r["inputs"]["flow_accumulation"]["validation_status"] == "unvalidated"

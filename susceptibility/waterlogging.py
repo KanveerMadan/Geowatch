@@ -56,15 +56,11 @@ def _classify(score):
 
 
 def persistence(jrc, s1):
-    """Per-cell mean of whichever frequencies are finite there; None if neither."""
-    parts = [np.asarray(a, dtype=np.float64) for a in (jrc, s1) if a is not None]
-    if not parts:
+    """Per-cell mean of both frequencies; None without both, NaN where
+    either is missing."""
+    if jrc is None or s1 is None:
         return None
-    stack = np.stack(parts)
-    ok = np.isfinite(stack)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        m = np.where(ok, stack, 0.0).sum(0) / ok.sum(0)
-    return clip01(np.where(ok.any(0), m, np.nan))
+    return clip01((np.asarray(jrc, dtype=np.float64) + np.asarray(s1, dtype=np.float64)) / 2.0)
 
 
 def components(rasters: dict) -> dict:
@@ -121,7 +117,7 @@ def compute_waterlogging_susceptibility(rasters: dict = None, weights: dict = No
     inputs = {k: provenance(v) for k, v in rasters.get("layers", {}).items()
               if k in INPUT_LAYERS}
     return {
-        "status": "experimental",
+        "status": "available",
         "validation_status": weakest(VALIDATION_STATUS,
                                      *(i["validation_status"] for i in inputs.values())),
         "inputs": inputs,

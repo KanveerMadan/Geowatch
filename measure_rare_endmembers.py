@@ -371,7 +371,7 @@ def main():
     if args.verify:
         return
     out = dict(
-        validation_status="experimental",
+        validation_status="unvalidated",
         measured_at=dt.datetime.now(dt.timezone.utc).isoformat(),
         bands=S2_BAND_NAMES, units="surface reflectance (0-1)",
         method=dict(collection="COPERNICUS/S2_SR_HARMONIZED",

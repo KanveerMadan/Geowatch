@@ -38,7 +38,7 @@ IMPORTANT LIMITATIONS, stated up front rather than discovered later:
     - This is single-fixed-threshold change detection, not a validated
       flood-mapping algorithm. It has NOT been checked against any real
       historical flood event in this project. Treat all outputs as
-      experimental screening evidence only.
+      unvalidated screening evidence only.
 """
 
 import ee
@@ -208,7 +208,7 @@ def get_sentinel1_change_context(west: float, south: float, east: float, north: 
               f"(pre={pre_count} imgs, event={event_count} imgs)")
 
         return {
-            "status": "experimental",
+            "status": "available",
             "pre_event_image_count": pre_count,
             "event_image_count": event_count,
             "mean_vv_change_db": round(float(mean_diff_db), 3),

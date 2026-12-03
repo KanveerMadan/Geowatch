@@ -84,7 +84,7 @@ RAINFALL = {"status": "available", "mean_annual_mm": 1800.0}
 # Item 26 Phase 1a: fluvial, flash flood and waterlogging read per-pixel
 # hydrology rasters on the same 2x2 grid.
 RASTERS = {"status": "available", "shape": (2, 2), "errors": {}, "layers": {
-    k: surface(np.full((2, 2), v), "test", "test", "experimental")
+    k: surface(np.full((2, 2), v), "test", "test", "unvalidated")
     for k, v in (("hand_m", 4.0), ("upa_near_km2", 120.0), ("slope_deg", 1.0),
                  ("relief_slope_deg", 3.2), ("rain_annual_mm", 1800.0),
                  ("rain_intensity_mm_h", 10.0))}}

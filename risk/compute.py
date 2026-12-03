@@ -85,7 +85,7 @@ def compute_risk(hazard: dict = None, exposure: dict = None, vulnerability: dict
         all three inputs are genuinely available (which will not happen
         in Phase 10A, by design).
     """
-    if hazard is None or hazard.get("status") not in ("applicable", "experimental", "available"):
+    if hazard is None or hazard.get("status") not in ("applicable", "available"):
         return {
             "status": "not_calculated",
             "reason": "Risk requires hazard evidence; hazard is unavailable "

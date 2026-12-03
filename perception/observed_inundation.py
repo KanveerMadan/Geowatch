@@ -28,7 +28,7 @@ def compute_observed_inundation(jrc_context: dict, s1_context: dict,
         dict matching the master schema's observed_inundation shape.
     """
     jrc_available = jrc_context is not None and jrc_context.get("status") == "available"
-    s1_available = s1_context is not None and s1_context.get("status") == "experimental"
+    s1_available = s1_context is not None and s1_context.get("status") == "available"
 
     if not jrc_available and not s1_available:
         reason_parts = []
@@ -42,7 +42,7 @@ def compute_observed_inundation(jrc_context: dict, s1_context: dict,
         }
 
     result = {
-        "status": "experimental",
+        "status": "available",
         "permanent_water_pct": jrc_context.get("permanent_water_pct") if jrc_available else None,
         "seasonal_water_pct": jrc_context.get("seasonal_water_pct") if jrc_available else None,
         "probable_new_inundation_pct": s1_context.get("probable_new_inundation_pct") if s1_available else None,

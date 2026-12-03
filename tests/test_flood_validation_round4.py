@@ -68,7 +68,8 @@ def test_choice_rule_prefers_the_default_among_ties_and_ignores_unqualified_even
     upa = np.full((10, 10), 10.0)
     rel = np.full((10, 10), 10.0)
     arrays = {"layer_hand_m": hand, "layer_upa_flash_km2": upa,
-              "layer_relief_slope_deg": rel, "flooded": flooded,
+              "layer_relief_slope_deg": rel,
+              "layer_rain_intensity_mm_h": np.full((10, 10), 20.0), "flooded": flooded,
               "valid": np.ones((10, 10), bool)}
     grid = [{"hand_max_m": 20.0, "power_exponent": 1.0},
             {"hand_max_m": 10.0, "power_exponent": 1.0}]

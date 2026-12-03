@@ -179,7 +179,7 @@ def run_change(layer, epochs: dict | None = None) -> dict:
                        "images": {y: pres[y]["images"] for y in yrs}}
         b["noise_basis"] = f"std(presence {epochs['built_noise'][1]} - {epochs['built_noise'][0]}) over units"
         b["method"] = "open_buildings_temporal_mean_presence (built proxy)"
-        b["validation_status"] = "experimental"
+        b["validation_status"] = "unvalidated"
         out["fractions"]["built"] = b
 
     # vegetation, water

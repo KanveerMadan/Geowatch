@@ -357,7 +357,7 @@ def share_sweep(sites, noises=NOISE_REPORTED):
 def build_result(controls, diag, angles, ceilings, shares, rooftop, stress,
                  spreads, verdicts, endmembers_meta):
     return dict(
-        validation_status="experimental",
+        validation_status="unvalidated",
         note=("Simulated upper bounds under optimistic conditions. Not a "
               "validation of any producer; nothing here is `validated`."),
         computed_at=dt.datetime.now(dt.timezone.utc).isoformat(),

@@ -33,9 +33,7 @@ def test_chain_order_is_all_present(run):
     o = result["outputs"]
     assert set(o) == {"fractions", "observability", "estimate_quality", "osm_coverage",
                       "susceptibility", "change", "aggregation"}
-    # the five built modules plus the six unbuilt flood types (docs/flood_taxonomy.md)
-    assert set(o["susceptibility"]) == {"pluvial", "fluvial", "coastal", "flash_flood",
-                                        "waterlogging", *C.UNBUILT_FLOOD_TYPES}
+    assert set(o["susceptibility"]) == {t["module"] for t in C.FLOOD_TAXONOMY.values()}
 
 
 def test_osm_coverage_for_an_aoi_outside_the_reference_set(run):
@@ -57,7 +55,7 @@ def test_osm_coverage_for_an_aoi_outside_the_reference_set(run):
 
 def test_fraction_labels_and_not_computed(run):
     f = run[0]["outputs"]["fractions"]
-    assert f["built"]["validation_status"] == "experimental" and f["built"]["value"] > 0
+    assert f["built"]["validation_status"] == "unvalidated" and f["built"]["value"] > 0
     for g in ("vegetation", "water"):
         assert f[g]["validation_status"] == "placeholder" and f[g]["status"] == "available"
     for g in ("impervious_total", "paved", "bare"):
@@ -68,24 +66,6 @@ def test_fraction_labels_and_not_computed(run):
 def test_vegetation_observed_fraction_reflects_the_unobserved_corner(run):
     veg = run[0]["outputs"]["fractions"]["vegetation"]
     assert 0.8 < veg["coverage"]["observed_fraction"] < 1.0
-
-
-def test_labels_after_flood_round4(run):
-    """Flood round 4 replaced pluvial, flash flood and waterlogging and failed
-    all three (rounds 1-3 tested the retired methods). Coastal failed (round
-    2). Fluvial passed round 2 and runs exactly its validated inputs, so it
-    reads validated with its scope note (C70), which round 4 narrowed."""
-    s = run[0]["outputs"]["susceptibility"]
-    for h in ("pluvial", "flash_flood", "waterlogging"):
-        assert s[h]["validation_status"] == "failed", h
-        assert s[h]["tier2_verdict"] == "failed", h
-    # Withdrawn 2026-11-26 (C.WITHDRAWN_VALIDATIONS): experimental, no scope.
-    assert s["fluvial"]["validation_status"] == "experimental"
-    assert s["fluvial"]["validated_scope"] is None
-    assert s["coastal"]["validation_status"] == "failed"
-    for h in ("fluvial", "flash_flood", "waterlogging"):
-        assert s[h]["spatial"] is True, h
-    assert s["pluvial"]["spatial"] is True and s["pluvial"]["tier"] is not None
 
 
 def test_change_names_its_fraction_and_leaves_item21_fractions_absent(run):
@@ -103,8 +83,7 @@ def test_every_ward_unit_materializes_to_the_contract(run):
         assert b["units"], t
         for u in b["units"]:
             m = materialize(u, t, ctx)
-            # round 4 failed pluvial
-            assert m["outputs"]["susceptibility"]["pluvial"]["validation_status"] == "failed"
+            assert m["outputs"]["susceptibility"]["pluvial"]["validation_status"] == "unavailable"
 
 
 def test_aggregation_reports_each_unit_type(run):
@@ -121,7 +100,7 @@ def test_producer_is_swappable_and_enters_the_version():
         NOT_COMPUTED = {"paved": "x", "bare": "x"}
 
         def labels(self):
-            return {**super().labels(), "impervious_total": "experimental"}
+            return {**super().labels(), "impervious_total": "unvalidated"}
 
         def sources(self, layer, window):
             return {**super().sources(layer, window), "impervious_total": ["regressor"]}

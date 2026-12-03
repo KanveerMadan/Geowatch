@@ -29,7 +29,7 @@ def compute_pluvial_event_hazard(pluvial_susceptibility: dict, event_rainfall: d
     """
     susc_available = (
         pluvial_susceptibility is not None
-        and pluvial_susceptibility.get("status") == "experimental"
+        and pluvial_susceptibility.get("status") == "available"
         and pluvial_susceptibility.get("aoi_mean_score") is not None
     )
     rainfall_available = (
@@ -58,7 +58,7 @@ def compute_pluvial_event_hazard(pluvial_susceptibility: dict, event_rainfall: d
     hazard_score = round(susc_score * rainfall_factor, 4)
 
     return {
-        "status": "experimental",
+        "status": "available",
         "aoi_mean_score": hazard_score,
         "aoi_mean_class": _classify(hazard_score),
         "underlying_susceptibility_score": susc_score,
@@ -87,7 +87,7 @@ def compute_fluvial_event_hazard(fluvial_susceptibility: dict, discharge_proxy: 
     """
     susc_available = (
         fluvial_susceptibility is not None
-        and fluvial_susceptibility.get("status") == "experimental"
+        and fluvial_susceptibility.get("status") == "available"
         and fluvial_susceptibility.get("aoi_mean_score") is not None
     )
     proxy_available = (
@@ -110,7 +110,7 @@ def compute_fluvial_event_hazard(fluvial_susceptibility: dict, discharge_proxy: 
     hazard_score = round(susc_score * forcing_factor, 4)
 
     return {
-        "status": "experimental",
+        "status": "available",
         "aoi_mean_score": hazard_score,
         "aoi_mean_class": _classify(hazard_score),
         "underlying_susceptibility_score": susc_score,

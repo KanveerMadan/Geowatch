@@ -28,11 +28,11 @@ def _synthetic_current_result():
         "applicability": {"pluvial": {"status": "applicable", "reason": None},
                           "urban_landcover_model": {"status": "in_distribution", "reason": None}},
         "susceptibility": {
-            "pluvial": {"status": "experimental", "validation_status": "placeholder",
+            "pluvial": {"status": "available", "validation_status": "placeholder",
                         "inputs": {"impervious": {"source": "OB", "method": "m",
                                                   "validation_status": "placeholder"}},
                         "applicability": {"status": "applicable", "trust": "in_distribution"}},
-            "fluvial": {"status": "experimental", "validation_status": "failed"},
+            "fluvial": {"status": "available", "validation_status": "failed"},
         },
         "exposure": {"status": "available",
                      "by_evidence_layer": {"pluvial": {"status": "available"}}},

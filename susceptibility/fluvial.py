@@ -76,7 +76,8 @@ def compute_fluvial_susceptibility(rasters: dict = None, hand_context: dict = No
         return {
             "status": "insufficient_evidence",
             "validation_status": VALIDATION_STATUS,
-            "reason": "per-pixel MERIT Hydro rasters unavailable"
+            "reason": "per-pixel MERIT Hydro rasters unavailable (HAND and upstream area are "
+                      "both required)"
                       + (f": {rasters.get('error')}" if rasters and rasters.get("error") else ""),
         }
 
@@ -99,7 +100,7 @@ def compute_fluvial_susceptibility(rasters: dict = None, hand_context: dict = No
         )
 
     return {
-        "status": "experimental",
+        "status": "available",
         "validation_status": VALIDATION_STATUS,
         **map_summary(m, _classify),
         "susceptibility_map": m,

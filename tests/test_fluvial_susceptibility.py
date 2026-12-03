@@ -27,10 +27,12 @@ def _hand_context(**overrides):
 
 def _rasters(hand, upa=None):
     hand = np.atleast_2d(np.asarray(hand, dtype=float))
-    layers = {"hand_m": surface(hand, "MERIT/Hydro/v1_0_1", "hnd, bilinear", "experimental")}
+    layers = {"hand_m": surface(hand, "MERIT/Hydro/v1_0_1", "hnd, bilinear", "unvalidated")}
+    if upa is None:
+        upa = 10000.0
     if upa is not None:
         layers["upa_near_km2"] = surface(np.full(hand.shape, upa), "MERIT/Hydro/v1_0_1",
-                                         "upa focal max", "experimental")
+                                         "upa focal max", "unvalidated")
     return {"status": "available", "shape": hand.shape, "errors": {}, "layers": layers}
 
 
@@ -49,20 +51,21 @@ class TestComputeFluvialSusceptibility:
         """Real Dharavi-like case: low HAND (near drainage) -> high score."""
         result = compute_fluvial_susceptibility(_rasters([[3.403]]), _hand_context())
 
-        assert result["status"] == "experimental"
+        assert result["status"] == "available"
         assert result["aoi_mean_score"] > 0.7
         assert result["aoi_mean_class"] in ("high", "very_high")
 
     def test_high_hand_produces_low_susceptibility(self):
         """A pixel far above nearest drainage should score low."""
-        result = compute_fluvial_susceptibility(_rasters([[28.0]]))
+        result = compute_fluvial_susceptibility(_rasters([[28.0]], upa=0.0))
 
         assert result["aoi_mean_score"] < 0.2
         assert result["aoi_mean_class"] in ("very_low", "low")
 
     def test_score_clamped_to_valid_range(self):
         """HAND of 0m (or negative, as MERIT has) clamps to 1.0, not beyond."""
-        m = compute_fluvial_susceptibility(_rasters([[0.0, -2.0, 90.0]]))["susceptibility_map"]
+        m = compute_fluvial_susceptibility(
+            _rasters([[0.0, -2.0, 90.0]]), weights={"low_hand": 1.0, "river_size": 0.0})["susceptibility_map"]
         assert m.tolist() == [[1.0, 1.0, 0.0]]
 
     def test_true_hand_flag_and_spatial_map(self):

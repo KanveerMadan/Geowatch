@@ -593,7 +593,8 @@ def legacy_analyze(req: AnalyzeRequest):
             end_date=req.end_date,
             aoi_label=req.aoi_label,
         )
-        return result
+        from analysis.flood_records import withdraw
+        return withdraw(result)
     except Exception as e:
         # Items 54/55: the right broad catch at the HTTP boundary, so it
         # names the class. "EEException: quota" and "KeyError: 'hnd'" are
@@ -665,7 +666,8 @@ def list_runs():
                 "observation_quality": data.get("observation_quality"),
                 "dominant_category": data.get("summary", {}).get("dominant_category"),
                 "total_segments": data.get("summary", {}).get("total_segments"),
-                "relative_elevation_proxy_score": data.get("relative_elevation_proxy", {}).get("score"),
+                # Withdrawn with every other unvalidated flood score.
+                "relative_elevation_proxy_score": None,
                 # Every run listed here is a legacy 7-class run (or an
                 # inundation run beside them); none is a current result.
                 "validation_status": RETIRED if _is_legacy_result(data) else None,
@@ -692,7 +694,8 @@ def get_run(run_id: str):
         # file on disk is not modified.
         data.setdefault("legacy_pipeline", legacy_pipeline_marker())
         mark_retired(data)
-    return data
+    from analysis.flood_records import withdraw
+    return withdraw(data)
 
 
 def _is_legacy_result(data: dict) -> bool:
@@ -818,6 +821,11 @@ def get_result_change_features(result_id: str):
     return {"result_id": result_id, **change_features(block)}
 
 
+def relabel(node):
+    from analysis.contract import relabel as f
+    return f(node)
+
+
 def _change_history(result_id):
     result = _load_result(result_id)
     summary = result["outputs"].get("change", {}).get("history", {}).get("summary")
@@ -839,7 +847,8 @@ def get_change_cell(result_id: str, unit_index: int, start: str | None = None,
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     if detail is None:
         raise HTTPException(status_code=404, detail="Unknown change cell.")
-    return {"result_id": result_id, "period": [start, end] if replay else summary["period"], **detail}
+    return {"result_id": result_id, "period": [start, end] if replay else summary["period"],
+            **relabel(detail)}
 
 
 @app.get("/api/results/{result_id}/change/compare")
@@ -853,7 +862,7 @@ def compare_change_windows(result_id: str, before_start: str, before_end: str,
                                             (after_start, after_end), signal)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return {"result_id": result_id, **comparison}
+    return {"result_id": result_id, **relabel(comparison)}
 
 
 @app.get("/api/results/{result_id}/change/summary/{unit_type}/{unit_id}")
@@ -866,7 +875,8 @@ def get_change_zone(result_id: str, unit_type: str, unit_id: str):
         raise HTTPException(status_code=404, detail="Unknown reporting unit.")
     block = store.get_change_cells(result_id, str(RESULTS_ROOT))
     return {"result_id": result_id, "unit_id": unit_id, "period": summary["period"],
-            **change_history.zone_summary(block, unit["geometry"], path, summary["survey_sources"])}
+            **relabel(change_history.zone_summary(block, unit["geometry"], path,
+                                                  summary["survey_sources"]))}
 
 
 @app.get("/api/results/{result_id}/buildings")

@@ -45,7 +45,7 @@ def test_legacy_pipeline_uses_the_derived_claim():
 def test_analysis_pipeline_claims_follow_the_outcome():
     r, _ = S.run()
     c = r["outputs"]["osm_coverage"]["osm_claims"]
-    assert c["osm_available"] is True and c["road_conduits_used_by_pluvial"] is True
+    assert c["osm_available"] is True
     assert c["claims_derived_from"].startswith("outcome")
 
 
@@ -54,5 +54,4 @@ def test_no_roads_retrieved_means_no_claim():
     r, _ = S.run(deps=_unknown_everything())
     c = r["outputs"]["osm_coverage"]["osm_claims"]
     assert c["osm_available"] is False
-    assert c["road_conduits_used_by_pluvial"] is False
     assert c["highway_fetch"]["status"] == "partial_fetch"

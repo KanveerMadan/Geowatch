@@ -59,7 +59,7 @@ def test_unscorable_block_has_no_number():
     b = coverage.not_measurable_block("EEException: boom")
     assert b["coverage_regime_flag"] == "not_measurable"
     assert b["low_coverage_warning"] is True and b["scored"] is False
-    assert b["validation_status"] == "experimental"
+    assert b["validation_status"] == "unvalidated"
     assert not any(isinstance(v, (int, float)) and not isinstance(v, bool) for v in b.values())
 
 
@@ -88,7 +88,7 @@ def test_report_keeps_a_failed_aoi_as_not_measurable():
     assert by["dense"]["low_coverage_warning"] is False
     assert by["broken"]["coverage_regime_flag"] == "not_measurable"
     assert "RuntimeError: Earth Engine down" in by["broken"]["regime_reasons"][0]
-    assert r["validation_status"] == "experimental"
+    assert r["validation_status"] == "unvalidated"
     assert all(row["coverage"]["validation_status"] != "validated" for row in r["aois"])
     json.dumps(r, allow_nan=False)
 

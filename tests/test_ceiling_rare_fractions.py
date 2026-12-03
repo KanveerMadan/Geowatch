@@ -107,7 +107,7 @@ def test_a_mixture_endmember_cannot_be_recovered():
 
 def test_result_is_experimental_never_validated():
     res = crf.build_result({}, [], {}, {}, [], None, {}, {}, {}, {})
-    assert res["validation_status"] == "experimental"
+    assert res["validation_status"] == "unvalidated"
     assert "validated" != res["validation_status"]
 
 

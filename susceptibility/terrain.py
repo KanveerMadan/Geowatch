@@ -17,7 +17,7 @@ for an outlet -- it is where water leaves the AOI, not a real drain. Flat
 cells (no lower neighbour) count as pits.
 
 All constants are provisional (configs/pluvial_constants.py). All four are
-`experimental`: real methods, not validated.
+`unvalidated`: real methods, not validated.
 """
 from __future__ import annotations
 
@@ -109,7 +109,7 @@ def terrain_surfaces(dem: np.ndarray, pixel_m: float, source: str = FABDEM_ASSET
         "drainage_disconnection": "D8 path ends in an interior pit, not the grid edge",
     }
     return {k: surface(np.where(nodata, np.nan, np.clip(v, 0.0, 1.0)), source, methods[k],
-                       "experimental")
+                       "unvalidated")
             for k, v in scores.items()}
 
 

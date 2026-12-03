@@ -20,7 +20,7 @@ sha256, which enters model_version and therefore the cache key.
 StandInFractions is the producer until then:
 
     built        Open Buildings (or OSM) footprint area per pixel, from the
-                 item 19 layer. `experimental`.
+                 item 19 layer. `unvalidated`.
     vegetation   Sentinel-2 NDVI / MNDWI index thresholds (vector/fractions.py).
     water        `placeholder`: stand-ins for item 21's regression.
     impervious_total, paved, bare

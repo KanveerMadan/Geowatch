@@ -29,7 +29,8 @@ import shutil
 import tempfile
 import threading
 
-from analysis.contract import sha256_json
+from analysis import flood_records
+from analysis.contract import relabel, sha256_json
 
 RESULTS_ROOT = os.path.join("data", "results")
 RESULT_ID_PATTERN = re.compile(r"r[0-9a-f]{24}")
@@ -63,7 +64,8 @@ def get(rid: str, root: str = RESULTS_ROOT) -> dict | None:
     if not os.path.exists(p):
         return None
     with open(p) as fh:
-        return json.load(fh)
+        # Flood scores from an earlier version are never served again.
+        return flood_records.withdraw(json.load(fh))
 
 
 def get_units(rid: str, root: str = RESULTS_ROOT) -> dict | None:
@@ -80,7 +82,7 @@ def get_change_cells(rid: str, root: str = RESULTS_ROOT) -> dict | None:
     if not os.path.exists(p):
         return None
     with open(p) as fh:
-        return json.load(fh)
+        return relabel(json.load(fh))
 
 
 MAP_NAME_PATTERN = re.compile(r"[a-z0-9_]{1,64}")
@@ -89,6 +91,8 @@ MAP_NAME_PATTERN = re.compile(r"[a-z0-9_]{1,64}")
 def get_map(rid: str, name: str, root: str = RESULTS_ROOT) -> bytes | None:
     if not MAP_NAME_PATTERN.fullmatch(name or ""):
         raise ValueError("invalid map name")
+    if name.endswith("_susceptibility"):
+        return None                      # a flood map with no record behind it
     p = os.path.join(_dir(rid, root), "maps", f"{name}.png")
     if not os.path.exists(p):
         return None

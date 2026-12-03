@@ -53,7 +53,7 @@ def test_monitor_compare_and_storage_api(tmp_path, monkeypatch):
     assert result["request"]["aoi_label"] == "synth"
     assert result["change_epochs"]["monitoring"] == ("2026-01-01", "2026-03-31")
     output = result["outputs"]["change"]["history"]
-    assert body["stored"] and output["validation_status"] == "experimental"
+    assert body["stored"] and output["validation_status"] == "unvalidated"
     assert output["value"]["counts"]["change_detected"] == output["value"]["counts"]["insufficient_observation"] == 1
     assert "_change_archive" not in result
     client = TestClient(api.app)

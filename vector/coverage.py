@@ -195,7 +195,7 @@ def not_measurable_block(reason: str) -> dict:
         "scored": False,
         "topology_metrics_suppressed": True,
         "footprint_metrics_confidence": "low",
-        "validation_status": "experimental",
+        "validation_status": "unvalidated",
         "measure": "peer_relative_density_rank",
     }
 

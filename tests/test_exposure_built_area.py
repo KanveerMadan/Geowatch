@@ -18,7 +18,7 @@ BUILT = surface(np.array([[0.2, 0.4], [np.nan, 0.6]]), "open_buildings_v3 footpr
 
 def _layer():
     return EvidenceLayer(layer_id="pluvial_susceptibility", label="Pluvial",
-                         evidence_type="long_term_screening", status="experimental",
+                         evidence_type="long_term_screening", status="available",
                          mask_source="aoi_wide_scalar", threshold_or_score=0.5,
                          temporal_scope="static/contextual", limitations=[])
 

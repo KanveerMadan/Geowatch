@@ -32,7 +32,7 @@ test('comparison respects dated evidence, archive limits, endpoints and signal a
 })
 test('older stored comparisons still render their own counts and years', () => {
   const legacy = { built: { status: 'available', value: { increase: 1, decrease: 2, no_detectable_change: 3 },
-    validation_status: 'experimental', epochs: { a: 2019, b: 2023 } } }
+    validation_status: 'unvalidated', epochs: { a: 2019, b: 2023 } } }
   assert.equal(changeRows(legacy)[0].changed, 3)
   assert.match(changeSummary(legacy), /2019 and 2023/)
 })

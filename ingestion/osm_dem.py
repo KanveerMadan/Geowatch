@@ -322,7 +322,7 @@ def compute_relative_elevation_proxy(
         print("NOTE: Copernicus DEM GLO-30 is DSM not DTM — proxy biased in dense urban areas.")
 
         return {
-            "status": "experimental",
+            "status": "available",
             "score": round(susceptibility_score, 4),
             "method": "aoi_relative_p10_p90_inverted",
             "true_hand": False,

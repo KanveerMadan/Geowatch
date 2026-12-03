@@ -123,21 +123,21 @@ def test_cached_area_is_a_job_born_complete(tmp_path):
 
 
 def test_failed_stage_completes_unstored(tmp_path):
-    def broken():
+    def broken(*a):
         raise ConnectionError("down")
-    j = _wait(_submit(tmp_path, [], context_fns=S.context_fns({"hand": broken}))["job_id"], _done)
+    j = _wait(_submit(tmp_path, [], fetch_cause_counts=broken)["job_id"], _done)
     assert j["status"] == "complete" and j["stored"] is False and j["result_id"] is None
-    assert j["stages"]["context:hand"]["status"] == "failed"
-    assert j["not_stored_because"] == {"context:hand": "failed"}
+    assert j["stages"]["observability"]["status"] == "failed"
+    assert j["not_stored_because"] == {"observability": "failed"}
 
 
 def test_timed_out_stage_is_its_own_status(tmp_path, monkeypatch):
     from analysis import stages
-    monkeypatch.setitem(stages.STAGE_TIMEOUT_S, "context", 0.3)
-    j = _wait(_submit(tmp_path, [], context_fns=S.context_fns({"hand": S.sleeper(2)}))["job_id"],
+    monkeypatch.setitem(stages.STAGE_TIMEOUT_S, "observability", 0.3)
+    j = _wait(_submit(tmp_path, [], fetch_cause_counts=lambda *a: S.sleeper(2)())["job_id"],
               _done)
     assert j["status"] == "complete" and j["result_id"] is None
-    assert j["stages"]["context:hand"]["status"] == "timeout"
+    assert j["stages"]["observability"]["status"] == "timeout"
 
 
 def test_run_that_raises_is_a_failed_job(tmp_path):

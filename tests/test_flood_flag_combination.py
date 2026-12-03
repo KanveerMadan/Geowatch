@@ -45,11 +45,11 @@ def test_open_elevation_failure_alone_does_not_produce_positive_flag(
     # "insufficient_evidence" (that's only when BOTH fail), but the
     # elevation component specifically must show unavailable, and no
     # combined boolean flag should exist anywhere in the output.
-    assert fa["status"] == "experimental_screening_only"
+    assert fa["status"] == "unvalidated_screening_only"
     assert fa["terrain_context"]["absolute_elevation"]["status"] == "unavailable"
     assert fa["terrain_context"]["absolute_elevation"]["mean_m"] is None
     assert fa["terrain_context"]["absolute_elevation"]["below_10m_unvalidated"] is None
-    assert fa["terrain_context"]["relative_elevation_proxy"]["status"] == "experimental"
+    assert fa["terrain_context"]["relative_elevation_proxy"]["status"] == "available"
 
     # the deprecated field must be neutralized, not silently True
     assert result["summary"]["flood_risk_flag"] is None
@@ -71,6 +71,6 @@ def test_both_sources_succeeding_produces_full_experimental_context(
 ):
     result = run_pipeline(**canonical_dharavi_bbox, aoi_label="test", output_dir=str(tmp_path))
     fa = result["flood_assessment"]
-    assert fa["status"] == "experimental_screening_only"
+    assert fa["status"] == "unvalidated_screening_only"
     assert fa["terrain_context"]["absolute_elevation"]["status"] == "available"
-    assert fa["terrain_context"]["relative_elevation_proxy"]["status"] == "experimental"
+    assert fa["terrain_context"]["relative_elevation_proxy"]["status"] == "available"

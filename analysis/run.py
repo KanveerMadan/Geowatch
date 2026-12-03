@@ -3,7 +3,7 @@ The end-to-end analysis run. No 7-class classifier anywhere:
 
     AOI -> vector layer (item 19) -> OSM coverage (item 20)
         -> fractions (a swappable producer; analysis/fractions.py)
-        -> flood susceptibility (item 26's five modules)
+        -> flood types (each from its signed record; analysis/flood_records.py)
         -> change (item 25) -> aggregation (item 22, plus wards)
         -> result (analysis/contract.py)
 
@@ -22,6 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 
 from analysis import contract as C
+from analysis import flood_records
 from analysis import hazards as H
 from analysis.stages import STAGE_TIMEOUT_S, run_stage, summary
 
@@ -85,30 +86,16 @@ def _default_deps():
         from vector.roads import load_road_layer
         return load_road_layer(name, bbox)
 
-    def fetch_dem(layer, transform, shape):
-        from susceptibility.terrain import fetch_dem as f
-        return f(layer, transform, shape)
-
-    def fetch_waterways(name, bbox):
-        from analysis.waterways import fetch_waterways as f
-        return f(name, bbox)
-
     def run_change(layer, epochs):
         from analysis.change_history import run_history
         return run_history(layer, epochs)
-
-    def fetch_hydro_rasters(bbox, transform, shape, crs, ref_year):
-        from susceptibility.hydro_rasters import fetch_hydro_rasters as f
-        return f(bbox, transform, shape, crs, ref_year)
 
     def fetch_cause_counts(layer, transform, shape, window, cloud_cover_threshold):
         from analysis.observability import fetch_cause_counts as f
         return f(layer, transform, shape, window, cloud_cover_threshold)
 
-    return {"annual_comparison": comparison, "init_ee": init_ee, "load_layer": load_layer, "context_fns": None,
-            "fetch_dem": fetch_dem, "fetch_waterways": fetch_waterways,
-            "run_change": run_change, "fetch_cause_counts": fetch_cause_counts,
-            "fetch_hydro_rasters": fetch_hydro_rasters}
+    return {"annual_comparison": comparison, "init_ee": init_ee, "load_layer": load_layer,
+            "run_change": run_change, "fetch_cause_counts": fetch_cause_counts}
 
 
 # ── output builders ─────────────────────────────────────────────────────
@@ -138,19 +125,16 @@ def _aoi_fraction_outputs(layer, fset: dict, mv: dict) -> dict:
     return out
 
 
-def derive_osm_claims(layer, modules: dict) -> dict:
+def derive_osm_claims(layer) -> dict:
     """Item 39 (C15): every OSM claim the result makes, derived after the
-    layer and the flood modules have run, from what they actually did."""
+    layer is built, from what it actually holds."""
     fs = layer.fetch_status("all")
     retrieved = [g for g, n in (layer.fetch.get("clauses") or {}).items() if n is not None]
-    pluvial_inputs = modules["pluvial"].get("inputs") or {}
     return {
         "osm_available": bool(layer.ways) and (bool(retrieved) or not layer.fetch.get("clauses")),
         "highway_ways": len(layer.ways),
         "highway_fetch": fs,
-        # flood round 4: road space is part of pluvial's impervious share
-        "road_conduits_used_by_pluvial": "conduits" in pluvial_inputs,
-        "claims_derived_from": "outcome (layer as built, pluvial inputs used)",
+        "claims_derived_from": "outcome (layer as built)",
     }
 
 
@@ -191,7 +175,7 @@ def _change_outputs(ch: dict | None, stage: dict, epochs: dict, fset: dict, mv: 
         status = ("available" if supported > 0 or summary.get("survey_measurements") else
                   "insufficient_observation" if ch is not None else stage["status"])
         return {"history": C.output(summary if status == "available" else None, status=status,
-                validation_status="experimental", data_sources=sources or ["change observation history"],
+                validation_status="unvalidated", data_sources=sources or ["change observation history"],
                 coverage=C.coverage(supported / total if total else 0.0,
                                     "share of reporting-cell area with a usable monitored signal"),
                 model_version=mv, summary=summary,
@@ -234,7 +218,7 @@ def _aggregation_outputs(unit_sets: dict, mv: dict, fset: dict) -> dict:
     for t, b in unit_sets.items():
         extra = {"unit_type": t, "consistency": (b.get("consistency") or {}).get("result"),
                  "fetch": b.get("fetch")}
-        label = "experimental"
+        label = "unvalidated"
         sources = ["item 19 vector layer"] + ([f"boundary layer {t.split(':', 1)[1]}"]
                                              if t.startswith("ward:") else [])
         key = t.replace(":", "__")     # ward:<id> -> ward__<id>
@@ -257,15 +241,14 @@ def version_for(producer, commit: dict | None = None) -> dict:
     from analysis.change_semantics import external_versions
     return C.model_version({"fraction_producer": producer.artifact()["sha256"],
                             "change_history": C.sha256_json(external_versions()),
-                            "flood_validation_result": C.FLOOD_VALIDATION_SHA256,
-                            "flood_validation_round2_result": C.FLOOD_VALIDATION_ROUND2_SHA256},
+                            "flood_records": flood_records.version()},
                            commit=commit)
 
 
 # ── the run ─────────────────────────────────────────────────────────────
 
 def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: str | None = None,
-                 verdicts: dict | None = None, deps: dict | None = None,
+                 deps: dict | None = None,
                  commit: dict | None = None, progress=None, results_root=None) -> tuple:
     """Run the whole chain. Returns (result, unit_sets).
 
@@ -275,12 +258,9 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     these). It never changes what is computed."""
     from rasterio.transform import Affine
     from analysis.fractions import StandInFractions
-    from analysis.waterways import distance_map
     from configs.pluvial_constants import HYDROLOGY_PIXEL_M
     from vector.coverage import score_layer
     from vector.fractions import PIXEL_M, grid_for
-    from susceptibility.inputs import road_conduits, surface
-    from susceptibility.terrain import FABDEM_ASSET, terrain_surfaces
 
     t0 = time.time()
     producer = producer or StandInFractions()
@@ -288,7 +268,6 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     defaults = _default_deps()
     annual_provider = (defaults if deps is None else deps).get("annual_comparison")
     deps = {**defaults, **(deps or {})}
-    verdicts = C.flood_verdicts() if verdicts is None else verdicts
     art = producer.artifact()
     mv = version_for(producer, commit)
     stages = {}
@@ -333,77 +312,28 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
                                  window, mv)
     emit({"outputs": {"observability": obs_out, "estimate_quality": eq_out}})
 
-    # 4. flood surfaces and context.
-    surfaces = dict(producer.hydrology_inputs(layer, fset, ht, (H_, W_), k))
-    if len(layer.fetch.get("unavailable", [])) < len(layer.fetch.get("clauses", {})) \
-            or not layer.fetch.get("clauses"):
-        # Item 34: with every highway clause unretrieved there is no road
-        # evidence; zero conduit area would read as "no roads".
-        surfaces["conduits"] = road_conduits(layer, ht, (H_, W_))
-    do = stage("dem", deps["fetch_dem"], layer, ht, (H_, W_))
-    if do["status"] == "ok":
-        surfaces["terrain"] = terrain_surfaces(do["value"], HYDROLOGY_PIXEL_M)
-        # flood round 4: pluvial routes water on the elevation itself
-        surfaces["dem"] = surface(do["value"], FABDEM_ASSET, "bilinear, hydrology grid",
-                                  "experimental")
-    wo = stage("waterways", deps["fetch_waterways"], name, tuple(bbox))
-    waterway = None
-    if wo["status"] == "ok":
-        waterway = distance_map(wo["value"]["ways"], layer.crs, ht, (H_, W_))
-        stages["waterways"]["unavailable_clauses"] = wo["value"]["unavailable"]
-    ctx, cstages = H.fetch_context(tuple(bbox), fns=deps["context_fns"])
-    stages.update(cstages)
-    for st in cstages.values():
-        emit(st)
-    # Item 26 Phase 1a: fluvial, flash flood and waterlogging read per-pixel
-    # rasters on the hydrology grid. A stage that did not finish becomes their
-    # input's status (item 38), never an "available" context.
-    ro = stage("hydro_rasters", deps["fetch_hydro_rasters"], tuple(bbox), ht, (H_, W_),
-               layer.crs.to_string(), int(window["end"][:4]))
-    rasters = ro["value"] if ro["status"] == "ok" else None
-    ctx["hydro_rasters"] = ({"status": "available", "errors": rasters.get("errors", {})}
-                            if rasters else H.context_from_outcome(ro))
-    app = H.applicability_for(ctx, surfaces.get("impervious"))
-    modules = H.run_modules(ctx, surfaces, waterway, app, rasters)
-    hz = H.hazard_outputs(modules, mv, verdicts, has_waterways=waterway is not None,
-                          ctx=ctx, stage_status=stages)
-    # Item 37: every per-pixel flood map, rendered with no-data as its own
-    # state (Phase 4 Step B: all of them, not only pluvial). A module whose
-    # score was withheld keeps its map out of the output, as pluvial did.
-    from analysis.rasters import map_record
-    maps, map_meta, hazard_10m = {}, {}, {}
-    for h in H.HAZARDS:
-        smap = modules[h].get("susceptibility_map")
-        if smap is None:
-            continue
-        map_name = f"{h}_susceptibility"
-        meta, png = map_record(map_name, smap, ht, layer.crs.to_string())
-        maps[map_name], map_meta[map_name] = png, meta
-        hazard_10m[map_name] = np.repeat(np.repeat(smap, k, axis=0), k, axis=1)
-        if hz[h]["status"] == "available":
-            hz[h]["map"] = {**meta, "url_path": f"maps/{map_name}"}
-        hz[h]["per_unit"] = True
-
+    # 4. flood types: what each signed record says, and nothing else.
+    hz = H.hazard_outputs(mv)
     emit({"outputs": {"susceptibility": hz}})
 
     # 5. item 25: change.
     epochs = change_epochs(window)
     co = stage("change", deps["run_change"], layer, epochs)
     change = co["value"] if co["status"] == "ok" else None
-    change_outputs = _change_outputs(change, stages["change"], epochs, fset, mv)
+    change_outputs = C.relabel(_change_outputs(change, stages["change"], epochs, fset, mv))
     emit({"outputs": {"change": change_outputs}})
 
     # 6. item 22: aggregation units and wards.
     from analysis.wards import build_unit_sets, change_cells
     osm_regime = {"regime": cov["coverage_regime_flag"], "basis": "aoi",
                   "osm_density_percentile": cov["osm_density_percentile"]}
-    unit_sets = build_unit_sets(layer, fset, osm_regime, hazard_10m, boundary_id)
+    unit_sets = build_unit_sets(layer, fset, osm_regime, boundary_id)
 
     outputs = {
         "fractions": _aoi_fraction_outputs(layer, fset, mv),
         "observability": obs_out,
         "estimate_quality": eq_out,
-        "osm_coverage": _coverage_output(cov, mv, derive_osm_claims(layer, modules)),
+        "osm_coverage": _coverage_output(cov, mv, derive_osm_claims(layer)),
         "susceptibility": hz,
         "change": change_outputs,
         "aggregation": _aggregation_outputs(unit_sets, mv, fset),
@@ -419,13 +349,10 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
                     "observation_quality": fset.get("observation_quality")},
         "change_epochs": epochs, "stages": stages, "outputs": outputs,
         "wards": {t: {"status": b["status"], "n_units": b["n_units"]} for t, b in unit_sets.items()},
-        "maps": map_meta,
-        # PNG bytes for the store; analysis.store pops this before anything
-        # is written or returned (it is not JSON).
-        "_maps": maps,
+        "maps": {},
         # Item 25's per-cell verdicts, for drawing (change.json in the store):
         # on change's own grid, which is not item 22's, so not a unit set.
-        "_change_cells": change_cells(layer, change),
+        "_change_cells": C.relabel(change_cells(layer, change)),
     }
     if "history" in change_outputs:
         result["change_epochs"] = {"monitoring": epochs["s2"][1], "end_exclusive": True,

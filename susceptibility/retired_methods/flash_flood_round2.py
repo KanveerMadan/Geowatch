@@ -104,8 +104,11 @@ def compute_flash_flood_susceptibility(rasters: dict = None, weights: dict = Non
             why += f": {errors['rain_intensity_mm_h']}"
         excluded.append(f"{k} ({why})")
     m = combine(comps, w)
+    if m is None or not np.isfinite(m).any():
+        return {"status": "insufficient_evidence", "validation_status": VALIDATION_STATUS,
+                "reason": "At least one required input is missing."}
     return {
-        "status": "experimental",
+        "status": "available",
         "validation_status": VALIDATION_STATUS,
         **map_summary(m, _classify),
         "susceptibility_map": m,

@@ -10,11 +10,8 @@ import numpy as np
 import pytest
 
 from analysis import contract as C
-from analysis.wards import HAZARDS, change_cells, materialize, spatial_hazards, ward_context
+from analysis.wards import change_cells
 from tests import analysis_synth as S
-
-SPATIAL = ("pluvial", "fluvial", "flash_flood", "waterlogging")
-
 
 @pytest.fixture(scope="module")
 def run():
@@ -29,65 +26,6 @@ def test_the_five_modules_share_one_set_of_tier_breaks():
     assert flash_flood_constants.FLASH_FLOOD_CLASS_BREAKS == ref
     assert waterlogging_constants.WATERLOGGING_CLASS_BREAKS == ref
     assert coastal_constants.COASTAL_CLASS_BREAKS == ref
-
-
-def test_every_per_pixel_flood_type_has_a_map_and_unit_values(run):
-    result, units = run
-    s = result["outputs"]["susceptibility"]
-    for h in SPATIAL:
-        assert s[h]["per_unit"] is True, h
-        assert f"{h}_susceptibility" in result["maps"] and f"{h}_susceptibility" in result["_maps"]
-        if s[h]["status"] == "available":
-            assert s[h]["map"]["url_path"] == f"maps/{h}_susceptibility"
-    assert "per_unit" not in s["coastal"] and "map" not in s["coastal"]
-    assert spatial_hazards(result) == SPATIAL
-    ctx = ward_context(result)
-    for t, b in units.items():
-        m = materialize(b["units"][0], t, ctx)
-        hz = m["outputs"]["susceptibility"]
-        assert set(hz) == set(HAZARDS)
-        for h in SPATIAL:
-            assert hz[h]["spatial"] is True and hz[h]["validation_status"] == s[h]["validation_status"]
-        assert hz["coastal"]["spatial"] is False
-        assert "applied uniformly" in hz["coastal"]["coverage"]["basis"]
-
-
-def test_unit_flood_values_vary_where_the_map_does(run):
-    """The synthetic HAND rises west to east, so fluvial differs across grid
-    units: a per-unit value, not the AOI scalar copied."""
-    result, units = run
-    ctx = ward_context(result)
-    vals = {materialize(u, "grid", ctx)["outputs"]["susceptibility"]["fluvial"]["value"]
-            for u in units["grid"]["units"]}
-    assert len({v for v in vals if v is not None}) > 1
-
-
-def test_features_carry_each_flood_type_null_where_not_measured(run, tmp_path):
-    from analysis.wards import feature
-    result, units = run
-    ctx = ward_context(result)
-    for u in units["grid"]["units"]:
-        p = feature(u, ctx)["properties"]
-        for h in SPATIAL:
-            v, st = p[f"flood_{h}"], p[f"flood_{h}_status"]
-            assert (v is None) == (st != "available"), (h, v, st)
-            if v is None:
-                assert st in C.ABSENT
-        assert "flood_coastal" not in p
-
-
-def test_a_result_stored_before_step_b_still_materializes(run):
-    """Old results have no per_unit flag and only pluvial in their units."""
-    result, units = run
-    old = json.loads(json.dumps({k: v for k, v in result.items() if not k.startswith("_")}))
-    for h in HAZARDS:
-        old["outputs"]["susceptibility"][h].pop("per_unit", None)
-    assert spatial_hazards(old) == ("pluvial",)
-    ctx = ward_context(old)
-    u = {k: v for k, v in units["grid"]["units"][0].items()
-         if not k.endswith("_susceptibility") or k == "pluvial_susceptibility"}
-    hz = materialize(u, "grid", ctx)["outputs"]["susceptibility"]
-    assert hz["pluvial"]["spatial"] is True and hz["fluvial"]["spatial"] is False
 
 
 # ── change cells ──
@@ -152,13 +90,11 @@ REQ = {"west": S.BBOX[0], "south": S.BBOX[1], "east": S.BBOX[2], "north": S.BBOX
        "start_date": S.WINDOW["start"], "end_date": S.WINDOW["end"], "aoi_label": "synth"}
 
 
-def test_api_serves_every_flood_map_and_the_change_cells(client):
+def test_api_serves_no_flood_map_and_the_change_cells(client):
     rid = client.post("/api/analyze", json=REQ, headers=_h()).json()["result_id"]
-    for h in SPATIAL:
-        r = client.get(f"/api/results/{rid}/maps/{h}_susceptibility")       # public
-        assert r.status_code == 200 and r.headers["content-type"] == "image/png", h
-    fc = client.get(f"/api/results/{rid}/features/grid").json()
-    assert all(f"flood_{h}" in fc["features"][0]["properties"] for h in SPATIAL)
+    assert client.get(f"/api/results/{rid}/maps/fluvial_susceptibility").status_code == 404
+    p = client.get(f"/api/results/{rid}/features/grid").json()["features"][0]["properties"]
+    assert p["flood_fluvial"] is None and p["flood_fluvial_status"] == "unavailable"
     ch = client.get(f"/api/results/{rid}/change/features")                   # public
     assert ch.status_code == 200
     ch = ch.json()

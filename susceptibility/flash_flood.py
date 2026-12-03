@@ -24,7 +24,7 @@ Per cell on the hydrology grid (susceptibility/hydro_rasters.py):
 
 A hillside (HAND >= H_max) scores 0 whatever drains past below it. I30 is one
 value per 0.1 deg, so it shifts nothing within a city AOI; without IMERG the
-fallback FLASH_POWER_INTENSITY_FALLBACK_MM_H is used and recorded (C73).
+missing rainfall means no score.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ import numpy as np
 
 from configs.flash_flood_constants import (
     FLASH_FLOOD_CLASS_BREAKS, FLASH_POWER_BASE_DURATION_H, FLASH_POWER_HACK_C,
-    FLASH_POWER_HACK_EXP, FLASH_POWER_IDF_EXPONENT, FLASH_POWER_INTENSITY_FALLBACK_MM_H,
+    FLASH_POWER_HACK_EXP, FLASH_POWER_IDF_EXPONENT,
     FLASH_POWER_KIRPICH_C, FLASH_POWER_MIN_AREA_KM2, FLASH_POWER_MIN_SLOPE,
     FLASH_POWER_OMEGA_MAX_W_M2, FLASH_POWER_PARAMS, FLASH_POWER_RUNOFF_C,
     FLASH_POWER_WIDTH_COEF,
@@ -83,13 +83,13 @@ def components(rasters: dict) -> dict:
     `valley` is left as HAND here: H_max is a tuned parameter (combine)."""
     hand, upa = layer(rasters, "hand_m"), layer(rasters, "upa_flash_km2")
     relief, rain = layer(rasters, "relief_slope_deg"), layer(rasters, "rain_intensity_mm_h")
-    i30, rain_src = (FLASH_POWER_INTENSITY_FALLBACK_MM_H, "fallback") if rain is None \
-        else (rain, "imerg")
     power = None
-    if upa is not None and relief is not None:
-        omega, _, _, _ = stream_power(upa, np.tan(np.radians(relief)), i30)
+    if upa is not None and relief is not None and rain is not None:
+        # Rainfall is required: a fallback intensity is not an observation.
+        omega, _, _, _ = stream_power(upa, np.tan(np.radians(relief)), rain)
+        omega = np.where(np.isfinite(upa) & np.isfinite(relief) & np.isfinite(rain), omega, np.nan)
         power = clip01(np.log10(1.0 + omega) / np.log10(1.0 + FLASH_POWER_OMEGA_MAX_W_M2))
-    return {"hand_m": hand, "power": power, "_rain": rain_src}
+    return {"hand_m": hand, "power": power, "_rain": None if rain is None else "imerg"}
 
 
 def combine(comps: dict, params: dict = None):
@@ -119,20 +119,15 @@ def compute_flash_flood_susceptibility(rasters: dict = None, params: dict = None
     m = combine(comps, p) if comps else None
     if m is None or not np.isfinite(m).any():
         return {"status": "insufficient_evidence", "validation_status": VALIDATION_STATUS,
-                "reason": "No per-pixel HAND, upstream area or relief slope is available."}
-    errors = (rasters or {}).get("errors", {})
-    excluded = []
-    if comps["_rain"] == "fallback":
-        excluded.append(f"rain_intensity_mm_h (IMERG unavailable: "
-                        f"{errors.get('rain_intensity_mm_h', 'absent')}; "
-                        f"I30 = {FLASH_POWER_INTENSITY_FALLBACK_MM_H} mm/h used)")
+                "reason": "HAND, upstream area, relief slope and rainfall intensity are all "
+                          "required; at least one is missing."}
     return {
-        "status": "experimental",
+        "status": "available",
         "validation_status": VALIDATION_STATUS,
         **map_summary(m, _classify),
         "susceptibility_map": m,
         "components_used": ["valley", "power"],
-        "components_excluded": excluded,
+        "components_excluded": [],
         "weights": p,
         "ceilings": dict(CEILINGS),
         "inputs": {k: {kk: v[kk] for kk in ("source", "method", "validation_status")}

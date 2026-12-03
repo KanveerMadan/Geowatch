@@ -56,7 +56,7 @@ def build_report(aois: dict, *, inputs=None, now=None) -> dict:
     return {
         "item": 20,
         "measure": "peer_relative_density_rank",
-        "validation_status": "experimental",
+        "validation_status": "unvalidated",
         "generated_at": now.isoformat(timespec="seconds"),
         "reference_measured_on": coverage.REFERENCE_MEASURED_ON,
         # Provenance only. The UI does not read these: each block's regime,

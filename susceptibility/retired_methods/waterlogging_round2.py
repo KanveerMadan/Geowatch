@@ -113,12 +113,15 @@ def compute_waterlogging_susceptibility(rasters: dict = None, impervious: dict =
     used = [k for k, c in comps.items() if c is not None and w.get(k, 0) > 0]
     imp_used = "impervious" in used
     m = combine(comps, w)
+    if m is None or not np.isfinite(m).any():
+        return {"status": "insufficient_evidence", "validation_status": VALIDATION_STATUS,
+                "reason": "At least one required input is missing."}
     inputs = {k: provenance(v) for k, v in (rasters or {}).get("layers", {}).items()
               if k in ("hand_m", "slope_deg", "rain_annual_mm")}
     if imp_used:      # an unweighted input does not shape the map or its label
         inputs["impervious"] = provenance(impervious)
     return {
-        "status": "experimental",
+        "status": "available",
         "validation_status": weakest(VALIDATION_STATUS,
                                      *([impervious["validation_status"]] if imp_used else [])),
         "inputs": inputs,

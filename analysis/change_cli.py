@@ -83,7 +83,7 @@ def run(args):
         if errors:
             raise RuntimeError("source retrieval incomplete; retry with the same cache: " + "; ".join(errors))
         metadata = {**summary, "bbox": layer.bbox, "crs": layer.crs.to_string(),
-                    "validation_status": "experimental", "observation_version": PRODUCT_VERSION,
+                    "validation_status": "unvalidated", "observation_version": PRODUCT_VERSION,
                     "sources": {key: SOURCES[key] for key in sources},
                     "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         for filename, data in (("summary.json", metadata), ("cells.geojson", change_features(result["block"]))):

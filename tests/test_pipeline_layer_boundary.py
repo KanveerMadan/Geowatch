@@ -61,15 +61,15 @@ AVAILABLE = {
         "infiltration": surface(np.full((3, 4), 0.1), "S2 NDVI stand-in",
                                 "ndvi_threshold_proxy", "placeholder"),
         "conduits": surface(np.full((3, 4), 0.2), "OSM highways",
-                            "road_space_area_fraction", "experimental"),
+                            "road_space_area_fraction", "unvalidated"),
         "terrain": {"low_slope": surface(np.full((3, 4), 0.9), "FABDEM", "1 - slope/5deg",
-                                         "experimental")},
+                                         "unvalidated")},
     },
     # item 26 Phase 1a: per-pixel hydrology rasters on the same 3x4 grid
     "fetch_hydro_rasters": {
         "status": "available", "transform": Affine(30, 0, 272220, 0, -30, 2108880),
         "shape": (3, 4), "crs": "EPSG:32643", "ref_year": 2026, "errors": {},
-        "layers": {k: surface(np.full((3, 4), v), "stub", "stub", "experimental")
+        "layers": {k: surface(np.full((3, 4), v), "stub", "stub", "unvalidated")
                    for k, v in (("hand_m", 3.0), ("upa_near_km2", 20.0), ("slope_deg", 1.0),
                                 ("relief_slope_deg", 4.0), ("rain_annual_mm", 2400.0),
                                 ("rain_intensity_mm_h", 12.0))},
@@ -100,7 +100,7 @@ def stub_pipeline(monkeypatch, tmp_path):
     ))
     monkeypatch.setattr(p + "get_osm_features", lambda *a, **k: {"roads": None, "waterways": None})
     monkeypatch.setattr(p + "compute_relative_elevation_proxy",
-                        lambda *a, **k: {"status": "experimental", "score": 0.46})
+                        lambda *a, **k: {"status": "available", "score": 0.46})
     monkeypatch.setattr(p + "get_elevation_stats",
                         lambda *a, **k: {"status": "available", "mean_elevation_m": 6.1})
     monkeypatch.setattr(p + "get_device", lambda: "cpu")

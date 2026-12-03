@@ -8,7 +8,7 @@ def test_deprecated_wrapper_still_callable(canonical_dharavi_bbox, mock_gee_prox
     """Old callers using the pre-Phase-0 name must not hard-crash during
     migration -- the deprecated wrapper should delegate cleanly."""
     result = osm_dem.compute_hand_flood_susceptibility(**canonical_dharavi_bbox)
-    assert result["status"] == "experimental"
+    assert result["status"] == "available"
     assert result["true_hand"] is False
 
 

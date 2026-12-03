@@ -104,8 +104,8 @@ NEGATIVE_SPACE_MIN_AREA_M2 = 20.0
 
 # Decision 2026-10-28 (08_STATE.md). "validated" is reserved for outputs that
 # passed independent reference data under pre-registered criteria; none has.
-VALIDATION_LABELS = ("validated", "experimental", "placeholder")
-VALIDATION_DEFAULT = "experimental"
+VALIDATION_LABELS = ("validated", "unvalidated", "placeholder")
+VALIDATION_DEFAULT = "unvalidated"
 
 
 def utm_crs_for(bbox) -> pyproj.CRS:
@@ -161,9 +161,9 @@ class RoadLayer:
     def stamp(self, out: dict) -> dict:
         """Every representation's output carries the layer it came from, and
         its validation label (decision 2026-10-28, 08_STATE.md: every output
-        is labelled validated / experimental / placeholder). Nothing in the
+        is labelled validated / unvalidated / placeholder). Nothing in the
         vector track has been validated against independent reference data,
-        so the default is "experimental". An output that already set its own
+        so the default is "unvalidated". An output that already set its own
         label (a placeholder) keeps it."""
         out["source_layer_id"] = self.layer_id
         out.setdefault("validation_status", VALIDATION_DEFAULT)

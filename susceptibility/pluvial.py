@@ -18,7 +18,7 @@ overflows spills to the next hollow downstream. Components, each 0-1:
 Score = weighted mean (PLUVIAL_WEIGHTS). Runoff coefficient C = C_perv +
 (C_imp - C_perv) x imp, imp = min(1, built + road): the CURRENT STAND-INS
 (Open Buildings / OSM footprint area, `placeholder`; item 19 road space,
-`experimental`). Pluvial must be re-tested when item 21's impervious_total
+`unvalidated`). Pluvial must be re-tested when item 21's impervious_total
 exists. The design storm is one CHIRPS value per 0.05 deg: it decides which
 hollows overflow, not a per-cell weighting.
 """
@@ -35,7 +35,7 @@ from configs.pluvial_constants import (
     SUSCEPTIBILITY_CLASS_BREAKS,
 )
 from susceptibility.bluespots import fill_and_spill
-from susceptibility.hydro_rasters import clip01, layer, map_summary, weighted_map
+from susceptibility.hydro_rasters import clip01, in_range, layer, map_summary, weighted_map
 from susceptibility.inputs import check_surface, provenance, weakest
 
 # Flood round 4 (experiments/flood_validation/result_round4_2026-10-30.json):
@@ -59,14 +59,12 @@ def _classify(score):
 
 
 def impervious_share(impervious: dict | None, conduits: dict | None, shape) -> np.ndarray:
-    """min(1, built + road) per cell; an absent surface counts 0, a NaN cell
-    of a present one counts 0 where the other is observed."""
-    parts = [np.asarray(s["raster"], dtype=np.float64) for s in (impervious, conduits)
-             if s is not None]
-    if not parts:
-        return np.zeros(shape)
-    total = sum(np.nan_to_num(p) for p in parts)
-    return np.clip(total, 0.0, 1.0)
+    """min(1, built + road) per cell, or None without both surfaces. A cell
+    either one does not observe, or holds a share outside [0, 1], is NaN."""
+    if impervious is None or conduits is None:
+        return None
+    total = sum(in_range(s["raster"], 0.0, 1.0) for s in (impervious, conduits))
+    return np.minimum(total, 1.0)
 
 
 def components(dem: np.ndarray, imp: np.ndarray, design_mm: float, c_perv: float,
@@ -131,20 +129,22 @@ def compute_pluvial_susceptibility(dem: dict = None, impervious: dict = None,
         return {"status": "insufficient_evidence", "validation_status": VALIDATION_STATUS,
                 "reason": f"No design storm (CHIRPS annual-maximum day): {why}"}
     imp = impervious_share(impervious, conduits, z.shape)
-    comps = components(z, imp, storm, cp)
+    if imp is None or not np.isfinite(imp[np.isfinite(z)]).all():
+        return {"status": "insufficient_evidence", "validation_status": VALIDATION_STATUS,
+                "reason": "Imperviousness is missing or out of range (built area and road "
+                          "space are both required wherever the DEM is observed)."}
+    comps = components(z, np.where(np.isfinite(imp), imp, 0.0), storm, cp)
     fs = comps["_fill_and_spill"]
     m = combine(comps, w)
-    excluded = [f"{k} (no surface input; counted 0)" for k, s in
-                (("impervious", impervious), ("conduits", conduits)) if s is None]
     return {
-        "status": "experimental",
+        "status": "available",
         "validation_status": weakest(VALIDATION_STATUS,
                                      *(i["validation_status"] for i in inputs.values())),
         "inputs": inputs,
         **map_summary(m, _classify),
         "susceptibility_map": None if m is None else m.astype(np.float32),
         "components_used": [k for k in ("ponding", "runoff_path") if w.get(k, 0) > 0],
-        "components_excluded": excluded,
+        "components_excluded": [],
         "weights": w,
         "ceilings": dict(CEILINGS, runoff_c_pervious=cp),
         "design_storm_mm": round(float(storm), 2),

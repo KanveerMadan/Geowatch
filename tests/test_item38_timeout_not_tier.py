@@ -5,8 +5,6 @@ import pytest
 from shapely.geometry import box
 
 import zonal.hazard_screening as Z
-from analysis import stages
-from analysis.wards import materialize, ward_context
 from tests import analysis_synth as S
 
 HAND = {"status": "available", "mean_hnd_m": 3.0, "min_hnd_m": 0.0, "max_hnd_m": 9.0,
@@ -88,51 +86,3 @@ def _named(fn, name):
     fn.__name__ = name
     return fn
 
-
-# ── the analysis pipeline ──
-
-def test_pipeline_context_timeout_is_a_status_everywhere(monkeypatch):
-    """Item 26 Phase 1a: fluvial, flash flood and waterlogging read the
-    per-pixel hydro_rasters stage; its timeout withholds all three -- and,
-    since flood round 4, pluvial too (its design storm is a raster layer)."""
-    import time
-    monkeypatch.setitem(stages.STAGE_TIMEOUT_S, "hydro_rasters", 0.3)
-
-    def slow(*a):
-        time.sleep(2.0)
-        return S.fake_hydro_rasters(*a)
-    r, units = S.run(deps=S.deps(fetch_hydro_rasters=slow))
-    s = r["outputs"]["susceptibility"]
-    for h in ("fluvial", "flash_flood", "waterlogging", "pluvial"):
-        assert s[h]["status"] == "timeout" and s[h]["value"] is None and s[h]["tier"] is None, h
-        assert s[h]["incomplete_inputs"]["hydro_rasters"]["status"] == "timeout"
-    assert s["coastal"]["status"] == "available"
-    assert r["stages"]["hydro_rasters"]["status"] == "timeout"
-    ctx = ward_context(r)
-    for t, b in units.items():
-        m = materialize(b["units"][0], t, ctx)
-        assert m["outputs"]["susceptibility"]["fluvial"]["status"] == "timeout"
-        assert m["outputs"]["susceptibility"]["fluvial"]["tier"] is None
-
-
-def test_pipeline_dem_timeout_withholds_pluvial_and_its_units(monkeypatch):
-    import time
-    monkeypatch.setitem(stages.STAGE_TIMEOUT_S, "dem", 0.3)
-
-    def slow_dem(*a):
-        time.sleep(2.0)
-    r, units = S.run(deps=S.deps(fetch_dem=slow_dem))
-    p = r["outputs"]["susceptibility"]["pluvial"]
-    assert p["status"] == "timeout" and p["tier"] is None and "map" not in p
-    ctx = ward_context(r)
-    u = materialize(units["grid"]["units"][0], "grid", ctx)
-    assert u["outputs"]["susceptibility"]["pluvial"]["status"] == "timeout"
-
-
-def test_two_runs_identical_tiers_or_explicit_status(monkeypatch):
-    a, _ = S.run()
-    monkeypatch.setitem(stages.STAGE_TIMEOUT_S, "context", 0.3)
-    b, _ = S.run(deps=S.deps(context_fns=S.context_fns({"slope": S.sleeper(2.0)})))
-    for h, x in a["outputs"]["susceptibility"].items():
-        y = b["outputs"]["susceptibility"][h]
-        assert x["tier"] == y["tier"] or (y["status"] == "timeout" and y["tier"] is None), h

@@ -13,7 +13,7 @@ MV = C.model_version({"producer": "abc"}, commit={"commit": "deadbeef", "dirty":
 
 
 def _out(value=0.5, **kw):
-    args = dict(validation_status="experimental", coverage=C.coverage(1.0, "aoi"),
+    args = dict(validation_status="unvalidated", coverage=C.coverage(1.0, "aoi"),
                 data_sources=["src"], model_version=MV)
     args.update(kw)
     return C.output(value, **args)
@@ -23,196 +23,31 @@ def _result(outputs):
     return {"model_version": MV, "outputs": outputs}
 
 
-# ── precedence: failed > placeholder > experimental > validated ──
+# ── precedence ──
 
-def test_precedence_is_failed_placeholder_experimental_validated():
-    assert C.VALIDATION_PRECEDENCE == ("retired", "failed", "placeholder", "experimental",
-                                       "validated")
-    assert C.worst("validated", "experimental") == "experimental"
-    assert C.worst("experimental", "placeholder") == "placeholder"
+def test_precedence_is_worst_first():
+    assert C.VALIDATION_PRECEDENCE == ("retired", "failed", "unavailable", "placeholder",
+                                       "unvalidated", "validated_baseline", "validated")
+    assert C.worst("validated", "unvalidated") == "unvalidated"
+    assert C.worst("unvalidated", "placeholder") == "placeholder"
     assert C.worst("placeholder", "failed") == "failed"
-    assert C.worst("failed", "placeholder", "experimental", "validated") == "failed"
+    assert C.worst("failed", "placeholder", "unvalidated", "validated") == "failed"
     assert C.worst("failed", "retired") == "retired"
 
 
 def test_unknown_label_is_refused():
     with pytest.raises(C.ContractError):
-        C.worst("experimental", "probably_fine")
-
-
-def test_pinned_tier2_verdicts():
-    """Fluvial (validated) and coastal (failed) are round 2's. Pluvial, flash
-    flood and waterlogging run flood round 4's new methods, and round 4 failed
-    all three; rounds 1-3 tested the retired ones."""
-    v = C.flood_verdicts()
-    assert v == {"pluvial": "failed", "fluvial": "validated", "waterlogging": "failed",
-                 "coastal": "failed", "flash_flood": "failed"}
-
-
-def test_a_round4_not_run_leaves_a_replaced_method_unverdicted(tmp_path):
-    import json
-    p = tmp_path / "r4.json"
-    p.write_text(json.dumps({"modules": {"pluvial": {"held_out": {"verdict": "not-run"}},
-                                         "fluvial": {"held_out": {"verdict": "failed"}}}}))
-    v = C.flood_verdicts(round4_path=str(p), round4_sha256="")
-    assert v["pluvial"] is None and v["flash_flood"] is None
-    assert v["fluvial"] == "validated"           # round 4 narrows its scope, not its verdict
-
-
-def test_round4_narrows_fluvials_scope_and_keeps_its_label():
-    sc = C.VALIDATED_CONFIGS["fluvial"]["scope"]
-    nc = sc["not_covered"]
-    assert nc["round4_mean_auc"] == 0.5365 and len(nc["events"]) == 3
-    assert any("Sindh" in r for r in nc["regions"]) and "Narrowed by flood round 4" in sc["note"]
-    import json
-    r4 = json.load(open(C.FLOOD_VALIDATION_ROUND4_RESULT))["modules"]["fluvial"]
-    assert r4["held_out"] == {"verdict": "failed", "auc": nc["round4_mean_auc"],
-                              "qualifying_events": 3}
-
-
-def test_verdict_file_hash_is_enforced(tmp_path):
-    with pytest.raises(C.ContractError, match="pinned"):
-        C.flood_verdicts(expected_sha256="0" * 64)
-    with pytest.raises(C.ContractError, match="pinned"):
-        C.flood_verdicts(round2_sha256="0" * 64)
-    with pytest.raises(C.ContractError, match="pinned"):
-        C.flood_verdicts(round3_sha256="0" * 64)
-    with pytest.raises(C.ContractError, match="pinned"):
-        C.flood_verdicts(round4_sha256="0" * 64)
-
-
-def test_a_round3_not_run_falls_back_to_round2(tmp_path):
-    """Round 3 decides only where it gave a verdict; no earlier round decides
-    for a method round 4 replaced."""
-    import json
-    p = tmp_path / "r3.json"
-    p.write_text(json.dumps({"modules": {
-        "coastal": {"held_out": {"verdict": "not-run"}},
-        "fluvial": {"held_out": {"verdict": "failed"}},
-        "pluvial": {"held_out": {"verdict": "validated"}}}}))
-    v = C.flood_verdicts(round3_path=str(p), round3_sha256="")
-    assert v["coastal"] == "failed"               # round 3 not-run: round 2's
-    assert v["fluvial"] == "failed"               # round 3 gave one: it decides
-    assert v["pluvial"] == "failed"               # replaced: round 4's, not round 3's
-
-
-def test_retired_methods_keep_their_labels_and_new_ones_take_round4s():
-    """(a) The retired round-1/2 pluvial and waterlogging methods carry their
-    own labels (placeholder; failed). Round 4 replaced both and failed both:
-    `failed` outranks pluvial's placeholder stand-in input."""
-    from susceptibility.inputs import surface
-    from susceptibility.retired_methods.pluvial_round1 import compute_pluvial_susceptibility
-    from susceptibility.retired_methods.waterlogging_round2 import compute_waterlogging_susceptibility
-    imp = surface(np.full((4, 4), 0.6), "OB", "footprint_union_area_fraction", "placeholder")
-    inf = surface(np.full((4, 4), 0.2), "S2", "ndvi", "placeholder")
-    rasters = {"status": "available", "shape": (4, 4), "errors": {},
-               "layers": {"hand_m": surface(np.full((4, 4), 2.0), "MERIT", "hnd", "experimental")}}
-    pluvial = compute_pluvial_susceptibility(impervious=imp, infiltration=inf)
-    water = compute_waterlogging_susceptibility(rasters, impervious=imp)
-    assert pluvial["validation_status"] == "placeholder"        # the retired module's own view
-    assert water["validation_status"] == "failed"
-    v = C.flood_verdicts()
-    from susceptibility import pluvial as P, waterlogging as W
-    dem = surface(np.add.outer(np.arange(4.0), np.arange(4.0)), "FABDEM", "bilinear",
-                  "experimental")
-    new_p = P.compute_pluvial_susceptibility(dem=dem, impervious=imp, design_storm_mm=80.0)
-    new_w = W.compute_waterlogging_susceptibility(rasters)
-    assert C.hazard_label(new_p["validation_status"], v["pluvial"]) == "failed"
-    assert C.hazard_label(new_w["validation_status"], v["waterlogging"]) == "failed"
-
-
-def test_untested_module_keeps_its_own_label_and_a_tested_one_takes_its_verdict():
-    v = C.flood_verdicts()
-    assert C.hazard_label("experimental", "not-run") == "experimental"
-    assert C.hazard_label("experimental", v["flash_flood"]) == "failed"        # round 4
-    assert C.hazard_label("experimental", None, "placeholder") == "placeholder"
-    assert C.hazard_label("experimental", v["coastal"]) == "failed"            # round 2
-    # fluvial passed; without its scope (C70) the worst-of-inputs rule caps it
-    # and `validated` never stands unscoped
-    assert C.hazard_label("validated", v["fluvial"]) == "experimental"
-    assert C.hazard_label("validated", v["fluvial"], "experimental") == "experimental"
-    scope = C.VALIDATED_CONFIGS["fluvial"]["scope"]
-    assert C.hazard_label("validated", v["fluvial"], "experimental", scope=scope) == "validated"
-    with pytest.raises(C.ContractError):
-        C.hazard_label("validated", v["fluvial"], scope={"events": ["x"]})
+        C.worst("unvalidated", "probably_fine")
 
 
 # ── C70: exactly the validated configuration keeps `validated`, scoped ──
-
-def _fluvial():
-    from susceptibility.fluvial import compute_fluvial_susceptibility
-    from susceptibility.hydro_rasters import SOURCES
-    from susceptibility.inputs import surface
-    _, x = np.mgrid[0:6, 0:6]
-    vals = {"hand_m": 0.5 + 2.0 * x, "upa_near_km2": np.full((6, 6), 50.0)}
-    rasters = {"status": "available", "shape": (6, 6), "errors": {},
-               "layers": {k: surface(a, *SOURCES[k], "experimental") for k, a in vals.items()}}
-    return compute_fluvial_susceptibility(rasters)
-
-
-def _hz(mod, verdicts=None):
-    from analysis import hazards as H
-    other = {"status": "insufficient_evidence", "validation_status": "experimental"}
-    mods = {h: other for h in H.HAZARDS} | {"fluvial": mod}
-    return H.hazard_outputs(mods, MV, verdicts or C.flood_verdicts(), has_waterways=False)["fluvial"]
-
-
-def test_fluvial_validation_is_withdrawn_even_with_its_validated_inputs():
-    """2026-11-26: the round-2 claim is withdrawn (C.WITHDRAWN_VALIDATIONS), so the
-    exact validated configuration reads experimental with no scope."""
-    o = _hz(_fluvial())
-    assert o["validation_status"] == "experimental"
-    assert o["validated_scope"] is None
-    assert "fluvial" in C.WITHDRAWN_VALIDATIONS
-    C.check_output(o)
-
-
-def test_no_flood_module_reads_validated_today():
-    for name in C.VALIDATED_CONFIGS:
-        assert C.validated_scope(name, _fluvial(), "validated") is None, name
-
-
-@pytest.mark.parametrize("change", [
-    lambda m: m["inputs"]["hand_m"].update(source="MERIT/Hydro/v1_0_2"),        # input version
-    lambda m: m["inputs"]["upa_near_km2"].update(method="upa focal max r=2000 m, nearest"),
-    lambda m: m["inputs"].pop("upa_near_km2"),                                  # input missing
-    lambda m: m["weights"].update(river_size=0.5),
-    lambda m: m["ceilings"].update(hand_m=20.0),
-])
-def test_any_differing_input_caps_fluvial_at_the_worst_label(change):
-    mod = copy.deepcopy(_fluvial())
-    change(mod)
-    o = _hz(mod)
-    assert o["validation_status"] == "experimental"
-    assert o["validated_scope"] is None
-
-
-def test_a_failed_verdict_is_not_rescued_by_a_matching_configuration():
-    v = dict(C.flood_verdicts(), fluvial="failed")
-    assert _hz(_fluvial(), v)["validation_status"] == "failed"
-
-
-def test_the_validated_configuration_is_the_pinned_round2_run():
-    """The literal record agrees with the pinned result and today's fetch."""
-    import json
-    from susceptibility.hydro_rasters import SOURCES
-    cfg = C.VALIDATED_CONFIGS["fluvial"]
-    with open(C.FLOOD_VALIDATION_ROUND2_RESULT) as fh:
-        r2 = json.load(fh)["modules"]["fluvial"]
-    assert r2["held_out"]["verdict"] == "validated"
-    assert cfg["config"]["weights"] == r2["weights_used"]
-    qualifying = sorted(e for e, p in r2["held_out_per_event"].items() if p["qualifies"])
-    assert sorted(s.split()[0] for s in cfg["scope"]["events"]) == qualifying
-    assert {k: tuple(i.values()) for k, i in cfg["config"]["inputs"].items()} == \
-        {k: SOURCES[k] for k in ("hand_m", "upa_near_km2")}
-
 
 def test_a_validated_output_without_a_scope_is_refused():
     o = _out()
     o["validation_status"] = "validated"
     with pytest.raises(C.ContractError):
         C.check_output(o)
-    o["validated_scope"] = C.VALIDATED_CONFIGS["fluvial"]["scope"]
+    o["validated_scope"] = {"events": ["e"], "regions": ["r"], "input_versions": {"d": "1"}}
     C.check_output(o)
 
 
@@ -280,8 +115,8 @@ def test_a_well_formed_result_passes():
         "not_computed", reason="item 21", validation_status="placeholder",
         data_sources=["none"], model_version=MV)}})
     assert C.check_result(r) == 2
-    assert C.label_summary(r) == {"failed": 0, "placeholder": 1, "experimental": 1,
-                                  "validated": 0}
+    assert C.label_summary(r) == {"failed": 0, "unavailable": 0, "placeholder": 1,
+                                  "unvalidated": 1, "validated_baseline": 0, "validated": 0}
 
 
 @pytest.mark.parametrize("key", C.OUTPUT_KEYS)

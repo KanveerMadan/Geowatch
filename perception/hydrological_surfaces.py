@@ -12,10 +12,15 @@ for this phase; switching to per-pixel fractional surfaces is a
 reasonable future improvement, not done here to avoid scope creep.
 """
 
+import math
+
 from configs.applicability_constants import (
     IMPERVIOUS_CLASS_WEIGHTS,
     INFILTRATION_CLASS_WEIGHTS,
 )
+
+
+PCT_ROUNDING = 0.5       # category shares are rounded to 2 decimals before they are summed
 
 
 def compute_hydrological_surfaces(category_area_pct: dict) -> dict:
@@ -35,12 +40,17 @@ def compute_hydrological_surfaces(category_area_pct: dict) -> dict:
     finalize_applicability() and waterlogging read as a measured zero and
     turned into a confident "very_low".
     """
-    known_pct = sum(v for v in (category_area_pct or {}).values() if v)
-    if known_pct <= 0:
+    values = list((category_area_pct or {}).values())
+    bad = [v for v in values if not isinstance(v, (int, float)) or isinstance(v, bool)
+           or not math.isfinite(v) or v < 0.0 or v > 100.0]
+    total = 0.0 if bad else sum(values)
+    if bad or total <= 0 or total > 100.0 + PCT_ROUNDING:
         return {
             "status": "insufficient_evidence",
-            "reason": "No pixel was classified (all-unknown AOI): there is no "
-                      "evidence for imperviousness or infiltration.",
+            "reason": ("Land-cover shares are missing or out of range: not a measurement."
+                       if bad or total > 0 else
+                       "No pixel was classified (all-unknown AOI): there is no "
+                       "evidence for imperviousness or infiltration."),
             "impervious_fraction_pct": None,
             "infiltration_proxy_pct": None,
             "method": "weighted_sum_of_category_area_pct",

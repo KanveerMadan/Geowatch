@@ -52,35 +52,21 @@ def test_before_the_fix_the_same_input_read_as_very_low():
 
 
 def _unknown_everything():
-    unavailable = {k: (lambda: {"status": "unavailable", "error": "down"})
-                   for k in S.context_fns()}
     from vector import roads
     from tests.vector_synth import BBOX
     empty = roads.build_road_layer("t", BBOX, highways={"ways": [], "clauses": {
         g: None for g in ("arterial", "residential", "service", "narrow_pedestrian", "other")},
         "unavailable": ["arterial", "residential", "service", "narrow_pedestrian", "other"]},
         footprints_4326=[], footprint_source="none")
-    def unknown_rasters(bbox, t, shape, crs, year):
-        r = S.fake_hydro_rasters(bbox, t, shape, crs, year)
-        for v in r["layers"].values():
-            v["raster"] = np.full(shape, np.nan, dtype=np.float32)
-        return r
-    return S.deps(context_fns=unavailable, load_layer=lambda n, b: empty,
-                  fetch_dem=lambda *a: np.full(a[2], np.nan),
-                  fetch_hydro_rasters=unknown_rasters,
-                  fetch_waterways=lambda n, b: {"ways": [], "unavailable": ["waterway"]})
+    return S.deps(load_layer=lambda n, b: empty)
 
 
 def test_new_pipeline_all_unknown_aoi_is_insufficient_throughout():
     r, units = S.run(producer=S.SynthProducer(unobserved_all=True), deps=_unknown_everything())
     o = r["outputs"]
-    from analysis.contract import UNBUILT_FLOOD_TYPES
     for name, h in o["susceptibility"].items():
         assert h["value"] is None, name
-        # an unbuilt flood type keeps its own fixed status, whatever the input
-        ok = ((UNBUILT_FLOOD_TYPES[name][0],) if name in UNBUILT_FLOOD_TYPES
-              else ("insufficient_evidence", "not_applicable"))
-        assert h["status"] in ok, (name, h["status"])
+        assert h["status"] == h["validation_status"] == "unavailable", name
         assert h["tier"] is None, name
     for f, v in o["fractions"].items():
         assert v["value"] is None and v["status"] in ("insufficient_observation", "not_computed"), f

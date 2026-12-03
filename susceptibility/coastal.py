@@ -88,21 +88,22 @@ def compute_coastal_susceptibility(coastal_context: dict, fabdem_elevation: dict
         and fabdem_elevation.get("mean_elevation_m") is not None
     )
 
+    if not elevation_available:
+        return {
+            "status": "insufficient_evidence",
+            "validation_status": VALIDATION_STATUS,
+            "reason": "Bare-earth elevation (FABDEM) is unavailable; distance to the coast "
+                      "alone is not a score.",
+        }
+
     distance_score = max(0.0, min(1.0, 1.0 - (distance_km / COASTAL_DISTANCE_NORMALIZATION_MAX_KM)))
 
     components_used = ["distance_to_coast"]
     components_excluded = []
-    scores = [distance_score]
-
-    if elevation_available:
-        mean_elev = fabdem_elevation["mean_elevation_m"]
-        elevation_score = max(0.0, min(1.0, 1.0 - (mean_elev / COASTAL_ELEVATION_NORMALIZATION_MAX_M)))
-        scores.append(elevation_score)
-        components_used.append("bare_earth_elevation")
-    else:
-        components_excluded.append("bare_earth_elevation (FABDEM unavailable)")
-
-    score = sum(scores) / len(scores)
+    mean_elev = fabdem_elevation["mean_elevation_m"]
+    elevation_score = max(0.0, min(1.0, 1.0 - (mean_elev / COASTAL_ELEVATION_NORMALIZATION_MAX_M)))
+    components_used.append("bare_earth_elevation")
+    score = (distance_score + elevation_score) / 2.0
 
     limitations = [
         "AOI-WIDE SCALAR only -- not a per-pixel spatial raster. Does not show "
@@ -128,7 +129,7 @@ def compute_coastal_susceptibility(coastal_context: dict, fabdem_elevation: dict
         )
 
     return {
-        "status": "experimental",
+        "status": "available",
         "validation_status": VALIDATION_STATUS,
         "aoi_mean_score": round(score, 4),
         "aoi_mean_class": _classify(score),

@@ -105,7 +105,7 @@ def compute_exposure_for_layer(
     for those layers -- there is no per-pixel mask to intersect against.
     For AOI-wide-scalar evidence layers, this function instead reports:
     "total population/built-up/roads/facilities WITHIN THE AOI, given
-    that this evidence layer's status is {applicable/experimental}" --
+    that this evidence layer's status is {applicable/available}" --
     an AOI-total exposure context, NOT a within-hazard-footprint
     exposure. This distinction is preserved explicitly in the output via
     `intersection_type`. True per-pixel intersection becomes possible
@@ -130,7 +130,7 @@ def compute_exposure_for_layer(
     Returns:
         dict matching the exposure-per-layer schema.
     """
-    if evidence_layer.status not in ("applicable", "experimental", "available"):
+    if evidence_layer.status not in ("applicable", "available"):
         return {
             "layer_id": evidence_layer.layer_id,
             "label": evidence_layer.label,

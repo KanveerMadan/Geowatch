@@ -33,7 +33,7 @@ def test_every_vector_product_carries_a_label_and_none_claims_validated():
 def test_proxies_and_not_computed_are_placeholders():
     s = fractions.FRACTION_VALIDATION_STATUS
     assert s["vegetation"] == s["water"] == s["impervious_total"] == "placeholder"
-    assert s["built"] == "experimental"
+    assert s["built"] == "unvalidated"
     assert all(v["validation_status"] == "placeholder" for v in change.not_computed_block().values())
 
 
@@ -44,9 +44,9 @@ def test_units_report_per_fraction_labels():
           "observed": {f: np.ones(shape, bool) for f in fractions.FRACTIONS},
           "transform": tr, "shape": shape, "method": {}, "producer": {}}
     out = units.build_units(layer, fr, {"coverage_regime_flag": "adequate"})
-    assert out["validation_status"] == "experimental"
+    assert out["validation_status"] == "unvalidated"
     assert out["fraction_validation_status"]["vegetation"] == "placeholder"
 
 
 def test_an_output_cannot_be_relabelled_validated_by_default():
-    assert roads.VALIDATION_DEFAULT == "experimental"
+    assert roads.VALIDATION_DEFAULT == "unvalidated"

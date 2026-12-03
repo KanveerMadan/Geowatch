@@ -117,8 +117,8 @@ def compute_pluvial_susceptibility(
     valid_mean = float(susceptibility_map[observed].mean()) if observed.any() else None
 
     return {
-        "status": "experimental",
-        "validation_status": weakest("experimental",
+        "status": "available",
+        "validation_status": weakest("unvalidated",
                                      *(i["validation_status"] for i in inputs.values())),
         "inputs": inputs,
         "susceptibility_map": susceptibility_map,

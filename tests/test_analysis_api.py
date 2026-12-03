@@ -63,14 +63,14 @@ def test_stored_results_are_immutable(tmp_path):
 
 
 def test_incomplete_run_is_not_stored(tmp_path):
-    def broken():
+    def broken(*a):
         raise ConnectionError("down")
     calls = []
-    a = _analyze(tmp_path, calls, context_fns=S.context_fns({"hand": broken}))
+    a = _analyze(tmp_path, calls, fetch_cause_counts=broken)
     assert a["stored"] is False and a["result_id"] is None
-    assert a["not_stored_because"] == {"context:hand": "failed"}
+    assert a["not_stored_because"] == {"observability": "failed"}
     assert store.list_results(str(tmp_path)) == []
-    _analyze(tmp_path, calls, context_fns=S.context_fns({"hand": broken}))
+    _analyze(tmp_path, calls, fetch_cause_counts=broken)
     assert len(calls) == 2                                      # retried, not served
 
 
@@ -121,7 +121,7 @@ def test_analyze_is_protected_and_results_are_public(client):
     res = client.get(f"/api/results/{rid}")
     assert res.status_code == 200
     C.check_result(res.json())
-    assert res.json()["outputs"]["susceptibility"]["pluvial"]["validation_status"] == "failed"
+    assert res.json()["outputs"]["susceptibility"]["pluvial"]["validation_status"] == "unavailable"
 
     types = client.get(f"/api/results/{rid}/wards").json()["unit_types"]
     assert {"grid", "footprint", "path"} <= set(types)

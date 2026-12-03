@@ -27,15 +27,15 @@ ALL_ONE = {"valley_floor": 1.0, "steep_surroundings": 1.0, "small_catchment": 1.
 
 def _rasters(shape=(2, 3), **values):
     layers = {k: surface(np.broadcast_to(np.asarray(v, dtype=float), shape).copy(), "test",
-                         "test", "experimental") for k, v in values.items()}
+                         "test", "unvalidated") for k, v in values.items()}
     return {"status": "available", "shape": shape, "errors": {}, "layers": layers}
 
 
 # ── the maps vary per pixel ────────────────────────────────────────────
 
 def test_fluvial_map_follows_hand_per_pixel():
-    r = _rasters(hand_m=[[0.0, 15.0, 30.0], [3.0, 6.0, np.nan]])
-    out = fluvial.compute_fluvial_susceptibility(r)
+    r = _rasters(hand_m=[[0.0, 15.0, 30.0], [3.0, 6.0, np.nan]], upa_near_km2=20.0)
+    out = fluvial.compute_fluvial_susceptibility(r, weights={"low_hand": 1.0, "river_size": 0.0})
     m = out["susceptibility_map"]
     assert m.shape == (2, 3)
     assert np.allclose(m[0], [1.0, 0.5, 0.0])
@@ -48,12 +48,12 @@ def test_flash_flood_reads_surrounding_relief_not_the_cells_own_slope():
     steepness is the relief_slope_deg neighbourhood mean, and slope_deg
     (the cell's own slope) is not an input at all."""
     r = _rasters(hand_m=[[1.0, 25.0, 1.0]], relief_slope_deg=[[15.0, 15.0, 0.0]],
-                 slope_deg=[[0.5, 30.0, 0.5]], upa_near_km2=10.0, shape=(1, 3))
+                 slope_deg=[[0.5, 30.0, 0.5]], upa_near_km2=10.0, rain_intensity_mm_h=10.0, shape=(1, 3))
     m = flash_flood.compute_flash_flood_susceptibility(r, weights=ALL_ONE)["susceptibility_map"][0]
     assert m[0] > m[1]          # valley floor beats the hillside
     assert m[0] > m[2]          # and steep surroundings beat flat surroundings
     r2 = _rasters(hand_m=[[1.0, 25.0, 1.0]], relief_slope_deg=[[15.0, 15.0, 0.0]],
-                  slope_deg=0.0, upa_near_km2=10.0, shape=(1, 3))
+                  slope_deg=0.0, upa_near_km2=10.0, rain_intensity_mm_h=10.0, shape=(1, 3))
     assert np.allclose(m, flash_flood.compute_flash_flood_susceptibility(
         r2, weights=ALL_ONE)["susceptibility_map"][0])
 
@@ -72,9 +72,8 @@ def test_flash_flood_rainfall_is_intensity_not_annual_total():
 def test_flash_flood_without_intensity_records_why():
     r = _rasters(hand_m=2.0, relief_slope_deg=5.0, upa_near_km2=10.0, shape=(1, 1))
     r["errors"] = {"rain_intensity_mm_h": "EETimeout: too slow"}
-    out = flash_flood.compute_flash_flood_susceptibility(r)
-    assert out["status"] == "experimental"
-    assert any("rainfall_intensity (unavailable: EETimeout" in e for e in out["components_excluded"])
+    out = flash_flood.compute_flash_flood_susceptibility(r, weights=ALL_ONE)
+    assert out["status"] == "insufficient_evidence" and "aoi_mean_score" not in out
 
 
 def test_waterlogging_reads_impervious_per_cell():
@@ -96,10 +95,10 @@ def test_waterlogging_refuses_impervious_on_another_grid():
         waterlogging.compute_waterlogging_susceptibility(r, imp)
 
 
-def test_waterlogging_without_impervious_carries_its_round3_verdict():
-    out = waterlogging.compute_waterlogging_susceptibility(_rasters(hand_m=5.0, slope_deg=1.0))
-    assert out["validation_status"] == "failed"
-    assert "impervious (unavailable)" in out["components_excluded"]
+def test_waterlogging_without_impervious_has_no_score():
+    out = waterlogging.compute_waterlogging_susceptibility(
+        _rasters(hand_m=5.0, slope_deg=1.0), weights=ALL_ONE)
+    assert out["status"] == "insufficient_evidence" and "aoi_mean_score" not in out
 
 
 @pytest.mark.parametrize("fn", [
@@ -116,10 +115,11 @@ def test_no_spatial_input_is_insufficient_evidence(fn):
 
 # ── the combiner ───────────────────────────────────────────────────────
 
-def test_weighted_map_drops_nan_components_per_pixel():
+def test_weighted_map_needs_every_weighted_component():
     a, b = np.array([[1.0, np.nan]]), np.array([[0.0, 0.5]])
     m = hydro_rasters.weighted_map({"a": a, "b": b}, {"a": 3.0, "b": 1.0})
-    assert np.allclose(m, [[0.75, 0.5]])
+    assert m[0, 0] == 0.75 and np.isnan(m[0, 1])
+    assert hydro_rasters.weighted_map({"a": a, "b": None}, {"a": 3.0, "b": 1.0}) is None
 
 
 def test_weighted_map_zero_weight_is_ignored_and_all_zero_is_none():

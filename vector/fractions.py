@@ -39,7 +39,7 @@ NOT_COMPUTED = ("impervious_total",)
 # placeholders. built is the architecture's own method, not yet validated.
 # Anything not computed is a placeholder by definition.
 FRACTION_VALIDATION_STATUS = {
-    "built": "experimental",
+    "built": "unvalidated",
     "vegetation": "placeholder",
     "water": "placeholder",
     "impervious_total": "placeholder",

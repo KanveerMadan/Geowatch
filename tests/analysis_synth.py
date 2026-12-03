@@ -39,38 +39,11 @@ class SynthProducer(StandInFractions):
                 "observation_quality": {"status": "available", "valid_observation_pct": 90.0}}
 
 
-def context_fns(overrides=None):
-    fns = {
-        "hand": lambda: {"status": "available", "mean_hnd_m": 3.0, "min_hnd_m": 0.0,
-                         "max_hnd_m": 9.0, "river_connectivity": True,
-                         "max_upstream_area_km2": 20.0, "buffer_km": 5},
-        "fabdem": lambda: {"status": "available", "mean_elevation_m": 8.0},
-        "slope": lambda: {"status": "available", "mean_slope_deg": 2.0},
-        "rainfall": lambda: {"status": "available", "mean_annual_mm": 2200.0},
-        "coastline": lambda: {"status": "available", "distance_km": 1.0,
-                              "coastal_connectivity": True, "search_radius_km": 50},
-        "relative_elevation": lambda: {"status": "experimental", "score": 0.5},
-    }
-    fns.update(overrides or {})
-    return fns
-
-
 def sleeper(seconds):
     def f():
         time.sleep(seconds)
         return {"status": "available"}
     return f
-
-
-def fake_dem(layer, transform, shape):
-    """A tilted plane with one hollow, and a no-data top-left corner (flood
-    round 4's pluvial reads the DEM, so its map's no-data comes from here)."""
-    H, W = shape
-    y, x = np.mgrid[0:H, 0:W]
-    z = (10.0 + 0.05 * x + 0.03 * y).astype(np.float64)
-    z -= 0.6 * np.exp(-(((y - H / 2) ** 2) + ((x - W / 2) ** 2)) / 8.0)
-    z[:2, :2] = np.nan
-    return z
 
 
 def fake_hydro_rasters(bbox, transform, shape, crs, ref_year):
@@ -90,15 +63,8 @@ def fake_hydro_rasters(bbox, transform, shape, crs, ref_year):
             "jrc_water_freq": 0.02 * x, "s1_water_freq": np.full(shape, 0.1)}
     return {"status": "available", "transform": transform, "shape": tuple(shape), "crs": crs,
             "ref_year": ref_year, "errors": {},
-            "layers": {k: surface(v, *SOURCES[k], "experimental")
+            "layers": {k: surface(v, *SOURCES[k], "unvalidated")
                        for k, v in vals.items()}}
-
-
-def fake_waterways(name, bbox):
-    w, s, e, n = bbox
-    return {"ways": [{"type": "way", "id": 9,
-                      "geometry": [{"lon": w, "lat": (s + n) / 2}, {"lon": e, "lat": (s + n) / 2}]}],
-            "unavailable": []}
 
 
 def fake_change(layer, epochs):
@@ -112,7 +78,7 @@ def fake_change(layer, epochs):
             continue
         va, vb = rng.random(n), rng.random(n)
         r = change.detect(f, va, vb, np.ones(n), np.ones(n), 0.05)
-        r["validation_status"] = "experimental" if f == "built" else "placeholder"
+        r["validation_status"] = "unvalidated" if f == "built" else "placeholder"
         out["fractions"][f] = r
     return out
 
@@ -129,9 +95,7 @@ def fake_cause_counts(layer, transform, shape, window, cct):
 
 def deps(**overrides):
     d = {"init_ee": lambda: None, "load_layer": lambda name, bbox: synth_layer(),
-         "context_fns": context_fns(), "fetch_dem": fake_dem,
-         "fetch_waterways": fake_waterways, "run_change": fake_change,
-         "fetch_cause_counts": fake_cause_counts, "fetch_hydro_rasters": fake_hydro_rasters}
+         "run_change": fake_change, "fetch_cause_counts": fake_cause_counts}
     d.update(overrides)
     return d
 

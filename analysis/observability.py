@@ -43,7 +43,7 @@ SCL_CAUSES = {"cloud_nodata": (0, 1, 8, 9, 10), "fully_shadowed": (3,), "transie
 # downstream by ingestion.sentinel2.mask_s2_clouds as before).
 OCCLUSION_MASKED_SCL = (3, 11)
 NOT_COMPUTED_CAUSES = ("fire_smoke", "ships")
-CAUSE_LABEL = {"cloud_nodata": "experimental", "fully_shadowed": "placeholder",
+CAUSE_LABEL = {"cloud_nodata": "unvalidated", "fully_shadowed": "placeholder",
                "transient_snow": "placeholder"}
 CAUSE_METHOD = {"cloud_nodata": "Sentinel-2 SCL classes 0, 1, 8, 9, 10",
                 "fully_shadowed": "Sentinel-2 SCL class 3 (cloud shadow); solar geometry not built",
@@ -118,7 +118,7 @@ def outputs(valid_obs, inside, counts_outcome: dict, fset: dict, window: dict, m
     of = observed_fraction(valid_obs, inside)
     from vector.fractions import MIN_VALID_OBS
     obs = {"observed_fraction": C.output(
-        round(of, 6), validation_status="experimental",
+        round(of, 6), validation_status="unvalidated",
         coverage=C.coverage(of, "this IS the denominator: pixels with >= "
                                 f"{MIN_VALID_OBS} clear observations, as a share of the AOI"),
         data_sources=s2, model_version=mv, unit="share of AOI pixels",
