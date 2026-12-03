@@ -81,12 +81,6 @@
   ]
  },
  "visual": {
-  "asdso:GA00000-3345": {
-   "family": "optical",
-   "png": "~/.cache/geowatch/m678v2/dev/qa_chips/asdso__GA00000-3345.png",
-   "scene": "S2A_MSIL2A_20190929T161041_R140_T17SKS_20201004T182401",
-   "verdict": null
-  },
   "asdso:VA04173-2447": {
    "family": "optical",
    "png": "~/.cache/geowatch/m678v2/dev/qa_chips/asdso__VA04173-2447.png",
@@ -115,18 +109,6 @@
    "family": "optical",
    "png": "~/.cache/geowatch/m678v2/dev/qa_chips/wsc_melt__05AB044__2006-06-15T14__45.png",
    "scene": "LT05_L2SP_042025_20060618_02_T1",
-   "verdict": null
-  },
-  "wsc_melt:05ME005:2017-04-03T15:50": {
-   "family": "optical",
-   "png": "~/.cache/geowatch/m678v2/dev/qa_chips/wsc_melt__05ME005__2017-04-03T15__50.png",
-   "scene": "LC08_L2SP_034024_20170405_02_T1",
-   "verdict": null
-  },
-  "wsc_melt:07CD005:2020-04-29T16:30": {
-   "family": "optical",
-   "png": "~/.cache/geowatch/m678v2/dev/qa_chips/wsc_melt__07CD005__2020-04-29T16__30.png",
-   "scene": "LE07_L2SP_042020_20200429_02_T1",
    "verdict": null
   },
   "wsc_melt:08LB047:2017-06-02T03:15": {

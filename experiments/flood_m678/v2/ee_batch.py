@@ -22,6 +22,7 @@ LOCK = "/private/tmp/geowatch-change-round2-ee.lock"
 FOLDER = "m678v2_batch"
 FALLBACK_ON = ("memory limit", "timed out", "timeout", "too many concurrent", "computation was cancelled",
                "capacity exceeded", "eetimeout")
+R3_SCORED = "~/gw-floodproto/experiments/flood_round3/results/test_r3.json"
 BATCH_WAIT_S = 3 * 3600
 _state = {"on": False, "project": None}
 
@@ -112,6 +113,8 @@ def install(ee, project):
 
 def round3_active() -> bool:
     """True while round 3 uses Earth Engine: a round-3 process runs, or another client holds the shared lock."""
+    if not os.path.exists(os.path.expanduser(R3_SCORED)):
+        return True             # round 3 goes first until it is scored, even when it looks idle (relayed 2026-12-03)
     try:                        # a round-3 Python worker OR its chain script (so no slipping in between two steps)
         for ln in subprocess.run(["ps", "-axo", "command="], capture_output=True, text=True).stdout.splitlines():
             exe = os.path.basename(ln.split(" ", 1)[0]).lower()
@@ -131,5 +134,5 @@ def round3_active() -> bool:
 def wait_for_round3(log=print, poll_s=300):
     """Between units: pause while round 3 is using Earth Engine (owner decision 2026-11-28)."""
     while round3_active():
-        log(f"{time.strftime('%H:%M:%S')} round 3 is using Earth Engine: paused", flush=True)
+        log(f"{time.strftime('%H:%M:%S')} round 3 is not scored yet or is busy: paused", flush=True)
         time.sleep(poll_s)

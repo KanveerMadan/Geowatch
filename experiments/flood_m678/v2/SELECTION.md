@@ -145,7 +145,9 @@ Matching the owner's instruction ("a keyed random split by component for uninspe
    - Rechecked: none of the 265 seal-2.2 reserve components touches any of the 1,538 boxes.
 9. **Placeholder days in ASDSO and NPDP** (found by the metadata screen, before any seal 2.3 or label existed): the 1st of a month is about 5 times over-represented (ASDSO 66 against about 14 expected, NPDP 166 against about 27), and NPDP event ids such as `INC_19840000_…` show that an unknown day was stored as the 1st. So in these two sources a lead dated on the 1st of a month is untimed (`no_crest`) and is not screened. A real failure on the 1st is lost; that is the price of never timing a placeholder day. A draft seal 2.3 built before this rule was discarded unpublished, and the screen rows of the affected leads are redone.
 
-## Amendment 6 = owner decisions of 2026-11-28 (before any reserve access; no reserve label exists)
+## Amendment 6 (2026-11-28; before any reserve access; no reserve label exists)
+
+**Authorship, corrected 2026-12-03.** The owner decided the policy: free-tier Earth Engine, levees and large reservoirs first, small dams scenario-only unless a label survives, power reported and not a gate. The following are **Claude's proposals, set after seeing DEV data, and not accepted by the owner**: the 3 million m³ cut-off, the 50-cells-within-5-km rule (decisions.md), the 1 h wait, and scoring small dams as a separate stratum. Also Claude's, and set after DEV labels were seen: primary-first labelling, and keeping the 5-usable-unit floor. DEV checks: decisions.md, 2026-12-03.
 
 1. **M7 strata** (metadata only; `m7_strata.py`, `m7_strata_2.3.json`):
    - **Primary:** levee and embankment breaches, and reservoir breaches whose reservoir holds at least 3 million m³ (ICOLD's storage criterion for a large dam). Water persists there, so a satellite can still see it. Storage is the largest of ASDSO's Max Storage, NID's Max/NID Storage (matched by NID number) and NPDP's Normal Storage. A component is primary if any of its timed leads is.

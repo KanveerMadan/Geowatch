@@ -150,7 +150,8 @@ def main():
                     import ast
                     sc_meta = ast.literal_eval(sc_meta)
                 used = [s for s in sc_meta if isinstance(s, dict) and "utc" in s]
-                fam = "optical" if (z["family"][np.isin(z["y"], (0, 1))] == 1).any() else "radar"
+                fl = z["y"] == 1                # draw the sensor that made most of the flooded cells (fixed 2026-12-03)
+                fam = "radar" if (z["family"][fl] == 2).mean() > 0.5 else "optical"
                 sc = min((s for s in used if s["family"] == fam), key=lambda s: abs(s["offset_h"]))
                 img = rgb(ee, sc, t, shape, crs)
                 p = os.path.join(CHIPS, lid.replace(":", "__") + ".png")

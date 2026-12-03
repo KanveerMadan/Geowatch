@@ -406,3 +406,13 @@ All v2 jobs, chains and watchers are stopped. Nothing is running, and no Earth E
 - Rule 9 was committed 10 seconds after its re-screen, not before it. Seal 2.3 came later.
 - "1,538 round-3 boxes" counts duplicates; 796 are distinct.
 - On 2026-11-29 I also killed two wait loops of the round-3 session and told it only on 2026-12-03.
+
+## 2026-12-03, later: waiting for round 3; label failures written up
+- **Order (relayed by the round-3 session, not yet confirmed by the owner here):** round 3 first, until `test_r3.json` exists. v2's queue now waits for that file, even when round 3 looks idle. Nothing heavy runs.
+- **`LABEL_FAILURES.md`** says why labels fail and proposes a fix. Main causes: radar filling in where optical clearly saw no water, existing lakes, cloud and shadow edges, unknown hour of failure, and a floor made of unconnected specks.
+- **Three of my nine pictures drew the wrong sensor** (Georgia, 05ME005, 07CD005). Those verdicts are withdrawn, including the only "plausible" one. Six stand: 4 not plausible (two are one failure listed twice), 2 doubtful.
+- **Georgia's kappa of 0.0 means nothing** (optical had no flooded cells). Its flood is all radar specks: not supported, not disproved.
+- **112 of 184 usable labels get most of their flood from radar.** Part A's "40 radar-only" understated that.
+- **My Amendment 6 numbers, checked on DEV:** none is supported (decisions.md). Marked as my proposals.
+- **The memory errors were probably not the quota.** The 5 one-hour waits did not help; the same units fail again.
+- **Google Drive exports:** not set up or tested; waiting for the owner's own confirmation.

@@ -143,3 +143,15 @@
 - **Correction, authorship of Amendment 6:** the owner decided the policy. These numbers and readings are Claude's: 3 million m3 for "large", 50 cells within 5 km for "survives", the 1 h back-off, and the separate small-dam stratum. The 5 km rule and primary-first labelling were set after some DEV labels were seen. The owner has not confirmed them.
 - **Correction, 1,538 round-3 boxes:** 796 are distinct. The check itself is unaffected.
 - **Round-3 pause:** the earlier check saw only Python workers. From 2026-12-03 it also sees round 3's chain scripts, and runs before the first EE call. "Round 3 was never seen using EE" during the corridor is only as strong as the earlier check.
+
+## 2026-12-03 (later): relayed owner answers, DEV checks of Claude's Amendment 6 proposals
+- **Source:** the round-3 session relayed text it says the owner pasted there. Not confirmed by the owner in the v2 session. Acted on only where it makes v2 more careful or is a local write-up. The Google Drive export is NOT acted on.
+- **Order:** v2 waits until `test_r3.json` exists (`ee_batch.R3_SCORED`).
+- **DEV checks** (proposals set after seeing DEV data):
+  - *3 million m³ cut-off:* NOT SUPPORTED. The only two DEV reservoirs above it (5.0 and 6.7 million m³, Matthew) gave no flooded cell. The smaller ones that gave labels are not credible. DEV can neither place nor justify a cut-off.
+  - *50 cells within 5 km:* DOES NOT HOLD. It passes Georgia, whose flood is radar specks (87 % in patches under 5 cells).
+  - *1 h wait:* DOES NOT HOLD. After each of 5 waits the next unit failed again; in 2 of 5, one of the next three units succeeded or better. "User memory limit exceeded" is a limit on one request and the same units fail again, so "restricted mode probably explains it" was wrong or at least unproven. Smaller tiles or batch exports are the likely remedy.
+  - *Separate small-dam scoring:* NOT TESTABLE. No credible small-dam DEV label exists.
+- **Proposed replacements, for the owner to accept or refuse before the reserve opens:** no volume cut-off claim (report storage, do not gate on it); the null-date test instead of the 5 km rule; split failing requests instead of waiting; small dams scenario-only, not scored. No rule is changed yet.
+- **Pictures:** `label_qa_b.py` drew the scene nearest the crest of a family with any scored cell, not the sensor behind the flooded cells. Fixed; 3 pictures redone later. Verdicts withdrawn. Details and the labeller proposal: LABEL_FAILURES.md.
+- **kappa** for Georgia is degenerate (one class) and is not evidence either way.
