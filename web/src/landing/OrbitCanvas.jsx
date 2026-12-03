@@ -94,13 +94,13 @@ function layout(index,w,h){
   return {x:width*(phone?-.12:-.205),y:phone?height*.16:0,r:Math.min(width*(phone?.48:.265),height*.405)}
 }
 
-function Planet({index,ui,travel,maps,phone}){
+function Planet({index,ui,orbit,travel,maps,phone}){
   const root=useRef(),tilt=useRef(),spin=useRef()
   const state=useRef({lat:null,lon:null,zoom:0,entered:0,hold:0})
   const u=useMemo(()=>{
     const fields={eye:new T.Vector3(0,0,4),sun:new T.Vector3(0,0,1),clock:0,exposureScale:1,mode:index===4?0:index,
       dayMap:blank,topoMap:blank,nightMap:blank,cloudMap:blank,biomes:blank,beforeMap:blank,afterMap:blank,oceanMap:blank,
-      selected:-1,highTile:0,kind:0,focus:new T.Vector3(),dubai,palette:[...classes.map(c=>new T.Color(c[1])),new T.Color('#75828c')],zoom:0,wipe:0}
+      selected:-1,highTile:0,kind:0,focus:new T.Vector3(),dubai,palette:[...classes.map(c=>new T.Color(c[1])),new T.Color('#75828c')],zoom:0,wipe:0,cloudAmount:index===4?1:0}
     return Object.fromEntries(Object.entries(fields).map(([k,value])=>[k,{value}]))
   },[index])
   useFrame(({clock,camera,size},dt)=>{
@@ -110,10 +110,10 @@ function Planet({index,ui,travel,maps,phone}){
     const frameSubsolar=travel.current.solar
     const localTime=ui.reduced?0:t
     const distance=Math.abs(index-p)
-    if(index===3 && distance<.24 && maps.beforeMap && maps.afterMap){
+    if(index===3 && ui.changeFocus && distance<.24 && maps.beforeMap && maps.afterMap){
       s.hold+=Math.min(dt,.12)
     }else{s.hold=0}
-    const zoomGoal=ui.reduced?(index===3?.97:0):T.MathUtils.smoothstep(s.hold,1.7,6.6)
+    const zoomGoal=ui.changeFocus?(ui.reduced?.97:T.MathUtils.smoothstep(s.hold,1.7,6.6)):0
     s.zoom=T.MathUtils.damp(s.zoom,zoomGoal,3.2,dt)
     root.current.position.copy(lane(index,phone));root.current.position.x+=seat.x;root.current.position.y+=seat.y
     root.current.scale.setScalar(seat.r*(index===3?1+s.zoom*.1:1))
@@ -121,10 +121,14 @@ function Planet({index,ui,travel,maps,phone}){
     let lat=frameSubsolar.lat+7,lon=frameSubsolar.lon+47+localTime*.70
     if(index===1){lon=frameSubsolar.lon+28+localTime*.29;lat=Math.max(-12,frameSubsolar.lat+16)}
     if(index===2){lat=18*Math.sin(ui.flood*1.53);lon=ui.flood*40-145}
-    if(index===3){lat=25.115;lon=55.135}
+    if(index===3){lat=15;lon=45;if(ui.changeFocus){lat=25.115;lon=55.135}}
     if(index===4){
       lat=12;lon=20-5*Math.min(1,distance)
       if(travel.current.mapStart && !ui.reduced)lon=20+motion.globe.degPerSecond*(performance.now()-travel.current.mapStart)/1000
+    }
+    if(index===ui.scene && index<4){
+      const rotation=orbit.current.rotations[index]
+      lat+=rotation.pitch/R;lon+=rotation.yaw/R
     }
     const step=s.lat===null?1:1-Math.exp(-dt*2.65)
     s.lat=dampAngle(s.lat??0,lat*R,step);s.lon=dampAngle(s.lon??0,-Math.PI/2-lon*R,step)
@@ -140,7 +144,7 @@ function Planet({index,ui,travel,maps,phone}){
     }
     u.exposureScale.value=1-.977*T.MathUtils.smoothstep(distance,.23,.98);u.clock.value=localTime;u.kind.value=ui.flood;u.focus.value.copy(focusSites[ui.flood])
     u.selected.value=ui.land;u.zoom.value=s.zoom
-    u.wipe.value=ui.wipe??(.82*Math.sin((ui.reduced?0:t)*.54))
+    u.wipe.value=ui.wipe??(.82*Math.sin((ui.reduced?0:t)*.54));u.cloudAmount.value=index===4?1:0
     u.dayMap.value=maps.phoneMap||maps.base||blank
     for(const k of ['nightMap','topoMap','cloudMap','biomes','beforeMap','afterMap','oceanMap'])u[k].value=maps[k]||blank
   })
@@ -150,7 +154,7 @@ function Planet({index,ui,travel,maps,phone}){
       <shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={index===2?water:ground}/></mesh>
     {(index===0||index===4) && <>
       <DayTiles enabled={!phone} uniforms={u} travel={travel} index={index}/>
-      <mesh scale={1.0021} renderOrder={2}><sphereGeometry args={[1,128,88]}/><shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={cloud} transparent depthWrite={false}/></mesh>
+      {index===4 && <mesh scale={1.0021} renderOrder={2}><sphereGeometry args={[1,128,88]}/><shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={cloud} transparent depthWrite={false}/></mesh>}
     </>}
     <mesh scale={1.016} renderOrder={3}><sphereGeometry args={[1,112,72]}/>
       <shaderMaterial ref={bind} vertexShader={vertex} fragmentShader={atmosphere} transparent depthWrite={false}
@@ -207,7 +211,7 @@ function Film({phone,travel}){
   return null
 }
 
-function World({ui,travel,ready,fail}){
+function World({ui,orbit,travel,ready,fail}){
   const size=useThree(s=>s.size),phone=size.width<=720,maps=useMaps(ui.scene,phone,fail)
   const loaded=useRef(false),lastSun=useRef(-100)
   const path=useMemo(()=>{
@@ -237,7 +241,7 @@ function World({ui,travel,ready,fail}){
     if(!loaded.current && sceneReady && maps.base && maps.topoMap && maps.cloudMap && maps.nightMap){loaded.current=true;ready()}
   },-1)
   return <><color attach="background" args={['#04080c']}/><Stars travel={travel} phone={phone} reduced={ui.reduced}/>
-    {[0,1,2,3,4].map(i=><Planet key={i} index={i} ui={ui} maps={maps} travel={travel} phone={phone}/>)}
+    {[0,1,2,3,4].map(i=><Planet key={i} index={i} ui={ui} orbit={orbit} maps={maps} travel={travel} phone={phone}/>)}
     <Film phone={phone} travel={travel}/></>
 }
 
@@ -247,7 +251,7 @@ class Boundary extends Component{
   componentDidCatch(){this.props.fail()}
   render(){return this.state.failed?null:this.props.children}
 }
-export default function OrbitCanvas({ui,travel,ready,fail}){
+export default function OrbitCanvas({ui,orbit,travel,ready,fail}){
   const [supported,setSupported]=useState(false),[visible,setVisible]=useState(!document.hidden)
   useEffect(()=>{
     const probe=document.createElement('canvas').getContext('webgl2')
@@ -256,9 +260,29 @@ export default function OrbitCanvas({ui,travel,ready,fail}){
     const update=()=>setVisible(!document.hidden)
     document.addEventListener('visibilitychange',update);return ()=>document.removeEventListener('visibilitychange',update)
   },[fail])
+  const startDrag=e=>{
+    if(ui.scene>3)return
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    orbit.current.dragging=true
+    orbit.current.pointer={id:e.pointerId,x:e.clientX,y:e.clientY}
+    orbit.current.lastInteraction=performance.now()
+  }
+  const moveDrag=e=>{
+    const pointer=orbit.current.pointer
+    if(!orbit.current.dragging || !pointer || pointer.id!==e.pointerId)return
+    const rotation=orbit.current.rotations[ui.scene]
+    rotation.yaw+=(e.clientX-pointer.x)*.0062
+    rotation.pitch=T.MathUtils.clamp(rotation.pitch+(e.clientY-pointer.y)*.0042,-.85,.85)
+    pointer.x=e.clientX;pointer.y=e.clientY;orbit.current.lastInteraction=performance.now()
+  }
+  const endDrag=e=>{
+    if(orbit.current.pointer?.id!==e.pointerId)return
+    orbit.current.dragging=false;orbit.current.pointer=null;orbit.current.lastInteraction=performance.now()
+  }
   if(!supported)return null
   return <Boundary fail={fail}><Canvas aria-hidden="true" dpr={[1,innerWidth<=720?1.3:1.5]} camera={{fov:FOV,near:.06,far:150,position:[0,0,VIEW]}}
     gl={{alpha:false,antialias:true,powerPreference:'high-performance',toneMapping:T.ACESFilmicToneMapping}}
     onCreated={({gl})=>{gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.08;gl.domElement.addEventListener('webglcontextlost',fail,{once:true})}}
-    frameloop={visible?'always':'never'}><World ui={ui} travel={travel} ready={ready} fail={fail}/></Canvas></Boundary>
+    onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
+    style={{touchAction:'none'}} frameloop={visible?'always':'never'}><World ui={ui} orbit={orbit} travel={travel} ready={ready} fail={fail}/></Canvas></Boundary>
 }
