@@ -344,3 +344,10 @@ GFM was read only on DEV EMS units (the §e set), with the product picked by Sen
   - every other public EMS AOI, by §1–§4 (proximity, size, driver, timing; listed in `reserve_r3.json`);
   - flash and coastal/compound: no unit.
 - `RESERVE_HASH_R3.txt` holds the SHA256s.
+
+## R42 (2026-12-03): corrections after the freeze, before any score (frozen files unchanged; hashes rechecked, all match)
+- **Runner replaced (compute only).** `run_chain_r3test.sh` ran three SFINCS workers at once, although `sfincs_io.py` says one at a time on this machine, and while M6-M8 jobs were running, although the owner's instruction recorded in the M6-M8 decisions is one heavy job at a time. I had read that instruction. Result: 86 storm x box runs in 3.7 days. `run_chain_r3test2.sh` runs one worker, the same shards in turn (PREREGISTRATION §7 said three at once).
+- **Retries.** The old runner made a single pass and would then have scored, so the "3 tries" of PREREGISTRATION §5 would not have happened. The new one repeats passes until every item is done or has 3 tries.
+- **`near_dev_unit_20km` in the sealed file is wrong.** `_used_points()` holds the burned catalog only, not the round-3 DEV plains squares, so the flag is false for all 40 plains units. Measured from metadata: 6 of 40 lie within 20 km of a DEV plains square the model trained on, 4 of them within 1 km. The verdict uses all units and is unaffected, but the frozen "new places" line will equal the all-units line and must not be read as independent of DEV places.
+- **Count corrected.** R41 says 33 eligible FloodNet storms; it is 34 (12 taken, 22 capped). The "37" in criteria §12 was counted before the tide-record rule.
+- **Canal features.** `wl_feats.canal_layers` swallows lookup errors, so "no canals" (5000 m) cannot be told from a failed lookup. One such Sindh unit was rechecked and the local extract really holds none. DEV and reserve show a similar mix.

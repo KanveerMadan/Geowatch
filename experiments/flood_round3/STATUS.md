@@ -20,6 +20,9 @@ Branch `exp/flood-round3` (from `07e9920`, round 2's result), worktree gw-floodp
   3. score once;
   4. results written here, then commit and push.
 - Log: `~/.cache/geowatch/flood_round3/run_chain_r3test.log`. The result appears below in "Held-out test" when the chain finishes.
+- **Correction (2026-12-03, DECISIONS R42; nothing scored yet):**
+  - The run was far slower than planned because I ran three flood simulations at once. It now runs one at a time, with the promised retries.
+  - The sealed "near a DEV place" flag is wrong (false for every unit). 6 of the 40 waterlogging squares are within 20 km of a square the model trained on. Ignore the "Away from DEV places" line when the result appears; the verdict itself is unaffected.
 <!-- NOW-R3:END -->
 
 <!-- PINNED (not auto-updated) -->
