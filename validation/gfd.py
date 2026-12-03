@@ -52,10 +52,52 @@ def label_sha(z) -> str:
     return h.hexdigest()
 
 
-def _cut(tif):
+class _Tiles:
+    """Export tiles of one event (Earth Engine splits large images) read as one raster on their common grid."""
+
+    def __init__(self, tifs):
+        import rasterio
+        from affine import Affine
+        self.ds = [rasterio.open(t) for t in tifs]
+        a = self.ds[0]
+        dx, dy = a.transform.a, a.transform.e
+        x0, y0 = min(d.transform.c for d in self.ds), max(d.transform.f for d in self.ds)
+        self.off = []
+        for d in self.ds:
+            if abs(d.transform.a - dx) > 1e-12 or abs(d.transform.e - dy) > 1e-12 or d.crs != a.crs:
+                raise ValueError("tiles on different grids")
+            c, r = (d.transform.c - x0) / dx, (d.transform.f - y0) / dy
+            if abs(c - round(c)) > 1e-3 or abs(r - round(r)) > 1e-3:
+                raise ValueError("tiles are not aligned")
+            self.off.append((int(round(r)), int(round(c))))
+        self.height = max(o[0] + d.height for o, d in zip(self.off, self.ds))
+        self.width = max(o[1] + d.width for o, d in zip(self.off, self.ds))
+        self.transform = Affine(dx, 0.0, x0, 0.0, dy, y0)
+        self.crs, self.descriptions, self.nodata = a.crs, a.descriptions, a.nodata
+
+    def read(self, b, window):
+        from rasterio.windows import Window
+        r0, c0, h, w = (int(v) for v in (window.row_off, window.col_off, window.height, window.width))
+        out = np.full((h, w), np.nan, np.float32)
+        for (ro, co), d in zip(self.off, self.ds):
+            a, e = max(r0, ro), min(r0 + h, ro + d.height)
+            f, g = max(c0, co), min(c0 + w, co + d.width)
+            if a < e and f < g:
+                out[a - r0:e - r0, f - c0:g - c0] = d.read(b, window=Window(f - co, a - ro, g - f, e - a))
+        return out
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        for d in self.ds:
+            d.close()
+
+
+def _cut(tifs):
     import rasterio
     from pyproj import Transformer
-    with rasterio.open(tif) as ds:
+    with _Tiles(tifs) as ds:
         names = [d or "" for d in ds.descriptions]
         bi = {b: (names.index(b) + 1 if b in names else BANDS.index(b) + 1) for b in BANDS}
         H, W = ds.height, ds.width
@@ -113,9 +155,9 @@ def harvest(only=None):
                 sha = hashlib.sha256(open(zp, "rb").read()).hexdigest()
                 with zipfile.ZipFile(zp) as z:
                     tifs = [n for n in z.namelist() if n.lower().endswith(".tif")]
-                if len(tifs) != 1:
-                    raise ValueError(f"{len(tifs)} rasters in the zip")
-                res = _cut(f"/vsizip/{zp}/{tifs[0]}")
+                if not tifs:
+                    raise ValueError("no raster in the zip")
+                res = _cut([f"/vsizip/{zp}/{t}" for t in sorted(tifs)])
             meta = {"event": e["id"], "zip_sha256": sha, "why": res.get("why"), "centre": res.get("centre"),
                     "patch_cells": res.get("patch_cells"), "grid": res.get("grid"), "nodata": res.get("nodata")}
             arr = {k2: res[k2] for k2 in ("flooded", "clear_perc", "perm") if k2 in res}

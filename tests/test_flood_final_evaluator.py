@@ -214,3 +214,22 @@ def test_a_failed_canal_lookup_is_raised(monkeypatch):
     g = {"crs": "EPSG:32642", "transform": [30.0, 0, 300000.0, 0, -30.0, 2900000.0], "shape": [10, 10]}
     with pytest.raises(Exception):
         m3.canals_strict(g, "x")
+
+
+def test_split_exports_read_as_one_raster(tmp_path):
+    import rasterio
+    from affine import Affine
+    from rasterio.windows import Window
+    from validation import gfd
+    a = np.arange(5 * 4 * 12, dtype=np.float32).reshape(5, 4, 12)
+    t = Affine(.01, 0, 10, 0, -.01, 50)
+    ps = []
+    for k, (c0, c1) in enumerate(((0, 7), (7, 12))):
+        p = str(tmp_path / f"{k}.tif")
+        with rasterio.open(p, "w", driver="GTiff", height=4, width=c1 - c0, count=5, dtype="float32", crs="EPSG:4326",
+                           transform=t * Affine.translation(c0, 0)) as d:
+            d.write(a[:, :, c0:c1])
+        ps.append(p)
+    with gfd._Tiles(ps[::-1]) as m:
+        assert (m.height, m.width) == (4, 12)
+        assert np.array_equal(m.read(2, Window(5, 1, 4, 2)), a[1, 1:3, 5:9])
