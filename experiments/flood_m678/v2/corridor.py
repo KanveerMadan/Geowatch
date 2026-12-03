@@ -108,7 +108,7 @@ def auc(s, y, m):
     return None if a is None else round(float(a), 4)
 
 
-BACKOFF_S = 3600
+BACKOFF_S = 0        # Amendment 7: the 1 h wait did not help on DEV; oversized requests are split instead
 
 
 def run(limit=None, until=None):

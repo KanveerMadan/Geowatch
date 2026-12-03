@@ -162,3 +162,12 @@ Matching the owner's instruction ("a keyed random split by component for uninspe
    - One heavy EE job at a time.
    - Between units, workers pause while round 3 uses EE: a round-3 Python process is running, or another client holds the shared lock.
 4. **Order of work:** the corridor stop rule at 20 usable units, then label QA, then the DEV comparison, then the power report.
+
+## Amendment 7 (2026-12-03, owner instruction: check Claude's Amendment 6 proposals on DEV and change any that do not hold; before any reserve access)
+1. **Volume cut-off (3 million m³): removed.** DEV does not support it. Storage is reported, and only orders which leads are labelled first (levee breaches, then larger storage, then date). `m7_strata_*.json` no longer decides anything.
+2. **50 cells within 5 km: removed.** It passes a DEV label made of radar specks. Until a label-validity rule is tested on DEV and frozen (LABEL_FAILURES.md), no reservoir-breach label counts as "survived".
+3. **1 h wait: removed.** Oversized requests are split into quarters on the same grid. Checked offline only; to be checked on DEV against an unsplit request before use in labels.
+4. **Separate small-dam scoring: removed.** As the owner set: small dams are scenario-only unless a label survives.
+5. **Not yet decided by the owner:** the labeller fix, and the validity rule with its thresholds. The reserve stays closed until they are fixed on DEV and frozen.
+6. **Order:** v2 uses Earth Engine only after round 3 is scored (`test_r3.json`), even when round 3 looks idle.
+7. **Batch exports:** Google Drive folder `m678v2_exports`, after `drive_test.py` passes.

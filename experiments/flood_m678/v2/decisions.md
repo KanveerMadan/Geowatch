@@ -155,3 +155,9 @@
 - **Proposed replacements, for the owner to accept or refuse before the reserve opens:** no volume cut-off claim (report storage, do not gate on it); the null-date test instead of the 5 km rule; split failing requests instead of waiting; small dams scenario-only, not scored. No rule is changed yet.
 - **Pictures:** `label_qa_b.py` drew the scene nearest the crest of a family with any scored cell, not the sensor behind the flooded cells. Fixed; 3 pictures redone later. Verdicts withdrawn. Details and the labeller proposal: LABEL_FAILURES.md.
 - **kappa** for Georgia is degenerate (one class) and is not evidence either way.
+
+## 2026-12-03 (later still): owner's text received in the v2 session itself
+- The relayed answers are now the owner's own instruction. The DEV checks above are applied as Amendment 7: all four proposals removed. They remain recorded as **Claude's proposals, set after seeing DEV data**. Precisely: the cut-off, the 5 km rule and the small-dam split after DEV labels; the 1 h wait after DEV corridor failures.
+- **Drive test:** written (`drive_test.py`, 40 x 40 cells), first in the queue, NOT run: it uses Earth Engine, and v2 may not run beside round 3 even when that looks idle.
+- **M7 DEV tables taken off the queue:** they would score labels that LABEL_FAILURES.md calls unreliable. Back on when the labeller is fixed.
+- **Power-report input:** the earlier floor odds (13 %, 33 %, 0.1 %) used the present labels and the removed strata. Withdrawn.

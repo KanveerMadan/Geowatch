@@ -85,28 +85,33 @@ def batch_pixels(ee, img, transform, shape, crs, label):
     return {b: np.where(arr[b] == HR.NODATA, np.nan, arr[b]).astype(np.float64) for b in arr.dtype.names}
 
 
+def split_pixels(fetch, transform, shape, min_px=64):
+    """fetch(transform, shape) on the whole grid; if one request exceeds Earth Engine's per-request memory limit,
+    fetch its four quarters on the same grid instead, recursively. Same cells, smaller requests."""
+    try:
+        return fetch(transform, shape)
+    except Exception as e:       # noqa: BLE001
+        H, W = shape
+        if "memory limit" not in str(e).lower() or min(H, W) < 2 * min_px:
+            raise
+    import numpy as np
+    from affine import Affine
+    h, w = H // 2, W // 2
+    q = [[split_pixels(fetch, transform * Affine.translation(c, r), (nr, nc), min_px)
+          for c, nc in ((0, w), (w, W - w))] for r, nr in ((0, h), (h, H - h))]
+    return {k: np.block([[q[0][0][k], q[0][1][k]], [q[1][0][k], q[1][1][k]]]) for k in q[0][0]}
+
+
 def install(ee, project):
+    """Amendment 7: split oversized requests. (Asset exports need an asset root this project lacks; Drive exports
+    wait for drive_test.py to pass.)"""
     if _state["on"]:
         return
     import susceptibility.hydro_rasters as HR
-    _state["project"] = project
-    try:
-        _ensure_folder(ee, project)
-    except Exception as e:       # noqa: BLE001
-        print(f"  EE batch export unavailable (no asset destination: {str(e)[:90]}); interactive only", flush=True)
-        _state["on"] = True
-        return
     orig = HR.compute_pixels
 
     def compute_pixels(img, transform, shape, crs, label, timeout=HR.EE_TIMEOUT_S):
-        try:
-            return orig(img, transform, shape, crs, label, timeout)
-        except Exception as e:   # noqa: BLE001
-            if not _fallback(e):
-                raise
-            print(f"  EE -> BATCH [{label}]: {str(e)[:100]}", flush=True)
-            return batch_pixels(ee, img, transform, shape, crs, label)
-
+        return split_pixels(lambda t, s: orig(img, t, s, crs, f"{label} {s[0]}x{s[1]}", timeout), transform, shape)
     HR.compute_pixels = compute_pixels
     _state["on"] = True
 

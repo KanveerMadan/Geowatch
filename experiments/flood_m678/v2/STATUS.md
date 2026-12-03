@@ -416,3 +416,9 @@ All v2 jobs, chains and watchers are stopped. Nothing is running, and no Earth E
 - **My Amendment 6 numbers, checked on DEV:** none is supported (decisions.md). Marked as my proposals.
 - **The memory errors were probably not the quota.** The 5 one-hour waits did not help; the same units fail again.
 - **Google Drive exports:** not set up or tested; waiting for the owner's own confirmation.
+
+## Owner's answers applied (2026-12-03)
+- **Round 3 first:** v2 waits for its score file. Queue: the small Drive test, then the 3 redone pictures. M7 tables are off the queue until the labeller is fixed.
+- **Amendment 7:** my four proposals are marked as mine, checked on DEV, and all removed. Until a validity rule is tested and frozen, no small-dam label counts as survived.
+- **Drive:** this Mac syncs Google Drive and the Earth Engine login has Drive access. The test itself has not run.
+- **Withdrawn:** the earlier odds of reaching 5 usable units (13 %, 33 %, 0.1 %), which rested on these labels.
