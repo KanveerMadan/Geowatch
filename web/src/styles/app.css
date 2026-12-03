@@ -253,7 +253,9 @@ button.frow-main { cursor: pointer; border-radius: var(--r-control); }
 .trust-compact { height: 20px; padding: 0 7px; }
 .trust-mark { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .trust-validated, .trust-text-validated { color: var(--c-trust-validated); }
-.trust-experimental, .trust-text-experimental { color: var(--c-trust-experimental); }
+.trust-validated_baseline, .trust-text-validated_baseline { color: var(--c-trust-validated_baseline); }
+.trust-unvalidated, .trust-text-unvalidated { color: var(--c-trust-unvalidated); }
+.trust-unavailable, .trust-text-unavailable { color: var(--c-trust-unavailable); }
 .trust-placeholder, .trust-text-placeholder { color: var(--c-trust-placeholder); }
 .trust-placeholder { border-style: dashed; }
 .trust-failed, .trust-text-failed { color: var(--c-trust-failed); }

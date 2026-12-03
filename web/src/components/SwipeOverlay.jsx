@@ -101,7 +101,7 @@ export default function SwipeOverlay({ map, bbox, cells, fraction, before, after
         <path d={paths.unjudged} fill={`url(#na-${pid})`} opacity="0.85" />
         <path d={paths.increase} fill={hue} fillOpacity={changeStyle.fillOpacity} stroke={hue} strokeWidth="1" vectorEffect="non-scaling-stroke" />
         <path d={paths.decrease} fill={`url(#down-${pid})`} fillOpacity={changeStyle.stripeOpacity} stroke={hue} strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <path d={paths.detected} fill={color.trust.experimental} fillOpacity={changeStyle.fillOpacity} />
+        <path d={paths.detected} fill={color.trust.unvalidated} fillOpacity={changeStyle.fillOpacity} />
         <path d={paths.candidate} fill={`url(#down-${pid})`} fillOpacity={changeStyle.stripeOpacity} />
         {selectedPath && <path d={selectedPath} fill="none" stroke={color.select} strokeWidth="3" vectorEffect="non-scaling-stroke" />}
         {hoverPath && <path d={hoverPath} fill="none" stroke={color.select} strokeWidth="2" vectorEffect="non-scaling-stroke" />}

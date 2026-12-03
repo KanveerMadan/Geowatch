@@ -28,7 +28,7 @@ const out = (value, status = 'available', label = 'unvalidated', extra = {}) => 
 
 // ── trust badges ──
 test('every pipeline label maps to its own badge', () => {
-  for (const k of ['validated', 'unvalidated', 'placeholder', 'failed', 'retired']) {
+  for (const k of ['validated', 'validated_baseline', 'unvalidated', 'unavailable', 'placeholder', 'failed', 'retired']) {
     const t = C.trustOf(out(0.1, 'available', k))
     assert.equal(t.key, k)
     assert.ok(t.label && t.explain.length > 20)
@@ -172,7 +172,7 @@ test('failure text is plain language and never echoes the raw error', () => {
 test('an unstored result names its gaps in plain words', () => {
   const t = S.gapText({ not_stored_because: { 'context:hand': 'timeout', 'context:rain': 'failed' } })
   assert.match(t, /timed out/)
-  assert.match(t, /rainfall, terrain and coast/)
+  assert.match(t, /context/)
   assert.equal(S.gapText({ not_stored_because: null }), null)
 })
 
@@ -208,46 +208,36 @@ test('a box opened from a link is never called "Drawn area"', () => {
   assert.equal(p.region, '1.311° S, 36.785° E')
 })
 
-// ── Flood tab (Step B) ──
+// ── Flood tab: records only (FLOOD_FINAL_PLAN.md) ──
+const gone = (reason, extra = {}) => out(null, 'unavailable', 'unavailable', { reason, ...extra })
 const hz = {
-  pluvial: out(0.33, 'available', 'failed', { tier: 'low', per_unit: true, map: {} }),
-  fluvial: out(0.41, 'available', 'unvalidated', { tier: 'moderate', per_unit: true }),
-  coastal: out(null, 'not_applicable', 'failed'),
-  flash_flood: out(0.29, 'available', 'unvalidated', { tier: 'low', per_unit: true }),
-  waterlogging: out(null, 'timeout', 'unvalidated'),
+  fluvial: gone('validation in progress'), coastal: gone('mean AUC 0.62, bar 0.70'),
+  waterlogging: out(0.4, 'available', 'validated_baseline'),
+  tsunami: gone('out of scope', { offered: false }),
 }
-test('one flood row per type in the result, absent never a number', () => {
+test('a flood type is its record: unavailable keeps its reason and never a number', () => {
   const rows = F.floodRows(hz)
-  assert.deepEqual(rows.map((r) => r.key), Object.keys(hz))
-  const c = rows.find((r) => r.key === 'coastal')
-  assert.equal(c.measured, false); assert.equal(c.value, null); assert.equal(c.tierText, 'Does not apply here')
-  assert.equal(c.mapped, false)
-  assert.equal(rows.find((r) => r.key === 'waterlogging').tierText, 'Timed out')
-  assert.equal(rows.find((r) => r.key === 'pluvial').trust.key, 'failed')
+  assert.deepEqual(rows.map((r) => r.key), ['fluvial', 'coastal', 'waterlogging'])
+  assert.equal(rows[0].available, false); assert.equal(rows[0].value, null)
+  assert.equal(rows[0].reason, 'validation in progress')
+  assert.equal(rows[1].reason, 'mean AUC 0.62, bar 0.70')
+  assert.equal(rows[2].available, true)
 })
-test('the flood summary leads with trusted readings and names the failed one', () => {
-  const s = F.floodSummary(hz)
-  assert.match(s, /^River flooding is the highest here, at moderate\./)
-  assert.match(s, /Surface-water flooding is shown but failed validation, so it is not for decisions\./)
-  assert.match(s, /Coastal flooding does not apply here\./)
-  assert.match(s, /Waterlogging: timed out\./)
-  assert.doesNotMatch(s, /\d/)
+test('a score without a passing record is not shown', () => {
+  for (const k of ['failed', 'placeholder', 'unvalidated', 'unavailable', 'great']) {
+    const [r] = F.floodRows({ fluvial: out(0.9, 'available', k) })
+    assert.equal(r.available, false, k); assert.equal(r.value, null, k)
+  }
 })
-test('the default flood layer is a mapped type that did not fail', () => {
-  assert.equal(F.defaultFloodLayer(hz), 'fluvial')
-  assert.equal(F.defaultFloodLayer({ pluvial: hz.pluvial, coastal: hz.coastal }), 'pluvial')
-  assert.equal(F.defaultFloodLayer({ coastal: hz.coastal }), null)
+test('the flood summary has no tier and never says safe', () => {
+  assert.match(F.floodSummary({ fluvial: hz.fluvial }), /^No flood type is available here\./)
+  assert.match(F.floodSummary(hz), /^Available here: waterlogging\./)
+  assert.doesNotMatch(F.floodSummary({ fluvial: hz.fluvial }), /low|safe|\d/i)
 })
-test('tiers follow the contract breaks', () => {
-  assert.equal(F.tierOf(0), 'very_low'); assert.equal(F.tierOf(0.2), 'low'); assert.equal(F.tierOf(0.79), 'high')
-  assert.equal(F.tierOf(1), 'very_high'); assert.equal(F.tierOf(null), null)
+test('the retired word is in no label', () => {
+  assert.doesNotMatch(JSON.stringify(C.TRUST), /experimental/i)
 })
-test('wards rank by score, unmeasured wards follow unranked', () => {
-  const f = (id, v, st = 'available') => ({ properties: { unit_id: id, unit_name: `W${id}`, area_m2: 2e6, flood_fluvial: v, flood_fluvial_status: st } })
-  const { ranked, unranked } = F.rankWards({ features: [f('a', 0.2), f('b', null, 'insufficient_observation'), f('c', 0.7), f('d', 0)] }, 'fluvial')
-  assert.deepEqual(ranked.map((r) => [r.id, r.rank]), [['c', 1], ['a', 2], ['d', 3]])
-  assert.equal(ranked[2].value, 0)                         // a measured zero is ranked
-  assert.deepEqual(unranked.map((r) => [r.id, r.value, r.status]), [['b', null, 'insufficient_observation']])
+test('the ward unit type is read from the result', () => {
   assert.equal(F.wardUnitType({ wards: { grid: {}, 'ward:mumbai': {} } }), 'ward:mumbai')
   assert.equal(F.wardUnitType({ wards: { grid: {} } }), null)
 })
@@ -326,44 +316,4 @@ test('a fraction with every cell unjudged is never "no change"', () => {
   assert.doesNotMatch(s, /Vegetation: no detectable change/)
   assert.match(s, /Vegetation: could not be judged \(one of the two years was too cloudy to compare\)\./)
 })
-test('flood summary sentences start with a capital and nothing else does', () => {
-  const s = F.floodSummary({ fluvial: hz.fluvial, flash_flood: out(0.7, 'available', 'unvalidated', { tier: 'high' }), waterlogging: out(0.9, 'available', 'unvalidated', { tier: 'very_high' }) })
-  assert.match(s, /^Waterlogging is the highest here, at very high\. Flash flooding high; river flooding moderate\.$/)
-})
-
-// ── round 4 labels and the taxonomy (master 0b4dc35) ──
-const SCOPE = { events: ['hanoi'], regions: ['Hanoi, Vietnam (Red River)', 'Kolonnawa, Sri Lanka (Kelani Ganga)'],
-  input_versions: { 'MERIT/Hydro': 'v1_0_1' },
-  not_covered: { regions: ['Bihar, India (Kosi-Ganga floodplain)', 'Sindh, Pakistan (Indus plain)'] } }
-const r4 = {
-  pluvial: out(0.3, 'available', 'failed', { tier: 'low', per_unit: true }),
-  fluvial: out(0.41, 'available', 'validated', { tier: 'moderate', per_unit: true, validated_scope: SCOPE }),
-  coastal: out(null, 'not_applicable', 'failed'),
-  flash_flood: out(0.29, 'available', 'failed', { tier: 'low', per_unit: true }),
-  waterlogging: out(0.36, 'available', 'failed', { tier: 'low', per_unit: true }),
-  debris_flow_glof: out(null, 'not_computed', 'placeholder'), embankment_dam_breach: out(null, 'not_computed', 'placeholder'),
-  snowmelt_ice_jam: out(null, 'not_computed', 'placeholder'), compound: out(null, 'not_computed', 'placeholder'),
-  groundwater: out(null, 'not_computed', 'placeholder'), tsunami: out(null, 'not_applicable', 'placeholder'),
-}
-test('a validated output shows its contract scope, including where it did not hold', () => {
-  const t = C.trustOf(r4.fluvial)
-  assert.equal(t.key, 'validated')
-  assert.equal(t.scope, 'Validated in Hanoi, Vietnam (Red River); Kolonnawa, Sri Lanka (Kelani Ganga) only. Tested and not shown to hold in Bihar, India (Kosi-Ganga floodplain); Sindh, Pakistan (Indus plain).')
-  assert.equal(C.trustOf(out(0.1, 'available', 'validated')).scope, 'Scope of the validation not stated.')
-  assert.equal(C.trustOf(r4.pluvial).scope, null)
-})
-test('round 4: four flood types failed, fluvial validated, six not built', () => {
-  const rows = F.floodRows(r4)
-  const label = Object.fromEntries(rows.map((r) => [r.key, r.trust.key]))
-  for (const k of ['pluvial', 'flash_flood', 'waterlogging', 'coastal']) assert.equal(label[k], 'failed', k)
-  assert.equal(label.fluvial, 'validated')
-  assert.deepEqual(rows.filter((r) => r.unbuilt).map((r) => r.key),
-    ['debris_flow_glof', 'embankment_dam_breach', 'snowmelt_ice_jam', 'compound', 'groundwater', 'tsunami'])
-  assert.equal(F.defaultFloodLayer(r4), 'fluvial')
-  const s = F.floodSummary(r4)
-  assert.match(s, /^River flooding is the highest here, at moderate\./)
-  assert.match(s, /Surface-water flooding, flash flooding and waterlogging are shown but failed validation, so they are not for decisions\./)
-  assert.match(s, /Coastal flooding does not apply here\. Six other flood types are not built yet\.$/)
-})
-
 console.log(`test_web_logic: ${n} passed`)

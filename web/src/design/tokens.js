@@ -53,20 +53,12 @@ export const color = {
   },
   trust: {
     validated: '#2dd4bf',
-    experimental: '#b5a3ff',
+    validated_baseline: '#2dd4bf',
+    unvalidated: '#b5a3ff',
+    unavailable: '#a3a9b3',
     placeholder: '#a3a9b3',
     failed: '#ff6b5b',
     retired: '#7a808a',
-  },
-  // Flood susceptibility tiers, very low -> very high (Step B). One
-  // sequential ramp, cool to hot, shared by every flood type: a tier means
-  // the same breaks in all five (configs/*_constants.py).
-  flood: {
-    very_low: '#2c5b8c',
-    low: '#3d96e0',
-    moderate: '#9a86ff',
-    high: '#ee5fb0',
-    very_high: '#ff3d5e',
   },
   // The printed report: paper, not the dark map. Trust hues darkened to keep
   // 4.5:1 on white.
@@ -78,7 +70,9 @@ export const color = {
     rule: '#dcdfe4',
     trust: {
       validated: '#0d7368',
-      experimental: '#5b3fc4',
+      validated_baseline: '#0d7368',
+      unvalidated: '#5b3fc4',
+      unavailable: '#565c65',
       placeholder: '#565c65',
       failed: '#b82d1c',
       retired: '#646a74',

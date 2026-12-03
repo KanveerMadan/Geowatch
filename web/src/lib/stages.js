@@ -8,10 +8,6 @@ export const STAGE_TEXT = {
   road_layer: 'Reading roads and buildings',
   s2_composite: 'Reading satellite imagery',
   observability: 'Checking for cloud and shadow',
-  dem: 'Reading terrain',
-  waterways: 'Reading rivers and drains',
-  context: 'Reading rainfall, terrain and coast',
-  hydro_rasters: 'Reading flood inputs',
   change: 'Measuring change over time',
 }
 
@@ -49,7 +45,7 @@ const GROUP_STAGE = {
   fractions: 's2_composite',
   observability: 'observability',
   estimate_quality: 'observability',
-  susceptibility: 'hydro_rasters',
+  susceptibility: 's2_composite',
   change: 'change',
   osm_coverage: null, // only in the final result
   aggregation: null,

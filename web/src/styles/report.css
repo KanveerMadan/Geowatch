@@ -60,7 +60,9 @@ html:has(.report), body:has(.report) { height: auto; overflow: auto; background:
   border-radius: var(--r-pill); font-size: var(--t-micro-size); font-weight: 560; white-space: nowrap;
 }
 .rbadge-validated { color: var(--c-print-trust-validated); }
-.rbadge-experimental { color: var(--c-print-trust-experimental); }
+.rbadge-validated_baseline { color: var(--c-print-trust-validated_baseline); }
+.rbadge-unvalidated { color: var(--c-print-trust-unvalidated); }
+.rbadge-unavailable { color: var(--c-print-trust-unavailable); }
 .rbadge-placeholder { color: var(--c-print-trust-placeholder); border-style: dashed; }
 .rbadge-failed { color: var(--c-print-trust-failed); }
 .rbadge-retired { color: var(--c-print-trust-retired); }

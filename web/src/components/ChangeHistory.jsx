@@ -45,7 +45,7 @@ function Events({ events }) {
       {event.confirmed_on && <div><dt>Corroborated</dt><dd>{event.confirmed_on}</dd></div>}
       {event.recovered_on && <div><dt>Recovered</dt><dd>{event.recovered_on}</dd></div>}
       <div><dt>Last evidence</dt><dd>{event.last_evidence_on} · {num(event.detections)} observation dates</dd></div>
-      {!!event.interpretation?.label && <div><dt>Learned interpretation</dt><dd>{humanize(event.interpretation.label)} · experimental{event.interpretation.as_of && <> as of {event.interpretation.as_of}</>}{event.interpretation.reason && <span className="kv-src">{event.interpretation.reason}</span>}</dd></div>}
+      {!!event.interpretation?.label && <div><dt>Learned interpretation</dt><dd>{humanize(event.interpretation.label)} · not validated{event.interpretation.as_of && <> as of {event.interpretation.as_of}</>}{event.interpretation.reason && <span className="kv-src">{event.interpretation.reason}</span>}</dd></div>}
       {(event.signals ?? []).map((s) => <div key={JSON.stringify([s.signal, s.source, s.track])}>
         <dt>{signalName(s.signal)}</dt><dd>{num(s.baseline)} expected · {num(s.value)} observed
         <span className="kv-src">{sourceName(s.source)} · {s.track} · {s.observed_on}</span></dd>
@@ -215,7 +215,7 @@ function ComparisonForm({ summary, window, onSubmit, onEdit, waiting }) {
 
 function HistoryKey({ comparison, query, summary }) {
   const marks = comparison ? [['Higher signal', color.select], ['Lower signal', 'stripe']]
-    : [['Detected', color.trust.experimental], ['Candidate', 'stripe']]
+    : [['Detected', color.trust.unvalidated], ['Candidate', 'stripe']]
   return <div className="legend change-dock">
     <p className="caption">{comparison ? (query ? `${signalName(query.signal)} · ${periodText([query.before_start, query.before_end])} vs ${periodText([query.after_start, query.after_end])}` : 'Choose two periods to map their difference.')
       : `Signal episodes from ${periodText(summary.period)}`}</p>

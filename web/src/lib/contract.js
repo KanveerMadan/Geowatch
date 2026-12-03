@@ -9,16 +9,24 @@
  */
 
 // Worst first: an output takes the worst label that applies (contract.py).
-export const TRUST_ORDER = ['retired', 'failed', 'placeholder', 'experimental', 'validated']
+export const TRUST_ORDER = ['retired', 'failed', 'unavailable', 'placeholder', 'unvalidated', 'validated_baseline', 'validated']
 
 export const TRUST = {
   validated: {
     label: 'Validated',
     explain: 'Tested against independent reference data, under criteria fixed in advance, and passed.',
   },
-  experimental: {
-    label: 'Experimental',
-    explain: 'A real method that has not yet been tested against independent data. Use with care.',
+  validated_baseline: {
+    label: 'Validated (simple method)',
+    explain: 'The simple terrain method passed an independent test, under criteria fixed in advance, and is what is shown.',
+  },
+  unvalidated: {
+    label: 'Not validated',
+    explain: 'Measured with a real method that has not been tested against independent data. Use with care.',
+  },
+  unavailable: {
+    label: 'Unavailable',
+    explain: 'No score is shown: there is no passing independent test for this, or a required input is missing.',
   },
   placeholder: {
     label: 'Placeholder',

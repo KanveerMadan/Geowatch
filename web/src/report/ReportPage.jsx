@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowSquareOut, Printer } from '@phosphor-icons/react'
 import { color } from '../design/tokens.js'
 import { TRUST, fmtPct1, fractionRows, groundSummary, trustOf } from '../lib/contract.js'
-import { TIER_BREAKS, TIER_TEXT, floodRows, floodSummary, defaultFloodLayer, rankWards, wardUnitType } from '../lib/flood.js'
+import { floodRows, floodSummary } from '../lib/flood.js'
 import { changeRows, changeSummary } from '../lib/change.js'
 import { historyStates, historyText, num, periodText, stateName, summaryOf } from '../lib/changeHistory.js'
 import { DynamicWorldCredit } from '../components/ChangeHistory.jsx'
@@ -15,9 +15,7 @@ import { yearPair } from '../lib/link.js'
 import StaticMap from './StaticMap.jsx'
 import '../styles/report.css'
 
-const score = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' })
-const WARDS_IN_REPORT = 12
 const fmtDate = (iso) => when.format(new Date(`${iso}T00:00:00`))
 const coord = (v, pos, neg) => `${Math.abs(v).toFixed(4)}° ${v >= 0 ? pos : neg}`
 
@@ -55,13 +53,11 @@ export default function ReportPage({ resultId, name }) {
     ;(async () => {
       try {
         const r = await getResult(resultId, ctl.signal)
-        const wardType = wardUnitType(r)
-        const [grid, change, wards] = await Promise.all([
+        const [grid, change] = await Promise.all([
           getFeatures(resultId, 'grid', ctl.signal).catch(() => null),
           getChangeFeatures(resultId, ctl.signal).catch(() => null),
-          wardType ? getFeatures(resultId, wardType, ctl.signal).catch(() => null) : null,
         ])
-        setState({ r, grid, change, wards, wardType })
+        setState({ r, grid, change })
       } catch {
         if (!ctl.signal.aborted) setState({ error: true })
       }
@@ -76,7 +72,7 @@ export default function ReportPage({ resultId, name }) {
     return <main className="report"><p>This report could not be loaded. The result may not exist on this server.</p></main>
   }
 
-  const { r, grid, change, wards, wardType } = state
+  const { r, grid, change } = state
   const year = Number(r.created_utc.slice(0, 4))
   const requested = yearPair(window.location.search)
   const pair = requested && requested[1] <= year ? requested : defaultPair(year)
@@ -88,11 +84,8 @@ export default function ReportPage({ resultId, name }) {
   const history = o.change?.history
   const summary = summaryOf(history)
   const cRows = history ? [] : changeRows(o.change)
-  const floodKey = defaultFloodLayer(o.susceptibility)
-  const floodShown = hRows.find((h) => h.key === floodKey)
   const changeKey = cRows.find((c) => c.measured)?.key
   const notes = areaNotes(r)
-  const wardRank = wards && floodKey ? rankWards(wards, floodKey) : null
   const labelsUsed = [...new Set([...fRows, ...hRows, ...cRows, ...(history ? [{ trust: trustOf(history) }] : [])].map((x) => x.trust.key))].sort((a, b) => Object.keys(TRUST).indexOf(a) - Object.keys(TRUST).indexOf(b))
     .filter((k) => TRUST[k])
   const sources = [...new Set([
@@ -117,7 +110,7 @@ export default function ReportPage({ resultId, name }) {
           <div><dt>Result</dt><dd className="rmono" translate="no">{resultId}, version {r.model_version.version_id.slice(0, 12)}</dd></div>
         </dl>
         <p className="rnote">
-          Every number here carries a trust label. Only results labelled Validated have passed an independent test, and only within the scope shown with them.
+          Every number here carries a trust label. Only results labelled Validated have passed an independent test.
         </p>
       </header>
 
@@ -153,61 +146,21 @@ export default function ReportPage({ resultId, name }) {
       </section>
 
       <section className="rsec">
-        <SectionHead title="Flood susceptibility" />
+        <SectionHead title="Floods" />
         <p className="rlead">{floodSummary(o.susceptibility)}</p>
-        <div className="rsplit">
-          <table className="rtable">
-            <thead><tr><th scope="col">Type</th><th scope="col">Tier</th><th scope="col" className="rnum">Score</th><th scope="col">Label</th></tr></thead>
-            <tbody>
-              {hRows.filter((x) => !x.unbuilt).map((x) => (
-                <tr key={x.key}>
-                  <th scope="row">{x.name}<span className="rsub">{x.mapped ? 'mapped per cell' : x.measured ? 'one value for the area' : ''}</span></th>
-                  <td>{x.measured ? <><i className="rsw" style={{ background: color.flood[x.tier] }} />{x.tierText}</> : <span className="rmuted">{x.text}</span>}</td>
-                  <td className="rnum">{x.measured ? score.format(x.value) : ''}</td>
-                  <td><Badge of={{ validation_status: x.trust.key, validation_scope: x.trust.scope }} /><Scope of={{ validation_status: x.trust.key, validation_scope: x.trust.scope }} /></td>
-                </tr>
-              ))}
-              {hRows.some((x) => x.unbuilt) && (
-                <tr>
-                  <th scope="row">Not built yet<span className="rsub">{hRows.filter((x) => x.unbuilt).map((x) => x.name).join(', ')}</span></th>
-                  <td colSpan={2} className="rmuted">Not measured</td>
-                  <td><Badge of={{ validation_status: 'placeholder' }} /></td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-          {grid && floodShown?.mapped && (
-            <div>
-              <StaticMap bbox={bbox} height={230} label={`${floodShown.name} susceptibility per 100 m cell`}
-                addLayers={cellsLayer(grid, {
-                  'fill-color': ['step', ['get', `flood_${floodKey}`], color.flood.very_low, TIER_BREAKS[0], color.flood.low,
-                    TIER_BREAKS[1], color.flood.moderate, TIER_BREAKS[2], color.flood.high, TIER_BREAKS[3], color.flood.very_high],
-                  'fill-opacity': ['case', isNum(`flood_${floodKey}`), 0.78, 0],
-                })} />
-              <p className="rcap">
-                {floodShown.name} tier per 100 m cell: {Object.entries(TIER_TEXT).map(([k, v]) => <span key={k} className="rkey"><i className="rsw" style={{ background: color.flood[k] }} />{v}</span>)}
-              </p>
-            </div>
-          )}
-        </div>
-        <p className="rcap">Susceptibility is how prone the ground is to each kind of flooding. It is not a forecast of any flood.</p>
-        {wardRank && wardRank.ranked.length > 0 && (
-          <>
-            <h3 className="rh3">Wards ranked by {floodShown.long}</h3>
-            <table className="rtable rtable-compact">
-              <thead><tr><th scope="col" className="rnum">Rank</th><th scope="col">Ward</th><th scope="col">Tier</th><th scope="col" className="rnum">Score</th></tr></thead>
-              <tbody>
-                {wardRank.ranked.slice(0, WARDS_IN_REPORT).map((w) => (
-                  <tr key={w.id}><td className="rnum">{w.rank}</td><th scope="row">{w.name}</th><td>{TIER_TEXT[w.tier]}</td><td className="rnum">{score.format(w.value)}</td></tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="rcap">
-              Mean score over each ward’s part inside the box ({wardType.slice(5).replace(/_/g, ' ')}). The ranking carries the {floodShown.trust.label.toLowerCase()} label of {floodShown.long}.
-              {wardRank.unranked.length > 0 && <> Not measured, not ranked: {wardRank.unranked.map((w) => w.name).join(', ')}.</>}
-            </p>
-          </>
-        )}
+        <table className="rtable">
+          <thead><tr><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Reason</th></tr></thead>
+          <tbody>
+            {hRows.map((x) => (
+              <tr key={x.key}>
+                <th scope="row">{x.name}</th>
+                <td><Badge of={x.trust.key} /></td>
+                <td className="rmuted">{x.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="rcap">An unavailable type does not mean the area is safe from it.</p>
       </section>
 
       <section className="rsec">
@@ -227,7 +180,7 @@ export default function ReportPage({ resultId, name }) {
               {!!change?.features?.length && <div>
                 <StaticMap bbox={bbox} height={230} label="Detection status by reporting cell"
                   addLayers={cellsLayer(change, {
-                    'fill-color': ['match', ['get', 'state'], 'change_detected', color.trust.experimental,
+                    'fill-color': ['match', ['get', 'state'], 'change_detected', color.trust.unvalidated,
                       'candidate_change', color.warn, color.data.notMeasured],
                     'fill-opacity': ['match', ['get', 'state'], 'no_change_detected', 0, 0.7],
                   })} />

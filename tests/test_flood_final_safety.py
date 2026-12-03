@@ -105,3 +105,11 @@ def test_unavailable_never_carries_a_value():
     with pytest.raises(C.ContractError):
         C.output(0.0, validation_status="unavailable", coverage=C.coverage(1.0, "x"),
                  data_sources=["s"], model_version=mv)
+
+
+def test_the_retired_word_is_nowhere_in_the_web_source():
+    from pathlib import Path
+    src = Path(__file__).parent.parent / "web" / "src"
+    hits = [str(p.relative_to(src)) for p in src.rglob("*")
+            if p.suffix in (".js", ".jsx", ".css") and "experimental" in p.read_text().lower()]
+    assert hits == []

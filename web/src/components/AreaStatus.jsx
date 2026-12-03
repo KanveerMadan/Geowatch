@@ -5,13 +5,13 @@ import { Disclosure, StageList } from './PanelBits.jsx'
 
 /** The top of every tab: the place, its area against the limit, the one
  *  action, and the job's state while it runs or if it stopped. */
-export default function AreaStatus({ place, bbox, maxKm2, job, wards, onAnalyse, onRetry, onCancel, onRedraw, onClear, reportHref }) {
+export default function AreaStatus({ place, bbox, maxKm2, job, onAnalyse, onRetry, onCancel, onRedraw, onClear, reportHref }) {
   if (!bbox) {
     return (
       <div className="panel-empty">
         <Polygon size={28} weight="light" aria-hidden="true" />
         <p className="lead">Search a place or draw an area</p>
-        <p className="muted">Ground cover, flood susceptibility and change, for anywhere on Earth.</p>
+        <p className="muted">Ground cover, flood types and change, for anywhere on Earth.</p>
       </div>
     )
   }
@@ -54,7 +54,6 @@ export default function AreaStatus({ place, bbox, maxKm2, job, wards, onAnalyse,
           <button type="button" className="btn btn-primary" onClick={onAnalyse}>Analyse this area</button>
           <p className="caption">
             {st === 'warn' ? `Near the ${maxKm2} km² limit. ` : ''}Takes a few minutes. Keep exploring while it runs.
-            {wards && <> Wards from {wards.name} will be ranked.</>}
           </p>
         </section>
       )}

@@ -12,7 +12,6 @@ import {
 import { DEFAULT_POINT_BOX_KM, boundaryFor, boxForPlace, maxBoxKm } from './lib/geo.js'
 import { linkPlace, linkQuery, parseLink, reportHref } from './lib/link.js'
 import { outputsOf } from './lib/stages.js'
-import { defaultFloodLayer, floodRows, wardUnitType } from './lib/flood.js'
 import { changeRows } from './lib/change.js'
 import { useYearPictures } from './lib/useYearPictures.js'
 import { cellAt, toUnit, unitCells } from './lib/overlay.js'
@@ -26,7 +25,6 @@ import ChangePanel from './components/ChangePanel.jsx'
 import ChangeHistory from './components/ChangeHistory.jsx'
 import HoverCard from './components/HoverCard.jsx'
 import Legend from './components/Legend.jsx'
-import FloodLegend from './components/FloodLegend.jsx'
 import ChangeDock from './components/ChangeDock.jsx'
 import SwipeOverlay from './components/SwipeOverlay.jsx'
 import CommandPalette from './components/CommandPalette.jsx'
@@ -77,7 +75,6 @@ export default function App() {
   const link = useRef(parseLink(window.location.search))
   const [tab, setTab] = useState(link.current.tab)
   const [fraction, setFraction] = useState('built')
-  const [floodLayer, setFloodLayer] = useState(null)
   const [changeFraction, setChangeFraction] = useState(null)
   const [panelOpen, setPanelOpen] = useState(false)
   const [sheet, setSheet] = useState('peek') // mobile only: 'peek' | 'full'
@@ -103,7 +100,6 @@ export default function App() {
   const [buildings, setBuildings] = useState('none') // 'none' | 'loading' | 'shown' | 'missing'
   const [searchCmd, setSearchCmd] = useState(null)
   const [boundaries, setBoundaries] = useState([])
-  const [wards, setWards] = useState(null) // {name, fc, loading, failed}
   const [changeCells, setChangeCells] = useState(null)
   const [changeNote, setChangeNote] = useState(null)
   const [split, setSplit] = useState(0.5)
@@ -133,7 +129,7 @@ export default function App() {
       setBoxKm((k) => Math.min(k, maxBoxKm(r.max_aoi_area_km2)))
       setService('ok')
     }).catch(() => setService('down'))
-    getBoundaries().then((r) => setBoundaries(r.boundaries)).catch(() => { /* no ward ranking offered */ })
+    getBoundaries().then((r) => setBoundaries(r.boundaries)).catch(() => { /* optional */ })
   }, [])
   const wardLayer = bbox ? boundaryFor(bbox, boundaries) : null
 
@@ -152,7 +148,7 @@ export default function App() {
 
   const resetArea = useCallback(() => {
     setAdvanced(false); setJob(null); setFeaturesState(null); setCell(null); setCellsNote(null); setStartNote(null); setHoverCell(null)
-    setFloodLayer(null); setChangeFraction(null); setWards(null); setChangeCells(null); setChangeNote(null)
+    setChangeFraction(null); setChangeCells(null); setChangeNote(null)
     setChangeHover(null); setSplit(0.5)
   }, [])
 
@@ -280,9 +276,6 @@ export default function App() {
   }, [map, bbox, jobLive, reduce])
 
   // Each tab's default layer, once its group arrives.
-  useEffect(() => {
-    if (!floodLayer && outputs.susceptibility) setFloodLayer(defaultFloodLayer(outputs.susceptibility))
-  }, [floodLayer, outputs.susceptibility])
   const chRows = useMemo(() => history ? [] : changeRows(outputs.change), [history, outputs.change])
   const changeChoices = useMemo(() => chRows.filter((r) => r.measured).map((r) => r.key), [chRows])
   useEffect(() => {
@@ -307,9 +300,8 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, resultId, job?.status])
 
-  // What the cell layers show: Ground's fraction, or Flood's type.
-  const cellLayer = useMemo(() => (tab === 'flood' && floodLayer
-    ? { kind: 'flood', key: floodLayer } : { kind: 'fraction', key: fraction }), [tab, floodLayer, fraction])
+  // What the cell layers show: Ground's fraction.
+  const cellLayer = useMemo(() => ({ kind: 'fraction', key: fraction }), [fraction])
   const layerRef = useRef(cellLayer)
   layerRef.current = cellLayer
 
@@ -329,7 +321,7 @@ export default function App() {
   // Tab switch: the cell layer crossfades. Change draws its own cells over
   // the pictures, so the shared ones step out; tilted, they step back so
   // the raised buildings read over them.
-  const cellsShown = tab === 'ground' || (tab === 'flood' && !!floodLayer)
+  const cellsShown = tab === 'ground'
   useEffect(() => {
     if (!map || !features) return
     const to = !cellsShown ? 0 : tilted ? TILTED_CELL_OPACITY : 1
@@ -392,19 +384,6 @@ export default function App() {
     selected.current = null
     setCell(null)
   }, [map])
-
-  // ── Flood: the ward ranking, when the result carries wards ──
-  const wardType = wardUnitType(result)
-  useEffect(() => {
-    if (!resultId || !wardType) { setWards(null); return }
-    const id = wardType.slice('ward:'.length)
-    const name = boundaries.find((b) => b.boundary_layer_id === id)?.name ?? id.replace(/_/g, ' ')
-    const ctl = new AbortController()
-    setWards({ name, loading: true })
-    getFeatures(resultId, wardType, ctl.signal).then((fc) => setWards({ name, fc }))
-      .catch(() => { if (!ctl.signal.aborted) setWards({ name, failed: true }) })
-    return () => ctl.abort()
-  }, [resultId, wardType, boundaries])
 
   // ── Change: per-cell verdicts and the pictures, fetched on first visit ──
   const changeBbox = result?.request?.bbox ?? null
@@ -499,7 +478,6 @@ export default function App() {
 
   const measuredChoices = Object.entries(outputs.fractions ?? {})
     .filter(([, o]) => o?.status === 'available').map(([k]) => k)
-  const fRows = useMemo(() => floodRows(outputs.susceptibility), [outputs.susceptibility])
   const analysedPair = chRows.find((r) => r.key === changeFraction)?.years ?? imagery?.compared ?? null
   const imgStatus = Object.fromEntries(Object.entries(imgs).map(([y, v]) => [y, v.state]))
   const panelT = reduce ? { duration: motion.reduced.duration } : motion.spring
@@ -511,8 +489,6 @@ export default function App() {
   if (tab === 'ground' && features && measuredChoices.length > 0) {
     dock = <Legend fraction={fraction} output={outputs.fractions?.[fraction]} choices={measuredChoices}
       onChoose={setFraction} footprints={tilted ? buildings : 'none'} />
-  } else if (tab === 'flood' && features && floodLayer) {
-    dock = <FloodLegend rows={fRows} layerKey={floodLayer} onLayer={setFloodLayer} />
   } else if (tab === 'change' && advanced && !history && resultId && changeFraction && pair) {
     dock = <ChangeDock choices={changeChoices} fraction={changeFraction} onFraction={setChangeFraction}
       years={imagery?.years} pair={pair} compared={imagery?.compared} status={imgStatus}
@@ -534,7 +510,7 @@ export default function App() {
   const tabBody = {
     ground: <GroundPanel job={job} fraction={fraction} onFraction={setFraction}
       cell={cell} onCloseCell={closeCell} cellsNote={cellsNote} />,
-    flood: <FloodPanel job={job} layerKey={floodLayer} onLayer={setFloodLayer} wards={wards} />,
+    flood: <FloodPanel job={job} />,
     change: resultId ? <div ref={setAnnualHost} /> : (job && <section className="annual">
       <p className="caption">Annual land cover, greenness and building footprints appear when the analysis is ready.</p>
       {outputs.change && <details open={advanced} onToggle={e => setAdvanced(e.currentTarget.open)}><summary>Advanced details</summary>
@@ -608,7 +584,7 @@ export default function App() {
               <p className="callout callout-warn" role="status">The GeoWatch service is not answering. Search still works; analysis resumes when it is back.</p>
             )}
             {startNote && <p className="callout callout-danger" role="alert">{startNote}</p>}
-            {!(tab === 'change' && resultId) && <AreaStatus place={place} bbox={bbox} maxKm2={maxKm2} job={job} wards={!job ? wardLayer : null}
+            {!(tab === 'change' && resultId) && <AreaStatus place={place} bbox={bbox} maxKm2={maxKm2} job={job}
               onAnalyse={analyse} onRetry={analyse} onCancel={cancelAnalysis} onRedraw={() => setDrawMode('rect')} onClear={clearArea}
               reportHref={report} />}
             {mobile && dock && <div className="dock-inline">{dock}</div>}
@@ -651,7 +627,6 @@ export default function App() {
       </div>
 
       <HoverCard cell={cellsShown ? hoverCell : null} keys={measuredChoices} x={hx} y={hy}
-        flood={tab === 'flood' ? fRows.find((r) => r.key === floodLayer) : null}
         change={tab === 'change' && advanced && !history && changeHover && pair && pair[0] === analysedPair?.[0] && pair[1] === analysedPair?.[1] ? { props: changeHover.props, fraction: changeFraction, rows: chRows } : null} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} actions={actions}
         onSearch={(q) => setSearchCmd({ q, n: Date.now() })} />
