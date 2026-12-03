@@ -233,3 +233,29 @@ def test_split_exports_read_as_one_raster(tmp_path):
     with gfd._Tiles(ps[::-1]) as m:
         assert (m.height, m.width) == (4, 12)
         assert np.array_equal(m.read(2, Window(5, 1, 4, 2)), a[1, 1:3, 5:9])
+
+
+AC, BAT = "Now drawing from 'AC Power'\n -InternalBattery-0\t%d%%; charging", "Now drawing from 'Battery Power'\n -InternalBattery-0\t%d%%; discharging"
+
+
+@pytest.mark.parametrize("text,paused,low", [
+    (AC % 5, False, False), (AC % 5, True, False),                          # plugged in: never paused
+    (BAT % 20, False, False), (BAT % 19, False, True), (BAT % 100, False, False),
+    (BAT % 25, True, True), (BAT % 30, True, True), (BAT % 31, True, False), (BAT % 25, False, False)])
+def test_battery_pauses_below_20_and_resumes_above_30(text, paused, low):
+    from validation import guard
+    assert guard.battery_low(text, paused) is low
+
+
+def test_guard_keeps_the_disk_and_memory_limits(monkeypatch):
+    from validation import guard
+    out = {"pmset": BAT % 90, "memory_pressure": "System-wide memory free percentage: 50%\n"}
+    monkeypatch.setattr(guard, "_out", lambda *c: out[c[0]])
+    free = [17e9]
+    monkeypatch.setattr(guard.shutil, "disk_usage", lambda p: type("U", (), {"free": free[0]})())
+    assert guard._reason() is None
+    out["memory_pressure"] = "System-wide memory free percentage: 9%\n"
+    assert guard._reason() == "memory free 9%"
+    out["memory_pressure"] = "System-wide memory free percentage: 50%\n"
+    free[0] = 15.9e9
+    assert guard._reason() == "less than 16 GB free"

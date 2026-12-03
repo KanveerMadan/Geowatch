@@ -1,8 +1,9 @@
-"""One heavy job at a time, on mains power, with disk and memory to spare (the plan's rule 5)."""
+"""One heavy job at a time, with battery, disk and memory to spare (the plan's rule 5 and its decisions log, §8)."""
 from __future__ import annotations
 
 import fcntl
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -11,6 +12,8 @@ JOB_LOCK = "/private/tmp/geowatch-flood-final-job.lock"
 EE_LOCK = "/private/tmp/geowatch-change-round2-ee.lock"
 MIN_FREE_GB = 16
 MIN_MEMORY_FREE_PCT = 10
+BATTERY_PAUSE_BELOW_PCT = 20       # on battery: pause below 20%,
+BATTERY_RESUME_ABOVE_PCT = 30      # and resume above 30% or when plugged in
 _held = []
 
 
@@ -20,25 +23,42 @@ def single_job():
     _held.append(fh)
 
 
-def _reason():
+def battery_low(pmset, paused):
+    """pmset: the text of `pmset -g batt`; paused: already paused for the battery. Mains power, or no battery, is never low."""
+    lines = pmset.splitlines()
+    if not lines or "AC Power" in lines[0]:
+        return False
+    m = re.search(r"(\d+)%", pmset)
+    if m is None:
+        return paused
+    pct = int(m.group(1))
+    return pct <= BATTERY_RESUME_ABOVE_PCT if paused else pct < BATTERY_PAUSE_BELOW_PCT
+
+
+def _out(*cmd):
     try:
-        if "AC Power" not in subprocess.check_output(["pmset", "-g", "batt"], text=True).splitlines()[0]:
-            return "on battery"
-        out = subprocess.check_output(["memory_pressure", "-Q"], text=True)
-        pct = int(out.rsplit(":", 1)[1].strip().rstrip("%"))
-        if pct < MIN_MEMORY_FREE_PCT:
-            return f"memory free {pct}%"
-    except (OSError, ValueError, subprocess.CalledProcessError):
-        pass
+        return subprocess.check_output(cmd, text=True)
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+def _reason(paused=False):
+    if battery_low(_out("pmset", "-g", "batt"), paused):
+        return "battery low"
+    m = re.search(r"(\d+)%\s*$", _out("memory_pressure", "-Q"))
+    if m and int(m.group(1)) < MIN_MEMORY_FREE_PCT:
+        return f"memory free {m.group(1)}%"
     if shutil.disk_usage(os.path.expanduser("~")).free < MIN_FREE_GB * 1e9:
         return "less than 16 GB free"
     return None
 
 
 def wait(label="", poll_s=30):
-    """Pause until the machine is on mains power with disk and memory to spare."""
+    """Pause while the battery is low, memory is short or the disk is nearly full; then go on."""
     said = None
-    while (r := _reason()):
+    low = False
+    while (r := _reason(low)):
+        low = r == "battery low"
         if r != said:
             print(f"paused ({r}) before {label}", flush=True)
             said = r

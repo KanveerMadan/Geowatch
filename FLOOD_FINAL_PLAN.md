@@ -176,3 +176,8 @@ No other label source. No hand-labelling.
 - **Round 3** (`exp/flood-round3`): 41/42 reserve units, 63 NYC boxes, 84/672 SFINCS runs, frozen models. The M3 tables and the frozen waterlogging model are reused; nothing else is.
 - **M6–M8 v1/v2:** the reserves stay quarantined (their events are in the development registry). `routing.py`/`forcing.py` and the LAHARZ code are reused. The label QA results are diagnostic only.
 - **Draft PR #1** (plain elevation for river and waterlogging) is closed, replaced by the records.
+
+## 8. Decisions log
+Owner decisions made after this plan was first committed (2e07818). Sections 1–7 are unchanged.
+
+- **2026-12-04, power rule (owner's decision; before the lock tag, with nothing scored).** The run instruction required the Mac to be on mains power; sections 1–7 don't mention power. Running on battery is now allowed. Heavy jobs pause only when the Mac is on battery below 20%, and go on by themselves once it's above 30% or plugged in. The other guards stay: one heavy job at a time, the memory guard, and a pause below 16 GB of free disk. This is only about when the Mac works; no event, label, method, threshold or bar changes. Implemented in `validation/guard.py`.
