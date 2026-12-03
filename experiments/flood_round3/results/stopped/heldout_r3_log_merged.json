@@ -1,0 +1,895 @@
+{
+ "r3pl_sindh_2022_012_013": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 19808,
+  "dry": 51347
+ },
+ "r3pl_sindh_2022_012_012": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 27642,
+  "dry": 42748
+ },
+ "r3pl_sindh_2023_016_006": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 33005,
+  "dry": 39015
+ },
+ "r3pl_sindh_2023_016_005": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 22104,
+  "dry": 50790
+ },
+ "r3pl_sindh_2024_004_008": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 17019,
+  "dry": 54422
+ },
+ "r3pl_sindh_2024_003_008": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 42144,
+  "dry": 25248
+ },
+ "r3pl_sindh_2025_004_005": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 16937,
+  "dry": 54049
+ },
+ "r3pl_sindh_2025_003_005": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 7844,
+  "dry": 63388
+ },
+ "r3pl_bangladesh_2022_023_016": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 68014,
+  "dry": 2916
+ },
+ "r3pl_bangladesh_2022_030_016": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 31904,
+  "dry": 40822
+ },
+ "r3pl_bangladesh_2023_006_011": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 10673,
+  "dry": 58665
+ },
+ "r3pl_bangladesh_2023_008_015": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 19705,
+  "dry": 34195
+ },
+ "r3pl_bangladesh_2024_022_017": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 62721,
+  "dry": 7951
+ },
+ "r3pl_bangladesh_2024_023_016": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 63591,
+  "dry": 6804
+ },
+ "r3pl_bangladesh_2025_007_011": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 14146,
+  "dry": 58659
+ },
+ "r3pl_bangladesh_2025_008_012": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 24496,
+  "dry": 46314
+ },
+ "r3pl_punjab_2022_017_024": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 7960,
+  "dry": 62819
+ },
+ "r3pl_punjab_2022_015_022": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 17308,
+  "dry": 54606
+ },
+ "r3pl_punjab_2023_011_036": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 6966,
+  "dry": 63895
+ },
+ "r3pl_punjab_2023_008_018": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 5663,
+  "dry": 66673
+ },
+ "r3pl_punjab_2024_019_008": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 4228,
+  "dry": 67571
+ },
+ "r3pl_punjab_2024_019_009": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 22009,
+  "dry": 52267
+ },
+ "r3pl_punjab_2025_019_031": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 17672,
+  "dry": 50954
+ },
+ "r3pl_punjab_2025_019_030": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 15886,
+  "dry": 53325
+ },
+ "r3pl_south_sudan_2022_sudan_016_024": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 627,
+  "dry": 70662
+ },
+ "r3pl_south_sudan_2022_sudan_019_021": {
+  "tries": 1,
+  "done": true,
+  "usable": false,
+  "flooded": 11,
+  "dry": 70638,
+  "why": null
+ },
+ "r3pl_south_sudan_2023_sudan_018_003": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 10572,
+  "dry": 61788
+ },
+ "r3pl_south_sudan_2023_sudan_004_005": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 460,
+  "dry": 71363
+ },
+ "r3pl_south_sudan_2024_sudan_013_018": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 578,
+  "dry": 71245
+ },
+ "r3pl_south_sudan_2024_sudan_012_018": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 105,
+  "dry": 71718
+ },
+ "r3pl_south_sudan_2025_sudan_002_025": {
+  "tries": 1,
+  "done": true,
+  "usable": false,
+  "flooded": 7,
+  "dry": 71282,
+  "why": null
+ },
+ "r3pl_south_sudan_2025_sudan_001_025": {
+  "tries": 1,
+  "done": true,
+  "usable": false,
+  "flooded": 39,
+  "dry": 71250,
+  "why": null
+ },
+ "r3pl_nigeria_2022_027_056": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 55,
+  "dry": 71768
+ },
+ "r3pl_nigeria_2022_036_061": {
+  "tries": 1,
+  "error": "LookupError: S1 over (np.float64(14.127464), 12.96784, np.float64(14.311895), 13.147503): 2 event / 0 baseline images"
+ },
+ "r3pl_nigeria_2023_032_049": {
+  "tries": 1,
+  "done": true,
+  "usable": false,
+  "flooded": 5,
+  "dry": 72894,
+  "why": null
+ },
+ "r3pl_nigeria_2023_032_050": {
+  "tries": 1,
+  "done": true,
+  "usable": false,
+  "flooded": 19,
+  "dry": 72699,
+  "why": null
+ },
+ "r3pl_nigeria_2024_027_056": {
+  "tries": 1,
+  "done": true,
+  "usable": false,
+  "flooded": 28,
+  "dry": 71792,
+  "why": null
+ },
+ "r3pl_nigeria_2024_032_040": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 7745,
+  "dry": 63882
+ },
+ "r3pl_nigeria_2025_035_037": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 51,
+  "dry": 71527
+ },
+ "r3pl_nigeria_2025_030_053": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 62,
+  "dry": 72299
+ },
+ "r3_emsr771_aoi05": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 2960,
+  "dry": 65902
+ },
+ "r3_emsr771_aoi07": {
+  "tries": 1,
+  "done": true,
+  "usable": true,
+  "flooded": 1723,
+  "dry": 65421
+ },
+ "box:nyc_b01_01": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b02_02": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b02_05": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b02_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_02": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_04": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_10": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_02": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_04": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_08": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_11": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b05_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b05_08": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b05_10": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b06_05": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b06_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b06_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b06_11": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b07_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b07_08": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b07_10": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b08_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b08_08": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b08_10": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b09_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b09_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b10_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b10_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b11_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b11_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b01_01": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b02_03": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b03_03": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b03_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b03_11": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b04_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b05_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b06_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b07_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b07_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b08_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b09_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b10_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b01_01": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b02_03": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b03_03": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b03_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b03_11": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b04_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b04_11": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b05_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b05_10": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b06_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b06_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b07_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b07_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b08_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b09_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b10_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2025-02-01:nyc_b01_01": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b01_02": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b02_03": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b02_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b02_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_03": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_05": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b03_11": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_03": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_05": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b04_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b05_05": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b05_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b05_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b05_11": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b06_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b06_08": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b06_10": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b07_05": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b07_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b07_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b07_11": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b08_07": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b08_09": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b09_06": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b09_08": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b09_10": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b10_08": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b10_10": {
+  "tries": 1,
+  "done": true
+ },
+ "box:nyc_b11_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b02_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b04_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b04_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b04_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b05_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b05_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b05_11": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b06_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b06_10": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b07_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b08_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b09_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b09_10": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b01_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b02_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b03_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b04_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b04_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b04_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b05_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b05_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b05_11": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b06_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b06_10": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b07_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b08_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b09_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b09_10": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2025-02-01:nyc_b01_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b02_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b02_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b03_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b04_03": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b04_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b05_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b05_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b06_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b06_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b07_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b07_10": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b08_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b09_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b10_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-08-07:nyc_b11_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b02_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b02_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b03_02": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b03_05": {
+  "tries": 1,
+  "error": "TimeoutError: The read operation timed out"
+ },
+ "fn:2024-12-10:nyc_b04_03": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b04_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b05_06": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b05_09": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b06_05": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b06_08": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b07_07": {
+  "tries": 1,
+  "done": true
+ },
+ "fn:2024-12-10:nyc_b07_10": {
+  "tries": 1,
+  "done": true
+ }
+}

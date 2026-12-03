@@ -2,6 +2,8 @@
 
 Branch `exp/flood-round3` (from `07e9920`, round 2's result), worktree gw-floodproto. Read this first on any restart, and never redo a phase marked done. Judgement calls are in DECISIONS.md (R18 onwards). The diagnosis is in DIAGNOSIS.md.
 
+## STOPPED 2026-12-03 by the owner: see STOPPED.md. Never scored; do not resume. Everything below is history.
+
 <!-- NOW-R3:BEGIN -->
 ## Where things stand (2026-11-28), in plain words
 - **The reserve is sealed.** Commit `1aae79a`, tag `r3-reserve-seal`. It was chosen from metadata only, from sources that need no login (you decided: no EMS login):
