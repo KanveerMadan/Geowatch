@@ -26,6 +26,11 @@ NOT_OFFERED = {"groundwater": "not measurable: no water-table observation to tes
 RECORD_NAME = {"snowmelt_ice_jam": "snowmelt"}
 ALSO = {"snowmelt_ice_jam": ("ice_jam", "Ice jam")}
 RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-final-results/results/{}.json"
+# FLOOD_V2_PLAN.md: a type whose v2 record (results_v2/<type>.json) is `validated` ships the v2 method and shows that
+# record; otherwise its v1 record stands. The v1 records are never changed.
+V2_TYPES = ("fluvial", "flash_flood", "snowmelt", "pluvial")
+V2_PROTOCOL = "FLOOD_V2_PLAN.md"
+V2_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v2-results/results_v2/{}.json"
 
 
 def record_name(module: str) -> str:
@@ -38,10 +43,7 @@ def record_sha256(record: dict) -> str:
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()    # = validation.evaluate.content_sha
 
 
-def load(flood_type: str, root: str | None = None) -> dict | None:
-    """The type's record, or None. A record that is unreadable, is for another
-    type, has an unknown outcome or fails its own hash counts as no record."""
-    path = os.path.join(root or RESULTS_DIR, f"{flood_type}.json")
+def _read(path: str, flood_type: str) -> dict | None:
     try:
         with open(path) as fh:
             rec = json.load(fh)
@@ -54,6 +56,26 @@ def load(flood_type: str, root: str | None = None) -> dict | None:
     return rec
 
 
+def v2_dir(root: str | None = None) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(root or RESULTS_DIR)), "results_v2")
+
+
+def load(flood_type: str, root: str | None = None, v2: bool = True) -> dict | None:
+    """The type's record, or None. A record that is unreadable, is for another
+    type, has an unknown outcome or fails its own hash counts as no record.
+    With v2 (the app), a `validated` v2 record of the type takes the v1 record's place."""
+    rec = _read(os.path.join(root or RESULTS_DIR, f"{flood_type}.json"), flood_type)
+    if v2 and flood_type in V2_TYPES:
+        r2 = _read(os.path.join(v2_dir(root), f"{flood_type}.json"), flood_type)
+        if r2 is not None and r2.get("protocol") == V2_PROTOCOL and r2["outcome"] == VALIDATED:
+            return r2
+    return rec
+
+
+def is_v2(rec: dict | None) -> bool:
+    return bool(rec) and rec.get("protocol") == V2_PROTOCOL
+
+
 def version(root: str | None = None) -> str:
     """Hash of every record present, so a new record is a new result version."""
     names = {record_name(t["module"]) for t in C.FLOOD_TAXONOMY.values()} | {n for n, _ in ALSO.values()}
@@ -62,9 +84,12 @@ def version(root: str | None = None) -> str:
 
 def summary(rec: dict) -> dict:
     """What an output carries of its record."""
+    m = rec.get("means")
+    if is_v2(rec) and m:                     # the app reads candidate / baseline
+        m = {"candidate": m["method"], "baseline": m["elevation"]}
     return {"type": rec["type"], "outcome": rec["outcome"], "reason": rec.get("reason"),
-            "n_events": rec.get("n_events"), "means": rec.get("means"), "result_sha256": rec["result_sha256"],
-            "url": RECORD_URL.format(rec["type"])}
+            "n_events": rec.get("n_events"), "means": m, "result_sha256": rec["result_sha256"],
+            "url": (V2_RECORD_URL if is_v2(rec) else RECORD_URL).format(rec["type"])}
 
 
 def also(module: str, root: str | None = None) -> str | None:

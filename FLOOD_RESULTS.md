@@ -57,6 +57,7 @@ Generated from `results_v2/*.json`. Under `FLOOD_V2_PLAN.md` (approved 4 Dec 202
 - Test floods are whole clusters (any two floods within 7 days and 500 km, whatever their source) that contain none of v1's scored floods and lie at least 1 km from every training box.
 - Feature 7 of the plan is Dynamic World built-up share in the flood's year, which exists only from 2015. By the plan's rule 5, a flood before 2015 has a missing input and is unavailable; this was decided from dates alone before anything was trained.
 - **M1 River:** 2 test floods unavailable and not replaced: gfd_4258 (71 flooded and 0 dry cells with every input, 50 of each are needed); gfd_4322 (19 flooded and 4126 dry cells with every input, 50 of each are needed).
+- The app ships the v2 method for M1 River and links its v2 record; for that type the v1 note above that it ships plain elevation no longer describes the app. The other types stay on plain elevation.
 
 ### v2 records
 

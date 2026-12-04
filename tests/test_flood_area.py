@@ -41,6 +41,15 @@ def land(monkeypatch):
     monkeypatch.setattr(I, "jrc", lambda g: np.zeros(g["shape"]))
     monkeypatch.setattr(W, "area_score", lambda *a: (_ for _ in ()).throw(W.Missing("the OpenStreetMap look-up failed (canals)")))
     monkeypatch.setattr(A, "lakes", lambda: [])
+    from validation import grid as G
+    from validation.v2 import area as V2
+
+    def v2(ty, bbox, year=None, root=None):               # the v2 river method without Earth Engine
+        w, s, e, n = bbox
+        g = G.box_grid((w + e) / 2, (s + n) / 2, 20000, 250)
+        sc = -terrain(g)["elevation_m"]
+        return g, sc, np.ones(sc.shape, bool)
+    monkeypatch.setattr(V2, "area_score", v2)
 
 
 def test_every_signed_record_is_readable_by_the_app():
@@ -48,7 +57,31 @@ def test_every_signed_record_is_readable_by_the_app():
     for f in sorted(os.listdir(R.RESULTS_DIR)):
         rec = json.load(open(os.path.join(R.RESULTS_DIR, f)))
         assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
-        assert R.load(f[:-5]) == rec
+        assert R.load(f[:-5], v2=False) == rec
+    for f in sorted(os.listdir(R.v2_dir())):
+        rec = json.load(open(os.path.join(R.v2_dir(), f)))
+        assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
+        assert R.load(f[:-5]) == (rec if rec["outcome"] == "validated" else R.load(f[:-5], v2=False))
+
+
+def test_a_validated_v2_record_replaces_v1_and_links_itself():
+    rec = R.load("fluvial")
+    assert rec["protocol"] == "FLOOD_V2_PLAN.md" and rec["outcome"] == "validated"
+    sm = R.summary(rec)
+    assert "results_v2/fluvial.json" in sm["url"] and set(sm["means"]) == {"candidate", "baseline"}
+    assert R.load("fluvial", v2=False)["outcome"] == "validated_baseline"            # v1 is unchanged
+    for t in ("flash_flood", "snowmelt", "pluvial"):                                  # stayed on elevation
+        assert R.load(t)["outcome"] == "validated_baseline" and not R.is_v2(R.load(t))
+
+
+def test_an_edited_v2_record_falls_back_to_v1(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results_v2").mkdir()
+    v1 = json.load(open(os.path.join(R.RESULTS_DIR, "fluvial.json")))
+    v2 = json.load(open(os.path.join(R.v2_dir(), "fluvial.json")))
+    (tmp_path / "results" / "fluvial.json").write_text(json.dumps(v1))
+    (tmp_path / "results_v2" / "fluvial.json").write_text(json.dumps(dict(v2, reason="edited")))
+    assert R.load("fluvial", str(tmp_path / "results")) == v1
 
 
 def test_flood_results_md_is_what_the_records_say():
@@ -127,7 +160,8 @@ def test_the_pipeline_serves_the_areas_floods(land):
     d = {**S.deps(), "flood_area": lambda bbox, mv, st: A.outputs(bbox, mv, st)}
     r, _ = S.run(deps=d)
     o = r["outputs"]["susceptibility"]
-    assert o["fluvial"]["validation_status"] == "validated_baseline" and o["fluvial"]["spatial"] is True
+    assert o["fluvial"]["validation_status"] == "validated" and o["fluvial"]["spatial"] is True
+    assert o["fluvial"]["method"] == A.METHOD["fluvial_v2"] and "results_v2" in o["fluvial"]["record"]["url"]
     assert o["embankment_dam_breach"]["value"] is None
 
 

@@ -44,6 +44,9 @@ METHOD = {
                "{km:.0f} km away) ranks first, the lowest highest; other ground ranks below it.",
     "waterlogging": "The round-3 waterlogging model (terrain, water history, soil, land cover, canals) at the area's "
                     "wettest 3 days since {y0} ({date}, {mm:.0f} mm).",
+    "fluvial_v2": "Low ground, corrected by a model trained on 48 other river floods (height above drainage, distance to "
+                  "channels, upstream area, slope, past water, soil clay, built-up share), ranks higher. 250 m cells, "
+                  "scored in the 20 km box around the area as in its test.",
     "debris_flow_glof": "If this lake failed, water would run here (LAHARZ section from its volume, down the steepest "
                         "path). Small patches cut off from the path are artefacts of the tested method: 12 % and 7 % "
                         "of the cells in its two test events, and none of them flooded.",
@@ -337,8 +340,20 @@ def glof(bbox) -> dict:
                     "legend": [{"label": "water would run here if the lake failed", "rgba": CORRIDOR}]}}
 
 
+def river_v2(bbox) -> dict:
+    """M1 as validated under FLOOD_V2_PLAN.md (results_v2/fluvial.json): elevation plus the frozen correction."""
+    from validation.v2 import area as V2
+    try:
+        g, sc, ok = V2.area_score("fluvial", bbox)
+    except V2.Missing as ex:
+        raise Missing(str(ex)) from ex
+    return ranking(sc, g, bbox, ok, CELL["fluvial"], METHOD["fluvial_v2"],
+                   ["frozen v2 river model (validation/v2/models/fluvial.npz)", "FABDEM v1-2 elevation", "MERIT Hydro",
+                    "JRC Global Surface Water 1.4", "SoilGrids 2.0 clay", "Dynamic World V1"])
+
+
 # ── every type, as contract outputs ─────────────────────────────────────
-CANDIDATE = {"coastal": coastal, "waterlogging": waterlogging, "debris_flow_glof": glof}
+CANDIDATE = {"coastal": coastal, "waterlogging": waterlogging, "debris_flow_glof": glof, "fluvial": river_v2}
 
 
 def compute(module, outcome, bbox, shared=None) -> dict:

@@ -47,7 +47,7 @@ def build(root=None) -> str:
          "| Type | Outcome | Method's score | Elevation baseline | Events | Ships | Reason |", "|---|---|---|---|---|---|---|"]
     notes = []
     for mid, n, name, meth in ROWS:
-        r = R.load(n, root)
+        r = R.load(n, root, v2=False)
         if r is None:
             L.append(f"| {mid} {name} | no record | – | – | – | nothing | no signed record |")
             continue
@@ -73,7 +73,7 @@ def build(root=None) -> str:
           "- Same-source events near each other in time and place stay separate (the plan joins only different sources), so "
           "not every event is fully independent: see `same_source_near_pairs_left_separate` in each manifest.",
           *notes, "", "## Records", ""]
-    L += [f"- [{mid} {name}](results/{n}.json): `result_sha256` `{(R.load(n, root) or {}).get('result_sha256', 'none')}`"
+    L += [f"- [{mid} {name}](results/{n}.json): `result_sha256` `{(R.load(n, root, v2=False) or {}).get('result_sha256', 'none')}`"
           for mid, n, name, _ in ROWS]
     return "\n".join(L) + "\n" + build_v2(root)
 
@@ -87,7 +87,7 @@ def build_v2(root=None) -> str:
     """The v2 section (FLOOD_V2_PLAN.md), from results_v2/*.json. Empty until a v2 record exists; the v1 part above it
     is unchanged."""
     d = os.path.join(os.path.dirname(root), "results_v2") if root else V2_DIR
-    recs = {n: R.load(n, d) for _, n, _ in V2_ROWS}
+    recs = {n: R.load(n, d, v2=False) for _, n, _ in V2_ROWS}
     if not any(recs.values()):
         return ""
     L = ["", "## v2: a trained correction on elevation (M1, M2, M4, M8)", "",
@@ -118,6 +118,11 @@ def build_v2(root=None) -> str:
         if u:
             L.append(f"- **{mid} {name}:** {len(u)} test flood{'s' if len(u) != 1 else ''} unavailable and not replaced: "
                      + "; ".join(f"{k} ({v.removeprefix('unavailable: ')})" for k, v in sorted(u.items())) + ".")
+    passed = [f"{mid} {name}" for mid, n, name in V2_ROWS if (recs[n] or {}).get("outcome") == "validated"]
+    if passed:
+        L.append(f"- The app ships the v2 method for {', '.join(passed)} and links its v2 record; for "
+                 f"{'that type' if len(passed) == 1 else 'those types'} the v1 note above that it ships plain elevation no "
+                 "longer describes the app. The other types stay on plain elevation.")
     L += ["", "### v2 records", ""]
     L += [f"- [{mid} {name}](results_v2/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
           for mid, n, name in V2_ROWS]
