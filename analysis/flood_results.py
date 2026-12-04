@@ -112,7 +112,13 @@ def build_v2(root=None) -> str:
           "contain none of v1's scored floods and lie at least 1 km from every training box.",
           "- Feature 7 of the plan is Dynamic World built-up share in the flood's year, which exists only from 2015. By the "
           "plan's rule 5, a flood before 2015 has a missing input and is unavailable; this was decided from dates alone "
-          "before anything was trained.", "", "### v2 records", ""]
+          "before anything was trained."]
+    for mid, n, name in V2_ROWS:
+        u = (recs[n] or {}).get("unavailable_events") or {}
+        if u:
+            L.append(f"- **{mid} {name}:** {len(u)} test flood{'s' if len(u) != 1 else ''} unavailable and not replaced: "
+                     + "; ".join(f"{k} ({v.removeprefix('unavailable: ')})" for k, v in sorted(u.items())) + ".")
+    L += ["", "### v2 records", ""]
     L += [f"- [{mid} {name}](results_v2/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
           for mid, n, name in V2_ROWS]
     return "\n".join(L) + "\n"

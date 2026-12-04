@@ -42,3 +42,25 @@ M10 groundwater and M11 tsunami aren't offered (not measurable; out of scope).
 - [M8 Snowmelt](results/snowmelt.json): `result_sha256` `03179db3cfc4de15574ab45e6f10fed5a3d40fa6882e536db8452c55d24501e8`
 - [M8 Ice jam](results/ice_jam.json): `result_sha256` `76945327bedbe1c19946b54234b680f859d8da60ca6b0f7ba6c029ce2e3ccb7f`
 - [M9 Compound](results/compound.json): `result_sha256` `c82b06a9854be5957490480d8b72ecc5a8b64431b66611434634b56f5282358c`
+
+## v2: a trained correction on elevation (M1, M2, M4, M8)
+
+Generated from `results_v2/*.json`. Under `FLOOD_V2_PLAN.md` (approved 4 Dec 2026), each of these four types got one locked test (tag `flood-v2-lock`) of `z(−elevation) + λ · z(f)`, where `f` is a LightGBM correction trained only on other floods. It is `validated` only if its mean AUC on floods it never saw is at least 0.70 and strictly above plain elevation's on the same floods; otherwise the type stays `validated_baseline`. The v1 rows above are unchanged.
+
+| Type | v2 outcome | v2 method | Plain elevation | Test events | λ | Gain, 95 % CI (reporting only) | Reason |
+|---|---|---|---|---|---|---|---|
+| M1 River | **`validated`** | 0.876 | 0.811 | 18 | 2 | +0.065 [+0.021, +0.113] | the v2 method's mean AUC 0.876 over 18 unseen test events reaches 0.70 and beats plain elevation (0.811) |
+| M2 Rain / pluvial | **`validated_baseline`** | – | – | 0 | – | – | 0 test clusters remain after the split, 2 are needed; the type stays validated_baseline and no model is trained |
+| M4 Flash | **`validated_baseline`** | – | – | 0 | 0 | – | lambda = 0 was chosen: the method is plain elevation, so M4 Flash stays validated_baseline and is not scored |
+| M8 Snowmelt | **`validated_baseline`** | – | – | 0 | – | – | 0 test clusters remain after the split, 2 are needed; the type stays validated_baseline and no model is trained |
+
+- Test floods are whole clusters (any two floods within 7 days and 500 km, whatever their source) that contain none of v1's scored floods and lie at least 1 km from every training box.
+- Feature 7 of the plan is Dynamic World built-up share in the flood's year, which exists only from 2015. By the plan's rule 5, a flood before 2015 has a missing input and is unavailable; this was decided from dates alone before anything was trained.
+- **M1 River:** 2 test floods unavailable and not replaced: gfd_4258 (71 flooded and 0 dry cells with every input, 50 of each are needed); gfd_4322 (19 flooded and 4126 dry cells with every input, 50 of each are needed).
+
+### v2 records
+
+- [M1 River](results_v2/fluvial.json): `result_sha256` `c0fd5b0b0bccd4d22028af67902b2300383b9362a7e2a22b4aea72e882c442e2`
+- [M2 Rain / pluvial](results_v2/pluvial.json): `result_sha256` `86b922dc43a0ad14d6991a78f44fabea851afdfba259171b94dea0175fb03973`
+- [M4 Flash](results_v2/flash_flood.json): `result_sha256` `b5b9f235f365bf0a73b288a70e401fcea1a4aa04db390ea6a0d868a478d2dbd0`
+- [M8 Snowmelt](results_v2/snowmelt.json): `result_sha256` `af939789ca4d1b74935eefb0f7f8a8c0fecc2abfe3ed2a71982d3f66ed346208`

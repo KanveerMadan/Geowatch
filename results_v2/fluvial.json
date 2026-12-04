@@ -1,0 +1,292 @@
+{
+ "commit": "30eca24f14ebf13e12fac1dc6f30af57a86ace66",
+ "events": [
+  {
+   "cluster": "gfd_4219",
+   "date": [
+    "2015-01-01",
+    "2015-02-09"
+   ],
+   "dry": 2794,
+   "elevation_auc": 0.9517453868928133,
+   "event": "gfd_4219",
+   "features_sha256": "706fc2be5b6d038085d4638ca30b6fa5e7f440e78a8417efa7dde22fec5b2db5",
+   "flooded": 1676,
+   "method_auc": 0.958029736410959
+  },
+  {
+   "cluster": "gfd_4259",
+   "date": [
+    "2015-06-02",
+    "2015-06-29"
+   ],
+   "dry": 6050,
+   "elevation_auc": 0.7579438016528925,
+   "event": "gfd_4259",
+   "features_sha256": "8b08c6721b22b509618774fd987c27d8a54544edb642e494a25bfdb5c29abf75",
+   "flooded": 50,
+   "method_auc": 0.9239834710743802
+  },
+  {
+   "cluster": "gfd_4334",
+   "date": [
+    "2016-03-06",
+    "2016-03-10"
+   ],
+   "dry": 5066,
+   "elevation_auc": 0.8318859361101761,
+   "event": "gfd_4334",
+   "features_sha256": "445e0b0bd8adfbe59ecb201328b26eb918cb944c1d1d041525442696dc62a035",
+   "flooded": 814,
+   "method_auc": 0.8883007204167883
+  },
+  {
+   "cluster": "gfd_4335",
+   "date": [
+    "2016-02-28",
+    "2016-03-10"
+   ],
+   "dry": 4846,
+   "elevation_auc": 0.973916183674568,
+   "event": "gfd_4335",
+   "features_sha256": "e60678df1a474a2e9ea341258b5d2b433f96c3703b86ba1bf0a5d12dbdeb7d66",
+   "flooded": 138,
+   "method_auc": 0.9692335528480085
+  },
+  {
+   "cluster": "gfd_4337",
+   "date": [
+    "2016-03-08",
+    "2016-03-25"
+   ],
+   "dry": 3711,
+   "elevation_auc": 0.7084513295779866,
+   "event": "gfd_4337",
+   "features_sha256": "b9d5b8631462605fbdf3bf1815851ff8e7f23ac879189fa110e8f599417a9f22",
+   "flooded": 2441,
+   "method_auc": 0.7540845108671353
+  },
+  {
+   "cluster": "gfd_4388",
+   "date": [
+    "2016-08-14",
+    "2016-08-26"
+   ],
+   "dry": 3253,
+   "elevation_auc": 0.6676376955821745,
+   "event": "gfd_4388",
+   "features_sha256": "b614caee0ea93cb5779aebea23262547ee97ac527a99e27a90413be48b04b3c0",
+   "flooded": 1180,
+   "method_auc": 0.7358883846462457
+  },
+  {
+   "cluster": "gfd_4455",
+   "date": [
+    "2017-03-09",
+    "2017-03-22"
+   ],
+   "dry": 3692,
+   "elevation_auc": 0.9996449283938927,
+   "event": "gfd_4455",
+   "features_sha256": "376c2498e95aa40ab48c7b538176658d4093c81103c384ccaa8d70b524ef505f",
+   "flooded": 238,
+   "method_auc": 0.9878524540910623
+  },
+  {
+   "cluster": "gfd_4500",
+   "date": [
+    "2017-08-02",
+    "2017-08-10"
+   ],
+   "dry": 2164,
+   "elevation_auc": 0.6472907483767003,
+   "event": "gfd_4500",
+   "features_sha256": "c6f50d5336af1c5dc9278edd71c825c3d6c6cd7d2359c769f08a58d43394a15b",
+   "flooded": 156,
+   "method_auc": 0.9034136688942604
+  },
+  {
+   "cluster": "gfd_4503",
+   "date": [
+    "2017-07-25",
+    "2017-07-29"
+   ],
+   "dry": 5396,
+   "elevation_auc": 0.9568423003394327,
+   "event": "gfd_4503",
+   "features_sha256": "3a545802c26ee0ffe0d23f27045934a87cedb3ca6b6faba36ae449b5bee8e00c",
+   "flooded": 95,
+   "method_auc": 0.9939350786157387
+  },
+  {
+   "cluster": "gfd_4589",
+   "date": [
+    "2018-03-21",
+    "2018-03-24"
+   ],
+   "dry": 4221,
+   "elevation_auc": 0.9110338647167776,
+   "event": "gfd_4589",
+   "features_sha256": "d135d5477a02a21155ffb8d0193569a81d1c8234e730ac871436afdf8e8a171f",
+   "flooded": 1017,
+   "method_auc": 0.9022912314859658
+  },
+  {
+   "cluster": "gfd_4597",
+   "date": [
+    "2018-03-25",
+    "2018-04-08"
+   ],
+   "dry": 1469,
+   "elevation_auc": 0.4991409246488092,
+   "event": "gfd_4597",
+   "features_sha256": "013501c185998111dc0e0a8349710fd4a6e2440ddb3c7cdcc9dac5489f650869",
+   "flooded": 3714,
+   "method_auc": 0.694607052299305
+  },
+  {
+   "cluster": "gfd_4632",
+   "date": [
+    "2018-06-15",
+    "2018-06-20"
+   ],
+   "dry": 4136,
+   "elevation_auc": 0.9284567205622115,
+   "event": "gfd_4632",
+   "features_sha256": "dc52a47581e0180aaeb9c3ffee920913dbebbff4d7d74bc593d8097357714104",
+   "flooded": 799,
+   "method_auc": 0.9234003820055534
+  },
+  {
+   "cluster": "gfd_4654",
+   "date": [
+    "2018-07-11",
+    "2018-07-19"
+   ],
+   "dry": 2000,
+   "elevation_auc": 0.9374928492085531,
+   "event": "gfd_4654",
+   "features_sha256": "7efa6d15ed8bec9218a9da2636701cd6877503b7836e3bd9aea6c2c29c10ecd6",
+   "flooded": 3601,
+   "method_auc": 0.9582572896417662
+  },
+  {
+   "cluster": "gfd_4662",
+   "date": [
+    "2018-07-26",
+    "2018-09-04"
+   ],
+   "dry": 3712,
+   "elevation_auc": 0.7136413737403168,
+   "event": "gfd_4662",
+   "features_sha256": "2392ab26b76c6d1459f2ea75fef6b73485c252e2d4277589f3fe00c63d74d271",
+   "flooded": 2515,
+   "method_auc": 0.8866577474806334
+  },
+  {
+   "cluster": "gfd_4665",
+   "date": [
+    "2018-08-02",
+    "2018-08-10"
+   ],
+   "dry": 1388,
+   "elevation_auc": 0.6996760806916427,
+   "event": "gfd_4665",
+   "features_sha256": "a39f66b2513e1fe8f2e24d63b99343e04fc4275cb1d140525fac20b79c50bc12",
+   "flooded": 2500,
+   "method_auc": 0.7768371757925072
+  },
+  {
+   "cluster": "gfd_4666",
+   "date": [
+    "2018-07-15",
+    "2018-08-10"
+   ],
+   "dry": 640,
+   "elevation_auc": 0.9230732771049597,
+   "event": "gfd_4666",
+   "features_sha256": "ccd6e1b4097b7b1876bd8b14cc51b719f9fcbeabc34698ae893ee1d7c9b1f401",
+   "flooded": 4335,
+   "method_auc": 0.9012031430219146
+  },
+  {
+   "cluster": "gfd_4667",
+   "date": [
+    "2018-08-20",
+    "2018-10-02"
+   ],
+   "dry": 5915,
+   "elevation_auc": 0.9902965551498462,
+   "event": "gfd_4667",
+   "features_sha256": "656f73fe5fd0852f428fa20c4269b36604d692afb81b7d03a07718844af705ae",
+   "flooded": 485,
+   "method_auc": 0.8724204582095145
+  },
+  {
+   "cluster": "gfd_4703",
+   "date": [
+    "2018-10-29",
+    "2018-11-07"
+   ],
+   "dry": 2729,
+   "elevation_auc": 0.5011284762368946,
+   "event": "gfd_4703",
+   "features_sha256": "b5eb94261637a886ca2bb13f1476554cc3c8787c988892d859ffa6b4bbd03524",
+   "flooded": 3605,
+   "method_auc": 0.74584838756074
+  }
+ ],
+ "gain_bootstrap": {
+  "ci95": [
+   0.02071476475755621,
+   0.11305517837560759
+  ],
+  "decides_nothing": true,
+  "mean_gain": 0.06538588959454614,
+  "resamples": 10000,
+  "seed": 20261204
+ },
+ "label_sha256": {
+  "gfd_4219": "372810ac18e7ccbe692ce9fc9b22a4771cab1c32c5bd368b4835467f33f004d5",
+  "gfd_4259": "f51d3a8f52e3402fbadc0f8e84a4c74553afbd1977e6ee13d980c9a512c13d65",
+  "gfd_4334": "895553f922cf437e91a08f3b7c54f801466b2eef10c2b17362de0b4197529cd3",
+  "gfd_4335": "f868c32a1ce95dbce221581bc6e6c112d9bbc9514e7d6b943057c4357e1acf67",
+  "gfd_4337": "9c824bb2aa56b204dc581fbb81e16ae1f8cad16873f06d7b42db02b5310746a3",
+  "gfd_4388": "061abc71f22b48c4bb2f6e89dc91057af59aa4a28d0f8206335c0770376897ba",
+  "gfd_4455": "5b2de480722fde4c02051612be34b4e3cf1c85e4acb4ba88a937993639878aac",
+  "gfd_4500": "fd847052801fa2cd1f5c62bdfa22ab120e0b1c516a3afc4491f796bdd4d0f171",
+  "gfd_4503": "2ca58df5017b323714b0037d139cdb801d482089a4ed83292322d44bd9f47177",
+  "gfd_4589": "cbb29896cd3931a880cc0543c893cac76e8c1c807b22f5379d2e65cd00c2276c",
+  "gfd_4597": "0df8efb7966a3d3a5d60c873ad8aa96212d167d7c97254059f71fac7f0c31500",
+  "gfd_4632": "613619e49bd8d7e20ef835874dbac8cbb40ba985baf3288cdf19b52466457988",
+  "gfd_4654": "f861e9dd30432eb6834b178b21d2902798b231f708247e076a074391e877c8aa",
+  "gfd_4662": "a6288c9af43d26740b6c259fb7681915e791be9269799b3c11f40ccedc15dea8",
+  "gfd_4665": "b77fd99cfc0ac8b484764b2251889e3c764b543074deb19256ed7eebaff2d7d4",
+  "gfd_4666": "a1f20b21bdb8f98f244203b3147531f803efb32b0f9a62798c071357a48741f0",
+  "gfd_4667": "462cce3145457d107ad5f749893d663a5721bc2907d5bdf7460290a8e5115c68",
+  "gfd_4703": "5d9ef948bd2f955dfc3aee240e971149410b58fcf8b2fb86ec99685e992ea689"
+ },
+ "lambda": 2.0,
+ "lock_commit": "30eca24f14ebf13e12fac1dc6f30af57a86ace66",
+ "lock_tag": "flood-v2-lock",
+ "manifest_sha256": "462c2415a98993d76abc4f947759f6fb309082ab49d3706f7019776ec9774d46",
+ "means": {
+  "elevation": 0.8110721351478137,
+  "method": 0.8764580247423599
+ },
+ "method": "z(-elevation) + lambda * z(f), f a LightGBM correction on terrain, drainage, water history, soil and built-up features, trained on other floods",
+ "model_sha256": "09a8f8c10e2bdf0a403bd44fb008e9bc2546645007b6fb9ecbda33bdeba62f31",
+ "n_events": 18,
+ "outcome": "validated",
+ "plan_name": "M1 River",
+ "protocol": "FLOOD_V2_PLAN.md",
+ "reason": "the v2 method's mean AUC 0.876 over 18 unseen test events reaches 0.70 and beats plain elevation (0.811)",
+ "result_sha256": "c0fd5b0b0bccd4d22028af67902b2300383b9362a7e2a22b4aea72e882c442e2",
+ "type": "fluvial",
+ "unavailable_events": {
+  "gfd_4258": "unavailable: 71 flooded and 0 dry cells with every input, 50 of each are needed",
+  "gfd_4322": "unavailable: 19 flooded and 4126 dry cells with every input, 50 of each are needed"
+ },
+ "v1_record": "results/fluvial.json",
+ "written_utc": "2026-12-04T11:20:26+00:00"
+}
