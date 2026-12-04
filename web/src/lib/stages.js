@@ -8,6 +8,7 @@ export const STAGE_TEXT = {
   road_layer: 'Reading roads and buildings',
   s2_composite: 'Reading satellite imagery',
   observability: 'Checking for cloud and shadow',
+  flood: 'Running the flood methods',
   change: 'Measuring change over time',
 }
 
@@ -21,7 +22,7 @@ export function stageRows(job) {
   const stages = job?.stages ?? {}
   const merged = {}
   for (const [k, v] of Object.entries(stages)) {
-    const key = k.startsWith('context:') ? 'context' : k
+    const key = k.startsWith('context:') ? 'context' : k.startsWith('flood:') ? 'flood' : k
     const prev = merged[key]
     if (!prev || (RANK[v.status] ?? 2) < (RANK[prev.status] ?? 2)) merged[key] = v
   }

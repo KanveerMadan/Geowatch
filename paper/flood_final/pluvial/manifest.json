@@ -1,0 +1,1333 @@
+{
+ "cap": 20,
+ "draw_order": [
+  "ems_emsr843",
+  "ems_emsr754",
+  "ems_emsr721"
+ ],
+ "floodnet": [
+  {
+   "date": [
+    "2024-08-06",
+    "2024-08-09"
+   ],
+   "id": "floodnet_2024-08-07",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2024-12-09",
+    "2024-12-12"
+   ],
+   "id": "floodnet_2024-12-10",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2025-01-31",
+    "2025-02-03"
+   ],
+   "id": "floodnet_2025-02-01",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2025-03-15",
+    "2025-03-18"
+   ],
+   "id": "floodnet_2025-03-16",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2025-07-01",
+    "2025-07-04"
+   ],
+   "id": "floodnet_2025-07-02",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2025-09-05",
+    "2025-09-08"
+   ],
+   "id": "floodnet_2025-09-06",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2026-07-04",
+    "2026-07-07"
+   ],
+   "id": "floodnet_2026-07-05",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2026-07-18",
+    "2026-07-21"
+   ],
+   "id": "floodnet_2026-07-19",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2026-07-27",
+    "2026-07-30"
+   ],
+   "id": "floodnet_2026-07-28",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2026-08-03",
+    "2026-08-06"
+   ],
+   "id": "floodnet_2026-08-04",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2026-09-11",
+    "2026-09-14"
+   ],
+   "id": "floodnet_2026-09-12",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  },
+  {
+   "date": [
+    "2026-10-10",
+    "2026-10-13"
+   ],
+   "id": "floodnet_2026-10-11",
+   "reason": "development registry: every FloodNet sensor box is a round-3 New York box; and an 8 km box cannot hold 50 flooded sensor cells",
+   "source": "FloodNet",
+   "status": "excluded"
+  }
+ ],
+ "n_candidates": 43,
+ "n_qualifying_events": 3,
+ "plan_name": "M2",
+ "records": [
+  {
+   "box": [
+    31.78899,
+    0.00312,
+    31.86069,
+    0.0753
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    31.82484977886785,
+    0.039281012103077356
+   ],
+   "counts": {
+    "dry": 68448,
+    "flooded": 1428
+   },
+   "date": [
+    "2023-05-11",
+    "2023-05-11"
+   ],
+   "id": "ems_emsr662",
+   "label_sha256": "d97bd87d224cc196c07727bf605817be410e58f57f89106b5a596f8c35947c08",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr662_aoi01 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR662"
+  },
+  {
+   "box": [
+    16.54159,
+    44.9731,
+    16.64481,
+    45.04632
+   ],
+   "built_share": 0.021447909214605338,
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    16.59329884807599,
+    45.00983119831794
+   ],
+   "counts": {
+    "dry": 63765,
+    "flooded": 1073
+   },
+   "date": [
+    "2023-05-17",
+    "2023-05-17"
+   ],
+   "id": "ems_emsr665",
+   "label_sha256": "e7f9ba1ac88f3a14de3923346688db836497e312d6f5c436387f21b2f068a4b3",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 2% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR665"
+  },
+  {
+   "box": [
+    14.63491,
+    46.05583,
+    14.73854,
+    46.12793
+   ],
+   "built_share": 0.07194658362440208,
+   "cause": "Flood: Flash flood",
+   "centre": [
+    14.686652859875368,
+    46.0918340669339
+   ],
+   "counts": {
+    "dry": 44741,
+    "flooded": 779
+   },
+   "date": [
+    "2023-08-04",
+    "2023-08-04"
+   ],
+   "id": "ems_emsr680",
+   "label_sha256": "7cc4ed57eb80ddc56e1fad2e47e1087e46fb936ded3ce3a8951a63572868635d",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 7% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR680"
+  },
+  {
+   "box": [
+    10.08182,
+    61.47822,
+    10.23443,
+    61.55111
+   ],
+   "built_share": 0.01000154301505141,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    10.157773082143136,
+    61.514745214656735
+   ],
+   "counts": {
+    "dry": 44247,
+    "flooded": 2623
+   },
+   "date": [
+    "2023-08-08",
+    "2023-08-08"
+   ],
+   "id": "ems_emsr683",
+   "label_sha256": "9d1a2b5f6a8554d736d105ef45130333dbf03ca3e6c59fdf877f4a2098c29d71",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 1% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR683"
+  },
+  {
+   "box": [
+    16.81628,
+    60.12363,
+    16.96408,
+    60.1973
+   ],
+   "built_share": 0.026694160389400888,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    16.890160739772238,
+    60.160521997513094
+   ],
+   "counts": {
+    "dry": 22929,
+    "flooded": 1692
+   },
+   "date": [
+    "2023-08-15",
+    "2023-08-15"
+   ],
+   "id": "ems_emsr684",
+   "label_sha256": "b9577e5270fba93cadebe871df4fe3058bac98b4cef46304b9340b3645dd4796",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 3% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR684"
+  },
+  {
+   "box": [
+    -4.33567,
+    40.18519,
+    -4.24054,
+    40.25811
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    -4.288192950800462,
+    40.2215725667051
+   ],
+   "counts": {
+    "dry": 15568,
+    "flooded": 1007
+   },
+   "date": [
+    "2023-09-03",
+    "2023-09-03"
+   ],
+   "id": "ems_emsr694",
+   "label_sha256": "04abbd265bbf0df8679e5d41890f5d54116d0eb819c8449aaf37d0023edefc77",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr694_aoi02 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR694"
+  },
+  {
+   "box": null,
+   "cause": "Flood: Coastal flood",
+   "date": [
+    "2023-10-20",
+    "2023-10-20"
+   ],
+   "id": "ems_emsr701",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR701"
+  },
+  {
+   "box": null,
+   "cause": "Storm: Extra-tropical storm",
+   "date": [
+    "2023-10-24",
+    "2023-10-24"
+   ],
+   "id": "ems_emsr702",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR702"
+  },
+  {
+   "box": [
+    2.74686,
+    50.92203,
+    2.86078,
+    50.99398
+   ],
+   "built_share": 0.06372652162325183,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    2.803838035408825,
+    50.95815521987762
+   ],
+   "counts": {
+    "dry": 57949,
+    "flooded": 13340
+   },
+   "date": [
+    "2023-11-10",
+    "2023-11-10"
+   ],
+   "id": "ems_emsr708",
+   "label_sha256": "ee6ab75f4412663aba2dffce71f302f4896e325a97b95a023623cf982946e19d",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 6% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR708"
+  },
+  {
+   "box": null,
+   "cause": "Storm: Extra-tropical storm",
+   "date": [
+    "2024-01-15",
+    "2024-01-15"
+   ],
+   "id": "ems_emsr714",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR714"
+  },
+  {
+   "box": [
+    9.19928,
+    45.40553,
+    9.30163,
+    45.47758
+   ],
+   "built_share": 0.6277546325520066,
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    9.250548623381773,
+    45.44161375271429
+   ],
+   "chip_sha256": "49867674ad8554ba5117ff596cb6daa3add290a7854af3e2f55b3fe0589ca77f",
+   "counts": {
+    "dry": 28411,
+    "flooded": 205
+   },
+   "counts_usable": {
+    "dry": 27579,
+    "flooded": 205
+   },
+   "date": [
+    "2024-05-14",
+    "2024-05-14"
+   ],
+   "event": "ems_emsr721",
+   "id": "ems_emsr721",
+   "label_sha256": "d7f4ced0936144c20e9afba142bcd22b346cd050906d1ca0a5e63548054d3b0b",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "source": "Copernicus EMS",
+   "status": "used",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR721"
+  },
+  {
+   "box": [
+    7.21816,
+    49.21522,
+    7.33027,
+    49.28861
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    7.2743993762859995,
+    49.25203225062515
+   ],
+   "counts": {
+    "dry": 14491,
+    "flooded": 4548
+   },
+   "date": [
+    "2024-05-17",
+    "2024-05-17"
+   ],
+   "id": "ems_emsr722",
+   "label_sha256": "e761c43779ae89b2a6abb3a36ee2db7510a8a2c3362593c652330fb2990252c5",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r_emsr722_aoi01 (+2)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR722"
+  },
+  {
+   "box": [
+    23.55067,
+    66.36165,
+    23.73664,
+    66.43619
+   ],
+   "built_share": 0.060079395138099845,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    23.643808496083192,
+    66.39903671234065
+   ],
+   "counts": {
+    "dry": 10297,
+    "flooded": 1270
+   },
+   "date": [
+    "2024-05-20",
+    "2024-05-20"
+   ],
+   "id": "ems_emsr725",
+   "label_sha256": "c19d9bb3f95a8735b69863c097c15df52c168919bb5c6b2f7716d2997dcb6d8a",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 6% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR725"
+  },
+  {
+   "box": [
+    -90.51196,
+    19.79114,
+    -90.43469,
+    19.86426
+   ],
+   "cause": "Storm: Extra-tropical storm",
+   "centre": [
+    -90.47335085084202,
+    19.82770533040944
+   ],
+   "counts": {
+    "dry": 39096,
+    "flooded": 292
+   },
+   "date": [
+    "2024-07-01",
+    "2024-07-01"
+   ],
+   "id": "ems_emsr734",
+   "label_sha256": "a5856a8fbfd41ce030f8fc9e550d6ac0104d51d1c86d72f8c20129e49c895844",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:r_emsr734_aoi17 (+2)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR734"
+  },
+  {
+   "box": [
+    105.44506,
+    21.28939,
+    105.52224,
+    21.36171
+   ],
+   "built_share": 0.32107337737939934,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    105.4837391900138,
+    21.325528638055353
+   ],
+   "chip_sha256": "4af1e1fc1a7420e2e07496f67391be87706b5085634089e03540ed732ed1aa1b",
+   "counts": {
+    "dry": 36926,
+    "flooded": 13418
+   },
+   "counts_usable": {
+    "dry": 35587,
+    "flooded": 13403
+   },
+   "date": [
+    "2024-09-09",
+    "2024-09-09"
+   ],
+   "event": "ems_emsr754",
+   "id": "ems_emsr754",
+   "label_sha256": "0b886cded04a090368a9a06bdc4588d284e267d772598da2c7c2db3152585038",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "source": "Copernicus EMS",
+   "status": "used",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR754"
+  },
+  {
+   "box": [
+    14.6598,
+    51.65853,
+    14.7757,
+    51.73056
+   ],
+   "built_share": 0.0217144299962126,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    14.71797116485286,
+    51.694642291435756
+   ],
+   "counts": {
+    "dry": 17576,
+    "flooded": 280
+   },
+   "date": [
+    "2024-09-14",
+    "2024-09-14"
+   ],
+   "id": "ems_emsr755",
+   "label_sha256": "4f84d54bf30bd46db79991be225011f9e3cdd025864f69f6cde5fce5e6217feb",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 2% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR755"
+  },
+  {
+   "box": [
+    17.56896,
+    50.7223,
+    17.686,
+    50.79654
+   ],
+   "built_share": 0.07736116371389695,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    17.62731258776523,
+    50.759391389534116
+   ],
+   "counts": {
+    "dry": 47155,
+    "flooded": 24134
+   },
+   "date": [
+    "2024-09-14",
+    "2024-09-14"
+   ],
+   "id": "ems_emsr756",
+   "label_sha256": "b339f01d09712b169e6fc36804cebb1fc74fb0982763570e60aadffad1590b55",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 8% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR756"
+  },
+  {
+   "box": [
+    16.88588,
+    48.2444,
+    16.9961,
+    48.31796
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    16.94091831864122,
+    48.2812715808643
+   ],
+   "counts": {
+    "dry": 56521,
+    "flooded": 9388
+   },
+   "date": [
+    "2024-09-13",
+    "2024-09-13"
+   ],
+   "id": "ems_emsr757",
+   "label_sha256": "84ccb9e842d7750bf570a8f785ee18edeb3ebb2fa7e4420879abb655f3bd6bdf",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:emsr757_aoi01 (+2)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR757"
+  },
+  {
+   "box": [
+    13.58436,
+    51.0535,
+    13.70038,
+    51.12656
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    13.642256258697369,
+    51.08997884091597
+   ],
+   "counts": {
+    "dry": 60506,
+    "flooded": 2917
+   },
+   "date": [
+    "2024-09-18",
+    "2024-09-18"
+   ],
+   "id": "ems_emsr761",
+   "label_sha256": "ae16b65c07ba2399cccfc6dc67ae9284c40bf4afb8178b6e1367d8a678b11249",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr761_aoi01 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR761"
+  },
+  {
+   "box": [
+    14.63133,
+    52.11322,
+    14.74845,
+    52.18527
+   ],
+   "built_share": 0.16846918879490524,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    14.69005996150291,
+    52.14916297861018
+   ],
+   "counts": {
+    "dry": 20404,
+    "flooded": 2094
+   },
+   "date": [
+    "2024-09-22",
+    "2024-09-22"
+   ],
+   "id": "ems_emsr763",
+   "label_sha256": "3ae44dfc77d177599b0b98c540616e0ecbfb5e6ee1d181436b76b1f6abbeab3c",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 17% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR763"
+  },
+  {
+   "box": [
+    -95.64511,
+    18.38671,
+    -95.56854,
+    18.4598
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    -95.60675414867524,
+    18.423213411161676
+   ],
+   "counts": {
+    "dry": 40564,
+    "flooded": 30725
+   },
+   "date": [
+    "2024-10-28",
+    "2024-10-28"
+   ],
+   "id": "ems_emsr774",
+   "label_sha256": "ad40fa7f0ed6a123f008f276518c1444f1b7b7aa147e13f294b9da754723b038",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr774_aoi01 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR774"
+  },
+  {
+   "box": null,
+   "cause": "Flood: Coastal flood",
+   "date": [
+    "2024-10-31",
+    "2024-10-31"
+   ],
+   "id": "ems_emsr775",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR775"
+  },
+  {
+   "box": [
+    -80.48694,
+    -0.93957,
+    -80.41521,
+    -0.86737
+   ],
+   "built_share": 0.12553128813701975,
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    -80.45094154302427,
+    -0.9034412185286842
+   ],
+   "counts": {
+    "dry": 54772,
+    "flooded": 14582
+   },
+   "date": [
+    "2025-02-26",
+    "2025-02-26"
+   ],
+   "id": "ems_emsr789",
+   "label_sha256": "385f7dabf886c406c4e5727961cc701385c909b347afa324ed8450bda7355315",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 13% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR789"
+  },
+  {
+   "box": [
+    10.75699,
+    43.75337,
+    10.85829,
+    43.82675
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    10.807489790570507,
+    43.790000988250654
+   ],
+   "counts": {
+    "dry": 59107,
+    "flooded": 6118
+   },
+   "date": [
+    "2025-03-14",
+    "2025-03-14"
+   ],
+   "id": "ems_emsr795",
+   "label_sha256": "79ba9387fb41999b8c067a07e1c54eecf0a83a5d150d260b1952b2aa36b37687",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:r_emsr795_aoi06 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR795"
+  },
+  {
+   "box": [
+    -79.59733,
+    -2.15952,
+    -79.52552,
+    -2.08728
+   ],
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    -79.56129985463876,
+    -2.1234485946571664
+   ],
+   "counts": {
+    "dry": 43694,
+    "flooded": 1503
+   },
+   "date": [
+    "2025-02-26",
+    "2025-02-26"
+   ],
+   "id": "ems_emsr796",
+   "label_sha256": "3996370946ee9971b233f4e553d8a5a1bcebb05c63a46c6cc7a5e87747f44069",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:milagro (+2)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR796"
+  },
+  {
+   "box": [
+    -67.40249,
+    -18.41419,
+    -67.3263,
+    -18.34145
+   ],
+   "built_share": 0.0014027409558276874,
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    -67.36442445190667,
+    -18.37793718441227
+   ],
+   "counts": {
+    "dry": 36525,
+    "flooded": 34764
+   },
+   "date": [
+    "2025-04-04",
+    "2025-04-04"
+   ],
+   "id": "ems_emsr799",
+   "label_sha256": "09bb307109e158d5458ef3b4575a1a19142a4c2d207cf963bcbbee12b9ff94e4",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 0% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR799"
+  },
+  {
+   "box": [
+    7.8897,
+    45.14049,
+    7.99257,
+    45.21325
+   ],
+   "built_share": 0.15965997559230738,
+   "cause": "Flood: Flash flood",
+   "centre": [
+    7.941037835857526,
+    45.176805636690794
+   ],
+   "counts": {
+    "dry": 8963,
+    "flooded": 330
+   },
+   "date": [
+    "2025-04-17",
+    "2025-04-17"
+   ],
+   "id": "ems_emsr800",
+   "label_sha256": "bdcc29d52074362236dbf341bfc076c81a298df38bc1d38b9cebb006becc0264",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 16% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR800"
+  },
+  {
+   "box": [
+    -78.91527,
+    -4.04786,
+    -78.84324,
+    -3.97553
+   ],
+   "cause": "Flood: Flash flood",
+   "centre": [
+    -78.87938768349693,
+    -4.011818850759044
+   ],
+   "counts": {
+    "dry": 24350,
+    "flooded": 422
+   },
+   "date": [
+    "2025-07-03",
+    "2025-07-03"
+   ],
+   "id": "ems_emsr813",
+   "label_sha256": "f0692a51b7e365c1b867f6107a0d7343c3f75f872370ca7f269e82cb9abda5f2",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr813_aoi01 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR813"
+  },
+  {
+   "box": [
+    18.26948,
+    63.38451,
+    18.43576,
+    63.45901
+   ],
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    18.352612935833545,
+    63.42185240678595
+   ],
+   "counts": {
+    "dry": 7411,
+    "flooded": 194
+   },
+   "date": [
+    "2025-09-06",
+    "2025-09-06"
+   ],
+   "id": "ems_emsr841",
+   "label_sha256": "81c8726dc69e543e33ed72d28971517f21ac4ad0aab51338a2916998697db6fc",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of rounds1-2:r_emsr841_aoi01 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR841"
+  },
+  {
+   "box": [
+    9.08192,
+    45.63638,
+    9.18455,
+    45.70833
+   ],
+   "built_share": 0.604469132685267,
+   "cause": "Flood: Flash flood",
+   "centre": [
+    9.133331058610322,
+    45.67234865704376
+   ],
+   "chip_sha256": "d86734085ce6293fbab4c6d83abbad879008db11f9b1ee16dd7015222da5fe31",
+   "counts": {
+    "dry": 51743,
+    "flooded": 111
+   },
+   "counts_usable": {
+    "dry": 51743,
+    "flooded": 111
+   },
+   "date": [
+    "2025-09-22",
+    "2025-09-22"
+   ],
+   "event": "ems_emsr843",
+   "id": "ems_emsr843",
+   "label_sha256": "598a9c52854f7aef9493db4a58ed8091f429da07e03a2e49b8823d5b5fa98b8d",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "source": "Copernicus EMS",
+   "status": "used",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR843"
+  },
+  {
+   "box": [
+    -97.54286,
+    20.86669,
+    -97.46543,
+    20.93944
+   ],
+   "built_share": 0.04037088470872084,
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    -97.50404355221394,
+    20.903105184686968
+   ],
+   "counts": {
+    "dry": 32267,
+    "flooded": 19646
+   },
+   "date": [
+    "2025-10-12",
+    "2025-10-12"
+   ],
+   "id": "ems_emsr845",
+   "label_sha256": "a0384b1bb59347a3bd9226d5137cfe64bf015fd76d92816e49764dc12d08871b",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 4% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR845"
+  },
+  {
+   "box": null,
+   "cause": "Flood: Riverine flood",
+   "date": [
+    "2025-10-14",
+    "2025-10-14"
+   ],
+   "id": "ems_emsr846",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR846"
+  },
+  {
+   "box": [
+    -77.73633,
+    18.06765,
+    -77.65988,
+    18.14076
+   ],
+   "built_share": 0.01578083575306148,
+   "cause": "Storm: Tropical cyclone, hurricane, typhoon",
+   "centre": [
+    -77.69809404325021,
+    18.10416169943967
+   ],
+   "counts": {
+    "dry": 52624,
+    "flooded": 18665
+   },
+   "date": [
+    "2025-10-26",
+    "2025-10-26"
+   ],
+   "id": "ems_emsr847",
+   "label_sha256": "0c9d506616a57eaa59e7ca5ba9461da66e683b41c80fcb80e5744e783b3ebe01",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 2% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR847"
+  },
+  {
+   "box": [
+    109.2111,
+    13.04888,
+    109.28519,
+    13.12151
+   ],
+   "built_share": 0.2671099328087082,
+   "cause": "Flood: Coastal flood",
+   "centre": [
+    109.24820322854465,
+    13.085137335146037
+   ],
+   "counts": {
+    "dry": 30386,
+    "flooded": 40903
+   },
+   "date": [
+    "2025-10-29",
+    "2025-10-29"
+   ],
+   "id": "ems_emsr848",
+   "label_sha256": "c31bcbd6d4c8c6f70c45ef4202fe544f2974592dfd6b24150d08742f95bc46a3",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 27% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR848"
+  },
+  {
+   "box": [
+    12.68279,
+    41.88695,
+    12.7815,
+    41.96067
+   ],
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    12.732296703262499,
+    41.92389382044264
+   ],
+   "counts": {
+    "dry": 37891,
+    "flooded": 885
+   },
+   "date": [
+    "2026-01-06",
+    "2026-01-06"
+   ],
+   "id": "ems_emsr855",
+   "label_sha256": "b323a66047e11a93b740d5b5068f77255a42ba19e8c2993db2033e969d24144f",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r_emsr855_aoi01 (+2)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR855"
+  },
+  {
+   "box": [
+    33.37975,
+    -24.8326,
+    33.45895,
+    -24.76031
+   ],
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    33.419271872015905,
+    -24.79647621137788
+   ],
+   "counts": {
+    "dry": 27909,
+    "flooded": 40838
+   },
+   "date": [
+    "2026-01-10",
+    "2026-01-10"
+   ],
+   "id": "ems_emsr857",
+   "label_sha256": "39b477220eaf9770d49689ba1fcea8c0737680ef4c7bee309e2895ccb047e8df",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of rounds1-2:r_emsr857_aoi01",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR857"
+  },
+  {
+   "box": [
+    9.5556,
+    39.39043,
+    9.64893,
+    39.46281
+   ],
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    9.60241522613701,
+    39.426709571130885
+   ],
+   "counts": {
+    "dry": 47030,
+    "flooded": 1060
+   },
+   "date": [
+    "2026-01-20",
+    "2026-01-20"
+   ],
+   "id": "ems_emsr858",
+   "label_sha256": "5d356c6cd4001c8b670de9c6d9fc187bfda21aac77c3441495b148567e8ed08d",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r_emsr858_aoi08 (+2)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR858"
+  },
+  {
+   "box": [
+    -6.21405,
+    37.07025,
+    -6.12166,
+    37.14424
+   ],
+   "built_share": 0.02979421790178008,
+   "cause": "Flood: Flash flood",
+   "centre": [
+    -6.167958103136756,
+    37.10738952822291
+   ],
+   "counts": {
+    "dry": 17552,
+    "flooded": 53737
+   },
+   "date": [
+    "2026-01-28",
+    "2026-01-28"
+   ],
+   "id": "ems_emsr861",
+   "label_sha256": "f072ddd0fff58072c871a87ccdbe77d177e42740c918f98f33582b2c2535d950",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 3% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR861"
+  },
+  {
+   "box": [
+    -76.0505,
+    8.62511,
+    -75.97778,
+    8.69748
+   ],
+   "built_share": 0.010583797781906209,
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    -76.01425635805548,
+    8.661366383479267
+   ],
+   "counts": {
+    "dry": 48385,
+    "flooded": 22904
+   },
+   "date": [
+    "2026-01-26",
+    "2026-01-26"
+   ],
+   "id": "ems_emsr865",
+   "label_sha256": "2ec99b70652e7665257b97878790e08c838b152dc481d3894192de03861c7fa7",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 1% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR865"
+  },
+  {
+   "box": [
+    -79.53288,
+    -1.83034,
+    -79.4611,
+    -1.75811
+   ],
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    -79.4970763038893,
+    -1.7942692208650024
+   ],
+   "counts": {
+    "dry": 15028,
+    "flooded": 22363
+   },
+   "date": [
+    "2026-03-02",
+    "2026-03-02"
+   ],
+   "id": "ems_emsr870",
+   "label_sha256": "aa0fdc7d49829b2fe24b6727a711dac5691af3d359f50f1d3686e46be5ebc183",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr870_aoi13 (+1)",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR870"
+  },
+  {
+   "box": [
+    16.51603,
+    40.39194,
+    16.61174,
+    40.46508
+   ],
+   "built_share": 0.0511299078399192,
+   "cause": "Flood: Riverine flood",
+   "centre": [
+    16.5638965768734,
+    40.42849940426679
+   ],
+   "counts": {
+    "dry": 59180,
+    "flooded": 3175
+   },
+   "date": [
+    "2026-03-31",
+    "2026-03-31"
+   ],
+   "id": "ems_emsr871",
+   "label_sha256": "1fccc24255b7e5581afebf2d76049be431b99a55f8c1151072ff4f7de26121ed",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "box 5% built-up, below 30%",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR871"
+  },
+  {
+   "box": null,
+   "cause": "Storm: Extra-tropical storm",
+   "date": [
+    "2026-04-08",
+    "2026-04-08"
+   ],
+   "id": "ems_emsr872",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR872"
+  },
+  {
+   "box": null,
+   "cause": "Flood: Riverine flood",
+   "date": [
+    "2026-08-21",
+    "2026-08-21"
+   ],
+   "id": "ems_emsr926",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR926"
+  }
+ ],
+ "same_source_near_pairs_left_separate": 0,
+ "seed": 20261203,
+ "type": "pluvial"
+}

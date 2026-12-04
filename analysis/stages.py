@@ -19,6 +19,7 @@ its own status and never becomes a value (item 38, C27).
 """
 from __future__ import annotations
 
+import os
 import threading
 import time
 
@@ -37,6 +38,10 @@ STAGE_TIMEOUT_S = {
     # design storm and two multi-year water-history reductions (JRC monthly,
     # Sentinel-1), each with its own 1200 s request deadline
     "hydro_rasters": 3000,
+    "flood": 240,                # one shipped flood method on the area (analysis/flood_area.py)
+    # M3 reads 44 inputs, a 10-year IMERG percentile among them (measured: about
+    # 3 minutes); it must leave room in the hosted job limit (900 s)
+    "flood:waterlogging": int(os.getenv("GEOWATCH_WATERLOGGING_TIMEOUT_S", "420")),
 }
 
 

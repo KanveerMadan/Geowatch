@@ -1,10 +1,7 @@
 """
-Flood outputs for the analysis pipeline.
-
-No flood module runs here any more: the earlier methods either failed their
-tests or were withdrawn. Each type shows what its signed record says
-(analysis/flood_records.py) and nothing else. Until a record exists the type
-is `unavailable`, "validation in progress", with no score, tier or map.
+Flood outputs for the analysis pipeline: each type from its signed record
+(analysis/flood_records.py) and, where the record passed, the method that
+passed run on the area (analysis/flood_area.py). Nothing else.
 """
 from __future__ import annotations
 

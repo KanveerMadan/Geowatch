@@ -1,0 +1,1413 @@
+{
+ "cap": 20,
+ "draw_order": [
+  "pl_nigeria_2022",
+  "pl_sindh_2024",
+  "pl_punjab_2022",
+  "pl_south_sudan_2022",
+  "pl_nigeria_2025",
+  "pl_punjab_2025",
+  "pl_punjab_2024",
+  "pl_punjab_2023",
+  "pl_sindh_2023",
+  "pl_bangladesh_2024",
+  "pl_sindh_2022",
+  "pl_south_sudan_2023",
+  "pl_nigeria_2024",
+  "pl_bangladesh_2022"
+ ],
+ "model_sha256": "4e3f87381f725e4ac0b4d2a1067d81e72c97984693c478f87cd3a0a0b60e29a5",
+ "n_candidates": 40,
+ "n_qualifying_events": 14,
+ "plan_name": "M3",
+ "records": [
+  {
+   "box": [
+    69.16065,
+    25.79619,
+    69.24069,
+    25.86836
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 51347,
+    "flooded": 19808
+   },
+   "counts_usable": {
+    "dry": 51347,
+    "flooded": 19808
+   },
+   "date": [
+    "2022-08-18",
+    "2022-08-22"
+   ],
+   "event": "pl_sindh_2022",
+   "id": "r3pl_sindh_2022_012_013",
+   "input_sha256": {
+    "table": "a8b8212699d51d5f109867cf5da8098b3945ef434ba7b3e2010f2aeae575c68d",
+    "wl": "8c2df65e4f31859e2f5066c5b5fc7942ef6622b238b6b7538741990a03191613"
+   },
+   "label_sha256": "58a12a62ae5c63b501a2fb9f3a862b174ff9156ebdf30d5123e368cc370bdb3c",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    69.100821,
+    25.755947,
+    69.300884,
+    25.935609
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    68.92179,
+    25.81506,
+    69.00145,
+    25.88714
+   ],
+   "canal_features": 12,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 42748,
+    "flooded": 27642
+   },
+   "counts_usable": {
+    "dry": 42748,
+    "flooded": 27642
+   },
+   "date": [
+    "2022-08-18",
+    "2022-08-18"
+   ],
+   "event": "pl_sindh_2022",
+   "id": "r3pl_sindh_2022_012_012",
+   "input_sha256": {
+    "table": "817fb9aca75dcf117bc9a909fda48ea8df442cb71e21a555c4289d4990ad97f6",
+    "wl": "d6b08f5d90f861c47f40bc087a8e780858457964881bf89d23b2fb5bb3a0ff60"
+   },
+   "label_sha256": "b96fe96a2b62821ce46fe90adb2d57afe3a313c7bbf4dc680f2600fcf9678fad",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    68.900758,
+    25.755947,
+    69.100821,
+    25.935609
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    67.79182,
+    26.51915,
+    67.87356,
+    26.5924
+   ],
+   "canal_features": 5,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2023-07-22",
+    "2023-07-29"
+   ],
+   "event": "pl_sindh_2023",
+   "id": "r3pl_sindh_2023_016_006",
+   "input_sha256": {
+    "table": "4ab75abee96fe15078307b0ea82de9eb9a59556c0a6d38a2e063b061256ea292",
+    "wl": "1daeb9641907a7a0f12bdc1be08c48ca4591cf06876bc8e40eaba70a0d2a8590"
+   },
+   "label_sha256": "cd5f19c5876583d7fd37ed0b52ca3d6f9f0c9a90fe940c1d0da771bbad0893ff",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "the cached canal layers do not match a successful look-up",
+   "search_square": [
+    67.700379,
+    26.474596,
+    67.900442,
+    26.654258
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    67.53947,
+    26.51192,
+    67.62166,
+    26.5853
+   ],
+   "canal_features": 7,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 50790,
+    "flooded": 22104
+   },
+   "counts_usable": {
+    "dry": 50790,
+    "flooded": 22104
+   },
+   "date": [
+    "2023-07-22",
+    "2023-07-29"
+   ],
+   "event": "pl_sindh_2023",
+   "id": "r3pl_sindh_2023_016_005",
+   "input_sha256": {
+    "table": "008ff0a6a4a22465a32db8ddf85c2b4817a0b4a1f6e96e31ecbc830e8077d9a3",
+    "wl": "32a897b0f40aedf4de968fd85492f92bf9b46ff4cc9813e281c520f9d705385e"
+   },
+   "label_sha256": "0a0b3cffee34d693c16c6d06fb2051eb761e8018f16df6558dcb80bf874c36f7",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    67.500316,
+    26.474596,
+    67.700379,
+    26.654258
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    68.15793,
+    24.37004,
+    68.23767,
+    24.44253
+   ],
+   "canal_features": 12,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 54422,
+    "flooded": 17019
+   },
+   "counts_usable": {
+    "dry": 54422,
+    "flooded": 17019
+   },
+   "date": [
+    "2024-08-27",
+    "2024-08-28"
+   ],
+   "event": "pl_sindh_2024",
+   "id": "r3pl_sindh_2024_004_008",
+   "input_sha256": {
+    "table": "2a9fec5cdf4060493cd08100b811bcb2306b424a1e9508974e2e73fcd0806803",
+    "wl": "796be4c4ac6466cb2c9c9ad582b95fa7f9ef77fee43d74c3a07b11ed6af769d8"
+   },
+   "label_sha256": "c0ee4ea3d40165ce2bacaaac7a56a8d3109c6aebf00d40b9f07e20db07f8b1e6",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    68.100505,
+    24.318649,
+    68.300568,
+    24.498311
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    68.14336,
+    24.15944,
+    68.22298,
+    24.2322
+   ],
+   "canal_features": 4,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 25248,
+    "flooded": 42144
+   },
+   "counts_usable": {
+    "dry": 21657,
+    "flooded": 26149
+   },
+   "date": [
+    "2024-08-27",
+    "2024-08-28"
+   ],
+   "event": "pl_sindh_2024",
+   "id": "r3pl_sindh_2024_003_008",
+   "input_sha256": {
+    "table": "9741eccd7be40f12492f15a40e6afb01a9c59e853bc0b0f2bb0263a39ca16c82",
+    "wl": "3d9a7cba8a4521ca18c4eacde44b7b421337a22ffbf3b4b0a0c9322b42fa4cb7"
+   },
+   "label_sha256": "4ac80de21adb2da8623e182d512f6432a18eb142063584793bebd44f4f24f54d",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    68.100505,
+    24.138987,
+    68.300568,
+    24.318649
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    67.54073,
+    24.35886,
+    67.6214,
+    24.4322
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2025-08-20",
+    "2025-08-23"
+   ],
+   "event": "pl_sindh_2025",
+   "id": "r3pl_sindh_2025_004_005",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r3pl_sindh_2016_004_005",
+   "search_square": [
+    67.500316,
+    24.318649,
+    67.700379,
+    24.498311
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    67.54287,
+    24.19824,
+    67.62343,
+    24.27157
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2025-08-20",
+    "2025-08-23"
+   ],
+   "event": "pl_sindh_2025",
+   "id": "r3pl_sindh_2025_003_005",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "within 1 km of training unit round3:r3pl_sindh_2016_003_005",
+   "search_square": [
+    67.500316,
+    24.138987,
+    67.700379,
+    24.318649
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    91.20213,
+    24.86363,
+    91.28333,
+    24.93742
+   ],
+   "canal_features": 19,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 2916,
+    "flooded": 68014
+   },
+   "counts_usable": {
+    "dry": 2916,
+    "flooded": 68014
+   },
+   "date": [
+    "2022-06-16",
+    "2022-06-16"
+   ],
+   "event": "pl_bangladesh_2022",
+   "id": "r3pl_bangladesh_2022_023_016",
+   "input_sha256": {
+    "table": "b631e6b9b8541d3be2251fa10da6348d1d7dcdfd041a81c0a2de901097175047",
+    "wl": "5df242dc5aab617668f9e28327870499493633afb2dbffad5dbaffe5af5dd86b"
+   },
+   "label_sha256": "1dcdbed8b271420677c54a115709c273cb0be39a06fddc85b17279499db817de",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    91.13816,
+    24.832231,
+    91.334295,
+    25.011894
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    91.19047,
+    26.15913,
+    91.2729,
+    26.23297
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 40822,
+    "flooded": 31904
+   },
+   "counts_usable": {
+    "dry": 40580,
+    "flooded": 31868
+   },
+   "date": [
+    "2022-06-16",
+    "2022-06-16"
+   ],
+   "event": "pl_bangladesh_2022",
+   "id": "r3pl_bangladesh_2022_030_016",
+   "input_sha256": {
+    "table": "64636d08e70c75519525d21edce84045b3c24162c18bf52c53586a17b3bf5723",
+    "wl": "2cff0557b04f8da23a6b15ca724c9d31085c4ac5e9f5a5a6670eb76f43ff1826"
+   },
+   "label_sha256": "55712e4c63673ddca5cb5cda5f526917c3b7c9ad35f58f2c9a1a63af33302ebb",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    91.13816,
+    26.089867,
+    91.334295,
+    26.269529
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    90.19216,
+    21.84662,
+    90.27218,
+    21.92104
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2023-08-07",
+    "2023-08-15"
+   ],
+   "event": "pl_bangladesh_2023",
+   "id": "r3pl_bangladesh_2023_006_011",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "within 1 km of training unit round3:r3pl_bangladesh_2017_006_011",
+   "search_square": [
+    90.157485,
+    21.777973,
+    90.35362,
+    21.957636
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    91.03397,
+    22.18472,
+    91.11352,
+    22.25851
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2023-08-07",
+    "2023-08-12"
+   ],
+   "event": "pl_bangladesh_2023",
+   "id": "r3pl_bangladesh_2023_008_015",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "within 1 km of training unit round3:r3pl_bangladesh_2020_008_015",
+   "search_square": [
+    90.942025,
+    22.137298,
+    91.13816,
+    22.31696
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    91.34417,
+    24.70411,
+    91.42518,
+    24.77782
+   ],
+   "canal_features": 16,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 7951,
+    "flooded": 62721
+   },
+   "counts_usable": {
+    "dry": 7693,
+    "flooded": 62395
+   },
+   "date": [
+    "2024-07-01",
+    "2024-07-04"
+   ],
+   "event": "pl_bangladesh_2024",
+   "id": "r3pl_bangladesh_2024_022_017",
+   "input_sha256": {
+    "table": "5f7f758dc15296b9531050152034b7d5015d87d513005fc747a523d0416f833d",
+    "wl": "2896f0dad661d96d79765d107e1be5db68d9fb8665ae79cd20de02ba583644ce"
+   },
+   "label_sha256": "84a45e04e115b5a9f1d7ce4de4f45ce45a6fc930b9e13d51d0479086db47bf16",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    91.334295,
+    24.652569,
+    91.53043,
+    24.832231
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    91.1953,
+    24.88413,
+    91.27681,
+    24.95793
+   ],
+   "canal_features": 3,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2024-07-01",
+    "2024-07-04"
+   ],
+   "event": "pl_bangladesh_2024",
+   "id": "r3pl_bangladesh_2024_023_016",
+   "input_sha256": {
+    "table": "b21d6df14c069260f36e594919b4f04d0fa5e217443a5e3652d6a9c1242d4573",
+    "wl": "2ab5052370ec5f008b4c6e0fd957366ed6593537c8ed1179ffd4c7623f697688"
+   },
+   "label_sha256": "456c451e20d7bd0b7f27383bd64df70b5d53dd72c5136048d2022e64bf7c26c1",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "the cached canal layers do not match a successful look-up",
+   "search_square": [
+    91.13816,
+    24.832231,
+    91.334295,
+    25.011894
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    90.20715,
+    22.00015,
+    90.28754,
+    22.07457
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2025-07-07",
+    "2025-07-11"
+   ],
+   "event": "pl_bangladesh_2025",
+   "id": "r3pl_bangladesh_2025_007_011",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r3pl_bangladesh_2017_007_011",
+   "search_square": [
+    90.157485,
+    21.957636,
+    90.35362,
+    22.137298
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    90.4495,
+    22.19206,
+    90.52962,
+    22.26638
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2025-07-07",
+    "2025-07-08"
+   ],
+   "event": "pl_bangladesh_2025",
+   "id": "r3pl_bangladesh_2025_008_012",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r3pl_bangladesh_2017_008_012",
+   "search_square": [
+    90.35362,
+    22.137298,
+    90.549755,
+    22.31696
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    74.32507,
+    30.8216,
+    74.40963,
+    30.89428
+   ],
+   "canal_features": 22,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 62819,
+    "flooded": 7960
+   },
+   "counts_usable": {
+    "dry": 62819,
+    "flooded": 7960
+   },
+   "date": [
+    "2022-07-15",
+    "2022-07-14"
+   ],
+   "event": "pl_punjab_2022",
+   "id": "r3pl_punjab_2022_017_024",
+   "input_sha256": {
+    "table": "8a8e12c7b59593c9e4f297f1e68c6d8d42c48a42a6d07f7cffca2d8f7bd12cb7",
+    "wl": "adb6c62b09ffb27be9b13522e728d7bd6ea476649de16bd7a55356f524587329"
+   },
+   "label_sha256": "33a80c25b45ff9de8eaa82e93569915d96148865d2d9ce09790282a1364d95f7",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    74.2865,
+    30.754258,
+    74.494271,
+    30.93392
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    73.95001,
+    30.44203,
+    74.03514,
+    30.51522
+   ],
+   "canal_features": 19,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 54606,
+    "flooded": 17308
+   },
+   "counts_usable": {
+    "dry": 54606,
+    "flooded": 17308
+   },
+   "date": [
+    "2022-07-15",
+    "2022-07-14"
+   ],
+   "event": "pl_punjab_2022",
+   "id": "r3pl_punjab_2022_015_022",
+   "input_sha256": {
+    "table": "7fe8351e67c3c58eb867e1dd341ffdceb25390e703d0ff74adc384a080325835",
+    "wl": "7166c885232d7e4308aec1eb47fab8c3cc498559ac08158abf4018149e89957d"
+   },
+   "label_sha256": "138aa25844f319ce55622a5ec390ffec4f2be322e6e0027b0a27c4ecbbbafdf8",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    73.870958,
+    30.394934,
+    74.078729,
+    30.574596
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    76.83344,
+    29.74495,
+    76.91918,
+    29.81921
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2023-07-25",
+    "2023-07-24"
+   ],
+   "event": "pl_punjab_2023",
+   "id": "r3pl_punjab_2023_011_036",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "within 1 km of training unit round3:r3pl_punjab_2017_011_036",
+   "search_square": [
+    76.77975,
+    29.676285,
+    76.987521,
+    29.855947
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    73.09875,
+    29.18084,
+    73.18367,
+    29.25507
+   ],
+   "canal_features": 15,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 66673,
+    "flooded": 5663
+   },
+   "counts_usable": {
+    "dry": 66673,
+    "flooded": 5663
+   },
+   "date": [
+    "2023-07-25",
+    "2023-07-26"
+   ],
+   "event": "pl_punjab_2023",
+   "id": "r3pl_punjab_2023_008_018",
+   "input_sha256": {
+    "table": "bb04bb0e753ca02015e01c511f026cf7a5b03d149221f4edf22c8a5c7a2e7e47",
+    "wl": "9718a11a9c5061ce1a67f0deab03cf5f2330cea2ba3d2133b2ab1b0de61c6092"
+   },
+   "label_sha256": "9de9c45cf750e383bddb12cb7e75cc3161e9a4ea7a652070a90a4a36d729a7e6",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    73.039875,
+    29.137298,
+    73.247646,
+    29.31696
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    71.05916,
+    31.18093,
+    71.14639,
+    31.25537
+   ],
+   "canal_features": 12,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 67571,
+    "flooded": 4228
+   },
+   "counts_usable": {
+    "dry": 67571,
+    "flooded": 4228
+   },
+   "date": [
+    "2024-08-16",
+    "2024-08-18"
+   ],
+   "event": "pl_punjab_2024",
+   "id": "r3pl_punjab_2024_019_008",
+   "input_sha256": {
+    "table": "1855ea465fb5b5b5e7207009a4a1ee07bc6175ea6967ae1d734fccf3ad70d4e1",
+    "wl": "5b36c1961ad4a5c64ed7f845dfe52993c7554d04a340ed061ae8dedaab4bb9f8"
+   },
+   "label_sha256": "57ad9064cffe6bd49a7d763d53dc18e71a4033c6d7414ec0e845b98aeb3fe814",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    70.962167,
+    31.113582,
+    71.169938,
+    31.293245
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    71.30019,
+    31.19102,
+    71.38792,
+    31.26588
+   ],
+   "canal_features": 3,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 52267,
+    "flooded": 22009
+   },
+   "counts_usable": {
+    "dry": 52267,
+    "flooded": 22009
+   },
+   "date": [
+    "2024-08-16",
+    "2024-08-18"
+   ],
+   "event": "pl_punjab_2024",
+   "id": "r3pl_punjab_2024_019_009",
+   "input_sha256": {
+    "table": "c8fc8236f06d3a93dd2b5564e89816df6c7d06f379712a3a66b7dbafe17ad659",
+    "wl": "d334acd84da37cd2b6327484d6df2e5368187ebf148c70a8ad19a2b33e8b3542"
+   },
+   "label_sha256": "bbd298a9391a12cae2f8d551a8e4bee8cb90f507ed9fd20d0b7f6b3e0fcd0488",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    71.169938,
+    31.113582,
+    71.377708,
+    31.293245
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    75.81605,
+    31.18483,
+    75.90111,
+    31.25793
+   ],
+   "canal_features": 20,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 50954,
+    "flooded": 17672
+   },
+   "counts_usable": {
+    "dry": 50954,
+    "flooded": 17672
+   },
+   "date": [
+    "2025-08-31",
+    "2025-08-30"
+   ],
+   "event": "pl_punjab_2025",
+   "id": "r3pl_punjab_2025_019_031",
+   "input_sha256": {
+    "table": "46c478de5231393c6f7a041bf087d89e6a0a301dab728bd82667bf58b520b70b",
+    "wl": "0d261af847adecb45055f62c684631d76c0fcfc9bcab6e5caffd16cca1ddaea1"
+   },
+   "label_sha256": "48aecb1cd6d1ea1a59f13464de71700835ceaa1091669242a6b0007f509ee7d0",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    75.740896,
+    31.113582,
+    75.948667,
+    31.293245
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    75.58432,
+    31.18516,
+    75.66921,
+    31.25784
+   ],
+   "canal_features": 26,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 53325,
+    "flooded": 15886
+   },
+   "counts_usable": {
+    "dry": 53325,
+    "flooded": 15886
+   },
+   "date": [
+    "2025-08-31",
+    "2025-09-03"
+   ],
+   "event": "pl_punjab_2025",
+   "id": "r3pl_punjab_2025_019_030",
+   "input_sha256": {
+    "table": "e489cbb2e77b6ca95a3f66c9210461d4794190d5dbd32a7180be70d00b15a83f",
+    "wl": "dbd2845153810f6e271d66a60ea000f0c7a1cca54761e9ac466da5f6b8f4df72"
+   },
+   "label_sha256": "a2a21b7960073c3aa3a56297fb14468b8dbed26bdf2eb584b23b7b74740095fb",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    75.533125,
+    31.113582,
+    75.740896,
+    31.293245
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    33.35249,
+    8.89658,
+    33.42516,
+    8.96883
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 70662,
+    "flooded": 627
+   },
+   "counts_usable": {
+    "dry": 70662,
+    "flooded": 627
+   },
+   "date": [
+    "2022-08-24",
+    "2022-09-02"
+   ],
+   "event": "pl_south_sudan_2022",
+   "id": "r3pl_south_sudan_2022_sudan_016_024",
+   "input_sha256": {
+    "table": "d49ad6ee0fb7348c27e8d820418d79eb950c98800b893996738418ba67e75ded",
+    "wl": "d90a37cb2154dd441b2684bf57218cfec1be02588941a2131c230a4c67e13b3e"
+   },
+   "label_sha256": "454dfca0d33beca4c599a3958ad4254e8f23d23a81a1a9ded734952db17ea58d",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    33.354269,
+    8.874596,
+    33.535697,
+    9.054258
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": null,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2022-08-24",
+    "2022-09-02"
+   ],
+   "event": "pl_south_sudan_2022",
+   "id": "r3pl_south_sudan_2022_sudan_019_021",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "no usable label table in the cache (too few flooded or dry cells, or the label was refused)",
+   "search_square": [
+    32.809985,
+    9.413582,
+    32.991413,
+    9.593245
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    29.61299,
+    9.29184,
+    29.68668,
+    9.36503
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 61788,
+    "flooded": 10572
+   },
+   "counts_usable": {
+    "dry": 61788,
+    "flooded": 10572
+   },
+   "date": [
+    "2023-08-07",
+    "2023-08-14"
+   ],
+   "event": "pl_south_sudan_2023",
+   "id": "r3pl_south_sudan_2023_sudan_018_003",
+   "input_sha256": {
+    "table": "fded5e6904283db3e9fce58dc6cc4c64ec58a4216e80932272612551690ae2db",
+    "wl": "f3979a44af69ae45c60fbf26175c5e28b89774ce3d8730d8a478eac04efb67c2"
+   },
+   "label_sha256": "b7af2741d3789922cc5e82cf546f2129ba461312ee3020e0ea1c4a7a9d231133",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    29.544284,
+    9.23392,
+    29.725712,
+    9.413582
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    29.91532,
+    6.82407,
+    29.98844,
+    6.89661
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 71363,
+    "flooded": 460
+   },
+   "counts_usable": {
+    "dry": 71363,
+    "flooded": 460
+   },
+   "date": [
+    "2023-08-07",
+    "2023-08-09"
+   ],
+   "event": "pl_south_sudan_2023",
+   "id": "r3pl_south_sudan_2023_sudan_004_005",
+   "input_sha256": {
+    "table": "36637c095f954f6e5d8a231761d67b155b8a4c2b4020c674d63d39532e1fcb8a",
+    "wl": "b663f1f2ac0da78a457bffade580752ba3e764651b6068174633c5e6ac6d9a39"
+   },
+   "label_sha256": "a3637e117ed07ab41635404d2c4bbb3f10b802db6908ea241d0e155f4d11eff4",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    29.907139,
+    6.718649,
+    30.088567,
+    6.898311
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    32.29006,
+    8.34614,
+    32.36321,
+    8.41844
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2024-09-30",
+    "2024-10-02"
+   ],
+   "event": "pl_south_sudan_2024",
+   "id": "r3pl_south_sudan_2024_sudan_013_018",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r3pl_south_sudan_2021_sudan_013_018",
+   "search_square": [
+    32.265702,
+    8.335609,
+    32.44713,
+    8.515271
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    32.27821,
+    8.27123,
+    32.35134,
+    8.34353
+   ],
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2024-09-30",
+    "2024-10-02"
+   ],
+   "event": "pl_south_sudan_2024",
+   "id": "r3pl_south_sudan_2024_sudan_012_018",
+   "input_sha256": {
+    "table": "a042cf9fecedafff7bdfb3989b0953937c779802f32fc3e943ac2a81d521179c",
+    "wl": "e083c117b63235cb92990ac32322bffb4f2d52ffbaa7ccb44b285706958c4651"
+   },
+   "label_sha256": "503af4ce672aee2f47e3b4791e556b4952dd0f327f5e951612ab10a82c093013",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "required pre-event input not available: handmap_glo30, hand_d8_m",
+   "search_square": [
+    32.265702,
+    8.155947,
+    32.44713,
+    8.335609
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": null,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2025-08-02",
+    "2025-08-05"
+   ],
+   "event": "pl_south_sudan_2025",
+   "id": "r3pl_south_sudan_2025_sudan_002_025",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "no usable label table in the cache (too few flooded or dry cells, or the label was refused)",
+   "search_square": [
+    33.535697,
+    6.359324,
+    33.717125,
+    6.538987
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": null,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2025-08-02",
+    "2025-08-05"
+   ],
+   "event": "pl_south_sudan_2025",
+   "id": "r3pl_south_sudan_2025_sudan_001_025",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "no usable label table in the cache (too few flooded or dry cells, or the label was refused)",
+   "search_square": [
+    33.535697,
+    6.179662,
+    33.717125,
+    6.359324
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    13.26131,
+    11.39148,
+    13.33541,
+    11.46405
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 71768,
+    "flooded": 55
+   },
+   "counts_usable": {
+    "dry": 71768,
+    "flooded": 55
+   },
+   "date": [
+    "2022-09-01",
+    "2022-09-04"
+   ],
+   "event": "pl_nigeria_2022",
+   "id": "r3pl_nigeria_2022_027_056",
+   "input_sha256": {
+    "table": "95f3f5e208f0ae3e82bbe6a0655a90f103b2e4600d5958ae892e9a4ae1763ae7",
+    "wl": "94bfd2b6f5c24fba18c73cf7a94374b945af9771b2b5c3f340876bc7d623978d"
+   },
+   "label_sha256": "8e6cd7c73d1e7c24422400de737cdda51ad1cfbbd977a997215eacb35fd96c11",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    13.216294,
+    11.35088,
+    13.398727,
+    11.530543
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": null,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2022-09-01",
+    "2022-09-04"
+   ],
+   "event": "pl_nigeria_2022",
+   "id": "r3pl_nigeria_2022_036_061",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "no usable label table in the cache (too few flooded or dry cells, or the label was refused)",
+   "search_square": [
+    14.128463,
+    12.96784,
+    14.310897,
+    13.147503
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": null,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2023-08-23",
+    "2023-08-30"
+   ],
+   "event": "pl_nigeria_2023",
+   "id": "r3pl_nigeria_2023_032_049",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "no usable label table in the cache (too few flooded or dry cells, or the label was refused)",
+   "search_square": [
+    11.939257,
+    12.249192,
+    12.121691,
+    12.428854
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": null,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2023-08-23",
+    "2023-08-30"
+   ],
+   "event": "pl_nigeria_2023",
+   "id": "r3pl_nigeria_2023_032_050",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "no usable label table in the cache (too few flooded or dry cells, or the label was refused)",
+   "search_square": [
+    12.121691,
+    12.249192,
+    12.304125,
+    12.428854
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": null,
+   "cause": "seasonal plains waterlogging",
+   "date": [
+    "2024-08-19",
+    "2024-08-24"
+   ],
+   "event": "pl_nigeria_2024",
+   "id": "r3pl_nigeria_2024_027_056",
+   "label_sha256": null,
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "excluded",
+   "reason": "no usable label table in the cache (too few flooded or dry cells, or the label was refused)",
+   "search_square": [
+    13.216294,
+    11.35088,
+    13.398727,
+    11.530543
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "excluded",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    10.35617,
+    12.30582,
+    10.43048,
+    12.37834
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 63882,
+    "flooded": 7745
+   },
+   "counts_usable": {
+    "dry": 63882,
+    "flooded": 7745
+   },
+   "date": [
+    "2024-08-19",
+    "2024-08-29"
+   ],
+   "event": "pl_nigeria_2024",
+   "id": "r3pl_nigeria_2024_032_040",
+   "input_sha256": {
+    "table": "589da73bc3e96cbe54c946b1ea9834c2036daa66a9b62e338a499d5789592840",
+    "wl": "e2807b74c1972026d55b7d6ad19ea95662191b7b746cf57ed5d9f3c4984aea02"
+   },
+   "label_sha256": "e649c5bf0bff5818d3b44c3ee86e7f65f32cb3c8fef87d072892be42012fa328",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    10.297353,
+    12.249192,
+    10.479786,
+    12.428854
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    9.81433,
+    12.81484,
+    9.88867,
+    12.88723
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 71527,
+    "flooded": 51
+   },
+   "counts_usable": {
+    "dry": 71527,
+    "flooded": 51
+   },
+   "date": [
+    "2025-08-14",
+    "2025-08-24"
+   ],
+   "event": "pl_nigeria_2025",
+   "id": "r3pl_nigeria_2025_035_037",
+   "input_sha256": {
+    "table": "05761999fb2e85420901d41abf2e51758bb1f9835c666edd2d4b916a14ffa747",
+    "wl": "66da3371a48210162d65829f2fd91515073ca4669cf6ce282d5a39a100c2eead"
+   },
+   "label_sha256": "a7a78d0b24f62585b0bee6ca210a9fb64d9b86ea4317af7b99e134efe371087b",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    9.750051,
+    12.788178,
+    9.932485,
+    12.96784
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  },
+  {
+   "box": [
+    12.76111,
+    11.88858,
+    12.83548,
+    11.96182
+   ],
+   "canal_features": 0,
+   "cause": "seasonal plains waterlogging",
+   "counts": {
+    "dry": 72299,
+    "flooded": 62
+   },
+   "counts_usable": {
+    "dry": 72299,
+    "flooded": 62
+   },
+   "date": [
+    "2025-08-14",
+    "2025-08-19"
+   ],
+   "event": "pl_nigeria_2025",
+   "id": "r3pl_nigeria_2025_030_053",
+   "input_sha256": {
+    "table": "2129725b665bc7f7be0d7314b01cd316b12c3318c87ed67d707ffd47b8ff194f",
+    "wl": "123b3f5718b4b4bb2e59906b8a2750f1fc573ccea01a035732f2160c65bd3d2a"
+   },
+   "label_sha256": "bfe009a369ea3944fbfbdcfc5bb64ea78d499a7e93d6520136df25f3aab776cb",
+   "licence": "GeoWatch label from Copernicus Sentinel-1 (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "search_square": [
+    12.668992,
+    11.889867,
+    12.851426,
+    12.069529
+   ],
+   "source": "round-3 Sentinel-1 v3",
+   "status": "used",
+   "url": "https://dataspace.copernicus.eu/"
+  }
+ ],
+ "seed": 20261203,
+ "statement": "The round-3 labels for these units were built and their cell counts read before this plan, but no model was ever compared with them.",
+ "type": "waterlogging"
+}

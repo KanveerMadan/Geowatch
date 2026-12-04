@@ -1,0 +1,2740 @@
+{
+ "cap": 20,
+ "draw_order": [
+  "gfd_2356",
+  "gfd_3305",
+  "gfd_2587",
+  "gfd_3413",
+  "gfd_4695",
+  "gfd_4105",
+  "gfd_4318",
+  "gfd_2063",
+  "gfd_2589",
+  "gfd_4676",
+  "gfd_4005",
+  "gfd_2959",
+  "gfd_3345",
+  "gfd_3218",
+  "gfd_4306",
+  "gfd_3979",
+  "gfd_3688",
+  "gfd_3861",
+  "gfd_4217",
+  "gfd_3868",
+  "gfd_1998",
+  "gfd_3653",
+  "gfd_1818",
+  "gfd_4189",
+  "gfd_4001"
+ ],
+ "n_candidates": 88,
+ "n_qualifying_events": 25,
+ "plan_name": "M5",
+ "records": [
+  {
+   "box": [
+    44.90813,
+    -19.75053,
+    45.09664,
+    -19.57202
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    45.00182009716199,
+    -19.661958679388555
+   ],
+   "counts": {
+    "dry": 4999,
+    "flooded": 346
+   },
+   "date": [
+    "2000-02-17",
+    "2000-03-11"
+   ],
+   "id": "gfd_1587",
+   "label_sha256": "7702f6dad045d3f20065acfae635c0258cc9b004faf185a87def0090a7a68c0f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1587_From_20000217_to_20000311.zip"
+  },
+  {
+   "box": [
+    132.33566,
+    44.30449,
+    132.59109,
+    44.48763
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    132.46466960378973,
+    44.39676791899406
+   ],
+   "counts": {
+    "dry": 5527,
+    "flooded": 863
+   },
+   "date": [
+    "2000-08-30",
+    "2000-09-10"
+   ],
+   "id": "gfd_1627",
+   "label_sha256": "c8c87260fb02d2c4b4fa6e8b85e963a847a88e89d9acd449d52c4d23f3ccc8f2",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1627_From_20000830_to_20000910.zip"
+  },
+  {
+   "box": [
+    -87.85539,
+    19.11142,
+    -87.66671,
+    19.29067
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -87.76000975101334,
+    19.20192911542334
+   ],
+   "chip_sha256": "7009e926cc96f4998cd70e1a4c55fad66051b0371bda773c79091175df498601",
+   "counts": {
+    "dry": 5061,
+    "flooded": 1122
+   },
+   "counts_usable": {
+    "dry": 5061,
+    "flooded": 1117
+   },
+   "date": [
+    "2001-10-26",
+    "2001-11-15"
+   ],
+   "event": "gfd_1818",
+   "id": "gfd_1818",
+   "label_sha256": "546d89624e8ce86adc2b30b3d5abbf5cc45f6bf877ebf06a39b300c6cc737e88",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1818_From_20011026_to_20011115.zip"
+  },
+  {
+   "box": [
+    120.56715,
+    14.81582,
+    120.75255,
+    14.99611
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    120.65964404669357,
+    14.906314163428595
+   ],
+   "chip_sha256": "43a93c2887b6fe8dbc6442ce1c15e446a1b58f31c8294390e1db5dae13865f0f",
+   "counts": {
+    "dry": 2915,
+    "flooded": 2317
+   },
+   "counts_usable": {
+    "dry": 2915,
+    "flooded": 2317
+   },
+   "date": [
+    "2002-07-20",
+    "2002-07-28"
+   ],
+   "event": "gfd_1998",
+   "id": "gfd_1998",
+   "label_sha256": "a13f3a4964c354fee7e554885c2e8358778203db35b6d78be0313b95a60fa44e",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1998_From_20020720_to_20020728.zip"
+  },
+  {
+   "box": [
+    -90.24532,
+    29.18293,
+    -90.03731,
+    29.36531
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -90.14267120426813,
+    29.27314791692995
+   ],
+   "chip_sha256": "f22c8ea397d8500567f4377e18c953fdc8de0e100f808b77ec42b005f7cb16cc",
+   "counts": {
+    "dry": 360,
+    "flooded": 1853
+   },
+   "counts_usable": {
+    "dry": 360,
+    "flooded": 1845
+   },
+   "date": [
+    "2002-09-26",
+    "2002-09-29"
+   ],
+   "event": "gfd_2063",
+   "id": "gfd_2063",
+   "label_sha256": "c3adae9a7f1bac48352832a745a12ff8bfeb183f7e820825d782af072eeb9253",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2063_From_20020926_to_20020929.zip"
+  },
+  {
+   "box": [
+    120.77849,
+    15.05062,
+    120.96397,
+    15.23079
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    120.87094264319566,
+    15.14002166980522
+   ],
+   "counts": {
+    "dry": 4879,
+    "flooded": 1408
+   },
+   "date": [
+    "2003-07-19",
+    "2003-07-23"
+   ],
+   "id": "gfd_2284",
+   "label_sha256": "4bfab44c8eb824978bdd87a6baf7ffb502d13d85a8226e9a919aaa453c978d12",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2284_From_20030719_to_20030723.zip"
+  },
+  {
+   "box": [
+    127.92407,
+    35.4919,
+    128.14417,
+    35.6717
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    128.0334728306286,
+    35.58098381311795
+   ],
+   "counts": {
+    "dry": 755,
+    "flooded": 169
+   },
+   "date": [
+    "2003-09-12",
+    "2003-09-15"
+   ],
+   "id": "gfd_2348",
+   "label_sha256": "aacdb62b4203820a2193e56a3a1db2e19ee57e44b36293abdc6be0d4e0521afa",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2348_From_20030912_to_20030915.zip"
+  },
+  {
+   "box": [
+    -105.46073,
+    21.61808,
+    -105.26934,
+    21.79693
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    -105.3642473140472,
+    21.70831913475844
+   ],
+   "chip_sha256": "3cb17789e990e16f9a698deeeffb86ffbdb3be17674461817b2cb1ea6a1b89c6",
+   "counts": {
+    "dry": 3038,
+    "flooded": 3181
+   },
+   "counts_usable": {
+    "dry": 3037,
+    "flooded": 3174
+   },
+   "date": [
+    "2003-09-22",
+    "2003-10-01"
+   ],
+   "event": "gfd_2356",
+   "id": "gfd_2356",
+   "label_sha256": "d3477340b6eeda4b39e7034f742364b379463af1a2a89ce6899f52d7d163dda1",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2356_From_20030922_to_20031001.zip"
+  },
+  {
+   "box": [
+    113.71525,
+    -23.99754,
+    113.91291,
+    -23.81582
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    113.81350813287497,
+    -23.90561646305553
+   ],
+   "counts": {
+    "dry": 5179,
+    "flooded": 1217
+   },
+   "date": [
+    "2004-03-01",
+    "2004-03-09"
+   ],
+   "id": "gfd_2444",
+   "label_sha256": "c4247f88d3f0a9b9d8026b0dc25560c7d6c5e53ca2b1acf7f2b36adb98bb657b",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2444_From_20040301_to_20040309.zip"
+  },
+  {
+   "box": [
+    144.03577,
+    -14.7825,
+    144.22131,
+    -14.60189
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    144.12911342726517,
+    -14.692838809675827
+   ],
+   "counts": {
+    "dry": 4275,
+    "flooded": 1926
+   },
+   "date": [
+    "2004-03-19",
+    "2004-03-27"
+   ],
+   "id": "gfd_2458",
+   "label_sha256": "8b361016101526833f6989678e020584f2048eabcc0683a201ae0bf4a2805619",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2458_From_20040319_to_20040327.zip"
+  },
+  {
+   "box": [
+    119.48755,
+    -22.56384,
+    119.68265,
+    -22.38252
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    119.58512411722847,
+    -22.47274077094202
+   ],
+   "counts": {
+    "dry": 3467,
+    "flooded": 2933
+   },
+   "date": [
+    "2004-03-27",
+    "2004-04-03"
+   ],
+   "id": "gfd_2461",
+   "label_sha256": "61b5d173478ef40f9d3734b743826c4b9ffa47115965c5b66eeb3eec9c7bc28c",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2461_From_20040327_to_20040403.zip"
+  },
+  {
+   "box": [
+    120.75941,
+    15.52703,
+    120.94538,
+    15.70726
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    120.85327460840091,
+    15.616217628656457
+   ],
+   "counts": {
+    "dry": 2416,
+    "flooded": 3983
+   },
+   "date": [
+    "2004-06-29",
+    "2004-07-13"
+   ],
+   "id": "gfd_2516",
+   "label_sha256": "47f703cafb6345dca826d36c5e9f17bd855671e00bd66a6c5b780dcdfed80cdd",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2516_From_20040629_to_20040713.zip"
+  },
+  {
+   "box": [
+    120.74894,
+    14.98482,
+    120.93438,
+    15.165
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    120.8407557823681,
+    15.075175947437243
+   ],
+   "counts": {
+    "dry": 3728,
+    "flooded": 2552
+   },
+   "date": [
+    "2004-08-24",
+    "2004-09-12"
+   ],
+   "id": "gfd_2554",
+   "label_sha256": "e6b7cb2aee2e9afd055abcf93ed3fa4ef957eee64a917780a8a62e0dc862c4dd",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2554_From_20040824_to_20040912.zip"
+  },
+  {
+   "box": [
+    -80.95892,
+    25.59066,
+    -80.7619,
+    25.7692
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -80.8609221341748,
+    25.679493664240653
+   ],
+   "counts": {
+    "dry": 1670,
+    "flooded": 4730
+   },
+   "date": [
+    "2004-09-15",
+    "2004-10-01"
+   ],
+   "id": "gfd_2566",
+   "label_sha256": "d7845e3274bf720b7bb6710505ebbe5d3d5afeef1463f15d25d2dab38861d645",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2566_From_20040915_to_20041001.zip"
+  },
+  {
+   "box": [
+    120.56983,
+    14.78423,
+    120.7552,
+    14.96452
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    120.6620985038756,
+    14.873353994553888
+   ],
+   "chip_sha256": "c7bb6e56069131f90782390a0546dd050e85b1d7eadb85aebd6311342bdd1780",
+   "counts": {
+    "dry": 2478,
+    "flooded": 1852
+   },
+   "counts_usable": {
+    "dry": 2478,
+    "flooded": 1852
+   },
+   "date": [
+    "2004-11-19",
+    "2004-11-29"
+   ],
+   "event": "gfd_2587",
+   "id": "gfd_2587",
+   "label_sha256": "60d527ddb18ecf3375172ee4078351f424c995bc416f2996a49ebc95dbed17a5",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2587_From_20041119_to_20041129.zip"
+  },
+  {
+   "box": [
+    120.55811,
+    14.79314,
+    120.7435,
+    14.97344
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    120.65042397907341,
+    14.88312174057688
+   ],
+   "chip_sha256": "4fbf46fe34a1ab3544ce9c834184928bc4fd27bcce916677297db63fa7dafa3b",
+   "counts": {
+    "dry": 2133,
+    "flooded": 2353
+   },
+   "counts_usable": {
+    "dry": 2133,
+    "flooded": 2353
+   },
+   "date": [
+    "2004-11-23",
+    "2004-11-28"
+   ],
+   "event": "gfd_2589",
+   "id": "gfd_2589",
+   "label_sha256": "40c72d4c2c8fae5bbf2c73c4bfe26d99f8bc9434bbfe2fa9eff53d6225642054",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2589_From_20041123_to_20041128.zip"
+  },
+  {
+   "box": [
+    120.43308,
+    31.0041,
+    120.64457,
+    31.18609
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    120.53800465438214,
+    31.0944158912158
+   ],
+   "counts": {
+    "dry": 4037,
+    "flooded": 977
+   },
+   "date": [
+    "2005-07-16",
+    "2005-07-20"
+   ],
+   "id": "gfd_2694",
+   "label_sha256": "cdea907fa814d66b1c97af46e55159d15fae116e0d86fe2c22dd08d344959516",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2694_From_20050716_to_20050720.zip"
+  },
+  {
+   "box": [
+    -89.97273,
+    29.70131,
+    -89.76356,
+    29.88376
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -89.86923716555349,
+    29.7935640206609
+   ],
+   "counts": {
+    "dry": 607,
+    "flooded": 4617
+   },
+   "date": [
+    "2005-08-29",
+    "2005-09-19"
+   ],
+   "id": "gfd_2719",
+   "label_sha256": "2fb88af9c1a33bf063f93ee976384028076f100a95bae9af039a539c92f3578c",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2719_From_20050829_to_20050919.zip"
+  },
+  {
+   "box": [
+    116.19495,
+    28.8725,
+    116.39884,
+    29.05181
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    116.29719137941053,
+    28.962197936673665
+   ],
+   "counts": {
+    "dry": 1211,
+    "flooded": 3834
+   },
+   "date": [
+    "2005-09-01",
+    "2005-09-04"
+   ],
+   "id": "gfd_2722",
+   "label_sha256": "6726ff0dfa303c646834d623cf19b29df9f83b31259652e0e0c3ea6250323a97",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2722_From_20050901_to_20050904.zip"
+  },
+  {
+   "box": [
+    117.08035,
+    34.51793,
+    117.29616,
+    34.69637
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    117.1884029548073,
+    34.60676876589278
+   ],
+   "counts": {
+    "dry": 2860,
+    "flooded": 1589
+   },
+   "date": [
+    "2005-09-11",
+    "2005-09-13"
+   ],
+   "id": "gfd_2726",
+   "label_sha256": "425c5fc6c4aa666c0a6571a6561253b23a016746d46188eeecc45a304fe6f3db",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2726_From_20050911_to_20050913.zip"
+  },
+  {
+   "box": [
+    105.52244,
+    10.7292,
+    105.70347,
+    10.90817
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    105.61319476125553,
+    10.817918424912955
+   ],
+   "counts": {
+    "dry": 813,
+    "flooded": 5566
+   },
+   "date": [
+    "2005-09-18",
+    "2005-09-24"
+   ],
+   "id": "gfd_2732",
+   "label_sha256": "83b8d7f19213207429650fef1bd15a29620ab9ec282cc0a165ec3702e5db82c1",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2732_From_20050918_to_20050924.zip"
+  },
+  {
+   "box": [
+    -92.79975,
+    29.67981,
+    -92.59492,
+    29.85852
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -92.69622524281519,
+    29.7696788600909
+   ],
+   "counts": {
+    "dry": 1078,
+    "flooded": 4016
+   },
+   "date": [
+    "2005-09-23",
+    "2005-10-01"
+   ],
+   "id": "gfd_2735",
+   "label_sha256": "ab5df91bfcbe00a774d0b28ec01da8aa75dbcb098205fffc11b87097a0705b47",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2735_From_20050923_to_20051001.zip"
+  },
+  {
+   "box": [
+    104.98516,
+    10.15112,
+    105.16555,
+    10.32978
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    105.07642206818305,
+    10.240787535259066
+   ],
+   "counts": {
+    "dry": 946,
+    "flooded": 5418
+   },
+   "date": [
+    "2005-09-26",
+    "2005-10-06"
+   ],
+   "id": "gfd_2736",
+   "label_sha256": "179fa83256b5a27b8728e400355c41ed25ea3924507e263dd1149ee4c0039b29",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2736_From_20050926_to_20051006.zip"
+  },
+  {
+   "box": [
+    -95.67974,
+    18.37153,
+    -95.4902,
+    18.5524
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -95.58379828715626,
+    18.4609726049887
+   ],
+   "counts": {
+    "dry": 3605,
+    "flooded": 2782
+   },
+   "date": [
+    "2005-10-01",
+    "2005-10-16"
+   ],
+   "id": "gfd_2744",
+   "label_sha256": "96443d0f2a0cd31f00c8715d0ce3e2d369bac4fd85f32323a53bbeaf6e5b68a8",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr774_aoi01 (+1)",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2744_From_20051001_to_20051016.zip"
+  },
+  {
+   "box": [
+    -80.98133,
+    25.57038,
+    -80.78437,
+    25.74888
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -80.88182389816195,
+    25.658774802353868
+   ],
+   "counts": {
+    "dry": 2002,
+    "flooded": 4398
+   },
+   "date": [
+    "2005-10-19",
+    "2005-10-25"
+   ],
+   "id": "gfd_2753",
+   "label_sha256": "a4816157db25fab137e39322822323987f28632f2bd811d8d3acc0704b52d554",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2753_From_20051019_to_20051025.zip"
+  },
+  {
+   "box": [
+    105.54726,
+    10.54827,
+    105.72819,
+    10.72725
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    105.6378889116321,
+    10.637167834979804
+   ],
+   "counts": {
+    "dry": 1048,
+    "flooded": 5350
+   },
+   "date": [
+    "2005-11-02",
+    "2005-11-04"
+   ],
+   "id": "gfd_2760",
+   "label_sha256": "66752be062e095844dd9d1a30b337dbc480628ef9b0b9a428d5d96d5a985fd9a",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2760_From_20051102_to_20051104.zip"
+  },
+  {
+   "box": [
+    122.64857,
+    -23.52253,
+    122.84225,
+    -23.34382
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    122.74457823100539,
+    -23.433791207412312
+   ],
+   "counts": {
+    "dry": 2604,
+    "flooded": 3796
+   },
+   "date": [
+    "2006-01-09",
+    "2006-01-31"
+   ],
+   "id": "gfd_2780",
+   "label_sha256": "b87bd6df73aa7207937451f971d4126c2b4d03a273c4de0690a20655ff1ec54d",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2780_From_20060109_to_20060131.zip"
+  },
+  {
+   "box": [
+    117.21615,
+    -26.21376,
+    117.41418,
+    -26.035
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    117.31582290762671,
+    -26.12374923924053
+   ],
+   "counts": {
+    "dry": 5874,
+    "flooded": 1
+   },
+   "date": [
+    "2006-03-03",
+    "2006-03-23"
+   ],
+   "id": "gfd_2815",
+   "label_sha256": "4b821e852d2839c7d3dcde0f465e89b32484902cbcddad0a307ad923d370acd9",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "fewer than 50 flooded or 50 dry cells",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2815_From_20060303_to_20060323.zip"
+  },
+  {
+   "box": [
+    141.38427,
+    -18.41935,
+    141.57167,
+    -18.24038
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    141.47701501865046,
+    -18.329950579338878
+   ],
+   "counts": {
+    "dry": 2052,
+    "flooded": 4348
+   },
+   "date": [
+    "2006-03-20",
+    "2006-04-17"
+   ],
+   "id": "gfd_2821",
+   "label_sha256": "7b9c65f77f43e854fc70677d3d86d7c41742a438a5cba4f3674b912faf386c65",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2821_From_20060320_to_20060417.zip"
+  },
+  {
+   "box": [
+    96.00261,
+    16.40299,
+    96.19009,
+    16.58387
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    96.09566528256082,
+    16.492612491339756
+   ],
+   "counts": {
+    "dry": 4420,
+    "flooded": 1979
+   },
+   "date": [
+    "2006-04-29",
+    "2006-05-05"
+   ],
+   "id": "gfd_2859",
+   "label_sha256": "c96cd25b2e4b9186747ebb3948c8436596a4dd9520cdec0012791a71ba579dae",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2859_From_20060429_to_20060505.zip"
+  },
+  {
+   "box": [
+    112.76704,
+    29.14698,
+    112.97341,
+    29.32798
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    112.86988050692786,
+    29.23646957842734
+   ],
+   "counts": {
+    "dry": 1209,
+    "flooded": 3803
+   },
+   "date": [
+    "2006-07-11",
+    "2006-07-19"
+   ],
+   "id": "gfd_2921",
+   "label_sha256": "cc69255ed2a62d57851f410b8e65fde8fc24d1420f14bc2201daaff610e50b58",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2921_From_20060711_to_20060719.zip"
+  },
+  {
+   "box": [
+    -79.29757,
+    33.22961,
+    -79.0818,
+    33.41075
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    -79.18990680986373,
+    33.32037010069748
+   ],
+   "chip_sha256": "8944a60a90ff9623e7ef8deffad3907121a0899cbe967b5a6e57eb9783450908",
+   "counts": {
+    "dry": 1284,
+    "flooded": 133
+   },
+   "counts_usable": {
+    "dry": 1279,
+    "flooded": 132
+   },
+   "date": [
+    "2006-09-02",
+    "2006-09-07"
+   ],
+   "event": "gfd_2959",
+   "id": "gfd_2959",
+   "label_sha256": "b4e56915296ad7f3a87f05fd0059eb2ccb306b7de777cc53a7029466bd9360bf",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2959_From_20060902_to_20060907.zip"
+  },
+  {
+   "box": [
+    67.60116,
+    27.56121,
+    67.80344,
+    27.74134
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    67.70220657326018,
+    27.65080782038711
+   ],
+   "counts": {
+    "dry": 1344,
+    "flooded": 5050
+   },
+   "date": [
+    "2007-06-26",
+    "2007-07-20"
+   ],
+   "id": "gfd_3112",
+   "label_sha256": "fec75826f9ba0e047cc31a5dc4526319fd3754c3daa8ba333de42a35a14ebbca",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3112_From_20070626_to_20070720.zip"
+  },
+  {
+   "box": [
+    -98.16613,
+    21.91593,
+    -97.97365,
+    22.09542
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -98.0688147381278,
+    22.00464956741187
+   ],
+   "counts": {
+    "dry": 3573,
+    "flooded": 2420
+   },
+   "date": [
+    "2007-09-04",
+    "2007-09-12"
+   ],
+   "id": "gfd_3184",
+   "label_sha256": "44054e8c656b790eedbc85c6cd0dd5df7a99ebee7ed41e734909101d04ee7010",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3184_From_20070904_to_20070912.zip"
+  },
+  {
+   "box": [
+    -98.48036,
+    22.03503,
+    -98.28809,
+    22.21417
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -98.38366682380149,
+    22.125728909377276
+   ],
+   "counts": {
+    "dry": 4648,
+    "flooded": 1195
+   },
+   "date": [
+    "2007-09-28",
+    "2007-10-01"
+   ],
+   "id": "gfd_3199",
+   "label_sha256": "6a695b5887b044e61e8743bed5a80d21a38a5ffed41c942a4bb04cf2254e2e71",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3199_From_20070928_to_20071001.zip"
+  },
+  {
+   "box": [
+    -73.4766,
+    20.96408,
+    -73.28464,
+    21.14427
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -73.38041561694045,
+    21.054967989779545
+   ],
+   "chip_sha256": "7ff2ca419f1f82cc7ac73b288290a21ee89355c0b44bca3fd2ac092ecfcfbab4",
+   "counts": {
+    "dry": 4624,
+    "flooded": 1535
+   },
+   "counts_usable": {
+    "dry": 4624,
+    "flooded": 1535
+   },
+   "date": [
+    "2007-10-28",
+    "2007-11-10"
+   ],
+   "event": "gfd_3218",
+   "id": "gfd_3218",
+   "label_sha256": "0385b13552b0fb29feb386cabfbe596382500cdecbf77d1ad12d1741c34fd2d0",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3218_From_20071028_to_20071110.zip"
+  },
+  {
+   "box": [
+    91.07809,
+    24.55813,
+    91.27575,
+    24.73878
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    91.17683873104367,
+    24.648872885509814
+   ],
+   "counts": {
+    "dry": 214,
+    "flooded": 6095
+   },
+   "date": [
+    "2007-11-15",
+    "2007-12-01"
+   ],
+   "id": "gfd_3226",
+   "label_sha256": "d20f88ded504b6ad4386db4a23378f37cbf7d0a141d549379c9c37263e790c14",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3226_From_20071115_to_20071201.zip"
+  },
+  {
+   "box": [
+    -71.33876,
+    18.1886,
+    -71.14975,
+    18.36916
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    -71.24458881758684,
+    18.278207207038367
+   ],
+   "counts": {
+    "dry": 4107,
+    "flooded": 634
+   },
+   "date": [
+    "2007-12-11",
+    "2007-12-17"
+   ],
+   "id": "gfd_3239",
+   "label_sha256": "ddc0d6e89d3fcde6afe9c0bd662c14ca4f0311a46dcbdf75599117ccceeec9b9",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3239_From_20071211_to_20071217.zip"
+  },
+  {
+   "box": [
+    46.53175,
+    -16.21089,
+    46.71784,
+    -16.03101
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    46.62516639722739,
+    -16.120665549380057
+   ],
+   "counts": {
+    "dry": 2970,
+    "flooded": 3090
+   },
+   "date": [
+    "2008-02-17",
+    "2008-03-05"
+   ],
+   "id": "gfd_3274",
+   "label_sha256": "bb8acc481c70ffa3f9011453e466b5c979f72689d457f0842588b31959bf2a79",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3274_From_20080217_to_20080305.zip"
+  },
+  {
+   "box": [
+    95.45187,
+    16.0149,
+    95.63865,
+    16.19547
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    95.54550572347567,
+    16.104521834856694
+   ],
+   "counts": {
+    "dry": 437,
+    "flooded": 5931
+   },
+   "date": [
+    "2008-05-03",
+    "2008-05-22"
+   ],
+   "id": "gfd_3302",
+   "label_sha256": "566e2e4169029ae1f0b5c889138cc5970d82858b46e77775678df8f0bb607fd7",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3302_From_20080503_to_20080522.zip"
+  },
+  {
+   "box": [
+    120.56743,
+    14.79098,
+    120.75281,
+    14.97127
+   ],
+   "cause": "Tropical cyclone",
+   "centre": [
+    120.66049507568599,
+    14.882198613612669
+   ],
+   "chip_sha256": "0c632759edc9aeb771e1fa07af52d672936d1b16af39416763e2f8b59419eb1a",
+   "counts": {
+    "dry": 2005,
+    "flooded": 2491
+   },
+   "counts_usable": {
+    "dry": 2005,
+    "flooded": 2491
+   },
+   "date": [
+    "2008-05-10",
+    "2008-05-18"
+   ],
+   "event": "gfd_3305",
+   "id": "gfd_3305",
+   "label_sha256": "b00a518aefe6d0515f84936e88fb2fe1a6dd50ada9d280aaddd763e2a767fe46",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3305_From_20080510_to_20080518.zip"
+  },
+  {
+   "box": [
+    112.77794,
+    29.18291,
+    112.9844,
+    29.36393
+   ],
+   "cause": "Tropical  Storm Fenshen",
+   "centre": [
+    112.88192696846698,
+    29.273642701207557
+   ],
+   "counts": {
+    "dry": 2412,
+    "flooded": 2270
+   },
+   "date": [
+    "2008-06-24",
+    "2008-06-27"
+   ],
+   "id": "gfd_3325",
+   "label_sha256": "5ee486d761ed85ec9fbdc8e65d70039f33d4193663fa6d14dd4d29ec6926cdc3",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3325_From_20080624_to_20080627.zip"
+  },
+  {
+   "box": [
+    -99.41254,
+    25.56544,
+    -99.2153,
+    25.74421
+   ],
+   "cause": "Tropical Cyclone \"Dolly\"",
+   "centre": [
+    -99.31489755069423,
+    25.655038782215165
+   ],
+   "counts": {
+    "dry": 4809,
+    "flooded": 1541
+   },
+   "date": [
+    "2008-07-21",
+    "2008-07-29"
+   ],
+   "id": "gfd_3336",
+   "label_sha256": "e7b96a9f4fad2ea53fd68eab3e3cbfaa7c0b22dc0b3e85cfb7cfc80e517d09df",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3336_From_20080721_to_20080729.zip"
+  },
+  {
+   "box": [
+    124.52621,
+    6.90537,
+    124.70557,
+    7.08457
+   ],
+   "cause": "Tropical Storm \"Fung-wong\"",
+   "centre": [
+    124.61573786420148,
+    6.99577516464273
+   ],
+   "counts": {
+    "dry": 5118,
+    "flooded": 1041
+   },
+   "date": [
+    "2008-07-28",
+    "2008-07-29"
+   ],
+   "id": "gfd_3339",
+   "label_sha256": "73297831e16e07aa5ae878d2477f76d8f36cea7ddf207e35fabc2f1acef0fdcd",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3339_From_20080728_to_20080729.zip"
+  },
+  {
+   "box": [
+    117.75387,
+    38.06857,
+    117.98139,
+    38.24821
+   ],
+   "cause": "Tropical Storm Fung-Wong",
+   "centre": [
+    117.86621800075615,
+    38.157527919162426
+   ],
+   "chip_sha256": "ea8340577ff9be9c5c59dd7b7927b38ab4573328934830087eea9d1ae053dd90",
+   "counts": {
+    "dry": 898,
+    "flooded": 4607
+   },
+   "counts_usable": {
+    "dry": 893,
+    "flooded": 4578
+   },
+   "date": [
+    "2008-07-28",
+    "2008-08-08"
+   ],
+   "event": "gfd_3345",
+   "id": "gfd_3345",
+   "label_sha256": "5b14e39483cfdfd14e4abdf46e1ae9be7170f858ca26eb22e1c87d547b12f42f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3345_From_20080728_to_20080808.zip"
+  },
+  {
+   "box": [
+    104.82654,
+    11.93503,
+    105.00804,
+    12.11369
+   ],
+   "cause": "Tropical Storm Kammuri; Heavy monso",
+   "centre": [
+    104.91670375938271,
+    12.024948078659438
+   ],
+   "counts": {
+    "dry": 3354,
+    "flooded": 2895
+   },
+   "date": [
+    "2008-08-11",
+    "2008-08-20"
+   ],
+   "id": "gfd_3360",
+   "label_sha256": "15b9f3d77eb9983b6393bf306a0b94edbbac33b24fccd2a5c6e3264330bdb297",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3360_From_20080811_to_20080820.zip"
+  },
+  {
+   "box": [
+    -80.90171,
+    25.5296,
+    -80.70471,
+    25.70822
+   ],
+   "cause": "Tropical Storm Fay",
+   "centre": [
+    -80.8044081116953,
+    25.619200886808393
+   ],
+   "counts": {
+    "dry": 2931,
+    "flooded": 3469
+   },
+   "date": [
+    "2008-08-20",
+    "2008-08-28"
+   ],
+   "id": "gfd_3366",
+   "label_sha256": "3cabfc962e8ed41b105da1428c236671a85ed50a2906df2a94d28132fad2ded8",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3366_From_20080820_to_20080828.zip"
+  },
+  {
+   "box": [
+    -96.35792,
+    31.89303,
+    -96.14379,
+    32.07554
+   ],
+   "cause": "Hurricane Gustav",
+   "centre": [
+    -96.24969390617366,
+    31.98530356352523
+   ],
+   "counts": {
+    "dry": 4693,
+    "flooded": 1705
+   },
+   "date": [
+    "2008-09-01",
+    "2008-09-02"
+   ],
+   "id": "gfd_3370",
+   "label_sha256": "3099b446b1cb4a8fe085c9e1111154dd72800fba2dfa8d06cfdba08aeb37052c",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3370_From_20080901_to_20080902.zip"
+  },
+  {
+   "box": [
+    80.04821,
+    9.63656,
+    80.22871,
+    9.81563
+   ],
+   "cause": "Tropical Cyclone",
+   "centre": [
+    80.13863349491271,
+    9.72602825692934
+   ],
+   "chip_sha256": "27a82718051d1daf832fc5a2396c31a9f4fb88057736612f4c10abcae21d69f9",
+   "counts": {
+    "dry": 4028,
+    "flooded": 1865
+   },
+   "counts_usable": {
+    "dry": 4028,
+    "flooded": 1862
+   },
+   "date": [
+    "2008-11-22",
+    "2008-12-04"
+   ],
+   "event": "gfd_3413",
+   "id": "gfd_3413",
+   "label_sha256": "2e1ab37ab6810edaa7c251f6d88eaf2aeea521167325ad74b1032fb70f423bb2",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3413_From_20081122_to_20081204.zip"
+  },
+  {
+   "box": [
+    120.74662,
+    14.9848,
+    120.93206,
+    15.16498
+   ],
+   "cause": "Typhoon Parma",
+   "centre": [
+    120.8400270751299,
+    15.0759784542559
+   ],
+   "counts": {
+    "dry": 3511,
+    "flooded": 2766
+   },
+   "date": [
+    "2009-10-02",
+    "2009-10-17"
+   ],
+   "id": "gfd_3552",
+   "label_sha256": "697bb5c8802a703d2540636af323f72db7ab9fe20e0271b30ecb484e32b67c24",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3552_From_20091002_to_20091017.zip"
+  },
+  {
+   "box": [
+    -89.91042,
+    29.69367,
+    -89.70136,
+    29.87603
+   ],
+   "cause": "Tropical Storm Ida",
+   "centre": [
+    -89.8059508535621,
+    29.785373978898598
+   ],
+   "counts": {
+    "dry": 1475,
+    "flooded": 2412
+   },
+   "date": [
+    "2009-11-10",
+    "2009-11-13"
+   ],
+   "id": "gfd_3567",
+   "label_sha256": "dbb98262549a97be4d5e0a863157feb6da1c066d75d45a5a95bcc91cd15c572e",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3567_From_20091110_to_20091113.zip"
+  },
+  {
+   "box": [
+    -87.36565,
+    12.98834,
+    -87.18327,
+    13.16713
+   ],
+   "cause": "Tropical Cyclone Agatha",
+   "centre": [
+    -87.27389949397775,
+    13.07691300168899
+   ],
+   "chip_sha256": "5ff0c7b5d9044de083d5c001e22dc74038e62b7d8b1fbd9ae5ca47c757850d65",
+   "counts": {
+    "dry": 3867,
+    "flooded": 1634
+   },
+   "counts_usable": {
+    "dry": 3860,
+    "flooded": 1632
+   },
+   "date": [
+    "2010-05-18",
+    "2010-05-24"
+   ],
+   "event": "gfd_3653",
+   "id": "gfd_3653",
+   "label_sha256": "a43a654dd779d3ab7925bcec306278ea4e110541bebe905ed24efdacf6535f5a",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3653_From_20100518_to_20100524.zip"
+  },
+  {
+   "box": [
+    67.57619,
+    26.33554,
+    67.77624,
+    26.51566
+   ],
+   "cause": "Tropical Cyclone Phet",
+   "centre": [
+    67.67656591168006,
+    26.42513829895696
+   ],
+   "counts": {
+    "dry": 4524,
+    "flooded": 1125
+   },
+   "date": [
+    "2010-06-06",
+    "2010-06-07"
+   ],
+   "id": "gfd_3658",
+   "label_sha256": "4ce3909f3c02154470b0c2da7852fbbc740b3340c379574c0463807c27b518bd",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r3pl_sindh_2023_016_005 (+2)",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3658_From_20100606_to_20100607.zip"
+  },
+  {
+   "box": [
+    -100.7964,
+    27.36938,
+    -100.59387,
+    27.55004
+   ],
+   "cause": "Tropical Cyclone Alex",
+   "centre": [
+    -100.69388244933067,
+    27.458976838802485
+   ],
+   "counts": {
+    "dry": 4443,
+    "flooded": 991
+   },
+   "date": [
+    "2010-06-30",
+    "2010-07-07"
+   ],
+   "id": "gfd_3671",
+   "label_sha256": "d3d98e2ee31e7ac99508c336abb3a44691f95b62beb01bc06fb77bb14442153d",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3671_From_20100630_to_20100707.zip"
+  },
+  {
+   "box": [
+    116.44305,
+    23.29806,
+    116.63694,
+    23.47703
+   ],
+   "cause": "Tropical Storm Chanthu",
+   "centre": [
+    116.53990881564032,
+    23.387348642927833
+   ],
+   "chip_sha256": "a04f3736ee194ac72eab230da739c43b41adb0c3ac5621cf90281bbcffcd87b5",
+   "counts": {
+    "dry": 2989,
+    "flooded": 455
+   },
+   "counts_usable": {
+    "dry": 2989,
+    "flooded": 455
+   },
+   "date": [
+    "2010-07-21",
+    "2010-07-23"
+   ],
+   "event": "gfd_3688",
+   "id": "gfd_3688",
+   "label_sha256": "6ae21667d19c726bd61889ba369f8b419f02eb482e326562f1a6c233b8641e06",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3688_From_20100721_to_20100723.zip"
+  },
+  {
+   "box": [
+    -95.71157,
+    18.43881,
+    -95.52193,
+    18.61971
+   ],
+   "cause": "Tropical Storm",
+   "centre": [
+    -95.61689634786819,
+    18.52819171436043
+   ],
+   "counts": {
+    "dry": 1037,
+    "flooded": 5224
+   },
+   "date": [
+    "2010-08-15",
+    "2010-10-06"
+   ],
+   "id": "gfd_3707",
+   "label_sha256": "5236bfc5e25362ae4cdf5f901a9c4df686ea9a5a7e904a56523f203d20c26b4c",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr774_aoi01 (+1)",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3707_From_20100815_to_20101006.zip"
+  },
+  {
+   "box": [
+    -95.71922,
+    18.47256,
+    -95.52952,
+    18.65348
+   ],
+   "cause": "Tropical Storm Matthew",
+   "centre": [
+    -95.6249986893167,
+    18.562920182969737
+   ],
+   "counts": {
+    "dry": 2849,
+    "flooded": 3377
+   },
+   "date": [
+    "2010-09-18",
+    "2010-09-30"
+   ],
+   "id": "gfd_3721",
+   "label_sha256": "f8f7973a2d8240ca1deb8f1bb529c8a31c21497c2ee1c06124cc8096799d372d",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3721_From_20100918_to_20100930.zip"
+  },
+  {
+   "box": [
+    174.11145,
+    -35.69921,
+    174.33541,
+    -35.51633
+   ],
+   "cause": "Tropical Storm Wilma",
+   "centre": [
+    174.2225678460014,
+    -35.60883239138711
+   ],
+   "counts": {
+    "dry": 3595,
+    "flooded": 252
+   },
+   "date": [
+    "2011-01-28",
+    "2011-01-31"
+   ],
+   "id": "gfd_3772",
+   "label_sha256": "7d7dbf2c90684d10d21bdb276e98c9a0b530b38b39ca59786651231b9356ebee",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3772_From_20110128_to_20110131.zip"
+  },
+  {
+   "box": [
+    -75.89459,
+    35.57903,
+    -75.67464,
+    35.75851
+   ],
+   "cause": "Tropical Storm Irene",
+   "centre": [
+    -75.78437030069026,
+    35.66884944945024
+   ],
+   "chip_sha256": "ac3a31abff68a206642bfb0e79a9583b7a39762ae0a32f061d18f7c8031ca755",
+   "counts": {
+    "dry": 3113,
+    "flooded": 736
+   },
+   "counts_usable": {
+    "dry": 3112,
+    "flooded": 731
+   },
+   "date": [
+    "2011-08-27",
+    "2011-09-13"
+   ],
+   "event": "gfd_3861",
+   "id": "gfd_3861",
+   "label_sha256": "1effbb79fe634d7d4764c8c3abcf1063d8763eba3e2ee9dfc57d340ad7132c73",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3861_From_20110827_to_20110913.zip"
+  },
+  {
+   "box": [
+    124.54199,
+    6.88723,
+    124.72134,
+    7.06643
+   ],
+   "cause": "Tropical stroms Pendring and Nalgae",
+   "centre": [
+    124.63148414896499,
+    6.976743961841777
+   ],
+   "counts": {
+    "dry": 4366,
+    "flooded": 1834
+   },
+   "date": [
+    "2011-09-28",
+    "2011-10-02"
+   ],
+   "id": "gfd_3867",
+   "label_sha256": "15c5124d17bf64c8a25f6eb86166d5ee2384fb095406e293d589dea7336ebc85",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3867_From_20110928_to_20111002.zip"
+  },
+  {
+   "box": [
+    106.50133,
+    20.1852,
+    106.69222,
+    20.36532
+   ],
+   "cause": "Tropical Storm Nesat",
+   "centre": [
+    106.59749237862658,
+    20.275569492318894
+   ],
+   "chip_sha256": "49526dc3c5f6b092298ad32fe976dfb140ccb3af4375adf5d58d1d2e817ff42e",
+   "counts": {
+    "dry": 764,
+    "flooded": 253
+   },
+   "counts_usable": {
+    "dry": 733,
+    "flooded": 214
+   },
+   "date": [
+    "2011-10-01",
+    "2011-10-10"
+   ],
+   "event": "gfd_3868",
+   "id": "gfd_3868",
+   "label_sha256": "a451ab5cdf0d4f8ff84112be064de1cbc937dac06c2219316ff06263e7c42db5",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3868_From_20111001_to_20111010.zip"
+  },
+  {
+   "box": [
+    120.75909,
+    15.34181,
+    120.94488,
+    15.52202
+   ],
+   "cause": "Tropical Storm Washi",
+   "centre": [
+    120.85089587740003,
+    15.43179657726829
+   ],
+   "counts": {
+    "dry": 3470,
+    "flooded": 2895
+   },
+   "date": [
+    "2011-12-16",
+    "2011-12-22"
+   ],
+   "id": "gfd_3884",
+   "label_sha256": "e0a28ae56a86c61f1169409e138b454c97a8869762f30718b65de802b47090f7",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3884_From_20111216_to_20111222.zip"
+  },
+  {
+   "box": [
+    32.78242,
+    -25.45314,
+    32.97889,
+    -25.27463
+   ],
+   "cause": "Tropical Storms Dando, Funso",
+   "centre": [
+    32.88109243348244,
+    -25.36392379920416
+   ],
+   "counts": {
+    "dry": 4652,
+    "flooded": 1701
+   },
+   "date": [
+    "2012-01-17",
+    "2012-02-14"
+   ],
+   "id": "gfd_3892",
+   "label_sha256": "084eac2d8b27aac138b5c850f371f88ad409d7185838a3830f3d39f23d89d5d2",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3892_From_20120117_to_20120214.zip"
+  },
+  {
+   "box": [
+    -89.96371,
+    29.65867,
+    -89.75465,
+    29.8411
+   ],
+   "cause": "Hurricane Isaac",
+   "centre": [
+    -89.86026931218828,
+    29.749571545960634
+   ],
+   "counts": {
+    "dry": 926,
+    "flooded": 3749
+   },
+   "date": [
+    "2012-08-28",
+    "2012-09-07"
+   ],
+   "id": "gfd_3977",
+   "label_sha256": "23d907970f44125fd3fe84d81d3eaae153fb2ede463f4fe8d306971f0a488eb0",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3977_From_20120828_to_20120907.zip"
+  },
+  {
+   "box": [
+    125.30517,
+    39.25941,
+    125.54032,
+    39.44199
+   ],
+   "cause": "Tropical Storms",
+   "centre": [
+    125.42154448897381,
+    39.351029889577724
+   ],
+   "chip_sha256": "61371697589d602a14910d390fc91f9c18a18d6cc7b597d34ce005ed27cde419",
+   "counts": {
+    "dry": 3612,
+    "flooded": 319
+   },
+   "counts_usable": {
+    "dry": 3597,
+    "flooded": 295
+   },
+   "date": [
+    "2012-08-17",
+    "2012-09-07"
+   ],
+   "event": "gfd_3979",
+   "id": "gfd_3979",
+   "label_sha256": "cf4046ba360dbbc196e5d7e3e47a2808580e5eb289d8ee320343b34506ee23b3",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3979_From_20120817_to_20120907.zip"
+  },
+  {
+   "box": [
+    79.58513,
+    10.24079,
+    79.76623,
+    10.42011
+   ],
+   "cause": "Tropical Storm Nilam",
+   "centre": [
+    79.67486803087674,
+    10.331473979129765
+   ],
+   "chip_sha256": "03ccf7b0ad622a83e623dab4370cfe90ff11251d7cc70be48c451868ee7d0e33",
+   "counts": {
+    "dry": 1837,
+    "flooded": 2328
+   },
+   "counts_usable": {
+    "dry": 1837,
+    "flooded": 2068
+   },
+   "date": [
+    "2012-11-04",
+    "2012-11-08"
+   ],
+   "event": "gfd_4001",
+   "id": "gfd_4001",
+   "label_sha256": "b189115c10f3f43d25e3236b4af26f1af249f8aeb5c73cb128e9171906b2c8d7",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4001_From_20121104_to_20121108.zip"
+  },
+  {
+   "box": [
+    120.56529,
+    14.77515,
+    120.75065,
+    14.95544
+   ],
+   "cause": "Tropical Storm Bopha",
+   "centre": [
+    120.65727278802775,
+    14.866192341513788
+   ],
+   "chip_sha256": "0758da1cd3194c84e8b3ea47bf7783c1b20ca1a43be5e0b9b24b13a5a92a3b6e",
+   "counts": {
+    "dry": 2662,
+    "flooded": 1347
+   },
+   "counts_usable": {
+    "dry": 2662,
+    "flooded": 1347
+   },
+   "date": [
+    "2012-12-04",
+    "2012-12-04"
+   ],
+   "event": "gfd_4005",
+   "id": "gfd_4005",
+   "label_sha256": "39da250c3456f7a36f7ec048c1522c834f0c6cf39a98bac48f5afd72746468b4",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4005_From_20121204_to_20121204.zip"
+  },
+  {
+   "box": [
+    149.80786,
+    -28.47571,
+    150.01406,
+    -28.29336
+   ],
+   "cause": "Tropical Storm Oswald",
+   "centre": [
+    149.91197702222001,
+    -28.38419546097063
+   ],
+   "counts": {
+    "dry": 3350,
+    "flooded": 3041
+   },
+   "date": [
+    "2013-01-22",
+    "2013-02-01"
+   ],
+   "id": "gfd_4024",
+   "label_sha256": "028e4d7814506461b6f95866bfd6d6a0d74e9314ef19165f25fe45c91d1915b7",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4024_From_20130122_to_20130201.zip"
+  },
+  {
+   "box": [
+    53.85179,
+    24.00267,
+    54.04993,
+    24.18457
+   ],
+   "cause": "Tropical Storm",
+   "centre": [
+    53.95138948636502,
+    24.09383640039611
+   ],
+   "chip_sha256": "aba61e49651032d01e87be297ceb4cd84cc4b55cd6a91c0f7302a07a196a7670",
+   "counts": {
+    "dry": 4068,
+    "flooded": 730
+   },
+   "counts_usable": {
+    "dry": 4038,
+    "flooded": 632
+   },
+   "date": [
+    "2013-11-08",
+    "2013-11-19"
+   ],
+   "event": "gfd_4105",
+   "id": "gfd_4105",
+   "label_sha256": "f472814cf1fe7da510404f7192e2cf1cf0800f19276ec21e0533e69d3a280a0a",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4105_From_20131108_to_20131119.zip"
+  },
+  {
+   "box": [
+    120.56743,
+    14.79098,
+    120.75281,
+    14.97127
+   ],
+   "cause": "Tropical Storm Fung-Wong",
+   "centre": [
+    120.65938948741493,
+    14.880272811530727
+   ],
+   "chip_sha256": "8a315a8b633a21560dbf82f12405bd0d2a50742fbfc7c8b6e1622b6fe8761e53",
+   "counts": {
+    "dry": 1861,
+    "flooded": 2635
+   },
+   "counts_usable": {
+    "dry": 1861,
+    "flooded": 2635
+   },
+   "date": [
+    "2014-09-19",
+    "2014-10-11"
+   ],
+   "event": "gfd_4189",
+   "id": "gfd_4189",
+   "label_sha256": "8a9754062d78394c3f0189036c0d27f016ce711f6057dceda8552098332fa016",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4189_From_20140919_to_20141011.zip"
+  },
+  {
+   "box": [
+    -98.46338,
+    22.03947,
+    -98.27109,
+    22.21863
+   ],
+   "cause": "Tropical Storm Trudy",
+   "centre": [
+    -98.36646353360865,
+    22.12920748936673
+   ],
+   "counts": {
+    "dry": 4910,
+    "flooded": 928
+   },
+   "date": [
+    "2014-10-18",
+    "2014-10-27"
+   ],
+   "id": "gfd_4197",
+   "label_sha256": "008d881274f550ee2b34225600f4735ab0aebd781e953563b7b5a2e768885a78",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4197_From_20141018_to_20141027.zip"
+  },
+  {
+   "box": [
+    76.57161,
+    22.09708,
+    76.76523,
+    22.27739
+   ],
+   "cause": "Tropical Storm Hudhug",
+   "centre": [
+    76.66909785914046,
+    22.187723274053496
+   ],
+   "counts": {
+    "dry": 1054,
+    "flooded": 5122
+   },
+   "date": [
+    "2014-10-12",
+    "2014-10-27"
+   ],
+   "id": "gfd_4198",
+   "label_sha256": "42baea1bf5d0e5ef4533e65f9c80f3c221e2eeaf2d4bef24ea7aa740dd0cfdee",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4198_From_20141012_to_20141027.zip"
+  },
+  {
+   "box": [
+    120.55814,
+    14.79088,
+    120.74352,
+    14.97118
+   ],
+   "cause": "Tropical Storm Jangmai",
+   "centre": [
+    120.65153619130756,
+    14.88160771921258
+   ],
+   "chip_sha256": "aa27fd829f5691892a2204b71e8dd289218fa017bb12f18450bbb42712a0f4a8",
+   "counts": {
+    "dry": 1949,
+    "flooded": 2468
+   },
+   "counts_usable": {
+    "dry": 1949,
+    "flooded": 2468
+   },
+   "date": [
+    "2014-12-10",
+    "2015-01-01"
+   ],
+   "event": "gfd_4217",
+   "id": "gfd_4217",
+   "label_sha256": "dfa078da8d4a62ea0ba443344d8bcce62bd0ac18783c70f8cfe6a9f4817260b5",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4217_From_20141210_to_20150101.zip"
+  },
+  {
+   "box": [
+    48.36368,
+    -17.54816,
+    48.55197,
+    -17.36744
+   ],
+   "cause": "Tropical Storms Fundi and Chedza",
+   "centre": [
+    48.458177485730545,
+    -17.457505950909738
+   ],
+   "counts": {
+    "dry": 3324,
+    "flooded": 1622
+   },
+   "date": [
+    "2015-01-05",
+    "2015-02-09"
+   ],
+   "id": "gfd_4224",
+   "label_sha256": "bb0039a7a50299c4ab8ed8f2b3995f4b7b30a0cf4a0c7f436081ce20bd924ed3",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4224_From_20150105_to_20150209.zip"
+  },
+  {
+   "box": [
+    135.11721,
+    -14.75856,
+    135.30081,
+    -14.57983
+   ],
+   "cause": "Tropical Storm Marcia",
+   "centre": [
+    135.2080591825588,
+    -14.67017426145183
+   ],
+   "counts": {
+    "dry": 4145,
+    "flooded": 1975
+   },
+   "date": [
+    "2015-02-22",
+    "2015-02-24"
+   ],
+   "id": "gfd_4226",
+   "label_sha256": "1934c80553d7467721d405a38ac97d6312e69081c0f158a8bda1844b46c8c91d",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4226_From_20150222_to_20150224.zip"
+  },
+  {
+   "box": [
+    120.75357,
+    14.98712,
+    120.93901,
+    15.16731
+   ],
+   "cause": "Tropical Storm Koppu",
+   "centre": [
+    120.84554333017762,
+    15.077950575041626
+   ],
+   "counts": {
+    "dry": 3526,
+    "flooded": 2759
+   },
+   "date": [
+    "2015-10-22",
+    "2015-10-28"
+   ],
+   "id": "gfd_4300",
+   "label_sha256": "baa9b8c524ef79efbd4b356f4c241a04712773d8b862321a5e9c483a283445c1",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4300_From_20151022_to_20151028.zip"
+  },
+  {
+   "box": [
+    -78.23476,
+    24.43074,
+    -78.03599,
+    24.61259
+   ],
+   "cause": "Tropical Storm Joaquin",
+   "centre": [
+    -78.13660851330903,
+    24.52090002411824
+   ],
+   "chip_sha256": "1564284af4f28048e4ecf48bd7f34b1bddde3862f1d83a3e55f565d0ed1a7c9f",
+   "counts": {
+    "dry": 532,
+    "flooded": 2906
+   },
+   "counts_usable": {
+    "dry": 526,
+    "flooded": 2906
+   },
+   "date": [
+    "2015-10-02",
+    "2015-10-08"
+   ],
+   "event": "gfd_4306",
+   "id": "gfd_4306",
+   "label_sha256": "931885710938093231d89dbf7ccbc5f22bede4e6aee84dcd311b7e421163b097",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4306_From_20151002_to_20151008.zip"
+  },
+  {
+   "box": [
+    79.85856,
+    14.09585,
+    80.04238,
+    14.27519
+   ],
+   "cause": "Tropical Storm Rovan",
+   "centre": [
+    79.95098893519382,
+    14.184972275540726
+   ],
+   "counts": {
+    "dry": 2970,
+    "flooded": 3365
+   },
+   "date": [
+    "2015-11-10",
+    "2015-12-04"
+   ],
+   "id": "gfd_4309",
+   "label_sha256": "c7b32108b37d6599438650d14d03b1d4e2a1d2cef92c531ac8660b0859308fc7",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4309_From_20151110_to_20151204.zip"
+  },
+  {
+   "box": [
+    120.57672,
+    14.79108,
+    120.7621,
+    14.97136
+   ],
+   "cause": "Tropical storms Melor, Onyok",
+   "centre": [
+    120.66892299771223,
+    14.881198596378663
+   ],
+   "chip_sha256": "eb165c153281c2ac82bace4f5bb9d527ad1cd196f2195217f32507165cbb8a59",
+   "counts": {
+    "dry": 1398,
+    "flooded": 3188
+   },
+   "counts_usable": {
+    "dry": 1398,
+    "flooded": 3188
+   },
+   "date": [
+    "2015-12-12",
+    "2016-01-06"
+   ],
+   "event": "gfd_4318",
+   "id": "gfd_4318",
+   "label_sha256": "84b98d779b97be1bbf65f3af8639432f6acc035b85a7a7197bf9a092b1818a79",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4318_From_20151212_to_20160106.zip"
+  },
+  {
+   "box": [
+    149.3183,
+    -23.1803,
+    149.51416,
+    -22.9991
+   ],
+   "cause": "Tropical Cyclone Debbie",
+   "centre": [
+    149.4151823992591,
+    -23.088813381000456
+   ],
+   "counts": {
+    "dry": 3736,
+    "flooded": 2406
+   },
+   "date": [
+    "2017-03-28",
+    "2017-04-08"
+   ],
+   "id": "gfd_4458",
+   "label_sha256": "85e5e45ef1a9975f1f89c9577d2137eeea7be59eb4fc61a506aebee264043da8",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4458_From_20170328_to_20170408.zip"
+  },
+  {
+   "box": [
+    104.96408,
+    24.81638,
+    105.15979,
+    24.99483
+   ],
+   "cause": "Tropical Storm Hato",
+   "centre": [
+    105.06141860106626,
+    24.906333339023117
+   ],
+   "counts": {
+    "dry": 576,
+    "flooded": 227
+   },
+   "date": [
+    "2017-08-23",
+    "2017-08-26"
+   ],
+   "id": "gfd_4515",
+   "label_sha256": "956c03452907fae4a372c7eec701c7a73ad909d79b3c4f982d58f68e69d6a8e2",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4515_From_20170823_to_20170826.zip"
+  },
+  {
+   "box": [
+    -80.8272,
+    25.43462,
+    -80.63024,
+    25.61333
+   ],
+   "cause": "Tropical Storm Irma",
+   "centre": [
+    -80.72757524029709,
+    25.523914589555616
+   ],
+   "counts": {
+    "dry": 586,
+    "flooded": 5814
+   },
+   "date": [
+    "2017-09-08",
+    "2017-09-19"
+   ],
+   "id": "gfd_4516",
+   "label_sha256": "69bbf4b7b8f11ee46cd2d7a23dad357fa7d8359ac0dfd16592c2353f5e430378",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4516_From_20170908_to_20170919.zip"
+  },
+  {
+   "box": [
+    46.58791,
+    -16.22177,
+    46.77405,
+    -16.04185
+   ],
+   "cause": "Tropical Storm Eliakim",
+   "centre": [
+    46.68162575811398,
+    -16.13139365737354
+   ],
+   "counts": {
+    "dry": 4997,
+    "flooded": 1162
+   },
+   "date": [
+    "2018-03-16",
+    "2018-03-23"
+   ],
+   "id": "gfd_4590",
+   "label_sha256": "b784da20c61377e12de547705950062826422261fe97f231b87d150c52abfc88",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4590_From_20180316_to_20180323.zip"
+  },
+  {
+   "box": [
+    105.55949,
+    12.13756,
+    105.74149,
+    12.31659
+   ],
+   "cause": "Tropical Storm  Son-Tinh",
+   "centre": [
+    105.64965300054112,
+    12.227651535678962
+   ],
+   "counts": {
+    "dry": 4399,
+    "flooded": 1630
+   },
+   "date": [
+    "2018-07-17",
+    "2018-07-23"
+   ],
+   "id": "gfd_4652",
+   "label_sha256": "1de4852e10b0dd37be7aa69f1f522b7ca5317ebb26f082b634580b4e2abd3f4f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4652_From_20180717_to_20180723.zip"
+  },
+  {
+   "box": [
+    106.07725,
+    20.09164,
+    106.26757,
+    20.27134
+   ],
+   "cause": "Tropical Storm Son-Tinh",
+   "centre": [
+    106.17180341387923,
+    20.182109152712776
+   ],
+   "counts": {
+    "dry": 4273,
+    "flooded": 1806
+   },
+   "date": [
+    "2018-07-17",
+    "2018-07-23"
+   ],
+   "id": "gfd_4653",
+   "label_sha256": "8524b6fc36128f104e1d8e90e1d3a6832b0bd1d1cba20c7020612b6a7e4bb6e2",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "the box does not touch the coastline",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4653_From_20180717_to_20180723.zip"
+  },
+  {
+   "box": [
+    -79.29774,
+    33.22059,
+    -79.082,
+    33.40174
+   ],
+   "cause": "Tropical Stom Florence",
+   "centre": [
+    -79.1894547042072,
+    33.31056334631388
+   ],
+   "chip_sha256": "5647ada8ee4602a94a1a8eef8692d447774cb66ad35ffa8452828a602a48e199",
+   "counts": {
+    "dry": 2216,
+    "flooded": 306
+   },
+   "counts_usable": {
+    "dry": 2213,
+    "flooded": 303
+   },
+   "date": [
+    "2018-09-15",
+    "2018-10-02"
+   ],
+   "event": "gfd_4676",
+   "id": "gfd_4676",
+   "label_sha256": "846f3a81f0a65d321d4a4eda16d9cf569a974cde91cd713b8d8f95089711ceae",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4676_From_20180915_to_20181002.zip"
+  },
+  {
+   "box": [
+    -105.85394,
+    22.65089,
+    -105.66062,
+    22.8302
+   ],
+   "cause": "Tropical Storm Willa",
+   "centre": [
+    -105.75650564479662,
+    22.739544187007205
+   ],
+   "chip_sha256": "d289e089b3e23a071c771e3b62b8b583941a1fef885f2f16f6cf3569c328a02b",
+   "counts": {
+    "dry": 3854,
+    "flooded": 1597
+   },
+   "counts_usable": {
+    "dry": 3852,
+    "flooded": 1597
+   },
+   "date": [
+    "2018-10-23",
+    "2018-10-27"
+   ],
+   "event": "gfd_4695",
+   "id": "gfd_4695",
+   "label_sha256": "b68d0ff7051c87b2986146bc0ff399a2c31f17513c260916bf3a8d1785b78c66",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4695_From_20181023_to_20181027.zip"
+  },
+  {
+   "box": [
+    103.9127,
+    12.90496,
+    104.09551,
+    13.08422
+   ],
+   "cause": "Tropical Storm Usagi",
+   "centre": [
+    104.00467122179548,
+    12.994260707416535
+   ],
+   "counts": {
+    "dry": 29,
+    "flooded": 135
+   },
+   "date": [
+    "2018-11-24",
+    "2018-11-29"
+   ],
+   "id": "gfd_4704",
+   "label_sha256": "dacbcc0f8894bb940c73e295976833ec716a1412a060390bcb34b5a365935827",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "fewer than 50 flooded or 50 dry cells",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4704_From_20181124_to_20181129.zip"
+  }
+ ],
+ "same_source_near_pairs_left_separate": 1,
+ "seed": 20261203,
+ "type": "coastal"
+}

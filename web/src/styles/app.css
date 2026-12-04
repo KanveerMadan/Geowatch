@@ -373,6 +373,9 @@ button.flrow-main { cursor: pointer; border-radius: var(--r-control); }
 .flrow-main .tier-meter { grid-area: meter; }
 .flrow-main { grid-template-areas: 'name val' 'blurb meter' 'scope scope'; }
 .flrow-scope-note { grid-area: scope; font-size: var(--t-caption-size); line-height: var(--t-caption-lh); color: var(--c-trust-validated); text-wrap: pretty; }
+.fldetail { grid-column: 1 / -1; margin: 0 var(--s-3) var(--s-2); text-wrap: pretty; }
+.fllegend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
+.fllegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 .flrow-failed .flrow-val { color: var(--c-text2); }
 .tier-meter { display: inline-grid; grid-template-columns: repeat(5, 8px); gap: 2px; justify-self: end; }
 .tier-meter i { height: 4px; border-radius: 1px; background: var(--c-hairlineStrong); }

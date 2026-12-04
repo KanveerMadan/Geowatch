@@ -149,18 +149,21 @@ export default function ReportPage({ resultId, name }) {
         <SectionHead title="Floods" />
         <p className="rlead">{floodSummary(o.susceptibility)}</p>
         <table className="rtable">
-          <thead><tr><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Reason</th></tr></thead>
+          <thead><tr><th scope="col">Type</th><th scope="col">Status</th><th scope="col">What it says</th></tr></thead>
           <tbody>
             {hRows.map((x) => (
               <tr key={x.key}>
                 <th scope="row">{x.name}</th>
                 <td><Badge of={x.trust.key} /></td>
-                <td className="rmuted">{x.reason}</td>
+                <td className="rmuted">
+                  {x.available ? x.text : x.reason} {x.method} {x.recordText} {x.also ? `${x.also}. ` : ''}
+                  {x.record && <a href={x.record.url}>Test record</a>}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="rcap">An unavailable type does not mean the area is safe from it.</p>
+        <p className="rcap">An unavailable type, or ground outside the top 25 %, does not mean the place is safe.</p>
       </section>
 
       <section className="rsec">

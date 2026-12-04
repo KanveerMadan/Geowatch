@@ -1,0 +1,353 @@
+"""
+The shipped flood methods on a user's area (FLOOD_FINAL_PLAN.md step 4).
+
+A type is computed only when its signed record (results/<type>.json) passed, with exactly the method that passed:
+the candidate for `validated`, plain elevation for `validated_baseline`. The output is a ranking of the area's own
+cells, top 10 % / top 25 % / the rest. It isn't a probability, a depth or a forecast, and the rest isn't "safe".
+
+M6 is a scenario: where water would run if a lake in the GLOF v4.2 database failed. It covers the path length that
+was tested and nothing further.
+
+Missing data is never a score: an input that's missing for the area makes the type unavailable there, with the reason.
+"""
+from __future__ import annotations
+
+import base64
+import functools
+import io
+import json
+import math
+import os
+
+import numpy as np
+
+from analysis import contract as C
+from analysis import flood_records as R
+from validation import grid as G
+from validation import protocol as P
+
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "flood")
+MIN_CELLS = 10                  # below this "the top 10 %" is less than one cell
+REST, TOP25, TOP10 = 1, 2, 3    # map classes; 0 = no data
+COLOURS = {TOP10: (215, 48, 39, 190), TOP25: (253, 174, 97, 165), REST: (69, 117, 180, 70)}
+CORRIDOR = (215, 48, 39, 190)
+M6_PATH_CELLS = 535             # the longest path in the M6 test (Gya), 30 m cells
+M6_MARGIN_M = 1000.0            # the domain margin of the M6 test
+CELL = {"fluvial": 250.0, "flash_flood": 250.0, "snowmelt_ice_jam": 250.0, "coastal": 250.0, "pluvial": 30.0,
+        "waterlogging": 30.0}
+COAST_BOX_M = 20000.0           # the M5 test's box
+METHOD = {
+    "elevation": "Lower ground ranks higher (FABDEM elevation, {cell:.0f} m cells). No rain, river or drainage data is used, "
+                 "and it doesn't say whether this kind of flood can happen here.",
+    "coastal": "Ground that connects to the sea below the area's highest sea level of 2005–2024 (GTSM, {level:.2f} m, "
+               "{km:.0f} km away) ranks first, the lowest highest; other ground ranks below it.",
+    "waterlogging": "The round-3 waterlogging model (terrain, water history, soil, land cover, canals) at the area's "
+                    "wettest 3 days since {y0} ({date}, {mm:.0f} mm).",
+    "debris_flow_glof": "If this lake failed, water would run here (LAHARZ section from its volume, down the steepest "
+                        "path). Small patches cut off from the path are artefacts of the tested method: 12 % and 7 % "
+                        "of the cells in its two test events, and none of them flooded.",
+}
+
+
+class Missing(RuntimeError):
+    """A required input is missing for the area."""
+
+
+class NotApplicable(RuntimeError):
+    """The type cannot occur in the form that was tested (no sea, no lake upstream)."""
+
+
+# ── pieces ──────────────────────────────────────────────────────────────
+def grid_for(bbox, cell_m) -> dict:
+    """UTM grid of `cell_m` cells covering the box."""
+    from pyproj import Transformer
+    w, s, e, n = bbox
+    crs = G.utm_crs((w + e) / 2, (s + n) / 2)
+    x, y = Transformer.from_crs(4326, crs, always_xy=True).transform([w, e, w, e], [s, s, n, n])
+    x0, y1 = math.floor(min(x) / cell_m) * cell_m, math.ceil(max(y) / cell_m) * cell_m
+    return {"crs": crs, "transform": [cell_m, 0.0, x0, 0.0, -cell_m, y1],
+            "shape": [int(math.ceil((y1 - min(y)) / cell_m)), int(math.ceil((max(x) - x0) / cell_m))]}
+
+
+def inside(g, bbox):
+    lon, lat = G.cell_lonlat(g)
+    w, s, e, n = bbox
+    return (lon >= w) & (lon <= e) & (lat >= s) & (lat <= n)
+
+
+def rank(score, mask):
+    """Classes of the masked cells: TOP10, TOP25, REST; 0 where there's no score. Tied cells share the better class
+    only when all of them fit in it."""
+    s = np.asarray(score, np.float64)
+    ok = mask & np.isfinite(s)
+    n = int(ok.sum())
+    if n < MIN_CELLS:
+        raise Missing(f"only {n} cells of the area could be ranked, {MIN_CELLS} are needed")
+    v = s[ok]
+    if v.min() == v.max():
+        raise Missing("every cell of the area has the same value, so nothing can be ranked")
+    share = (n - np.searchsorted(np.sort(v), v, side="left")) / n        # cells at least this high, ties included
+    out = np.zeros(s.shape, np.uint8)
+    out[ok] = np.where(share <= 0.10, TOP10, np.where(share <= 0.25, TOP25, REST))
+    return out
+
+
+def picture(cls, g, bbox, colours=COLOURS, width=512) -> str:
+    """The classes as a Web Mercator PNG of the box (a data URI). No data is transparent."""
+    from PIL import Image
+    from pyproj import Transformer
+    w, s, e, n = bbox
+    m = Transformer.from_crs(4326, 3857, always_xy=True).transform
+    (x0, y0), (x1, y1) = m(w, s), m(e, n)
+    W = width
+    H = max(1, min(2 * width, int(round(width * (y1 - y0) / (x1 - x0)))))
+    xx, yy = np.meshgrid(x0 + (np.arange(W) + .5) * (x1 - x0) / W, y1 - (np.arange(H) + .5) * (y1 - y0) / H)
+    ux, uy = Transformer.from_crs(3857, g["crs"], always_xy=True).transform(xx, yy)
+    t = g["transform"]
+    c, r = np.floor((ux - t[2]) / t[0]).astype(int), np.floor((uy - t[5]) / t[4]).astype(int)
+    ok = (r >= 0) & (r < g["shape"][0]) & (c >= 0) & (c < g["shape"][1])
+    k = np.zeros((H, W), np.uint8)
+    k[ok] = cls[r[ok], c[ok]]
+    rgba = np.zeros((H, W, 4), np.uint8)
+    for v, col in colours.items():
+        rgba[k == v] = col
+    buf = io.BytesIO()
+    Image.fromarray(rgba).save(buf, format="PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def ranking(score, g, bbox, keep, cell_m, method, sources, **extra) -> dict:
+    mask = inside(g, bbox)
+    cls = rank(score, mask & keep)
+    n = int((cls > 0).sum())
+    return {"value": {"kind": "ranking", "cells": n, "cell_m": cell_m, "top10_cells": int((cls == TOP10).sum()),
+                      "top25_cells": int((cls >= TOP25).sum())},
+            "observed": n / max(1, int(mask.sum())), "method": method, "sources": sources,
+            "map": {"bbox": list(bbox), "png": picture(cls, g, bbox), "legend": [
+                {"label": "top 10 %", "rgba": COLOURS[TOP10]}, {"label": "top 25 %", "rgba": COLOURS[TOP25]},
+                {"label": "rest of the area", "rgba": COLOURS[REST]}]}, **extra}
+
+
+def dry_land(g, land):
+    """Cells that are not permanent water; a cell whose water record can't be read is not ranked."""
+    from validation import inputs as I
+    j = I.jrc(g)
+    return land & np.isfinite(j) & (np.nan_to_num(j, nan=100.0) < P.JRC_PERMANENT_PCT)
+
+
+# ── the methods that passed ─────────────────────────────────────────────
+def terrain(bbox, cell_m):
+    from validation import inputs as I
+    g = grid_for(bbox, cell_m)
+    t = I.terrain(g)
+    return g, t, dry_land(g, np.asarray(t["land"], bool))
+
+
+def by_elevation(bbox, cell_m, shared=None) -> dict:
+    from validation.methods.common import baseline
+    g, t, keep = (shared or terrain)(bbox, cell_m)
+    return ranking(baseline(t), g, bbox, keep, cell_m, METHOD["elevation"].format(cell=cell_m),
+                   ["FABDEM v1-2 elevation", "MERIT Hydro land mask", "JRC Global Surface Water 1.4"])
+
+
+@functools.lru_cache(maxsize=1)
+def sea_levels():
+    z = np.load(os.path.join(DATA, "gtsm_max_2005_2024.npz"), allow_pickle=False)
+    return z["lon"].astype(float), z["lat"].astype(float), z["level_m"].astype(float)
+
+
+def sea_level(lon, lat) -> dict:
+    x, y, v = sea_levels()
+    km = 111.32 * np.hypot(((x - lon + 180) % 360 - 180) * math.cos(math.radians(lat)), y - lat)
+    i = int(np.argmin(km))
+    if not np.isfinite(v[i]):
+        raise Missing("no valid sea level at the nearest GTSM point")
+    return {"level_m": float(v[i]), "km": float(km[i])}
+
+
+def coastal(bbox) -> dict:
+    from validation import inputs as I
+    from validation.methods import coastal as M
+    w, s, e, n = bbox
+    lon, lat = (w + e) / 2, (s + n) / 2
+    g = G.box_grid(lon, lat, COAST_BOX_M, CELL["coastal"])
+    t = I.terrain(g)
+    land = np.asarray(t["land"], bool)
+    if not land.any():
+        raise NotApplicable("the area has no land")
+    if land.all():
+        raise NotApplicable("there is no sea within the 20 km box the test used")
+    lv = sea_level(lon, lat)
+    sc = M.candidate({"elevation_m": t["elevation_m"], "land": land, "water_level_m": lv["level_m"]})
+    return ranking(sc, g, bbox, dry_land(g, land), CELL["coastal"],
+                   METHOD["coastal"].format(level=lv["level_m"], km=lv["km"]),
+                   ["FABDEM v1-2 elevation", "MERIT Hydro land mask", "JRC Global Surface Water 1.4",
+                    "GTSM v3 ERA5 reanalysis, daily maximum total water level 2005–2024 (Copernicus CDS)"],
+                   event=lv)
+
+
+def waterlogging(bbox) -> dict:
+    from susceptibility import waterlogging_r3 as W
+    w, s, e, n = bbox
+    try:
+        a = W.area_score((w + e) / 2, (s + n) / 2)
+    except W.Missing as ex:
+        raise Missing(str(ex)) from ex
+    g = a["grid"]
+    if not inside(g, bbox).any():
+        raise Missing("the area is outside the 8 km box the model was tested on")
+    j = a["jrc_pct"]
+    keep = np.isfinite(j) & (np.nan_to_num(j, nan=100.0) < P.JRC_PERMANENT_PCT)
+    ev = a["event"]
+    return ranking(a["score"], g, bbox, keep, CELL["waterlogging"],
+                   METHOD["waterlogging"].format(y0=ev["years"][0], date=ev["date"], mm=ev["mm"]),
+                   ["frozen round-3 model anc_elev_lgbm_wl", "Copernicus DEM GLO-30", "HydroSHEDS", "JRC Global Surface Water 1.4",
+                    "Sentinel-1", "Sentinel-2", "ESA WorldCover", "GHSL", "SoilGrids", "CHIRPS", "IMERG V07", "ERA5-Land",
+                    "OpenStreetMap"], event=ev)
+
+
+@functools.lru_cache(maxsize=1)
+def lakes() -> list:
+    return json.load(open(os.path.join(DATA, "glof_lakes_v42.json"), encoding="utf-8"))["lakes"]
+
+
+def lake_volume(k):
+    """(m3, rule): the published flood volume, else area-volume scaling; (None, reason) when neither is published."""
+    from validation.methods.debris_flow_glof import area_volume
+    if k["v0_m3"]:
+        return k["v0_m3"], "published flood volume (GLOF v4.2)"
+    if k["area_m2"]:
+        return area_volume(k["area_m2"]), "area-volume scaling of the published lake area (Huggel et al. 2002)"
+    return None, "no published volume or area"
+
+
+def _gap_m(lake, bbox):
+    from pyproj import Geod
+    w, s, e, n = bbox
+    return Geod(ellps="WGS84").inv(lake["lon"], lake["lat"], min(max(lake["lon"], w), e), min(max(lake["lat"], s), n))[2]
+
+
+def corridor(lake, bbox):
+    """(grid, corridor on it) of one lake, along at most the tested path length; None when it doesn't reach the area."""
+    from pyproj import Transformer
+    from validation import inputs as I
+    from validation.methods import common
+    from validation.methods import debris_flow_glof as M
+    v, _ = lake_volume(lake)
+    w, s, e, n = bbox
+    crs = G.utm_crs(lake["lon"], lake["lat"])
+    f = Transformer.from_crs(4326, crs, always_xy=True).transform
+    x, y = f([w, e, w, e, lake["lon"]], [s, s, n, n, lake["lat"]])
+    m = M6_MARGIN_M
+    x0, y1 = math.floor((min(x) - m) / 30) * 30.0, math.ceil((max(y) + m) / 30) * 30.0
+    g = {"crs": crs, "transform": [30.0, 0.0, x0, 0.0, -30.0, y1],
+         "shape": [int(math.ceil((y1 - min(y) + m) / 30)), int(math.ceil((max(x) + m - x0) / 30))]}
+    el = I.ranged(I.pixels(I.fabdem().select(0).rename("e").toFloat(), g, "fabdem")["e"], "elevation_m")
+    c, r = int((x[-1] - x0) // 30), int((y1 - y[-1]) // 30)
+    if not np.isfinite(el[r, c]):
+        raise Missing(f"no elevation at {lake['name']}")
+    path = common.steepest_path(el, (r, c))[:M6_PATH_CELLS]
+    sc = M.laharz_on_path(el, path, v)
+    if sc is None:
+        raise Missing(f"no path from {lake['name']}")
+    on = np.nan_to_num(sc, nan=-1.0) > 0
+    # cells whose nearest path cell is where the tested length ended belong to ground beyond it
+    if len(path) == M6_PATH_CELLS:
+        from scipy.ndimage import distance_transform_edt
+        tr = np.zeros(el.shape, bool)
+        tr[tuple(np.array(path).T)] = True
+        _, (ri, ci) = distance_transform_edt(~tr, return_indices=True)
+        on &= ~((ri == path[-1][0]) & (ci == path[-1][1]))
+    a = inside(g, bbox)
+    return (g, on, el) if (on & a).any() else (g, None, el)
+
+
+def glof(bbox) -> dict:
+    reach = M6_PATH_CELLS * 30.0 * math.sqrt(2)
+    near = sorted(((d, k) for k in lakes() if (d := _gap_m(k, bbox)) <= reach), key=lambda t: t[0])
+    if not near:
+        raise NotApplicable("no lake in the GLOF v4.2 database within the path length the test covered "
+                            f"({reach / 1000:.0f} km)")
+    hit, unknown = [], []
+    gb = grid_for(bbox, 30.0)
+    lon, lat = G.cell_lonlat(gb)
+    total = np.zeros(gb["shape"], bool)
+    from pyproj import Transformer
+    for d, k in near:
+        v, why = lake_volume(k)
+        if v is None:
+            unknown.append(k["name"])
+            continue
+        g, on, _ = corridor(k, bbox)
+        if on is None:
+            continue
+        x, y = Transformer.from_crs(4326, g["crs"], always_xy=True).transform(lon, lat)
+        t = g["transform"]
+        c, r = np.floor((x - t[2]) / 30).astype(int), np.floor((t[5] - y) / 30).astype(int)
+        ok = (r >= 0) & (r < on.shape[0]) & (c >= 0) & (c < on.shape[1])
+        total[ok] |= on[r[ok], c[ok]]
+        hit.append({"name": k["name"], "country": k["country"], "lon": k["lon"], "lat": k["lat"], "volume_m3": round(v),
+                    "volume_rule": why, "km": round(d / 1000, 1)})
+    if not hit:
+        if unknown:
+            raise Missing("lakes nearby have no published volume or area: " + ", ".join(sorted(set(unknown))[:5]))
+        raise NotApplicable("no corridor from a lake in the GLOF v4.2 database reaches the area within the path "
+                            "length the test covered")
+    a = inside(gb, bbox)
+    cls = (total & a).astype(np.uint8)
+    return {"value": {"kind": "scenario", "lakes": len(hit), "cells": int(cls.sum()), "cell_m": 30.0},
+            "observed": 1.0, "method": METHOD["debris_flow_glof"], "lakes": hit,
+            "lakes_without_volume": sorted(set(unknown)),
+            "sources": ["GLOF database v4.2 (CC BY 4.0)", "FABDEM v1-2 elevation"],
+            "map": {"bbox": list(bbox), "png": picture(cls, gb, bbox, {1: CORRIDOR}),
+                    "legend": [{"label": "water would run here if the lake failed", "rgba": CORRIDOR}]}}
+
+
+# ── every type, as contract outputs ─────────────────────────────────────
+CANDIDATE = {"coastal": coastal, "waterlogging": waterlogging, "debris_flow_glof": glof}
+
+
+def compute(module, outcome, bbox, shared=None) -> dict:
+    """The shipped method of a passed type."""
+    if outcome == R.BASELINE:
+        return by_elevation(bbox, CELL[module], shared)
+    if module not in CANDIDATE:
+        raise Missing("the method that passed is not in the app")
+    return CANDIDATE[module](bbox)
+
+
+def outputs(bbox, mv, stage, root=None) -> dict:
+    """Every flood type of one area. `stage(key, fn, *args)` runs a step with its time limit and records it."""
+    out = R.outputs(mv, root)
+    cache = {}
+
+    def shared(b, cell):
+        if cell not in cache:
+            cache[cell] = terrain(b, cell)
+        return cache[cell]
+    for fid, t in C.FLOOD_TAXONOMY.items():
+        m = t["module"]
+        rec = R.load(R.record_name(m), root)
+        if m in R.NOT_OFFERED or rec is None or rec["outcome"] not in (R.VALIDATED, R.BASELINE):
+            continue
+
+        def work(m=m, rec=rec):
+            try:
+                return compute(m, rec["outcome"], bbox, shared)
+            except (Missing, NotApplicable) as ex:
+                return {"absent": "not_applicable" if isinstance(ex, NotApplicable) else "unavailable", "reason": str(ex)}
+        o = stage(f"flood:{m}", work)
+        base = dict(flood_type=fid, tier=None, offered=True, record=R.summary(rec), also=R.also(m, root))
+        v = o["value"] if o["status"] == "ok" else None
+        if v is None or "absent" in v:
+            why = v["reason"] if v else ("an input took too long to read" if o["status"] == "timeout"
+                                         else "an input could not be read")
+            out[m] = C.absent(v["absent"] if v else "unavailable", reason=why, validation_status=R.UNAVAILABLE,
+                              data_sources=["none: no score is computed for this area"], model_version=mv,
+                              spatial=False, **base)
+            continue
+        extra = {k: v[k] for k in ("method", "map", "event", "lakes", "lakes_without_volume") if k in v}
+        out[m] = C.output(v["value"], validation_status=rec["outcome"],
+                          coverage=C.coverage(min(1.0, v["observed"]), "share of the area's cells that could be ranked"),
+                          data_sources=v["sources"], model_version=mv, spatial=True, reason=rec["reason"], **extra, **base)
+    return out

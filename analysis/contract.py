@@ -123,7 +123,8 @@ def sha256_json(obj) -> str:
 # uncommitted edit that touches only those must not change version_id --
 # otherwise any docs edit would invalidate every cached result. Measured
 # 2026-10-28: a ledger edit made mid-run gave Dharavi's rerun a new ID.
-CODE_PATHS = ("analysis", "vector", "susceptibility", "ingestion", "perception", "configs")
+CODE_PATHS = ("analysis", "vector", "susceptibility", "ingestion", "perception", "configs",
+              "validation/methods", "validation/inputs.py", "validation/grid.py", "validation/protocol.py")
 # Serving code inside those packages: it stores, queues and runs results but
 # computes no output, so editing it must not change version_id (2026-10-29: a
 # job-API commit made the stored Kibera result unreachable and forced a rerun).

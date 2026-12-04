@@ -5,7 +5,8 @@ A flood type shows a score only when `results/<type>.json` holds a signed
 record whose outcome is `validated` or `validated_baseline`. Everything else
 -- no record yet, a record that failed its bar, a record that does not match
 its own hash -- is `unavailable` with a reason and no value, tier or map.
-Missing evidence is never a score.
+Missing evidence is never a score. FLOOD_RESULTS.md is generated from the same records (python -m
+analysis.flood_results).
 """
 from __future__ import annotations
 
@@ -21,13 +22,20 @@ IN_PROGRESS = "validation in progress"
 # Types the plan does not test: always unavailable, whatever the records say.
 NOT_OFFERED = {"groundwater": "not measurable: no water-table observation to test against",
                "tsunami": "out of scope"}
+# The plan scores M8's snowmelt part and records its ice-jam part separately.
+RECORD_NAME = {"snowmelt_ice_jam": "snowmelt"}
+ALSO = {"snowmelt_ice_jam": ("ice_jam", "Ice jam")}
+RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-final-results/results/{}.json"
+
+
+def record_name(module: str) -> str:
+    return RECORD_NAME.get(module, module)
 
 
 def record_sha256(record: dict) -> str:
     """The hash a record is signed with: its own content without the signature."""
     body = {k: v for k, v in record.items() if k != "result_sha256"}
-    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":"),
-                                     ensure_ascii=False).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()    # = validation.evaluate.content_sha
 
 
 def load(flood_type: str, root: str | None = None) -> dict | None:
@@ -48,33 +56,62 @@ def load(flood_type: str, root: str | None = None) -> dict | None:
 
 def version(root: str | None = None) -> str:
     """Hash of every record present, so a new record is a new result version."""
-    return C.sha256_json({t["module"]: (load(t["module"], root) or {}).get("result_sha256")
-                          for t in C.FLOOD_TAXONOMY.values()})
+    names = {record_name(t["module"]) for t in C.FLOOD_TAXONOMY.values()} | {n for n, _ in ALSO.values()}
+    return C.sha256_json({n: (load(n, root) or {}).get("result_sha256") for n in sorted(names)})
+
+
+def summary(rec: dict) -> dict:
+    """What an output carries of its record."""
+    return {"type": rec["type"], "outcome": rec["outcome"], "reason": rec.get("reason"),
+            "n_events": rec.get("n_events"), "means": rec.get("means"), "result_sha256": rec["result_sha256"],
+            "url": RECORD_URL.format(rec["type"])}
+
+
+def also(module: str, root: str | None = None) -> str | None:
+    """The recorded outcome of a type's other part, in one line."""
+    if module not in ALSO:
+        return None
+    n, label = ALSO[module]
+    rec = load(n, root)
+    return f"{label}: {rec['outcome']} ({rec.get('reason')})" if rec else f"{label}: unavailable ({IN_PROGRESS})"
 
 
 def status_of(flood_type: str, root: str | None = None) -> tuple:
     """(status, reason) for one type, from its record alone."""
     if flood_type in NOT_OFFERED:
         return UNAVAILABLE, NOT_OFFERED[flood_type]
-    rec = load(flood_type, root)
+    rec = load(record_name(flood_type), root)
     if rec is None:
         return UNAVAILABLE, IN_PROGRESS
     return rec["outcome"], rec.get("reason") or "no reason recorded"
 
 
+NOT_COMPUTED = "not computed in this run"
+
+
 def outputs(mv: dict, root: str | None = None) -> dict:
-    """Every flood type as a contract output. No record is served as a score
-    here: a passed type is computed for the area by the code that ships it
-    (step 4), and until then it has no value either."""
+    """Every flood type with no value: what its record says, before (or without) a computation for the area
+    (analysis/flood_area.py)."""
     out = {}
     for fid, t in C.FLOOD_TAXONOMY.items():
-        status, reason = status_of(t["module"], root)
-        out[t["module"]] = C.absent(
-            "unavailable", reason=reason, validation_status=UNAVAILABLE,
+        m = t["module"]
+        status, reason = status_of(m, root)
+        rec = None if m in NOT_OFFERED else load(record_name(m), root)
+        out[m] = C.absent(
+            "unavailable", reason=reason if status == UNAVAILABLE else NOT_COMPUTED, validation_status=UNAVAILABLE,
             data_sources=["none: no score is computed for this type"], model_version=mv,
-            flood_type=fid, tier=None, spatial=False,
-            offered=t["module"] not in NOT_OFFERED)
+            flood_type=fid, tier=None, spatial=False, offered=m not in NOT_OFFERED,
+            record=summary(rec) if rec else None, also=also(m, root))
     return out
+
+
+def current(module: str, o: dict, root: str | None = None) -> bool:
+    """Was this stored output computed under the type's present record?"""
+    rec = load(record_name(module), root)
+    r = o.get("record") if isinstance(o, dict) else None
+    return (rec is not None and isinstance(r, dict) and r.get("result_sha256") == rec["result_sha256"]
+            and o.get("validation_status") in (rec["outcome"], UNAVAILABLE)
+            and (o.get("value") is None or rec["outcome"] in (VALIDATED, BASELINE)))
 
 
 _LEGACY_FLOOD_BLOCKS = ("flood_assessment", "risk")
@@ -87,7 +124,9 @@ def withdraw(result: dict, root: str | None = None) -> dict:
     out = C.relabel(result)
     groups = out.get("outputs")
     if isinstance(groups, dict) and "susceptibility" in groups:
-        groups["susceptibility"] = outputs(out["model_version"], root)
+        old = groups["susceptibility"] or {}
+        fresh = outputs(out["model_version"], root)
+        groups["susceptibility"] = {m: old[m] if current(m, old.get(m) or {}, root) else o for m, o in fresh.items()}
         out["maps"] = {k: v for k, v in (out.get("maps") or {}).items()
                        if not k.endswith("_susceptibility")}
         out["validation_summary"] = C.label_summary(out)

@@ -1,0 +1,322 @@
+{
+ "commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "events": [
+  {
+   "baseline_auc": 0.9033506120152026,
+   "boxes": [
+    "gfd_1586"
+   ],
+   "candidate_auc": 0.8511351615399976,
+   "date": [
+    "2000-02-18",
+    "2000-03-01"
+   ],
+   "dry": 5883,
+   "event": "gfd_1586",
+   "flooded": 515
+  },
+  {
+   "baseline_auc": 0.8533772004873987,
+   "boxes": [
+    "gfd_1793"
+   ],
+   "candidate_auc": 0.786378748675784,
+   "date": [
+    "2001-08-18",
+    "2001-10-09"
+   ],
+   "dry": 4454,
+   "event": "gfd_1793",
+   "flooded": 1648
+  },
+  {
+   "baseline_auc": 0.9141549026700984,
+   "boxes": [
+    "gfd_1885"
+   ],
+   "candidate_auc": 0.9872273122778078,
+   "date": [
+    "2002-01-15",
+    "2002-04-02"
+   ],
+   "dry": 2443,
+   "event": "gfd_1885",
+   "flooded": 2013
+  },
+  {
+   "baseline_auc": 0.843370027037897,
+   "boxes": [
+    "gfd_2070"
+   ],
+   "candidate_auc": 0.8324326277663877,
+   "date": [
+    "2002-10-12",
+    "2002-11-02"
+   ],
+   "dry": 857,
+   "event": "gfd_2070",
+   "flooded": 5231
+  },
+  {
+   "baseline_auc": 0.9908185214536398,
+   "boxes": [
+    "gfd_2090"
+   ],
+   "candidate_auc": 0.9470304539793954,
+   "date": [
+    "2002-11-19",
+    "2002-11-21"
+   ],
+   "dry": 3025,
+   "event": "gfd_2090",
+   "flooded": 146
+  },
+  {
+   "baseline_auc": 0.588723460056594,
+   "boxes": [
+    "gfd_2115"
+   ],
+   "candidate_auc": 0.6451647946314106,
+   "date": [
+    "2003-01-01",
+    "2003-01-06"
+   ],
+   "dry": 3233,
+   "event": "gfd_2115",
+   "flooded": 2722
+  },
+  {
+   "baseline_auc": 0.929824454975082,
+   "boxes": [
+    "gfd_2148"
+   ],
+   "candidate_auc": 0.899361415311967,
+   "date": [
+    "2003-01-30",
+    "2003-02-09"
+   ],
+   "dry": 3235,
+   "event": "gfd_2148",
+   "flooded": 2879
+  },
+  {
+   "baseline_auc": 0.9137729887928493,
+   "boxes": [
+    "gfd_2320"
+   ],
+   "candidate_auc": 0.8097730545882548,
+   "date": [
+    "2003-08-10",
+    "2003-10-19"
+   ],
+   "dry": 2020,
+   "event": "gfd_2320",
+   "flooded": 4063
+  },
+  {
+   "baseline_auc": 0.622846299278595,
+   "boxes": [
+    "gfd_2332"
+   ],
+   "candidate_auc": 0.6755671641657583,
+   "date": [
+    "2003-08-24",
+    "2003-11-12"
+   ],
+   "dry": 787,
+   "event": "gfd_2332",
+   "flooded": 4263
+  },
+  {
+   "baseline_auc": 0.6212357949433956,
+   "boxes": [
+    "gfd_2368"
+   ],
+   "candidate_auc": 0.6432719978532411,
+   "date": [
+    "2003-10-15",
+    "2003-10-22"
+   ],
+   "dry": 2485,
+   "event": "gfd_2368",
+   "flooded": 3914
+  },
+  {
+   "baseline_auc": 0.9528348473020604,
+   "boxes": [
+    "gfd_2515"
+   ],
+   "candidate_auc": 0.9535626843882113,
+   "date": [
+    "2004-06-28",
+    "2004-06-30"
+   ],
+   "dry": 2772,
+   "event": "gfd_2515",
+   "flooded": 854
+  },
+  {
+   "baseline_auc": 0.4281164826001138,
+   "boxes": [
+    "gfd_2641"
+   ],
+   "candidate_auc": 0.44321185693951787,
+   "date": [
+    "2005-03-20",
+    "2005-03-24"
+   ],
+   "dry": 6323,
+   "event": "gfd_2641",
+   "flooded": 77
+  },
+  {
+   "baseline_auc": 0.8677536053652097,
+   "boxes": [
+    "gfd_2689"
+   ],
+   "candidate_auc": 0.7851036995132723,
+   "date": [
+    "2005-07-05",
+    "2005-08-14"
+   ],
+   "dry": 4905,
+   "event": "gfd_2689",
+   "flooded": 1492
+  },
+  {
+   "baseline_auc": 0.9499733189866297,
+   "boxes": [
+    "gfd_2890"
+   ],
+   "candidate_auc": 0.908533630782091,
+   "date": [
+    "2006-06-19",
+    "2006-06-23"
+   ],
+   "dry": 3179,
+   "event": "gfd_2890",
+   "flooded": 359
+  },
+  {
+   "baseline_auc": 0.6671419048881072,
+   "boxes": [
+    "gfd_3122"
+   ],
+   "candidate_auc": 0.6008601269711243,
+   "date": [
+    "2007-07-03",
+    "2007-09-22"
+   ],
+   "dry": 969,
+   "event": "gfd_3122",
+   "flooded": 5140
+  },
+  {
+   "baseline_auc": 0.970791375835601,
+   "boxes": [
+    "gfd_3171"
+   ],
+   "candidate_auc": 0.9807063122727483,
+   "date": [
+    "2007-08-16",
+    "2007-08-27"
+   ],
+   "dry": 4349,
+   "event": "gfd_3171",
+   "flooded": 2049
+  },
+  {
+   "baseline_auc": 0.9415748122290883,
+   "boxes": [
+    "gfd_3212"
+   ],
+   "candidate_auc": 0.9054269990756648,
+   "date": [
+    "2007-10-01",
+    "2007-12-10"
+   ],
+   "dry": 1247,
+   "event": "gfd_3212",
+   "flooded": 4743
+  },
+  {
+   "baseline_auc": 0.8711681282343179,
+   "boxes": [
+    "gfd_3637"
+   ],
+   "candidate_auc": 0.7615943388751976,
+   "date": [
+    "2010-04-17",
+    "2010-04-21"
+   ],
+   "dry": 2838,
+   "event": "gfd_3637",
+   "flooded": 845
+  },
+  {
+   "baseline_auc": 0.9772355389318493,
+   "boxes": [
+    "gfd_3673"
+   ],
+   "candidate_auc": 0.9625834251835769,
+   "date": [
+    "2010-07-02",
+    "2010-07-06"
+   ],
+   "dry": 3594,
+   "event": "gfd_3673",
+   "flooded": 1913
+  },
+  {
+   "baseline_auc": 0.6588935244855201,
+   "boxes": [
+    "gfd_3910"
+   ],
+   "candidate_auc": 0.7084133024655537,
+   "date": [
+    "2012-03-01",
+    "2012-03-26"
+   ],
+   "dry": 3084,
+   "event": "gfd_3910",
+   "flooded": 3185
+  }
+ ],
+ "label_sha256": {
+  "gfd_1586": "d5fc9a97cbe5c4f4c6590d1828b806598cb2ded2df557506ca2b03c1026dc3a9",
+  "gfd_1793": "84c475474366e6008a13f6dedf11ed06de28372aeec480623f3dc80343ecea18",
+  "gfd_1885": "305894aa47d53a1c01d570d5488477f59edf47f00f7070950cbffb3fc16ff8ed",
+  "gfd_2070": "28805f685f0a69685895d90729158bdd889cd5ab3f47298c3b80834f0d256a5a",
+  "gfd_2090": "af349f88fbe7d936981a16b5712a3136ea8cc05a6da65cc9edc989e34e6f3669",
+  "gfd_2115": "dc07a3a8950de4669fd5c6ffb313d66d390226f73a53896706b4cd6b0b774ce2",
+  "gfd_2148": "a87e5c87a21921e7ea93bc688bb057f9c73339bee6ffcce652633cc1fc6987e4",
+  "gfd_2320": "a407566e92e7e54181aafddc012f113029dd292c4749c0835b23d39a732daf45",
+  "gfd_2332": "6c4e9e8d459e69650164de959070a3f4b2736132dcac984eb84fd54124831560",
+  "gfd_2368": "b0417ff93a00687545fb6d4a5318d578030c832892a515d26204e229232046e6",
+  "gfd_2515": "f6757a7837f561c6692250b10fe88fb7b1cc4cfffd1f08fdbbb0a0c3e2ad1e5b",
+  "gfd_2641": "f4892aa09f06758cd6efeda3c2b7ad9af7c555e433395b8239c129e758a8a6ac",
+  "gfd_2689": "d0376cdaccce45f64258310a38114210fb139a19a1fc2969b65bba942978c934",
+  "gfd_2890": "077b3d46a647db08dc60a7fe20687a340805086ee57cb08e9a942c658bf2261c",
+  "gfd_3122": "70aaa3741b75cd95c7559187b4e9791a5b0b3605a1e31c77c6bd8bfe1fe29d51",
+  "gfd_3171": "2751b302172e7037501a4a8c7c56acd6ee964180cdc0f6616eb0530a15b9a557",
+  "gfd_3212": "6570b587936f71ce9ea59d90809a0acf32de6b62d812989fcaab934f5be9539e",
+  "gfd_3637": "d3ad4c871d4bf31f794055a36b432388c5a6e7ca510926e7d7be709be1cd234f",
+  "gfd_3673": "b61964a41e7c57642676c371634f93b5c3d169207254f9eefd0039ae8a031345",
+  "gfd_3910": "f290bd99ce7e21fc80f979057a1f5a160d0d9324e781ce243dfc00d3a8e59911"
+ },
+ "labels_sha256": "4c87e900c1ae859c5dc97e9107cda989cf20da0dee4c7c8fb7c1a485b0b00e66",
+ "lock_commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "lock_tag": "flood-final-lock",
+ "manifest_sha256": "c322c1567f3bd30061900e5845b672499288608edb4421a8b3d4c211a8d48e34",
+ "means": {
+  "baseline": 0.8233478900284625,
+  "candidate": 0.8043669553628481
+ },
+ "n_events": 20,
+ "outcome": "validated_baseline",
+ "plan_name": "M1",
+ "reason": "the elevation baseline's mean AUC 0.823 over 20 events reaches 0.70 and the candidate (0.804) does not beat it",
+ "result_sha256": "6f848cdfb435b92472ecf19a7d94c184f8c70900f90f08aa18f84c2549088969",
+ "type": "fluvial",
+ "written_utc": "2026-12-04T01:57:33+00:00"
+}

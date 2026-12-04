@@ -169,3 +169,18 @@ export function setFootprints(map, fc) {
 export function showFootprints(map, on) {
   if (map.getLayer('footprints-3d')) map.setLayoutProperty('footprints-3d', 'visibility', on ? 'visible' : 'none')
 }
+
+// ── floods: one type's picture over the analysed box ──
+
+/** `picture` is {bbox, png} or null. Cells are crisp: a ranking has no in-between. */
+export function setFloodPicture(map, picture) {
+  if (map.getLayer('flood-picture')) map.removeLayer('flood-picture')
+  if (map.getSource('flood-picture')) map.removeSource('flood-picture')
+  if (!picture) return
+  const [w, s, e, n] = picture.bbox
+  map.addSource('flood-picture', { type: 'image', url: picture.png, coordinates: [[w, n], [e, n], [e, s], [w, s]] })
+  map.addLayer({
+    id: 'flood-picture', type: 'raster', source: 'flood-picture',
+    paint: { 'raster-resampling': 'nearest', 'raster-fade-duration': 0 },
+  }, map.getLayer('aoi-casing') ? 'aoi-casing' : undefined)
+}

@@ -1,0 +1,322 @@
+{
+ "commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "events": [
+  {
+   "baseline_auc": 0.6059454983438723,
+   "boxes": [
+    "gfd_2063"
+   ],
+   "candidate_auc": 0.6059454983438723,
+   "date": [
+    "2002-09-26",
+    "2002-09-29"
+   ],
+   "dry": 360,
+   "event": "gfd_2063",
+   "flooded": 1845
+  },
+  {
+   "baseline_auc": 0.603436943108094,
+   "boxes": [
+    "gfd_2356"
+   ],
+   "candidate_auc": 0.6034253760437072,
+   "date": [
+    "2003-09-22",
+    "2003-10-01"
+   ],
+   "dry": 3037,
+   "event": "gfd_2356",
+   "flooded": 3174
+  },
+  {
+   "baseline_auc": 0.8817105648497273,
+   "boxes": [
+    "gfd_2587"
+   ],
+   "candidate_auc": 0.8822710042760744,
+   "date": [
+    "2004-11-19",
+    "2004-11-29"
+   ],
+   "dry": 2478,
+   "event": "gfd_2587",
+   "flooded": 1852
+  },
+  {
+   "baseline_auc": 0.9092806083504734,
+   "boxes": [
+    "gfd_2589"
+   ],
+   "candidate_auc": 0.9095579572536003,
+   "date": [
+    "2004-11-23",
+    "2004-11-28"
+   ],
+   "dry": 2133,
+   "event": "gfd_2589",
+   "flooded": 2353
+  },
+  {
+   "baseline_auc": 0.9108678655199375,
+   "boxes": [
+    "gfd_2959"
+   ],
+   "candidate_auc": 0.910903404648518,
+   "date": [
+    "2006-09-02",
+    "2006-09-07"
+   ],
+   "dry": 1279,
+   "event": "gfd_2959",
+   "flooded": 132
+  },
+  {
+   "baseline_auc": 0.9459953309739301,
+   "boxes": [
+    "gfd_3218"
+   ],
+   "candidate_auc": 0.9459953309739301,
+   "date": [
+    "2007-10-28",
+    "2007-11-10"
+   ],
+   "dry": 4624,
+   "event": "gfd_3218",
+   "flooded": 1535
+  },
+  {
+   "baseline_auc": 0.9483657376030017,
+   "boxes": [
+    "gfd_3305"
+   ],
+   "candidate_auc": 0.949270340807956,
+   "date": [
+    "2008-05-10",
+    "2008-05-18"
+   ],
+   "dry": 2005,
+   "event": "gfd_3305",
+   "flooded": 2491
+  },
+  {
+   "baseline_auc": 0.7473934445718043,
+   "boxes": [
+    "gfd_3345"
+   ],
+   "candidate_auc": 0.7437164793694171,
+   "date": [
+    "2008-07-28",
+    "2008-08-08"
+   ],
+   "dry": 893,
+   "event": "gfd_3345",
+   "flooded": 4578
+  },
+  {
+   "baseline_auc": 0.9692322912544519,
+   "boxes": [
+    "gfd_3413"
+   ],
+   "candidate_auc": 0.9692322912544519,
+   "date": [
+    "2008-11-22",
+    "2008-12-04"
+   ],
+   "dry": 4028,
+   "event": "gfd_3413",
+   "flooded": 1862
+  },
+  {
+   "baseline_auc": 0.9586189655109026,
+   "boxes": [
+    "gfd_3688"
+   ],
+   "candidate_auc": 0.9586513185710241,
+   "date": [
+    "2010-07-21",
+    "2010-07-23"
+   ],
+   "dry": 2989,
+   "event": "gfd_3688",
+   "flooded": 455
+  },
+  {
+   "baseline_auc": 0.6069840412999061,
+   "boxes": [
+    "gfd_3861"
+   ],
+   "candidate_auc": 0.6072047130563829,
+   "date": [
+    "2011-08-27",
+    "2011-09-13"
+   ],
+   "dry": 3112,
+   "event": "gfd_3861",
+   "flooded": 731
+  },
+  {
+   "baseline_auc": 0.8282439341586872,
+   "boxes": [
+    "gfd_3868"
+   ],
+   "candidate_auc": 0.8290599380347057,
+   "date": [
+    "2011-10-01",
+    "2011-10-10"
+   ],
+   "dry": 733,
+   "event": "gfd_3868",
+   "flooded": 214
+  },
+  {
+   "baseline_auc": 0.9419473855331421,
+   "boxes": [
+    "gfd_3979"
+   ],
+   "candidate_auc": 0.9431564910495093,
+   "date": [
+    "2012-08-17",
+    "2012-09-07"
+   ],
+   "dry": 3597,
+   "event": "gfd_3979",
+   "flooded": 295
+  },
+  {
+   "baseline_auc": 0.8261782730022529,
+   "boxes": [
+    "gfd_4005"
+   ],
+   "candidate_auc": 0.8249562011917292,
+   "date": [
+    "2012-12-04",
+    "2012-12-04"
+   ],
+   "dry": 2662,
+   "event": "gfd_4005",
+   "flooded": 1347
+  },
+  {
+   "baseline_auc": 0.9809785675324919,
+   "boxes": [
+    "gfd_4105"
+   ],
+   "candidate_auc": 0.98303419727776,
+   "date": [
+    "2013-11-08",
+    "2013-11-19"
+   ],
+   "dry": 4038,
+   "event": "gfd_4105",
+   "flooded": 632
+  },
+  {
+   "baseline_auc": 0.9419284127753667,
+   "boxes": [
+    "gfd_4217"
+   ],
+   "candidate_auc": 0.9421304862319787,
+   "date": [
+    "2014-12-10",
+    "2015-01-01"
+   ],
+   "dry": 1949,
+   "event": "gfd_4217",
+   "flooded": 2468
+  },
+  {
+   "baseline_auc": 0.8661684622611144,
+   "boxes": [
+    "gfd_4306"
+   ],
+   "candidate_auc": 0.8661161252842552,
+   "date": [
+    "2015-10-02",
+    "2015-10-08"
+   ],
+   "dry": 526,
+   "event": "gfd_4306",
+   "flooded": 2906
+  },
+  {
+   "baseline_auc": 0.9183986174908411,
+   "boxes": [
+    "gfd_4318"
+   ],
+   "candidate_auc": 0.9195400132471016,
+   "date": [
+    "2015-12-12",
+    "2016-01-06"
+   ],
+   "dry": 1398,
+   "event": "gfd_4318",
+   "flooded": 3188
+  },
+  {
+   "baseline_auc": 0.8906521470041265,
+   "boxes": [
+    "gfd_4676"
+   ],
+   "candidate_auc": 0.8907073264940593,
+   "date": [
+    "2018-09-15",
+    "2018-10-02"
+   ],
+   "dry": 2213,
+   "event": "gfd_4676",
+   "flooded": 303
+  },
+  {
+   "baseline_auc": 0.9682250793446435,
+   "boxes": [
+    "gfd_4695"
+   ],
+   "candidate_auc": 0.9680306597715993,
+   "date": [
+    "2018-10-23",
+    "2018-10-27"
+   ],
+   "dry": 3852,
+   "event": "gfd_4695",
+   "flooded": 1597
+  }
+ ],
+ "label_sha256": {
+  "gfd_2063": "c3adae9a7f1bac48352832a745a12ff8bfeb183f7e820825d782af072eeb9253",
+  "gfd_2356": "d3477340b6eeda4b39e7034f742364b379463af1a2a89ce6899f52d7d163dda1",
+  "gfd_2587": "60d527ddb18ecf3375172ee4078351f424c995bc416f2996a49ebc95dbed17a5",
+  "gfd_2589": "40c72d4c2c8fae5bbf2c73c4bfe26d99f8bc9434bbfe2fa9eff53d6225642054",
+  "gfd_2959": "b4e56915296ad7f3a87f05fd0059eb2ccb306b7de777cc53a7029466bd9360bf",
+  "gfd_3218": "0385b13552b0fb29feb386cabfbe596382500cdecbf77d1ad12d1741c34fd2d0",
+  "gfd_3305": "b00a518aefe6d0515f84936e88fb2fe1a6dd50ada9d280aaddd763e2a767fe46",
+  "gfd_3345": "5b14e39483cfdfd14e4abdf46e1ae9be7170f858ca26eb22e1c87d547b12f42f",
+  "gfd_3413": "2e1ab37ab6810edaa7c251f6d88eaf2aeea521167325ad74b1032fb70f423bb2",
+  "gfd_3688": "6ae21667d19c726bd61889ba369f8b419f02eb482e326562f1a6c233b8641e06",
+  "gfd_3861": "1effbb79fe634d7d4764c8c3abcf1063d8763eba3e2ee9dfc57d340ad7132c73",
+  "gfd_3868": "a451ab5cdf0d4f8ff84112be064de1cbc937dac06c2219316ff06263e7c42db5",
+  "gfd_3979": "cf4046ba360dbbc196e5d7e3e47a2808580e5eb289d8ee320343b34506ee23b3",
+  "gfd_4005": "39da250c3456f7a36f7ec048c1522c834f0c6cf39a98bac48f5afd72746468b4",
+  "gfd_4105": "f472814cf1fe7da510404f7192e2cf1cf0800f19276ec21e0533e69d3a280a0a",
+  "gfd_4217": "dfa078da8d4a62ea0ba443344d8bcce62bd0ac18783c70f8cfe6a9f4817260b5",
+  "gfd_4306": "931885710938093231d89dbf7ccbc5f22bede4e6aee84dcd311b7e421163b097",
+  "gfd_4318": "84b98d779b97be1bbf65f3af8639432f6acc035b85a7a7197bf9a092b1818a79",
+  "gfd_4676": "846f3a81f0a65d321d4a4eda16d9cf569a974cde91cd713b8d8f95089711ceae",
+  "gfd_4695": "b68d0ff7051c87b2986146bc0ff399a2c31f17513c260916bf3a8d1785b78c66"
+ },
+ "labels_sha256": "b5f727fea55aa41a680a62fd8bc5f3dc2d17b80b16edcb601b800cc48444c923",
+ "lock_commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "lock_tag": "flood-final-lock",
+ "manifest_sha256": "6ebeb8e9148783f1306519104b33ee4c3103d600a50770c356a2057416bfdf42",
+ "means": {
+  "baseline": 0.8625276085244383,
+  "candidate": 0.8626452576590815
+ },
+ "n_events": 20,
+ "outcome": "validated",
+ "plan_name": "M5",
+ "reason": "mean AUC 0.863 over 20 events reaches 0.70",
+ "result_sha256": "ffffe7d649df902c6c4211ed38c6f6fbe699270ff6cb59be9240a853500cd36e",
+ "type": "coastal",
+ "written_utc": "2026-12-04T01:57:43+00:00"
+}

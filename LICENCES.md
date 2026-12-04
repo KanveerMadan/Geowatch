@@ -17,7 +17,13 @@ GeoWatch is a **non-commercial research tool**. It runs on Google Earth Engine u
 | NASA GPM IMERG V07 | rainfall | NASA open data policy | NASA |
 | CHIRPS daily (`UCSB-CHG/CHIRPS/DAILY`) | rainfall | CC BY 4.0 | UCSB Climate Hazards Center |
 | sat-io shoreline (`projects/sat-io/open-datasets/shoreline`) | distance to coast | per the source dataset (Sayre et al., global shoreline) | to confirm |
-| OpenStreetMap (Overpass) | roads, waterways | ODbL 1.0 | © OpenStreetMap contributors |
+| Global sea-level time series (GTSM v3, ERA5 reanalysis; Copernicus CDS `sis-water-level-change-timeseries-cmip6`) | coastal floods: `data/flood/gtsm_max_2005_2024.npz`, the 2005–2024 maximum at each output point | Copernicus products licence (free, attribution) | "Contains modified Copernicus Climate Change Service information"; Muis et al. |
+| Glacial Lake Outburst Flood Database v4.2 ([Zenodo 23370149](https://zenodo.org/records/23370149)) | lake scenario: `data/flood/glof_lakes_v42.json` (positions, volumes, areas) | CC BY 4.0 | Lützow, Veh et al.; changed: one entry per position |
+| HydroSHEDS 15" (`WWF/HydroSHEDS`) | waterlogging inputs | HydroSHEDS licence (free, attribution) | Lehner et al. 2008 |
+| ERA5-Land (`ECMWF/ERA5_LAND`) | waterlogging inputs | Copernicus products licence (free, attribution) | as GTSM |
+| ESA WorldCover 2020 / 2021 | waterlogging inputs | CC BY 4.0 | © ESA WorldCover project |
+| SoilGrids clay | waterlogging inputs | CC BY 4.0 | ISRIC |
+| OpenStreetMap (Overpass) | roads, waterways, canals | ODbL 1.0 | © OpenStreetMap contributors |
 | Esri World Imagery / reference labels (base map) | base map | Esri terms of use | attribution shown on the map |
 | DataMeet Mumbai BMC wards | ward boundaries (Mumbai) | **to confirm** | cite the DataMeet repository |
 

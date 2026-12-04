@@ -5,7 +5,7 @@ import {
 } from '@phosphor-icons/react'
 import { motion, breakpoint } from './design/tokens.js'
 import MapView from './map/MapView.jsx'
-import { clearScan, paintCells, scanFrame, setAoi, setCells, setFootprints, showFootprints } from './map/layers.js'
+import { clearScan, paintCells, scanFrame, setAoi, setCells, setFloodPicture, setFootprints, showFootprints } from './map/layers.js'
 import {
   ApiError, JOB_POLL_MS, aoiLabel, cancelJob, getBoundaries, getBuildings, getChangeFeatures, getFeatures, getJob, getLimits, getWard, startJob, wakeApi,
 } from './lib/api.js'
@@ -20,6 +20,7 @@ import DrawTool from './components/DrawTool.jsx'
 import AreaStatus from './components/AreaStatus.jsx'
 import GroundPanel from './components/GroundPanel.jsx'
 import FloodPanel from './components/FloodPanel.jsx'
+import { floodRows } from './lib/flood.js'
 import AnnualChange, { defaultPair } from './components/AnnualChange.jsx'
 import ChangePanel from './components/ChangePanel.jsx'
 import ChangeHistory from './components/ChangeHistory.jsx'
@@ -76,6 +77,7 @@ export default function App() {
   const [tab, setTab] = useState(link.current.tab)
   const [fraction, setFraction] = useState('built')
   const [changeFraction, setChangeFraction] = useState(null)
+  const [floodChoice, setFloodType] = useState(null)
   const [panelOpen, setPanelOpen] = useState(false)
   const [sheet, setSheet] = useState('peek') // mobile only: 'peek' | 'full'
   const [drawMode, setDrawMode] = useState(null)
@@ -333,6 +335,15 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, cellsShown, features, tilted])
 
+  // Floods: the chosen type's picture, the first mapped one by default.
+  const floodMaps = useMemo(() => floodRows(outputs.susceptibility).filter((r) => r.mapped), [outputs.susceptibility])
+  const floodType = floodChoice ?? floodMaps[0]?.key ?? null
+  useEffect(() => {
+    if (!map) return
+    setFloodPicture(map, tab === 'flood' ? floodMaps.find((r) => r.key === floodType)?.map ?? null : null)
+  }, [map, tab, floodMaps, floodType])
+  useEffect(() => setFloodType(null), [bbox])
+
   // ── hover and click on cells ──
   useEffect(() => {
     if (!map || !features || !cellsShown) return
@@ -510,7 +521,7 @@ export default function App() {
   const tabBody = {
     ground: <GroundPanel job={job} fraction={fraction} onFraction={setFraction}
       cell={cell} onCloseCell={closeCell} cellsNote={cellsNote} />,
-    flood: <FloodPanel job={job} />,
+    flood: <FloodPanel job={job} type={floodType} onType={setFloodType} />,
     change: resultId ? <div ref={setAnnualHost} /> : (job && <section className="annual">
       <p className="caption">Annual land cover, greenness and building footprints appear when the analysis is ready.</p>
       {outputs.change && <details open={advanced} onToggle={e => setAdvanced(e.currentTarget.open)}><summary>Advanced details</summary>

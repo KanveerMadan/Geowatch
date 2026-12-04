@@ -1,0 +1,233 @@
+"""analysis/flood_area.py and flood_records: the app shows what a record passed, on the area, and nothing else."""
+import base64
+import io
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+from analysis import contract as C
+from analysis import flood_area as A
+from analysis import flood_records as R
+from analysis import flood_results
+from susceptibility import waterlogging_r3 as W
+from tests import analysis_synth as S
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MV = C.model_version({"p": "1"}, commit={"commit": "c", "diff_sha256": None})
+BBOX = (72.80, 19.00, 72.82, 19.02)
+
+
+def stage(key, fn):
+    try:
+        return {"status": "ok", "value": fn()}
+    except Exception as e:          # noqa: BLE001
+        return {"status": "failed", "error": str(e)}
+
+
+@pytest.fixture
+def land(monkeypatch):
+    """A sloping land box with no water; the inputs an offline test can't fetch."""
+    from validation import inputs as I
+
+    def terrain(g):
+        H, WW = g["shape"]
+        z = np.add.outer(np.arange(H)[::-1].astype(float), np.arange(WW) * .01)
+        return {"elevation_m": z, "hand_m": z, "upa_km2": z + 1, "land": np.ones((H, WW), bool)}
+    monkeypatch.setattr(I, "terrain", terrain)
+    monkeypatch.setattr(I, "jrc", lambda g: np.zeros(g["shape"]))
+    monkeypatch.setattr(W, "area_score", lambda *a: (_ for _ in ()).throw(W.Missing("the OpenStreetMap look-up failed (canals)")))
+    monkeypatch.setattr(A, "lakes", lambda: [])
+
+
+def test_every_signed_record_is_readable_by_the_app():
+    from validation import evaluate as E
+    for f in sorted(os.listdir(R.RESULTS_DIR)):
+        rec = json.load(open(os.path.join(R.RESULTS_DIR, f)))
+        assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
+        assert R.load(f[:-5]) == rec
+
+
+def test_flood_results_md_is_what_the_records_say():
+    assert open(flood_results.OUT, encoding="utf-8").read() == flood_results.build()
+
+
+def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
+    out = A.outputs(BBOX, MV, stage)
+    assert set(out) == {t["module"] for t in C.FLOOD_TAXONOMY.values()}
+    for m, o in out.items():
+        rec = None if m in R.NOT_OFFERED else R.load(R.record_name(m))
+        passed = rec is not None and rec["outcome"] != "unavailable"
+        if o["value"] is not None:
+            assert passed and o["validation_status"] == rec["outcome"]
+            assert o["record"]["result_sha256"] == rec["result_sha256"] and o["method"] and o["map"]["png"]
+        else:
+            assert o["validation_status"] == "unavailable" and o["reason"]
+    assert {m for m, o in out.items() if o["value"]} == {"fluvial", "pluvial", "flash_flood", "snowmelt_ice_jam"}
+    assert "look-up failed" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
+    assert out["coastal"]["status"] == "not_applicable" and out["debris_flow_glof"]["status"] == "not_applicable"
+    assert "0.224" in out["embankment_dam_breach"]["reason"]
+    assert "Ice jam: unavailable" in out["snowmelt_ice_jam"]["also"]
+    C.check_result({"model_version": MV, "outputs": {"susceptibility": out}})
+
+
+def test_baseline_types_rank_lower_ground_first(land):
+    o = A.by_elevation(BBOX, 250.0)
+    v = o["value"]
+    assert 0 < v["top10_cells"] <= 0.10 * v["cells"] and v["top25_cells"] <= 0.25 * v["cells"]
+    from PIL import Image
+    im = np.array(Image.open(io.BytesIO(base64.b64decode(o["map"]["png"].split(",")[1]))))
+    assert tuple(im[-3, 250]) == A.COLOURS[A.TOP10] and tuple(im[3, 250]) == A.COLOURS[A.REST]     # south is lowest
+
+
+def test_missing_elevation_is_no_data_and_too_few_cells_is_no_ranking():
+    s = np.arange(100.0).reshape(10, 10)
+    s[0, :5] = np.nan
+    c = A.rank(s, np.ones((10, 10), bool))
+    assert (c[0, :5] == 0).all() and (c == A.TOP10).sum() == 9 and c[9, 9] == A.TOP10
+    with pytest.raises(A.Missing):
+        A.rank(np.full((10, 10), np.nan), np.ones((10, 10), bool))
+    with pytest.raises(A.Missing):
+        A.rank(np.zeros((10, 10)), np.ones((10, 10), bool))
+
+
+def test_a_tie_is_never_promoted():
+    s = np.r_[np.full(30, 5.0), np.arange(70) / 100.0].reshape(10, 10)
+    c = A.rank(s, np.ones((10, 10), bool))
+    assert (c == A.TOP10).sum() == 0 and (c >= A.TOP25).sum() == 0
+
+
+def test_a_failed_stage_is_unavailable_never_a_value(land):
+    out = A.outputs(BBOX, MV, lambda k, f: {"status": "timeout"})
+    assert all(o["value"] is None and o["validation_status"] == "unavailable" for o in out.values())
+    out = A.outputs(BBOX, MV, lambda k, f: {"status": "failed", "error": "secret /Users/x"})
+    assert "secret" not in json.dumps(out)
+
+
+def test_a_record_that_fails_its_hash_ships_nothing(tmp_path, land):
+    rec = json.load(open(os.path.join(R.RESULTS_DIR, "fluvial.json")))
+    (tmp_path / "fluvial.json").write_text(json.dumps(dict(rec, reason="edited")))
+    out = A.outputs(BBOX, MV, stage, str(tmp_path))
+    assert all(o["value"] is None for o in out.values())
+
+
+def test_stored_results_are_served_only_under_the_record_that_made_them(land):
+    out = A.outputs(BBOX, MV, stage)
+    res = {"model_version": MV, "outputs": {"susceptibility": json.loads(json.dumps(out))}}
+    assert R.withdraw(res)["outputs"]["susceptibility"]["fluvial"]["value"] is not None
+    res["outputs"]["susceptibility"]["fluvial"]["record"]["result_sha256"] = "0" * 64
+    o = R.withdraw(res)["outputs"]["susceptibility"]["fluvial"]
+    assert o["value"] is None and o["validation_status"] == "unavailable"
+
+
+def test_the_pipeline_serves_the_areas_floods(land):
+    d = {**S.deps(), "flood_area": lambda bbox, mv, st: A.outputs(bbox, mv, st)}
+    r, _ = S.run(deps=d)
+    o = r["outputs"]["susceptibility"]
+    assert o["fluvial"]["validation_status"] == "validated_baseline" and o["fluvial"]["spatial"] is True
+    assert o["embankment_dam_breach"]["value"] is None
+
+
+def test_the_model_without_lightgbm_is_the_frozen_model():
+    from validation.methods import waterlogging as F
+    try:
+        model = F.load()
+    except Exception:               # noqa: BLE001
+        pytest.skip("LightGBM or scikit-learn is not installed")
+    m = W.load_model()
+    assert m["feats"] == list(model["feats"]) and float(m["lambda"]) == 1.0
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(4000, len(m["feats"]))) * rng.lognormal(0, 3, len(m["feats"]))
+    X[rng.random(X.shape) < 0.002] = np.nan
+    for f in F.STRUCTURAL:
+        X[rng.random(4000) < 0.5, m["feats"].index(f)] = np.nan
+    a = F.candidate({"X": X, "F": list(m["feats"]), "ev": {}}, model)
+    b = W.score({f: X[:, k] for k, f in enumerate(m["feats"])}, m)
+    assert np.array_equal(np.isfinite(a), np.isfinite(b)) and np.nanmax(np.abs(a - b)) < 1e-6
+    assert W.STRUCTURAL == F.STRUCTURAL and W.FROZEN_SHA == F.MODEL_SHA
+
+
+def test_a_feature_missing_everywhere_is_no_waterlogging_score():
+    m = W.load_model()
+    cols = {f: np.random.default_rng(1).normal(size=50) for f in m["feats"]}
+    cols["wl_canal_dist_m"] = np.full(50, np.nan)
+    with pytest.raises(W.Missing, match="wl_canal_dist_m"):
+        W.score(cols, m)
+
+
+def test_a_failed_canal_lookup_is_not_no_canals(monkeypatch):
+    import vector.sources as V
+    monkeypatch.setattr(V, "_fetch_clause", lambda *a, **k: None)
+    with pytest.raises(W.Missing, match="look-up failed"):
+        W.osm(W.CANAL_CLAUSE, (0, 0, 1, 1), "canals")
+
+
+def test_the_sea_level_table_is_twenty_years_and_a_gap_is_missing(monkeypatch):
+    x, y, v = A.sea_levels()
+    assert len(x) == 43119 and np.nanmin(v) > 0
+    assert 1.0 < A.sea_level(-90.0, 29.2)["level_m"] < 10.0          # the Mississippi delta
+    monkeypatch.setattr(A, "sea_levels", lambda: (np.array([0.0]), np.array([0.0]), np.array([np.nan])))
+    with pytest.raises(A.Missing):
+        A.sea_level(0.0, 0.0)
+
+
+def test_coastal_ships_the_tested_method(monkeypatch):
+    from validation import inputs as I
+
+    def terrain(g):
+        H, WW = g["shape"]
+        z = np.tile(np.linspace(-2, 30, WW), (H, 1))
+        land = np.ones((H, WW), bool)
+        land[:, :5] = False
+        return {"elevation_m": np.where(land, z, np.nan), "land": land}
+    monkeypatch.setattr(I, "terrain", terrain)
+    monkeypatch.setattr(I, "jrc", lambda g: np.zeros(g["shape"]))
+    o = A.coastal(BBOX)
+    assert o["value"]["kind"] == "ranking" and "GTSM" in o["method"] and o["event"]["level_m"] > 0
+
+
+def test_glof_volumes_and_scenario(monkeypatch):
+    gya = [k for k in A.lakes() if k["name"] == "Gya lake"][0]
+    assert A.lake_volume(gya) == (530000.0, "published flood volume (GLOF v4.2)")
+    assert A.lake_volume({"v0_m3": None, "area_m2": None})[0] is None
+    from validation import inputs as I
+    k = {"name": "L", "country": "x", "lon": 77.60, "lat": 33.62, "v0_m3": 5e5, "area_m2": None}
+    none = dict(k, v0_m3=None, name="N")
+
+    def pixels(img, g, label):                                # a valley that runs east
+        H, WW = g["shape"]
+        return {"e": 5000.0 - np.arange(WW) * 2.0 + np.abs(np.arange(H)[:, None] - H // 2) * 5.0}
+
+    class Img:
+        def __getattr__(self, n):
+            return lambda *a, **q: self
+    monkeypatch.setattr(I, "pixels", pixels)
+    monkeypatch.setattr(I, "fabdem", lambda: Img())
+    monkeypatch.setattr(A, "lakes", lambda: [k, none])
+    o = A.glof((77.615, 33.615, 77.63, 33.625))
+    assert o["value"]["lakes"] == 1 and o["value"]["cells"] > 0 and o["lakes_without_volume"] == ["N"]
+    monkeypatch.setattr(A, "lakes", lambda: [none])
+    with pytest.raises(A.Missing, match="no published volume"):
+        A.glof((77.615, 33.615, 77.63, 33.625))
+
+
+def test_the_map_is_only_sent_with_a_passed_type():
+    js = """
+import { floodRows, floodSummary } from './web/src/lib/flood.js'
+const rec = {type: 'fluvial', outcome: 'validated_baseline', n_events: 20, means: {candidate: .8, baseline: .82}, url: 'u', reason: 'r'}
+const ok = {value: {kind: 'ranking', cells: 64, cell_m: 250}, status: 'available', validation_status: 'validated_baseline',
+  record: rec, map: {png: 'x'}, data_sources: ['s'], method: 'm'}
+const out = floodRows({fluvial: ok, coastal: {...ok, validation_status: 'unvalidated'}, pluvial: {...ok, record: null},
+  compound: {value: null, status: 'unavailable', validation_status: 'unavailable', reason: 'why', data_sources: ['none: x']},
+  tsunami: {offered: false}})
+console.log(JSON.stringify([out.map((r) => [r.key, r.available, r.mapped, r.reason]), out[0].recordText, floodSummary({fluvial: ok})]))
+"""
+    p = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, cwd=ROOT)
+    assert p.returncode == 0, p.stderr
+    rows, text, summary = json.loads(p.stdout)
+    assert [r[:3] for r in rows] == [["fluvial", True, True], ["coastal", False, False], ["pluvial", False, False],
+                                     ["compound", False, False]]
+    assert rows[3][3] == "why" and "0.82" in text and "not a forecast" in summary

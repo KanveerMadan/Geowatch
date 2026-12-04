@@ -90,12 +90,16 @@ def _default_deps():
         from analysis.change_history import run_history
         return run_history(layer, epochs)
 
+    def flood_area(bbox, mv, stage):
+        from analysis.flood_area import outputs
+        return outputs(bbox, mv, stage)
+
     def fetch_cause_counts(layer, transform, shape, window, cloud_cover_threshold):
         from analysis.observability import fetch_cause_counts as f
         return f(layer, transform, shape, window, cloud_cover_threshold)
 
     return {"annual_comparison": comparison, "init_ee": init_ee, "load_layer": load_layer,
-            "run_change": run_change, "fetch_cause_counts": fetch_cause_counts}
+            "run_change": run_change, "fetch_cause_counts": fetch_cause_counts, "flood_area": flood_area}
 
 
 # ── output builders ─────────────────────────────────────────────────────
@@ -267,6 +271,7 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     # Injected providers keep offline analyses independent of live Earth Engine.
     defaults = _default_deps()
     annual_provider = (defaults if deps is None else deps).get("annual_comparison")
+    flood_provider = (defaults if deps is None else deps).get("flood_area")
     deps = {**defaults, **(deps or {})}
     art = producer.artifact()
     mv = version_for(producer, commit)
@@ -312,8 +317,13 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
                                  window, mv)
     emit({"outputs": {"observability": obs_out, "estimate_quality": eq_out}})
 
-    # 4. flood types: what each signed record says, and nothing else.
+    # 4. flood types: what each signed record says; where it passed, the
+    # method that passed, run on the area.
     hz = H.hazard_outputs(mv)
+    if flood_provider:
+        def flood_stage(key, fn):
+            return stage(key, fn, timeout_key="flood:waterlogging" if key == "flood:waterlogging" else "flood")
+        hz = flood_provider(bbox, mv, flood_stage)
     emit({"outputs": {"susceptibility": hz}})
 
     # 5. item 25: change.

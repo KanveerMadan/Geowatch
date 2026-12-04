@@ -17,7 +17,7 @@ const TYPES = {
   waterlogging: { name: 'Waterlogging', blurb: 'Flat, low ground where water stands for days after rain.' },
   debris_flow_glof: { name: 'Glacial lake outburst', blurb: 'Water released when a glacial lake fails.' },
   embankment_dam_breach: { name: 'Dam or embankment breach', blurb: 'Water released when a dam or embankment fails.' },
-  snowmelt_ice_jam: { name: 'Snowmelt and ice jam', blurb: 'Rivers rising from melting snow or blocked by ice.' },
+  snowmelt_ice_jam: { name: 'Snowmelt', blurb: 'Rivers rising from melting snow.' },
   compound: { name: 'Compound', blurb: 'Two or more kinds of flooding together.' },
   groundwater: { name: 'Groundwater' },
   tsunami: { name: 'Tsunami' },
@@ -27,16 +27,40 @@ export function floodName(key) {
   return TYPES[key]?.name ?? String(key).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())
 }
 
+/** The record's numbers in one line, or null. */
+export function recordText(record) {
+  if (!record) return null
+  const n = record.n_events
+  const m = record.means
+  if (!m || !n) return record.reason ?? null
+  const events = `${n} past ${n === 1 ? 'event' : 'events'}`
+  if (typeof m.iou === 'number') return `Tested on ${events}: mean overlap (IoU) ${m.iou.toFixed(2)}, the bar is 0.30.`
+  const s = record.outcome === 'validated_baseline' ? m.baseline : m.candidate
+  return `Tested on ${events}: mean AUC ${s.toFixed(2)}, the bar is 0.70.`
+}
+
+/** What the area's own result says, in one line. */
+function resultText(v) {
+  if (v?.kind === 'ranking') return `Ranks the area's own cells (${v.cells} of ${v.cell_m} m): the top 10 % and 25 % are the first to flood if such a flood happens.`
+  if (v?.kind === 'scenario') return `If ${v.lakes === 1 ? 'this lake' : `one of these ${v.lakes} lakes`} failed, water would run through the marked part of the area.`
+  return null
+}
+
 /** One row per offered flood type in the result, in the result's order. */
 export function floodRows(susceptibility) {
   return Object.entries(susceptibility ?? {}).filter(([, o]) => o?.offered !== false).map(([key, o]) => {
     const trust = trustOf(o)
-    const passed = PASSED.includes(trust.key)
     const r = readOutput(o)
+    const v = o?.value
+    const available = PASSED.includes(trust.key) && o?.status === 'available' && ['ranking', 'scenario'].includes(v?.kind)
+      && !!o.record
     return {
-      key, name: floodName(key), blurb: TYPES[key]?.blurb ?? null, trust,
-      available: passed && r.measured, value: passed && r.measured ? r.value : null,
-      reason: r.reason ?? o?.reason ?? 'no record', mapped: false,
+      key, name: floodName(key), blurb: TYPES[key]?.blurb ?? null, trust, available,
+      value: available ? v : null, map: available ? o.map ?? null : null, mapped: available && !!o.map,
+      text: available ? resultText(v) : null, method: available ? o.method ?? null : null,
+      lakes: available ? o.lakes ?? [] : [],
+      record: o?.record ?? null, recordText: recordText(o?.record), also: o?.also ?? null,
+      reason: available ? null : r.reason ?? o?.reason ?? 'no record',
       sources: (o?.data_sources ?? []).filter((s) => !s.startsWith('none')),
     }
   })
@@ -46,9 +70,9 @@ export function floodRows(susceptibility) {
 export function floodSummary(susceptibility) {
   const rows = floodRows(susceptibility)
   const ok = rows.filter((r) => r.available)
-  if (!ok.length) return 'No flood type is available here. Each one stays unavailable until its test is finished and passed.'
+  if (!ok.length) return 'No flood type is available here.'
   const names = ok.map((r) => r.name.toLowerCase())
-  return `Available here: ${names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`}. The other types are unavailable.`
+  return `Available here: ${names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`}. The other types are unavailable. A ranking compares places inside this area only. It is not a forecast, a depth or a chance of flooding.`
 }
 
 /** The ward unit type of a result ('ward:<boundary id>'), or null. */
