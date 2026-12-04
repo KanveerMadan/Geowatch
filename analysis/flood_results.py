@@ -75,7 +75,7 @@ def build(root=None) -> str:
           *notes, "", "## Records", ""]
     L += [f"- [{mid} {name}](results/{n}.json): `result_sha256` `{(R.load(n, root, v2=False) or {}).get('result_sha256', 'none')}`"
           for mid, n, name, _ in ROWS]
-    return "\n".join(L) + "\n" + build_v2(root)
+    return "\n".join(L) + "\n" + build_v2(root) + build_v3(root)
 
 
 V2_DIR = os.path.join(ROOT, "results_v2")
@@ -126,6 +126,62 @@ def build_v2(root=None) -> str:
     L += ["", "### v2 records", ""]
     L += [f"- [{mid} {name}](results_v2/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
           for mid, n, name in V2_ROWS]
+    return "\n".join(L) + "\n"
+
+
+
+V3_DIR = os.path.join(ROOT, "results_v3")
+V3_ROWS = [("M9", "compound", "Compound"), ("M8", "ice_jam", "Ice jam"),
+           ("M7", "embankment_dam_breach", "Dam / embankment breach (scenario)")]
+
+
+def build_v3(root=None) -> str:
+    """The v3 section (FLOOD_V3_PLAN.md), from results_v3/*.json. Empty until a v3 record exists; the v1 and v2 parts
+    above it are unchanged."""
+    d = os.path.join(os.path.dirname(root), "results_v3") if root else V3_DIR
+    recs = {n: R.load(n, d, v2=False) for _, n, _ in V3_ROWS}
+    if not any(recs.values()):
+        return ""
+    L = ["", "## v3: the three \"unavailable\" types (M9, M8 ice jam, M7)", "",
+         "Generated from `results_v3/*.json`. Under `FLOOD_V3_PLAN.md` (approved 4 Dec 2026), each type got one locked test "
+         "(tag `flood-v3-lock`) or stopped before it when fewer than 2 independent events qualified. Classification types "
+         "need a mean AUC of at least 0.70 over 2 or more event clusters, and the method must be strictly above plain "
+         "elevation to be `validated`; the dam-breach scenario needs a mean IoU of at least 0.30 and 70 % of samples captured "
+         "in each event. The v1 and v2 rows above are unchanged.", "",
+         "| Type | v3 outcome | v3 method | Plain elevation | Events | Reason |", "|---|---|---|---|---|---|"]
+    for mid, n, name in V3_ROWS:
+        r = recs[n]
+        if r is None:
+            L.append(f"| {mid} {name} | no v3 record | – | – | – | – |")
+            continue
+        m = r.get("means") or {}
+        L.append(f"| {mid} {name} | **`{r['outcome']}`** | {f3(m.get('method'))} | {f3(m.get('elevation'))} | "
+                 f"{r['n_events']} | {r['reason']} |")
+    ice = recs.get("ice_jam") or {}
+    if ice.get("events"):
+        L += ["", "- **M8 Ice jam** per flood (method / plain elevation): " + "; ".join(
+            f"{e['event']} {e['date'][0][:4]} {e['method_auc']:.3f} / {e['elevation_auc']:.3f}" for e in ice["events"])
+              + ". The method is `z(−elevation) + z(jam-site score)` (largest channel bend or narrowing within 5 km "
+                "downstream, within 2 km of the channel)."]
+        if ice.get("outcome") == "validated_baseline":
+            L.append("- M8 Ice jam ships plain elevation (250 m cells), the same ranking as M8 snowmelt's.")
+    if recs.get("compound"):
+        L.append("- **M9 Compound:** of 21 Global Flood Database floods with two or more causes, 7 have a dam-breach cause "
+                 "(which ships no method), 10 have a river cause before 2015 (the v2 river model's built-up input starts in "
+                 "2015), 2 failed v1's QA; the 2 left are one event (Albania and Croatia, March 2018). See "
+                 "`data/validation/manifests_v3/compound.json`.")
+    dam = recs.get("embankment_dam_breach") or {}
+    if dam:
+        dc = {e["event"]: e for e in (dam.get("development_check") or {}).get("events", [])}
+        L.append("- **M7 Dam breach:** no candidate had both a published footprint from an allowed source with a stated "
+                 "licence and a published released volume; what was found for each is in "
+                 "`data/validation/manifests_v3/embankment_dam_breach.json`."
+                 + (" Development check on the two seen events (decides nothing): " + "; ".join(
+                     f"{k} IoU {v['iou']:.3f}, {v['capture']:.0%} captured ({v['method']})" for k, v in sorted(dc.items()))
+                    + "." if dc else ""))
+    L += ["", "### v3 records", ""]
+    L += [f"- [{mid} {name}](results_v3/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
+          for mid, n, name in V3_ROWS]
     return "\n".join(L) + "\n"
 
 

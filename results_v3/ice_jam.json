@@ -1,0 +1,111 @@
+{
+ "baseline": "plain elevation (-elevation)",
+ "commit": "f595dc42d02f1abea0cbff2668d435f49020bf73",
+ "events": [
+  {
+   "cause": "Ice Jams",
+   "cluster": "gfd_2182",
+   "date": [
+    "2003-03-17",
+    "2003-03-21"
+   ],
+   "dry": 3788,
+   "elevation_auc": 0.7069322847518803,
+   "event": "gfd_2182",
+   "flooded": 2612,
+   "jam_cells_nonzero": 2122,
+   "jam_sha256": "e5bbf45f47663c60b2375bc139540bc62b269296c4d1265f7eddaa955a943827",
+   "method_auc": 0.6552027762370409
+  },
+  {
+   "cause": "Ice jam/break-up",
+   "cluster": "gfd_3282",
+   "date": [
+    "2008-03-03",
+    "2008-04-01"
+   ],
+   "dry": 3096,
+   "elevation_auc": 0.6711950163631589,
+   "event": "gfd_3282",
+   "flooded": 2529,
+   "jam_cells_nonzero": 1248,
+   "jam_sha256": "de275cbe3595ffeae68a06c3cd3081d991ab2c6812a11d198b7e9c1bca450db9",
+   "method_auc": 0.6756554203794127
+  },
+  {
+   "cause": "Ice jam/break-up",
+   "cluster": "gfd_3298",
+   "date": [
+    "2008-04-26",
+    "2008-05-01"
+   ],
+   "dry": 2244,
+   "elevation_auc": 0.8844925846182882,
+   "event": "gfd_3298",
+   "flooded": 2059,
+   "jam_cells_nonzero": 388,
+   "jam_sha256": "4b4e0c80e447580850165ae7661a87df43893a924007fd5a9e93bd71d57bc774",
+   "method_auc": 0.8661077968208786
+  },
+  {
+   "cause": "Ice jam/break-up",
+   "cluster": "gfd_3306",
+   "date": [
+    "2008-05-12",
+    "2008-05-25"
+   ],
+   "dry": 237,
+   "elevation_auc": 0.919794614391792,
+   "event": "gfd_3306",
+   "flooded": 5417,
+   "jam_cells_nonzero": 246,
+   "jam_sha256": "ff42ac688f51b04c799e37d4148a5a9b1ad3732944e553adf9aa13af8c6b17b6",
+   "method_auc": 0.9170886465409334
+  }
+ ],
+ "label_sha256": {
+  "gfd_2182": "924adecc9478a4f470a0aaa496e431b2bb4b3fe7a5b0592f50b0a98fc19d997f",
+  "gfd_3282": "248307869ef2cc74f4406c55edef458f704b7eabb27d3e3837bbf0415efe6754",
+  "gfd_3298": "3cac58b028ad671e09ea12cc16ce23cccc9a02290cbb9ddbb0c96b45b9dcb6ed",
+  "gfd_3306": "2dc9cf3bd303e444ac11dbbae0a62e43d2bd16c97ca99a66817d065d415df566"
+ },
+ "lock_commit": "f595dc42d02f1abea0cbff2668d435f49020bf73",
+ "lock_tag": "flood-v3-lock",
+ "manifest_sha256": "4a5cefebe94ff8e1134a355603d290ce7845aa6c0c932b6b08201b0f1cae6639",
+ "means": {
+  "elevation": 0.7956036250312799,
+  "method": 0.7785136599945663
+ },
+ "method": "z(-elevation) + z(jam-site score): the largest channel bend or narrowing on the MERIT Hydro river line within 5 km downstream, for cells within 2 km of the channel",
+ "n_events": 4,
+ "outcome": "validated_baseline",
+ "plan_name": "M8 Ice jam",
+ "product_check": {
+  "area": "2 km x 2 km at the centre of v1 M8 snowmelt event gfd_2007",
+  "box_cells": 6400,
+  "centre": [
+   -158.6459597561908,
+   63.14038666890176
+  ],
+  "limits": {
+   "job_timeout_s": 900,
+   "peak_mb": 400.0,
+   "seconds": 240
+  },
+  "non_hosted_modules": [],
+  "ok": true,
+  "peak_mb": 157.2,
+  "reason": "within the limits",
+  "runtime": "local, hosted pins (deploy/requirements-api.txt), 1 thread, fresh process",
+  "scored_cells": 6122,
+  "seconds": 11.0
+ },
+ "protocol": "FLOOD_V3_PLAN.md",
+ "reason": "plain elevation's mean AUC 0.796 over 4 events reaches 0.70 and the method (0.779) does not beat it",
+ "result_sha256": "de78f3ea6fda2ed1fbe8c16e6e472ee1f453fa67594fdaf9b77cef67faedd3d6",
+ "split": "fixed",
+ "type": "ice_jam",
+ "unavailable_events": {},
+ "v1_record": "results/ice_jam.json",
+ "written_utc": "2026-12-04T18:23:21+00:00"
+}

@@ -65,3 +65,24 @@ Generated from `results_v2/*.json`. Under `FLOOD_V2_PLAN.md` (approved 4 Dec 202
 - [M2 Rain / pluvial](results_v2/pluvial.json): `result_sha256` `86b922dc43a0ad14d6991a78f44fabea851afdfba259171b94dea0175fb03973`
 - [M4 Flash](results_v2/flash_flood.json): `result_sha256` `b5b9f235f365bf0a73b288a70e401fcea1a4aa04db390ea6a0d868a478d2dbd0`
 - [M8 Snowmelt](results_v2/snowmelt.json): `result_sha256` `af939789ca4d1b74935eefb0f7f8a8c0fecc2abfe3ed2a71982d3f66ed346208`
+
+## v3: the three "unavailable" types (M9, M8 ice jam, M7)
+
+Generated from `results_v3/*.json`. Under `FLOOD_V3_PLAN.md` (approved 4 Dec 2026), each type got one locked test (tag `flood-v3-lock`) or stopped before it when fewer than 2 independent events qualified. Classification types need a mean AUC of at least 0.70 over 2 or more event clusters, and the method must be strictly above plain elevation to be `validated`; the dam-breach scenario needs a mean IoU of at least 0.30 and 70 % of samples captured in each event. The v1 and v2 rows above are unchanged.
+
+| Type | v3 outcome | v3 method | Plain elevation | Events | Reason |
+|---|---|---|---|---|---|
+| M9 Compound | **`unavailable`** | – | – | 0 | 1 qualifying compound event cluster, 2 are needed |
+| M8 Ice jam | **`validated_baseline`** | 0.779 | 0.796 | 4 | plain elevation's mean AUC 0.796 over 4 events reaches 0.70 and the method (0.779) does not beat it |
+| M7 Dam / embankment breach (scenario) | **`unavailable`** | – | – | 0 | fewer than 2 qualifying events (0 of 6 test candidates has both a published footprint with a usable licence and a published released volume) |
+
+- **M8 Ice jam** per flood (method / plain elevation): gfd_2182 2003 0.655 / 0.707; gfd_3282 2008 0.676 / 0.671; gfd_3298 2008 0.866 / 0.884; gfd_3306 2008 0.917 / 0.920. The method is `z(−elevation) + z(jam-site score)` (largest channel bend or narrowing within 5 km downstream, within 2 km of the channel).
+- M8 Ice jam ships plain elevation (250 m cells), the same ranking as M8 snowmelt's.
+- **M9 Compound:** of 21 Global Flood Database floods with two or more causes, 7 have a dam-breach cause (which ships no method), 10 have a river cause before 2015 (the v2 river model's built-up input starts in 2015), 2 failed v1's QA; the 2 left are one event (Albania and Croatia, March 2018). See `data/validation/manifests_v3/compound.json`.
+- **M7 Dam breach:** no candidate had both a published footprint from an allowed source with a stated licence and a published released volume; what was found for each is in `data/validation/manifests_v3/embankment_dam_breach.json`. Development check on the two seen events (decides nothing): brumadinho_2019 IoU 0.373, 84% captured (LAHARZ corridor (C = 0.05)); sardoba_2020 IoU 0.070, 17% captured (volume-limited spread).
+
+### v3 records
+
+- [M9 Compound](results_v3/compound.json): `result_sha256` `50028b04f349db6534d1c0a9e210e644a0a71a58045e81f5f9382cabe1c71cda`
+- [M8 Ice jam](results_v3/ice_jam.json): `result_sha256` `de78f3ea6fda2ed1fbe8c16e6e472ee1f453fa67594fdaf9b77cef67faedd3d6`
+- [M7 Dam / embankment breach (scenario)](results_v3/embankment_dam_breach.json): `result_sha256` `01e598855515c00665eab888f5cf7502f14b639c50174e3b767e33d3306bf372`
