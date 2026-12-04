@@ -1,0 +1,17 @@
+{
+ "commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "events": [],
+ "label_sha256": {},
+ "labels_sha256": null,
+ "lock_commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "lock_tag": "flood-final-lock",
+ "manifest_sha256": null,
+ "means": null,
+ "n_events": 0,
+ "outcome": "unavailable",
+ "plan_name": "M9",
+ "reason": "no combination method in this release",
+ "result_sha256": "c82b06a9854be5957490480d8b72ecc5a8b64431b66611434634b56f5282358c",
+ "type": "compound",
+ "written_utc": "2026-12-04T01:59:05+00:00"
+}

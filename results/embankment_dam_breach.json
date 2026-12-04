@@ -1,0 +1,53 @@
+{
+ "commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "events": [
+  {
+   "capture": 0.6470588235294118,
+   "corridor_cells": 4475,
+   "date": [
+    "2019-01-25",
+    "2019-01-25"
+   ],
+   "event": "brumadinho_2019",
+   "iou": 0.28345853135060556,
+   "missing_elevation_cells": 0,
+   "path_cells": 364,
+   "reference_cells": 3897,
+   "samples": 51,
+   "volume_m3": 12000000.0
+  },
+  {
+   "capture": 0.8810408921933085,
+   "corridor_cells": 778411,
+   "date": [
+    "2020-05-01",
+    "2020-05-01"
+   ],
+   "event": "sardoba_2020",
+   "iou": 0.16460073530154434,
+   "missing_elevation_cells": 0,
+   "path_cells": 2132,
+   "reference_cells": 144018,
+   "samples": 538,
+   "volume_m3": 922000000.0
+  }
+ ],
+ "label_sha256": {
+  "brumadinho_2019": "898bcfc2d863e01323855ec6a76f930633c9a87298197e1612e0dc9feee71432",
+  "sardoba_2020": "f0a7f4486d8ac0cf433be2b075b7bc8a82d8e3b598b4eb6aa2047a222b326eb4"
+ },
+ "labels_sha256": "0a33f9f3be86874b624561a06f95e99e77749ab1c5015d1e967a98bac4645534",
+ "lock_commit": "129c86b969c71f42d02c79e195e748a99be59502",
+ "lock_tag": "flood-final-lock",
+ "manifest_sha256": "efef8166f029a02aeb9d9e90ba5af0ae2664d9a734b3b573f3feee3adf3884bd",
+ "means": {
+  "iou": 0.22402963332607495
+ },
+ "n_events": 2,
+ "outcome": "unavailable",
+ "plan_name": "M7",
+ "reason": "mean IoU 0.224 is below 0.30; fewer than 70% of corridor samples captured in brumadinho_2019",
+ "result_sha256": "ef82b7c87384ef9e6f1352526a3641356a744fef927dcb2e6cd74b1a4e3e9b7f",
+ "type": "embankment_dam_breach",
+ "written_utc": "2026-12-04T01:58:52+00:00"
+}
