@@ -102,8 +102,8 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
     assert {m for m, o in out.items() if o["value"]} == {"fluvial", "pluvial", "flash_flood", "snowmelt_ice_jam"}
     assert "look-up failed" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
     assert out["coastal"]["status"] == "not_applicable" and out["debris_flow_glof"]["status"] == "not_applicable"
-    assert "0.224" in out["embankment_dam_breach"]["reason"]
-    assert "Ice jam: unavailable" in out["snowmelt_ice_jam"]["also"]
+    assert "fewer than 2 qualifying events" in out["embankment_dam_breach"]["reason"]          # its v3 record
+    assert "Ice jam: validated_baseline" in out["snowmelt_ice_jam"]["also"]                # its v3 record
     C.check_result({"model_version": MV, "outputs": {"susceptibility": out}})
 
 
