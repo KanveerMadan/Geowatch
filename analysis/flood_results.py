@@ -75,6 +75,46 @@ def build(root=None) -> str:
           *notes, "", "## Records", ""]
     L += [f"- [{mid} {name}](results/{n}.json): `result_sha256` `{(R.load(n, root) or {}).get('result_sha256', 'none')}`"
           for mid, n, name, _ in ROWS]
+    return "\n".join(L) + "\n" + build_v2(root)
+
+
+V2_DIR = os.path.join(ROOT, "results_v2")
+V2_ROWS = [("M1", "fluvial", "River"), ("M2", "pluvial", "Rain / pluvial"), ("M4", "flash_flood", "Flash"),
+           ("M8", "snowmelt", "Snowmelt")]
+
+
+def build_v2(root=None) -> str:
+    """The v2 section (FLOOD_V2_PLAN.md), from results_v2/*.json. Empty until a v2 record exists; the v1 part above it
+    is unchanged."""
+    d = os.path.join(os.path.dirname(root), "results_v2") if root else V2_DIR
+    recs = {n: R.load(n, d) for _, n, _ in V2_ROWS}
+    if not any(recs.values()):
+        return ""
+    L = ["", "## v2: a trained correction on elevation (M1, M2, M4, M8)", "",
+         "Generated from `results_v2/*.json`. Under `FLOOD_V2_PLAN.md` (approved 4 Dec 2026), each of these four types got one "
+         "locked test (tag `flood-v2-lock`) of `z(−elevation) + λ · z(f)`, where `f` is a LightGBM correction trained only on "
+         "other floods. It is `validated` only if its mean AUC on floods it never saw is at least 0.70 and strictly above plain "
+         "elevation's on the same floods; otherwise the type stays `validated_baseline`. The v1 rows above are unchanged.", "",
+         "| Type | v2 outcome | v2 method | Plain elevation | Test events | λ | Gain, 95 % CI (reporting only) | Reason |",
+         "|---|---|---|---|---|---|---|---|"]
+    for mid, n, name in V2_ROWS:
+        r = recs[n]
+        if r is None:
+            L.append(f"| {mid} {name} | no v2 record | – | – | – | – | – | – |")
+            continue
+        m = r.get("means") or {}
+        g = r.get("gain_bootstrap")
+        ci = f"{g['mean_gain']:+.3f} [{g['ci95'][0]:+.3f}, {g['ci95'][1]:+.3f}]" if g else "–"
+        lam = "–" if r.get("lambda") is None else f"{r['lambda']:g}"
+        L.append(f"| {mid} {name} | **`{r['outcome']}`** | {f3(m.get('method'))} | {f3(m.get('elevation'))} | "
+                 f"{r['n_events']} | {lam} | {ci} | {r['reason']} |")
+    L += ["", "- Test floods are whole clusters (any two floods within 7 days and 500 km, whatever their source) that "
+          "contain none of v1's scored floods and lie at least 1 km from every training box.",
+          "- Feature 7 of the plan is Dynamic World built-up share in the flood's year, which exists only from 2015. By the "
+          "plan's rule 5, a flood before 2015 has a missing input and is unavailable; this was decided from dates alone "
+          "before anything was trained.", "", "### v2 records", ""]
+    L += [f"- [{mid} {name}](results_v2/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
+          for mid, n, name in V2_ROWS]
     return "\n".join(L) + "\n"
 
 

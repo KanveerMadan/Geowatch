@@ -1,0 +1,190 @@
+{
+ "cv": [
+  {
+   "auc": {
+    "0.0": 0.814156165009575,
+    "0.25": 0.6742605947175004,
+    "0.5": 0.6836283129388165,
+    "1.0": 0.726460191689425,
+    "2.0": 0.7842122798193094
+   },
+   "cluster": "ems_emsr933",
+   "event": "ems_emsr933"
+  },
+  {
+   "auc": {
+    "0.0": 0.9466698887277858,
+    "0.25": 0.950950508030154,
+    "0.5": 0.9497089034437167,
+    "1.0": 0.9481195384675211,
+    "2.0": 0.946702387102867
+   },
+   "cluster": "gfd_4231",
+   "event": "gfd_4231"
+  },
+  {
+   "auc": {
+    "0.0": 0.9662925570005216,
+    "0.25": 0.9643954865193803,
+    "0.5": 0.9623871703517721,
+    "1.0": 0.9595596144268711,
+    "2.0": 0.9558936638582656
+   },
+   "cluster": "gfd_4305",
+   "event": "gfd_4305"
+  },
+  {
+   "auc": {
+    "0.0": 0.9549023644837772,
+    "0.25": 0.9596630865252584,
+    "0.5": 0.9578719264733837,
+    "1.0": 0.9554582041775397,
+    "2.0": 0.9533794563174273
+   },
+   "cluster": "gfd_4330",
+   "event": "gfd_4330"
+  },
+  {
+   "auc": {
+    "0.0": 0.8176757606985696,
+    "0.25": 0.7977565254975459,
+    "0.5": 0.7686271234585726,
+    "1.0": 0.7276529017572767,
+    "2.0": 0.6935703358936103
+   },
+   "cluster": "gfd_4602+gfd_4603",
+   "event": "gfd_4602"
+  },
+  {
+   "auc": {
+    "0.0": 0.8162900400670565,
+    "0.25": 0.8029418405255979,
+    "0.5": 0.7811015495029803,
+    "1.0": 0.7546182673896916,
+    "2.0": 0.7329528415729232
+   },
+   "cluster": "gfd_4602+gfd_4603",
+   "event": "gfd_4603"
+  }
+ ],
+ "features": [
+  "hand_min",
+  "hand_mean",
+  "chan_dist_m",
+  "log_upa",
+  "slope_mean",
+  "relief_m",
+  "past_water",
+  "clay",
+  "built",
+  "stream_power"
+ ],
+ "importance_gain": {
+  "built": 6466.690221309662,
+  "chan_dist_m": 7813.879391610622,
+  "clay": 69637.84855447391,
+  "hand_mean": 218203.444521375,
+  "hand_min": 63928.01981230825,
+  "log_upa": 28261.179715066217,
+  "past_water": 85311.86690671742,
+  "relief_m": 27614.50598360598,
+  "slope_mean": 66613.76059089554,
+  "stream_power": 12623.025084090943
+ },
+ "importance_split": {
+  "built": 498,
+  "chan_dist_m": 418,
+  "clay": 1905,
+  "hand_mean": 466,
+  "hand_min": 435,
+  "log_upa": 1541,
+  "past_water": 706,
+  "relief_m": 1210,
+  "slope_mean": 963,
+  "stream_power": 858
+ },
+ "lambda": 0.0,
+ "lambda_cv_mean_auc": {
+  "0.0": 0.885997795997881,
+  "0.25": 0.8583280069692396,
+  "0.5": 0.8505541643615403,
+  "1.0": 0.8453114529847209,
+  "2.0": 0.8444518274274005
+ },
+ "lambda_rule": "best mean per-event AUC in leave-one-cluster-out cross-validation on the training clusters; ties go to the smaller lambda",
+ "lightgbm_version": "4.7.0",
+ "model_sha256": "52beb85ab8483bdd9add7e4b3f6f3e7b6392f56443a68cc83a72139768ee01c4",
+ "monotone": {
+  "chan_dist_m": -1,
+  "hand_mean": -1,
+  "hand_min": -1,
+  "past_water": 1
+ },
+ "n_rows": 79986,
+ "params": {
+  "deterministic": true,
+  "feature_fraction": 0.8,
+  "force_row_wise": true,
+  "learning_rate": 0.05,
+  "min_data_in_leaf": 200,
+  "num_iterations": 300,
+  "num_leaves": 31,
+  "num_threads": 4,
+  "objective": "binary",
+  "seed": 20261204,
+  "verbose": -1
+ },
+ "plan_name": "M4 Flash",
+ "stop": "lambda = 0 was chosen: the method is plain elevation, so M4 Flash stays validated_baseline and is not scored",
+ "training_events": [
+  {
+   "cells": 57485,
+   "cluster": "ems_emsr933",
+   "features_sha256": "3557a99e358d3a919911eca4f6135adc64ee6ea54e5ee5c6f4c42b33ab5f27a8",
+   "flooded": 3499,
+   "id": "ems_emsr933"
+  },
+  {
+   "cells": 4011,
+   "cluster": "gfd_4231",
+   "features_sha256": "4e7c3a714b497eb797d5b6a062343d372a0027a3470b8202ff27ae8ab97849ae",
+   "flooded": 1356,
+   "id": "gfd_4231"
+  },
+  {
+   "cells": 2341,
+   "cluster": "gfd_4305",
+   "features_sha256": "9aebf85a75939b16bcbcb8f987b28cf1ab18ef2e1b3412619085ea3c52179b43",
+   "flooded": 339,
+   "id": "gfd_4305"
+  },
+  {
+   "cells": 4057,
+   "cluster": "gfd_4330",
+   "features_sha256": "b16a80c32adebb6c65107ef0933bdebe0d4c25f9f4c7fe8ac353a033430b1083",
+   "flooded": 1363,
+   "id": "gfd_4330"
+  },
+  {
+   "cells": 6019,
+   "cluster": "gfd_4602+gfd_4603",
+   "features_sha256": "af0a571ae704061ea4a4dbcc49c8e2e380bf1761eda65329b5d11a9e8877b7c9",
+   "flooded": 2248,
+   "id": "gfd_4602"
+  },
+  {
+   "cells": 6073,
+   "cluster": "gfd_4602+gfd_4603",
+   "features_sha256": "09f7fb6d94ab0d0f2bb0faf67146d8404fa20dbd5c4d72ec042a5c5b9bfe8bf2",
+   "flooded": 1726,
+   "id": "gfd_4603"
+  }
+ ],
+ "training_skipped": {
+  "gfd_4233": "fewer than 50 flooded or 50 dry cells with every feature",
+  "gfd_4251": "fewer than 50 flooded or 50 dry cells with every feature",
+  "gfd_4584": "fewer than 50 flooded or 50 dry cells with every feature"
+ },
+ "type": "flash_flood",
+ "walk_vs_lightgbm_max_abs_diff": 0.0
+}

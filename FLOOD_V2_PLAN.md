@@ -72,3 +72,11 @@ For each type, the **pool** is every event that qualified under v1's §3a rules 
 - Changing a v1 record, the v1 test events, the bar, or anything after `flood-v2-lock`.
 - Adding types, features, models or a second v2 attempt.
 - Claims of forecasting, depth, safety or building suitability.
+
+## 6. Decisions log (before `flood-v2-lock`, with nothing scored)
+Sections 1–5 are unchanged. Every choice the plan leaves open is in `validation/v2/protocol.py`, marked CHOICE.
+
+- **Dynamic World starts in 2015 (feature 7).** "Built-up share, the event year" has no value for a flood before 2015, so by rule 5 such a flood is unavailable. Decided from event dates alone, before any v2 data was read. Effect on the split: M8 has 0 test clusters and M2 has 0, so both stay `validated_baseline` (§2.4, rule 4) and no model is trained for them.
+- **HAND** is computed by `validation/v2/hydro.py` (priority-flood D8 on FABDEM, drains ≥ 10 km² upstream, MERIT upstream area added where a river enters the window), with NumPy only, so the evaluator and the hosted app run the same code.
+- **M4 Flash:** leave-one-cluster-out chose λ = 0 (mean AUC 0.886 at λ = 0, every other λ lower), so M4 stays `validated_baseline` and is not scored (§3).
+- **Product check:** the hosted API deploys only from master and has no shell, so before the lock the check ran locally in the hosted runtime (the pinned versions of `deploy/requirements-api.txt`, one thread, a fresh process, no package outside that file). Limits: ≤ 400 MB and the app's 240 s flood stage, inside the 900 s job. The result is in `validation/v2/models/fluvial.json`. The step-7 live smoke test repeats it on the hosted server.

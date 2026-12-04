@@ -1,0 +1,47 @@
+{
+ "sha256": {
+  "evaluator": {
+   "validation/evaluate.py": "311977ab8f2841acd4e220e87cdca25f37be763dafcaa3988860a7fe6a9a72ca",
+   "validation/guard.py": "9cd645d771440445867ecb49c4076cebda385a0bdbd48ae7f9944588eb417712",
+   "validation/manifests.py": "af21fdf89c42248a32b9901ddda592b47434c10021fcebfe17cbda406d535c5c",
+   "validation/v2/area.py": "c9d4d533e08a8023b7903bf3f86c516fb74bd1fea255401fef9867ef5ec74206",
+   "validation/v2/evaluate.py": "ea1bb1d639aa03c20ae26d0ee44f97e4c5d5c3b1fb96b3fe8dd5dbc7528c0cea",
+   "validation/v2/model.py": "540d67bc30b1b29b2597246a03a305ff55daba3ef2337cf880f4ce9af289781e",
+   "validation/v2/product_check.py": "fdeb6b297a597be71d0f6b34fa95970ad238f94769b5e1f96765964061dd9f5f",
+   "validation/v2/split.py": "80f413eb6213cd643c68246fd32d0f873f626e2c8253e54c6a33b61d3b32d8b7",
+   "validation/v2/train.py": "26f5167fd6c55cf1110e598c1ef6d6c84f40c5f15e1501688727960bd409b8dd"
+  },
+  "features": {
+   "validation/chips.py": "c2e0e64347bda494eb0a28883a849d9b7c25cf14702e30beb2fabc18f2a6a09b",
+   "validation/grid.py": "cb493cd6679915ecd63cd8aa8694600391c4719a01fb23f008ee44247a39e58f",
+   "validation/inputs.py": "52fcfc8b56f3f623881b3d998a8bd0a45f29ac7a93b78e54d273c472b54a7c3a",
+   "validation/methods/common.py": "fc22d4f6e1c9b384fbf520311d386714ba0bf4a869f5e22237ba538428a52939",
+   "validation/methods/flash_flood.py": "04f5976f4fa6a179a2a13b3658d37da5eeb39eac8afd847176111e89c764fc9b",
+   "validation/methods/fluvial.py": "4135f28c0357f1db89591cf265f390e7b8d2ad19ed3d06c40ec7c453ec62623e",
+   "validation/methods/pluvial.py": "b78b322c5291194ff433d02a6e57fb7c8fcfde2b13b534c3967944d005e94abd",
+   "validation/methods/snowmelt.py": "ff205901b769ac2c0bfe29039796fb5cb6ac667d6196bd00027152c433a641e7",
+   "validation/v2/features.py": "058c554af442baeff54cf360fbaacdfaf40795a4acbac1df2c45be6048aece3f",
+   "validation/v2/hydro.py": "62f513bc2b732bfed6d69ce51d55ef15dff7fb571dd4f8242620705afc387290"
+  },
+  "manifests": {
+   "data/validation/manifests_v2/flash_flood.json": "65226b5ff0301fcea8da35400916780060d5427c5675bba19d93718d78e9b7ba",
+   "data/validation/manifests_v2/fluvial.json": "462c2415a98993d76abc4f947759f6fb309082ab49d3706f7019776ec9774d46",
+   "data/validation/manifests_v2/pluvial.json": "e60b1f6231a029cb8e2f9df696af932410e92e524ccb69b8d55f45eb88fe5de6",
+   "data/validation/manifests_v2/snowmelt.json": "e2e2b2bcf5712009429740e66d76ca4b5f581a2afd1633bd5b1f8a96330699ec"
+  },
+  "models": {
+   "validation/v2/models/flash_flood.json": "1f4b9a3dfbc9e856da0fb53c252eb777d56953dae65b0bf5174647ab0b7dd08f",
+   "validation/v2/models/flash_flood.npz": "52beb85ab8483bdd9add7e4b3f6f3e7b6392f56443a68cc83a72139768ee01c4",
+   "validation/v2/models/fluvial.json": "9bd8d6d630af1343ac46f2e0c0826120379b30a5b0bcc016434f51bda09f2b39",
+   "validation/v2/models/fluvial.npz": "09a8f8c10e2bdf0a403bd44fb008e9bc2546645007b6fb9ecbda33bdeba62f31"
+  },
+  "plan": {
+   "FLOOD_V2_PLAN.md": "c9039ba826ff176e8f99bcc4de9980236219dcc80783dda3e50c5ec6cc1e3181"
+  },
+  "thresholds": {
+   "validation/protocol.py": "32db2f97cd7fe7ae8b9aa4ffdfd0681a120866610e4186e407366e26d19b4984",
+   "validation/v2/protocol.py": "1a40484bc0228f703b4a1c62954f3d9f842eedc3b7c7e0117a7906eb532ac588"
+  }
+ },
+ "tag": "flood-v2-lock"
+}

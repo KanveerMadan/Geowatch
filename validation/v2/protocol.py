@@ -24,10 +24,11 @@ MIN_FLOODED = P1.MIN_FLOODED
 M2_V1_TRAIN = 3                # §2.4
 
 LAMBDAS = (0.0, 0.25, 0.5, 1.0, 2.0)
-LGBM = {"objective": "binary", "n_estimators": 300, "learning_rate": 0.05, "num_leaves": 31,
-        "min_child_samples": 200, "colsample_bytree": 0.8, "random_state": SEED,
-        # CHOICE: deterministic single-thread-equivalent results; bagging stays off (the plan names no bagging)
-        "deterministic": True, "force_row_wise": True, "verbose": -1, "n_jobs": 4}
+# §3 fixed settings, in LightGBM's native names (min_data_in_leaf, feature_fraction as the plan writes them)
+LGBM = {"objective": "binary", "num_iterations": 300, "learning_rate": 0.05, "num_leaves": 31,
+        "min_data_in_leaf": 200, "feature_fraction": 0.8, "seed": SEED,
+        # CHOICE: reproducible runs; no bagging (the plan names none)
+        "deterministic": True, "force_row_wise": True, "num_threads": 4, "verbose": -1}
 BOOTSTRAP_N = 10000            # §4 step 5, reporting only
 
 # Product check (§3)
