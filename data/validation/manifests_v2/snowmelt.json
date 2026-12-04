@@ -1,0 +1,1239 @@
+{
+ "draw_order": [
+  "gfd_2832+gfd_2839",
+  "gfd_4242",
+  "gfd_2852",
+  "gfd_3285",
+  "gfd_4358",
+  "gfd_1725",
+  "gfd_2209",
+  "gfd_4465",
+  "gfd_2191",
+  "gfd_3075",
+  "gfd_2471",
+  "gfd_2198",
+  "gfd_2817",
+  "gfd_3916",
+  "gfd_3076",
+  "gfd_2462",
+  "gfd_2851",
+  "gfd_2187+gfd_2193",
+  "gfd_2428",
+  "gfd_1910",
+  "gfd_2007",
+  "gfd_2214",
+  "gfd_2463",
+  "gfd_2803",
+  "gfd_3630",
+  "gfd_3092",
+  "gfd_3300",
+  "gfd_2640",
+  "gfd_2827",
+  "gfd_3268"
+ ],
+ "join_days": 7,
+ "join_km": 500.0,
+ "n_clusters": 30,
+ "n_pool_events": 32,
+ "n_test_clusters": 0,
+ "n_test_events": 0,
+ "n_test_target": 20,
+ "n_train_clusters": 3,
+ "n_train_events": 3,
+ "plan_name": "M8 Snowmelt",
+ "records": [
+  {
+   "box": [
+    124.02751,
+    69.24672,
+    124.53941,
+    69.4275
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    124.28064300576168,
+    69.33690574717934
+   ],
+   "chip_sha256": "30a4032cc87f30ad9cc3e4612c29f7be9dc54b702565a1f1b473d2cf87e37b1f",
+   "cluster": "gfd_1725",
+   "date": [
+    "2001-05-12",
+    "2001-06-08"
+   ],
+   "id": "gfd_1725",
+   "label_sha256": "485975e27eb3c2297586b6e001bf19403b69b89005b2de401302f64f086c3971",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1725_From_20010512_to_20010608.zip",
+   "v1_event": "gfd_1725",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    65.67729,
+    56.41568,
+    66.01106,
+    56.60024
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    65.84409664897392,
+    56.507821824336915
+   ],
+   "chip_sha256": "5083029a096e58140f5e30eadb46785d5dc2df462e96be9a896a1fa157f42f6a",
+   "cluster": "gfd_1910",
+   "date": [
+    "2002-04-22",
+    "2002-05-07"
+   ],
+   "id": "gfd_1910",
+   "label_sha256": "55c714c93c34869c08f2c33bb23d0577aad1d60a53f7d9515381cc527dc868e1",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1910_From_20020422_to_20020507.zip",
+   "v1_event": "gfd_1910",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    -158.84425,
+    63.05088,
+    -158.45032,
+    63.2291
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    -158.6459597561908,
+    63.14038666890176
+   ],
+   "chip_sha256": "5ca23e230c6a8c1cda266444fa4bb5ac3d643e06ba3ac29094d11b6ed55cc26d",
+   "cluster": "gfd_2007",
+   "date": [
+    "2002-04-27",
+    "2002-05-31"
+   ],
+   "id": "gfd_2007",
+   "label_sha256": "2e177aadf537d9309fa7c43fc9df3e1d5843c8bd3e87d6aa11f4ac2aa529e7dc",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2007_From_20020427_to_20020531.zip",
+   "v1_event": "gfd_2007",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    27.34438,
+    52.03055,
+    27.63477,
+    52.20931
+   ],
+   "cause": "Snow Melt",
+   "centre": [
+    27.49023757482713,
+    52.12004022517159
+   ],
+   "chip_sha256": "e286230feb6735e8ed3daf21729c894666cc504e945d4f35d8466e4065513fb2",
+   "cluster": "gfd_2187+gfd_2193",
+   "date": [
+    "2003-03-22",
+    "2003-04-04"
+   ],
+   "id": "gfd_2187",
+   "label_sha256": "4900d27d5f4cfc7c4e634e6fd9dd9c9a317fc550f9ec5e872d9e7ca598df6295",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2187_From_20030322_to_20030404.zip",
+   "v1_event": "gfd_2187",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    27.38809,
+    52.02806,
+    27.67864,
+    52.20693
+   ],
+   "cause": "Snow Melt",
+   "centre": [
+    27.532062274912974,
+    52.11770401406738
+   ],
+   "chip_sha256": "0d9d02bcfffaf4fe20e6f618e5b948d23354a1b6c552ed7ccc8d6fa037d6af31",
+   "cluster": "gfd_2187+gfd_2193",
+   "date": [
+    "2003-03-22",
+    "2003-05-05"
+   ],
+   "id": "gfd_2193",
+   "label_sha256": "9b7e34907d32582caa2f8248c7c3b70e171590edbad181bf1100b8e4123e2228",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2193_From_20030322_to_20030505.zip",
+   "v1_event": "gfd_2193",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    132.50382,
+    44.5626,
+    132.75993,
+    44.74541
+   ],
+   "cause": "Snow Melt",
+   "centre": [
+    132.63214951891192,
+    44.65463665072575
+   ],
+   "chip_sha256": "cf4537efb0356289c3e7724914c19adc8c699f399ebbbadfbd36c705eaaa6448",
+   "cluster": "gfd_2191",
+   "date": [
+    "2003-03-25",
+    "2003-04-11"
+   ],
+   "id": "gfd_2191",
+   "label_sha256": "a92d13cfc2ce1827cb713f6ec694bfb573c9e16aa4e9b62b2589a2063deb15d0",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2191_From_20030325_to_20030411.zip",
+   "v1_event": "gfd_2191",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    -64.31772,
+    45.77263,
+    -64.05955,
+    45.953
+   ],
+   "cause": "Rain and Snow Melt",
+   "centre": [
+    -64.18925581291806,
+    45.86180503004885
+   ],
+   "chip_sha256": "1f014ababd3a5e88782f48e3c95cd7096908e741d9ddc47c335b0e81f58c6deb",
+   "cluster": "gfd_2198",
+   "date": [
+    "2003-03-31",
+    "2003-04-03"
+   ],
+   "id": "gfd_2198",
+   "label_sha256": "c6a7ee15303be4e75a6083f848ee591cc0fbc701da506ab023621b93e7b0f754",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2198_From_20030331_to_20030403.zip",
+   "v1_event": "gfd_2198",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    40.77008,
+    54.58529,
+    41.0846,
+    54.76755
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    40.92816122709196,
+    54.67564265688379
+   ],
+   "chip_sha256": "6cf82c19aa7b47ba3c6e99d2837d108a78f39ac3e9239b771fe349743595d30b",
+   "cluster": "gfd_2209",
+   "date": [
+    "2003-04-15",
+    "2003-05-18"
+   ],
+   "id": "gfd_2209",
+   "label_sha256": "2e0c32bc787ff6f60554da7904551669f6363a3705e0c4a2659cc7878b6a5a20",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2209_From_20030415_to_20030518.zip",
+   "v1_event": "gfd_2209",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    70.6746,
+    54.42736,
+    70.98749,
+    54.60938
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    70.83158694765211,
+    54.518276614917696
+   ],
+   "chip_sha256": "239bf40770964e8489c37548a556082130924980420af54b0f248a60deb920f6",
+   "cluster": "gfd_2214",
+   "date": [
+    "2003-04-23",
+    "2003-05-13"
+   ],
+   "id": "gfd_2214",
+   "label_sha256": "dc551b4663cc0c2aef06e3d286981389ae2a8795d8e73acc90ee38cd18b814cd",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2214_From_20030423_to_20030513.zip",
+   "v1_event": "gfd_2214",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    -3.90203,
+    55.74105,
+    -3.58338,
+    55.9204
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    -3.743185935090392,
+    55.830452448395256
+   ],
+   "chip_sha256": "6bb9cc6f3f300dd4b95a5cf92e3673cc20e4bf79dfa2b95c8b3e42b8f8041f46",
+   "cluster": "gfd_2428",
+   "date": [
+    "2004-02-03",
+    "2004-02-07"
+   ],
+   "id": "gfd_2428",
+   "label_sha256": "4a956d71c64e7ff1b77367575fbcef4cfbe8c587cfef1d89f3049136d0d0618a",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2428_From_20040203_to_20040207.zip",
+   "v1_event": "gfd_2428",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    -97.63281,
+    49.30699,
+    -97.35528,
+    49.48812
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    -97.49527259063078,
+    49.39838494901381
+   ],
+   "chip_sha256": "6ff6a01ba40b08b7f8d539265110ea25cfaf07a97235456c0dcde85ce393f302",
+   "cluster": "gfd_2462",
+   "date": [
+    "2004-03-28",
+    "2004-04-11"
+   ],
+   "id": "gfd_2462",
+   "label_sha256": "f59023dec97807da74b2b424d660134a313f87c65b98e9b9505df220860f6ebc",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2462_From_20040328_to_20040411.zip",
+   "v1_event": "gfd_2462",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    30.22,
+    52.28074,
+    30.52034,
+    52.46456
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    30.369359825096886,
+    52.37247328428086
+   ],
+   "chip_sha256": "41392df3c9a600a80ee5ae8793ace8f57ddf8dc7cf44c14f7b0a0ad0bb01e928",
+   "cluster": "gfd_2463",
+   "date": [
+    "2004-03-30",
+    "2004-05-05"
+   ],
+   "id": "gfd_2463",
+   "label_sha256": "c6575f9eb3d7927bf4467854f7de2ef9701d97b6d88175839b6fdb8c298a6261",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2463_From_20040330_to_20040505.zip",
+   "v1_event": "gfd_2463",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    76.58283,
+    52.3186,
+    76.87999,
+    52.50032
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    76.73225306305648,
+    52.40973312660668
+   ],
+   "chip_sha256": "856b1a4e3c8c316c3ca36419ac260c50412876353dd850db49826f390596b0ad",
+   "cluster": "gfd_2471",
+   "date": [
+    "2004-04-14",
+    "2004-05-16"
+   ],
+   "id": "gfd_2471",
+   "label_sha256": "12a9971574fa4af71d22f9dc29f60fb6c99e378cc24af58580473c8b0865b916",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2471_From_20040414_to_20040516.zip",
+   "v1_event": "gfd_2471",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    22.46552,
+    53.31379,
+    22.76921,
+    53.49527
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    22.615156757667933,
+    53.4039153938098
+   ],
+   "chip_sha256": "5f3bd1c3deb4cf7e17a801d2063aa3ed1adf34424f2bae943b8c78d902aaaefb",
+   "cluster": "gfd_2640",
+   "date": [
+    "2005-03-17",
+    "2005-04-08"
+   ],
+   "id": "gfd_2640",
+   "label_sha256": "d811985582c773cf7b4989fe90813e63a16c52435f1e6f5d73c16e2860252a9f",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2640_From_20050317_to_20050408.zip",
+   "v1_event": "gfd_2640",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    87.39383,
+    40.49037,
+    87.62853,
+    40.66932
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    87.51012663613726,
+    40.58030224061043
+   ],
+   "chip_sha256": "0a59aee40be5e27537c7a88cd5a5d75f3c7c72a3a0c7ea1990e7f03f8639dd13",
+   "cluster": "gfd_2803",
+   "date": [
+    "2006-02-16",
+    "2006-02-23"
+   ],
+   "id": "gfd_2803",
+   "label_sha256": "08f118fd32e8675bc914d87afb456f91e0da31953d9fb5f4a388a4b8a46e70d3",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2803_From_20060216_to_20060223.zip",
+   "v1_event": "gfd_2803",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    26.24787,
+    40.95809,
+    26.48457,
+    41.13728
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    26.367537628481152,
+    41.04833231676488
+   ],
+   "chip_sha256": "2430c0ddae5fb4e5f7feb1e4ce18cd02cd195e59e96a721cbb97746e2a039fb9",
+   "cluster": "gfd_2817",
+   "date": [
+    "2006-03-09",
+    "2006-03-25"
+   ],
+   "id": "gfd_2817",
+   "label_sha256": "8a0b87bdcc2462ef6a51acf7aa0b6898db49d54dcd1f8b8dc0203f80169903f4",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2817_From_20060309_to_20060325.zip",
+   "v1_event": "gfd_2817",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    21.27676,
+    48.04888,
+    21.54364,
+    48.22751
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    21.411633738923403,
+    48.13817996166728
+   ],
+   "chip_sha256": "36471a17ee311b5388717c9cc2d4655dc01f30cc4693650dd50d683f8e6d812b",
+   "cluster": "gfd_2827",
+   "date": [
+    "2006-03-28",
+    "2006-05-09"
+   ],
+   "id": "gfd_2827",
+   "label_sha256": "fc5b8e134b793ea0fd3c4fd915d7cda3af6875b75e817338b1e4a1f666569756",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2827_From_20060328_to_20060509.zip",
+   "v1_event": "gfd_2827",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    23.28763,
+    43.76261,
+    23.54032,
+    43.94547
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    23.412869959439835,
+    43.85394063267182
+   ],
+   "chip_sha256": "6d8a286fb50d5eeb96c9d3dce406b50cda0fa85a3b113701c7ffbc2c77a9572e",
+   "cluster": "gfd_2832+gfd_2839",
+   "date": [
+    "2006-04-04",
+    "2006-05-11"
+   ],
+   "id": "gfd_2832",
+   "label_sha256": "8ef9a119c2169eab3c4f811b002bfc5f7c66605d02d7fd914037063b52124ae5",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2832_From_20060404_to_20060511.zip",
+   "v1_event": "gfd_2832",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    29.20333,
+    45.08772,
+    29.46174,
+    45.27049
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    29.33175653495322,
+    45.17965826660599
+   ],
+   "chip_sha256": "30d65e5aa0a9bc53b079650549845ff3512224b804d11651f8a2c2eeef401118",
+   "cluster": "gfd_2832+gfd_2839",
+   "date": [
+    "2006-04-07",
+    "2006-05-24"
+   ],
+   "id": "gfd_2839",
+   "label_sha256": "07dc8b1b55f9561e61eaa06ee0952aae63f35abdf6f423131388ff4b38ac413b",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2839_From_20060407_to_20060524.zip",
+   "v1_event": "gfd_2839",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    76.52273,
+    52.38472,
+    76.82011,
+    52.5663
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    76.67034486591987,
+    52.47524537271087
+   ],
+   "chip_sha256": "b826cbbe52d6974584537d5dd790d112ffea72134d9ec5a2748ac5232d70c086",
+   "cluster": "gfd_2851",
+   "date": [
+    "2006-04-21",
+    "2006-05-31"
+   ],
+   "id": "gfd_2851",
+   "label_sha256": "bfd4d07a5522d9deed7a2be33820ab51077e1b992d84f35cbd89c4d1883f9ca1",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2851_From_20060421_to_20060531.zip",
+   "v1_event": "gfd_2851",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    -82.64746,
+    54.92004,
+    -82.33216,
+    55.10124
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    -82.48896590169598,
+    55.011456528105924
+   ],
+   "chip_sha256": "205139b4935ae78ac5697e717d26f4f74bef81e16abac3801726698101e2bda3",
+   "cluster": "gfd_2852",
+   "date": [
+    "2006-04-22",
+    "2006-05-31"
+   ],
+   "id": "gfd_2852",
+   "label_sha256": "566f640b09f56779c19459d51080dfb3da38570c5ccb3cd55214ae1d2b3702ac",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2852_From_20060422_to_20060531.zip",
+   "v1_event": "gfd_2852",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    123.54491,
+    66.6223,
+    123.99807,
+    66.80165
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    123.77096903201002,
+    66.71206127674546
+   ],
+   "chip_sha256": "a3d6a99fafdd8b1fe39b119ee10ab688862b56d7c0184629e231babf1c990125",
+   "cluster": "gfd_3075",
+   "date": [
+    "2007-05-13",
+    "2007-06-13"
+   ],
+   "id": "gfd_3075",
+   "label_sha256": "b4ed220a973b1a5dbd03586f9334cb2101efc00f08c08b4ecb08094ccbcac98f",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3075_From_20070513_to_20070613.zip",
+   "v1_event": "gfd_3075",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    80.87982,
+    58.97127,
+    81.22507,
+    59.14883
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    81.05166327284184,
+    59.06101295705265
+   ],
+   "chip_sha256": "aeea4bb1c7f9490227e963a54b266f5a6c1b2dae8e5930aeb1578bf9d98e852f",
+   "cluster": "gfd_3076",
+   "date": [
+    "2007-05-11",
+    "2007-06-13"
+   ],
+   "id": "gfd_3076",
+   "label_sha256": "085ebe858f1429a8089c5e3a53e671a66e0224a0b2f62c8a9f7d3057d3f4ac6e",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3076_From_20070511_to_20070613.zip",
+   "v1_event": "gfd_3076",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    -131.17099,
+    58.77826,
+    -130.81852,
+    58.96081
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    -130.99297067357205,
+    58.87066697127672
+   ],
+   "chip_sha256": "022a05df3ec489ebf6468b0c6147b5c6c54cca7ca1c99dbce9e28339d34d0d52",
+   "cluster": "gfd_3092",
+   "date": [
+    "2007-06-06",
+    "2007-06-14"
+   ],
+   "id": "gfd_3092",
+   "label_sha256": "fc58eccb725ecfb29367b88832135587056909829dd9a1fdda33ccf0d0461139",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3092_From_20070606_to_20070614.zip",
+   "v1_event": "gfd_3092",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    -86.26211,
+    38.74233,
+    -86.03247,
+    38.92195
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    -86.14766507234319,
+    38.832423441238035
+   ],
+   "chip_sha256": "fbb7b8e45feabe076672f497ccf9045e5325510c734c341925e21fea58deefdf",
+   "cluster": "gfd_3268",
+   "date": [
+    "2008-02-06",
+    "2008-02-12"
+   ],
+   "id": "gfd_3268",
+   "label_sha256": "d56062221a2ea2d2cedf2fa342335a30bff0d2e3e08310a9f26b79c87013a7d3",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3268_From_20080206_to_20080212.zip",
+   "v1_event": "gfd_3268",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    -91.2539,
+    35.2373,
+    -91.03264,
+    35.41863
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    -91.14255078736225,
+    35.32784662128882
+   ],
+   "chip_sha256": "815b38e41a5044282cf324ae24bb66f01e4a7e1131f54c8f8cfa44a62da6436c",
+   "cluster": "gfd_3285",
+   "date": [
+    "2008-03-17",
+    "2008-05-02"
+   ],
+   "id": "gfd_3285",
+   "label_sha256": "2d9f67a663aff43807f5163d8795799c308a82caf92287307c9868008e57e747",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3285_From_20080317_to_20080502.zip",
+   "v1_event": "gfd_3285",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    -66.42863,
+    45.779,
+    -66.16583,
+    45.96258
+   ],
+   "cause": "Rain and snowmelt",
+   "centre": [
+    -66.29703846911913,
+    45.87005852245231
+   ],
+   "chip_sha256": "4629d511323ac9725f3808f821797c87e25774056d5ac63ba43ac6a945a1f73e",
+   "cluster": "gfd_3300",
+   "date": [
+    "2008-04-25",
+    "2008-05-07"
+   ],
+   "id": "gfd_3300",
+   "label_sha256": "250c60dd97b1d2438cc990db1052431d50f42df91b96ec1f9b4220615c57dfb8",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015",
+    "cluster not taken for test: no event of the cluster has every required input"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3300_From_20080425_to_20080507.zip",
+   "v1_event": "gfd_3300",
+   "v1_status": "not drawn"
+  },
+  {
+   "box": [
+    21.26514,
+    55.20158,
+    21.57801,
+    55.38013
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    21.419513762160665,
+    55.29006222305595
+   ],
+   "chip_sha256": "1fe9ac9b0ea8e44af935e147eec718e94bdf71246206397a7477663179d10ea5",
+   "cluster": "gfd_3630",
+   "date": [
+    "2010-03-27",
+    "2010-03-31"
+   ],
+   "id": "gfd_3630",
+   "label_sha256": "c15449a651d3398865b1b8ac0cdfc462ddd85450ad6db5b2d3fea7bcf5902d49",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3630_From_20100327_to_20100331.zip",
+   "v1_event": "gfd_3630",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    41.91781,
+    54.56866,
+    42.23632,
+    54.75331
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    42.07593220539657,
+    54.66111180025275
+   ],
+   "chip_sha256": "576b7f6de16cb2a0c64ceae4d57ac5597acdeb1f1813034d444e6c23d19a6267",
+   "cluster": "gfd_3916",
+   "date": [
+    "2012-04-08",
+    "2012-04-26"
+   ],
+   "id": "gfd_3916",
+   "label_sha256": "88907818cd77a66920320416b43cb421cac98a403f45160b279bcfe82e10b3e3",
+   "reasons": [
+    "required input not available: Dynamic World built-up share (feature 7) has no year before 2015"
+   ],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3916_From_20120408_to_20120426.zip",
+   "v1_event": "gfd_3916",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    70.85612,
+    48.30498,
+    71.12971,
+    48.48717
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    70.99356379932165,
+    48.39565543448436
+   ],
+   "chip_sha256": "6a732858070e0e0f3272b0b250a78c893fe3ed3d009826b01a8bb3d67b9b1589",
+   "cluster": "gfd_4242",
+   "date": [
+    "2015-03-23",
+    "2015-04-15"
+   ],
+   "id": "gfd_4242",
+   "label_sha256": "d0d218a4ef5f50d324a242405b4416539a33033e70e1a3f9a862f6fb8c5193c3",
+   "reasons": [],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "train",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4242_From_20150323_to_20150415.zip",
+   "v1_event": "gfd_4242",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    48.55605,
+    46.14799,
+    48.81948,
+    46.33077
+   ],
+   "cause": "Snowmelt and Rain",
+   "centre": [
+    48.68849971911021,
+    46.238991745746475
+   ],
+   "chip_sha256": "ca575ff474959d78fac5d9bf14b73398968d91afedd1fe28b2d1f0bbc6ae1bd2",
+   "cluster": "gfd_4358",
+   "date": [
+    "2016-04-15",
+    "2016-05-30"
+   ],
+   "id": "gfd_4358",
+   "label_sha256": "4f214e66126b0105045b533d888991960c8a2cc39737a9ae9a5d88608787b681",
+   "reasons": [],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "train",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4358_From_20160415_to_20160530.zip",
+   "v1_event": "gfd_4358",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    68.72664,
+    51.56214,
+    69.01267,
+    51.74004
+   ],
+   "cause": "Snowmelt",
+   "centre": [
+    68.87152941889644,
+    51.6507664207929
+   ],
+   "chip_sha256": "1c7891e069b2cc2aa265bb2c30bb6370aec451aadac1a53c1d2c2a7ea65fe5dc",
+   "cluster": "gfd_4465",
+   "date": [
+    "2017-04-14",
+    "2017-04-21"
+   ],
+   "id": "gfd_4465",
+   "label_sha256": "1a9539a85dbb079120f8d58956e01890eff311b78abaec0319da35ed199e0296",
+   "reasons": [],
+   "source": "GFD v1",
+   "split": "train",
+   "status": "train",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4465_From_20170414_to_20170421.zip",
+   "v1_event": "gfd_4465",
+   "v1_status": "used"
+  },
+  {
+   "box": [
+    24.11699,
+    50.33996,
+    24.40499,
+    50.52392
+   ],
+   "cause": "Snowmelt",
+   "cluster": null,
+   "date": [
+    "2000-04-05",
+    "2000-04-25"
+   ],
+   "id": "gfd_1595",
+   "reasons": [
+    "not in the pool (v1 QA): fewer than 50 flooded or 50 dry cells"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1595_From_20000405_to_20000425.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    126.90015,
+    63.70544,
+    127.31269,
+    63.88784
+   ],
+   "cause": "Snowmelt",
+   "cluster": null,
+   "date": [
+    "2002-05-24",
+    "2002-06-01"
+   ],
+   "id": "gfd_1931",
+   "reasons": [
+    "not in the pool (v1 QA): required pre-event input not available: swe_loss_m"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1931_From_20020524_to_20020601.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    80.55851,
+    61.15943,
+    80.92799,
+    61.33743
+   ],
+   "cause": "Snowmelt",
+   "cluster": null,
+   "date": [
+    "2003-04-16",
+    "2003-05-28"
+   ],
+   "id": "gfd_2208",
+   "reasons": [
+    "not in the pool (v1 QA): required pre-event input not available: swe_loss_m"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2208_From_20030416_to_20030528.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    45.82864,
+    61.48703,
+    46.20631,
+    61.66707
+   ],
+   "cause": "Snowmelt",
+   "cluster": null,
+   "date": [
+    "2003-05-01",
+    "2003-05-16"
+   ],
+   "id": "gfd_2221",
+   "reasons": [
+    "not in the pool (v1 QA): required pre-event input not available: swe_loss_m"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2221_From_20030501_to_20030516.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    126.80281,
+    63.84317,
+    127.21798,
+    64.02583
+   ],
+   "cause": "Snowmelt",
+   "cluster": null,
+   "date": [
+    "2003-05-27",
+    "2003-06-20"
+   ],
+   "id": "gfd_2238",
+   "reasons": [
+    "not in the pool (v1 QA): required pre-event input not available: swe_loss_m"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2238_From_20030527_to_20030620.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    70.74141,
+    31.07346,
+    70.95199,
+    31.25454
+   ],
+   "cause": "Snowmelt",
+   "cluster": null,
+   "date": [
+    "2005-06-21",
+    "2005-08-05"
+   ],
+   "id": "gfd_2675",
+   "reasons": [
+    "not in the pool (v1 QA): development registry: overlaps or within 1 km of round3-reserve:r3pl_punjab_2024_019_008"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2675_From_20050621_to_20050805.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    26.13144,
+    40.75233,
+    26.3677,
+    40.93176
+   ],
+   "cause": "Snowmelt",
+   "cluster": null,
+   "date": [
+    "2006-01-02",
+    "2006-01-20"
+   ],
+   "id": "gfd_2784",
+   "reasons": [
+    "not in the pool (v1 QA): development registry: overlaps or within 1 km of round3:emsr868_aoi02 (+2)"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2784_From_20060102_to_20060120.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    -97.50874,
+    48.97234,
+    -97.23268,
+    49.15374
+   ],
+   "cause": "Rain and snowmelt",
+   "cluster": null,
+   "date": [
+    "2006-03-30",
+    "2006-04-25"
+   ],
+   "id": "gfd_2829",
+   "reasons": [
+    "not in the pool (v1 QA): development registry: overlaps or within 1 km of m678v1-reserve:red-emerson-2022-05-08"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2829_From_20060330_to_20060425.zip",
+   "v1_status": "excluded"
+  },
+  {
+   "box": [
+    -97.40887,
+    48.78186,
+    -97.13354,
+    48.96348
+   ],
+   "cause": "Rain and snowmelt",
+   "cluster": null,
+   "date": [
+    "2006-04-11",
+    "2006-05-09"
+   ],
+   "id": "gfd_2841",
+   "reasons": [
+    "not in the pool (v1 QA): development registry: overlaps or within 1 km of m678v1-reserve:red-emerson-2022-05-08"
+   ],
+   "source": "GFD v1",
+   "split": null,
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2841_From_20060411_to_20060509.zip",
+   "v1_status": "excluded"
+  }
+ ],
+ "seed": 20261204,
+ "skipped_for_test": {
+  "gfd_1725": "no event of the cluster has every required input",
+  "gfd_1910": "no event of the cluster has every required input",
+  "gfd_2463": "no event of the cluster has every required input",
+  "gfd_2471": "no event of the cluster has every required input",
+  "gfd_2640": "no event of the cluster has every required input",
+  "gfd_2803": "no event of the cluster has every required input",
+  "gfd_2827": "no event of the cluster has every required input",
+  "gfd_2851": "no event of the cluster has every required input",
+  "gfd_3076": "no event of the cluster has every required input",
+  "gfd_3092": "no event of the cluster has every required input",
+  "gfd_3285": "no event of the cluster has every required input",
+  "gfd_3300": "no event of the cluster has every required input"
+ },
+ "stop": "0 test clusters remain after the split, 2 are needed; the type stays validated_baseline and no model is trained",
+ "test_clusters": [],
+ "type": "snowmelt",
+ "v1_manifest": "data/validation/manifests/snowmelt.json",
+ "v1_manifest_sha256": "33573c1919e84fa8af086c9b2fe08fcbc436f96039bbd8bbed40b2b8bb46dfa1"
+}
