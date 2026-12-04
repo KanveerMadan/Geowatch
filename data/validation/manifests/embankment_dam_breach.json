@@ -1,0 +1,180 @@
+{
+ "cap": 20,
+ "n_candidates": 4,
+ "n_qualifying_events": 2,
+ "plan_name": "M7",
+ "records": [
+  {
+   "box": [
+    68.27009,
+    40.22034,
+    68.80143,
+    40.71217
+   ],
+   "cause": "embankment_dam_breach",
+   "date": [
+    "2020-05-01",
+    "2020-05-01"
+   ],
+   "event": "sardoba_2020",
+   "grid": {
+    "crs": "EPSG:32642",
+    "shape": [
+     1813,
+     1493
+    ],
+    "transform": [
+     30.0,
+     0.0,
+     438330.0,
+     0.0,
+     -30.0,
+     4506840.0
+    ]
+   },
+   "id": "sardoba_2020",
+   "inputs": {
+    "height_m": 29.0,
+    "height_source": "published dam height 29 m (Geneva Water Hub, September 2020)",
+    "outlet": [
+     68.421,
+     40.337
+    ],
+    "outlet_source": "breach point published by Petley, AGU Landslide Blog, 4 May 2020 (western wall)",
+    "volume_m3": 922000000.0,
+    "volume_rule": "not in GDW v1.0; published reservoir volume 922 million m3 (Tavus et al. 2021)"
+   },
+   "licence": "CC BY 4.0",
+   "name": "Sardoba (Uzbekistan)",
+   "note": "'Flooded area' class, largest connected region; the 'Flooded vegetation' class is not used: the map shows it scattered over fields on every side of the reservoir",
+   "osm_base": "2026-12-03T20:39:50Z",
+   "qa": "pass",
+   "reason": null,
+   "reference_sha256": "f0a7f4486d8ac0cf433be2b075b7bc8a82d8e3b598b4eb6aa2047a222b326eb4",
+   "settlements": [
+    {
+     "id": 5952026385,
+     "lat": 40.651223,
+     "lon": 68.4852774,
+     "place": "village"
+    },
+    {
+     "id": 5952026386,
+     "lat": 40.6004233,
+     "lon": 68.5126089,
+     "place": "village"
+    },
+    {
+     "id": 10768333302,
+     "lat": 40.6042127,
+     "lon": 68.5543011,
+     "place": "village"
+    },
+    {
+     "id": 10789888346,
+     "lat": 40.5600386,
+     "lon": 68.537905,
+     "place": "village"
+    }
+   ],
+   "source": "Tavus, Kocaman & Gokceoglu 2021, ISPRS Archives XLIII-B3, Fig. 10",
+   "source_file_sha256": "d3b76c82132eb3dfec9ee2719280b88bb8fb57b9eafa3590219c99486a0b9c20",
+   "status": "used",
+   "url": "https://doi.org/10.5194/isprs-archives-XLIII-B3-2021-291-2021"
+  },
+  {
+   "box": [
+    -44.18157,
+    -20.17127,
+    -44.10403,
+    -20.10855
+   ],
+   "cause": "embankment_dam_breach",
+   "date": [
+    "2019-01-25",
+    "2019-01-25"
+   ],
+   "event": "brumadinho_2019",
+   "grid": {
+    "crs": "EPSG:32723",
+    "shape": [
+     231,
+     270
+    ],
+    "transform": [
+     30.0,
+     0.0,
+     585540.0,
+     0.0,
+     -30.0,
+     7776270.0
+    ]
+   },
+   "id": "brumadinho_2019",
+   "inputs": {
+    "height_m": 86.0,
+    "height_source": "published dam height 86 m (Lumbroso et al. 2021)",
+    "outlet": null,
+    "outlet_polygon": "brumadinho_reservoir",
+    "outlet_source": "lowest FABDEM cell of the published reservoir polygon (Zenodo 3872788, Tailings_Reservoir)",
+    "volume_m3": 12000000.0,
+    "volume_rule": "B1 is not in GDW v1.0; published storage volume about 12 million m3 (Lumbroso et al. 2021)"
+   },
+   "licence": "CC BY 4.0",
+   "name": "Brumadinho (Brazil)",
+   "note": "published observed extent; mapping extent = its bounding box with the dam, 1 km margin",
+   "osm_base": "2026-12-03T20:40:48Z",
+   "qa": "pass",
+   "reason": null,
+   "reference_sha256": "898bcfc2d863e01323855ec6a76f930633c9a87298197e1612e0dc9feee71432",
+   "settlements": [
+    {
+     "id": 4549936001,
+     "lat": -20.1399289,
+     "lon": -44.1335683,
+     "place": "farm"
+    },
+    {
+     "id": 6236510039,
+     "lat": -20.1318926,
+     "lon": -44.121716,
+     "place": "hamlet"
+    }
+   ],
+   "source": "Lumbroso et al. 2021, NHESS 21, 21-37 (data: doi 10.5281/zenodo.3872788)",
+   "source_file_sha256": "cfbacc53bf6933272133dfd907a8c6a70836024062668bd1c7378aa4564f8a23",
+   "status": "used",
+   "url": "https://zenodo.org/records/3872788"
+  },
+  {
+   "box": null,
+   "date": [
+    "2023-09-11",
+    "2023-09-11"
+   ],
+   "event": "derna_2023",
+   "id": "derna_2023",
+   "name": "Derna (Libya)",
+   "qa": "excluded",
+   "reason": "registry: round 3 development unit (box overlaps derna)",
+   "reference_sha256": null,
+   "status": "excluded"
+  },
+  {
+   "box": null,
+   "date": [
+    "2018-07-23",
+    "2018-07-23"
+   ],
+   "event": "xe_pian_2018",
+   "id": "xe_pian_2018",
+   "name": "Xe-Pian Xe-Namnoy (Laos)",
+   "qa": "excluded",
+   "reason": "registry: M6-M8 v1 development unit",
+   "reference_sha256": null,
+   "status": "excluded"
+  }
+ ],
+ "seed": 20261203,
+ "type": "embankment_dam_breach"
+}

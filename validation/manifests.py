@@ -31,6 +31,8 @@ def candidates(ty):
     if ty == "pluvial":
         return [e for e in ems.activations() if e["rain_text"]]
     out = [e for e in gfd.events() if e["group"] == ty]
+    if ty == "coastal":                 # §4 M5: GFD events only
+        return out
     out += [e for e in ems.activations() if e["group"] == ty and not e["rain_text"]]
     return out
 
@@ -148,18 +150,22 @@ def waterlogging():
     for u in m3.units():
         n = u["unit"]
         r = {"id": n, "event": u["storm"], "source": "round-3 Sentinel-1 v3", "url": "https://dataspace.copernicus.eu/",
-             "date": [u["peak"], u["image"]], "cause": "seasonal plains waterlogging", "box": u["square"],
+             "search_square": u["square"], "date": [u["peak"], u["image"]], "cause": "seasonal plains waterlogging", "box": None,
              "licence": LICENCE["S1v3"], "qa": "excluded", "status": "excluded", "reason": None, "label_sha256": None}
         rows.append(r)
-        near_dev = m3.near_dev(u)
         tp, wp = m3.paths(n)
-        if near_dev:
-            r["reason"] = f"within 1 km of training square {near_dev[0]}"
-            continue
         if not (os.path.exists(tp) and os.path.exists(wp)):
             r["reason"] = "no usable label table in the cache (too few flooded or dry cells, or the label was refused)"
             continue
         t = m3.table(n)
+        r["box"] = [round(v, 5) for v in G.lonlat_bounds(t["grid"])]
+        trained, other = m3.near(t["grid"])
+        if trained:
+            r["reason"] = f"within 1 km of training unit {trained[0]}"
+            continue
+        if other:
+            r["reason"] = f"development registry: overlaps or within 1 km of {other[0]}"
+            continue
         r.update(label_sha256=t["label_sha256"], input_sha256=t["sha256"])
         model = model or W.load()
         need = [f for f in model["feats"] if f not in W.STRUCTURAL]

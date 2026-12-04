@@ -24,13 +24,21 @@ def units():
     return [u for u in d["units"] if u["unit"].startswith("r3pl_")]
 
 
-def dev_squares():
-    d = json.load(open(os.path.join(R3, "results", "plains_candidates.json")))
-    return [(u["unit"], u["square"]) for u in d["candidates"] if u.get("split") == "dev"]
+def trained():
+    """Units the frozen model was fitted on (round 3's DEV comparison lists them by type)."""
+    d = json.load(open(os.path.join(R3, "results", "dev_cv_r3.json")))["units"]
+    return {u if isinstance(u, str) else u["unit"] for us in d.values() for u in us}
 
 
-def near_dev(u):
-    return [n for n, b in dev_squares() if G.bbox_gap_km(u["square"], b) <= 1.0]
+def near(grid):
+    """(training units, other registry units) whose box the unit's own 8 km box overlaps or comes within 1 km of.
+    The reserve squares of this very set are not compared with one another."""
+    from validation import registry
+    reserve = {u["unit"] for u in units()}
+    us = [r for r in json.load(open(registry.OUT))["units"] if r["id"] not in reserve]
+    h = registry.hits(G.lonlat_bounds(grid), us)
+    t = trained()
+    return [x for x in h if x.split(":", 1)[1] in t], [x for x in h if x.split(":", 1)[1] not in t]
 
 
 def paths(n):

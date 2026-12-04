@@ -1,0 +1,3069 @@
+{
+ "cap": 20,
+ "draw_order": [
+  "gfd_3870",
+  "gfd_3726",
+  "gfd_4305",
+  "gfd_3536",
+  "gfd_4233",
+  "gfd_3681",
+  "gfd_4603",
+  "gfd_4251",
+  "ems_emsr933",
+  "gfd_4231",
+  "gfd_4584",
+  "gfd_3101",
+  "gfd_3962",
+  "gfd_3496",
+  "gfd_3659",
+  "gfd_3668",
+  "gfd_3872",
+  "gfd_4130",
+  "gfd_3810",
+  "gfd_4137",
+  "gfd_2359",
+  "gfd_3900",
+  "gfd_3971",
+  "gfd_4364",
+  "gfd_4017",
+  "gfd_4376",
+  "gfd_3969",
+  "gfd_3661",
+  "gfd_3713",
+  "gfd_3656",
+  "gfd_3948",
+  "gfd_3904",
+  "gfd_2336",
+  "gfd_3678",
+  "gfd_3495",
+  "gfd_3777",
+  "gfd_4602",
+  "gfd_3670",
+  "gfd_3902",
+  "gfd_3754",
+  "gfd_4213",
+  "gfd_2957",
+  "gfd_4274",
+  "gfd_3875",
+  "gfd_3756",
+  "gfd_3775",
+  "gfd_3914",
+  "gfd_2668",
+  "gfd_3919",
+  "gfd_3642",
+  "gfd_3880",
+  "gfd_4369",
+  "gfd_3899",
+  "gfd_3698",
+  "gfd_3348",
+  "gfd_4330",
+  "gfd_3888",
+  "gfd_3577",
+  "gfd_3889",
+  "gfd_3782",
+  "gfd_3895",
+  "gfd_2871",
+  "gfd_4293",
+  "gfd_3897",
+  "gfd_4280",
+  "gfd_4327",
+  "gfd_3876",
+  "gfd_3421",
+  "gfd_3518",
+  "gfd_4006",
+  "gfd_3676",
+  "gfd_3975",
+  "gfd_3793",
+  "gfd_4199",
+  "gfd_1778",
+  "gfd_4101",
+  "gfd_4594",
+  "gfd_3666"
+ ],
+ "n_candidates": 87,
+ "n_qualifying_events": 78,
+ "plan_name": "M4",
+ "records": [
+  {
+   "box": [
+    15.14989,
+    10.98305,
+    15.33086,
+    11.16181
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    15.240172054292056,
+    11.073120649569963
+   ],
+   "chip_sha256": "fb2f3aab0c86c6b7dddee5536c827d14869eeb94e9d899649adb593fb11a1bee",
+   "counts": {
+    "dry": 1875,
+    "flooded": 4525
+   },
+   "counts_usable": {
+    "dry": 1875,
+    "flooded": 4525
+   },
+   "date": [
+    "2001-08-19",
+    "2001-10-11"
+   ],
+   "event": "gfd_1778",
+   "id": "gfd_1778",
+   "label_sha256": "8d0c0f41abd93cafc0ebe907657ef541cb078f52147d4f70e6007b145859070a",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_1778_From_20010819_to_20011011.zip"
+  },
+  {
+   "box": [
+    46.62216,
+    44.53389,
+    46.87634,
+    44.71541
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    46.74989776448673,
+    44.625656742173135
+   ],
+   "chip_sha256": "8f2c4f633a2ebaf8d15e97e95afb7f059ab30e2d85a79c15723e54596d9ded5e",
+   "counts": {
+    "dry": 4652,
+    "flooded": 1573
+   },
+   "counts_usable": {
+    "dry": 4652,
+    "flooded": 1538
+   },
+   "date": [
+    "2003-08-27",
+    "2003-08-29"
+   ],
+   "event": "gfd_2336",
+   "id": "gfd_2336",
+   "label_sha256": "b7b99fbeafbc582609b9d5b4ff68eceab50d7810f0a738806bf338511c6b2796",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2336_From_20030827_to_20030829.zip"
+  },
+  {
+   "box": [
+    4.48449,
+    43.31391,
+    4.73302,
+    43.49511
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    4.607912121939724,
+    43.4050553893215
+   ],
+   "chip_sha256": "29ae98ab44f6b4d7c6d4973adbf2ae996ee8050b4f8ba934f6816efcd0c1cb63",
+   "counts": {
+    "dry": 1818,
+    "flooded": 537
+   },
+   "counts_usable": {
+    "dry": 1817,
+    "flooded": 527
+   },
+   "date": [
+    "2003-09-22",
+    "2003-09-23"
+   ],
+   "event": "gfd_2359",
+   "id": "gfd_2359",
+   "label_sha256": "ebe3fdce789584b5f6ba779c1c8a0e378440ea729200cdd5a6992ca49253de9f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2359_From_20030922_to_20030923.zip"
+  },
+  {
+   "box": [
+    130.64852,
+    46.86902,
+    130.91388,
+    47.05069
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    130.78048600987566,
+    46.960739832843075
+   ],
+   "chip_sha256": "20b169a68cc586c1291c8defdfc9006e91b4b06745bb4d15dc29131f63a99a2e",
+   "counts": {
+    "dry": 1962,
+    "flooded": 4344
+   },
+   "counts_usable": {
+    "dry": 1954,
+    "flooded": 4329
+   },
+   "date": [
+    "2005-06-10",
+    "2005-06-12"
+   ],
+   "event": "gfd_2668",
+   "id": "gfd_2668",
+   "label_sha256": "8393ac1a4b8882829d2fa76379353c5a0012c63cb5d5096e67a13c24850907bf",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2668_From_20050610_to_20050612.zip"
+  },
+  {
+   "box": [
+    -83.36484,
+    35.92655,
+    -83.14077,
+    36.1086
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    -83.25193040282923,
+    36.01705960674754
+   ],
+   "chip_sha256": "d7e078caf20d47f933607c6c6de8bf17384a9a3d652ea1f34bfe1a0ecde8fe8e",
+   "counts": {
+    "dry": 3712,
+    "flooded": 163
+   },
+   "counts_usable": {
+    "dry": 3712,
+    "flooded": 163
+   },
+   "date": [
+    "2006-05-25",
+    "2006-05-28"
+   ],
+   "event": "gfd_2871",
+   "id": "gfd_2871",
+   "label_sha256": "e30c9200415d4ce1b11716a83d9690f115ea0efa3b61b115f3aff566df3ed807",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2871_From_20060525_to_20060528.zip"
+  },
+  {
+   "box": [
+    100.63279,
+    36.01885,
+    100.85607,
+    36.20002
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    100.74293476041531,
+    36.10986472954049
+   ],
+   "chip_sha256": "cc9334a71611e42c47962dcfe4ba09c7cf730da1318766f039755d4c6193c860",
+   "counts": {
+    "dry": 2194,
+    "flooded": 889
+   },
+   "counts_usable": {
+    "dry": 2194,
+    "flooded": 888
+   },
+   "date": [
+    "2006-08-30",
+    "2006-08-31"
+   ],
+   "event": "gfd_2957",
+   "id": "gfd_2957",
+   "label_sha256": "84d36a13b7b1396c81c99283c4a4f8137123975ebf31777cc573ae0bb70d94da",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2957_From_20060830_to_20060831.zip"
+  },
+  {
+   "box": [
+    75.60992,
+    35.77559,
+    75.83027,
+    35.95496
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    75.71987965026858,
+    35.864597727013
+   ],
+   "chip_sha256": "4892dad06f3bc5796faeee58cc8e1b286da97bfb967c5ba10bff261b46156d39",
+   "counts": {
+    "dry": 969,
+    "flooded": 356
+   },
+   "counts_usable": {
+    "dry": 969,
+    "flooded": 356
+   },
+   "date": [
+    "2007-06-16",
+    "2007-06-20"
+   ],
+   "event": "gfd_3101",
+   "id": "gfd_3101",
+   "label_sha256": "83fcc98cc4b2aceffa2daaa064c56f7594cbc114668ef019cf8257f211b51f53",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3101_From_20070616_to_20070620.zip"
+  },
+  {
+   "box": [
+    50.51326,
+    33.96269,
+    50.72805,
+    34.14146
+   ],
+   "cause": "Brief torrential rain",
+   "centre": [
+    50.62146987776647,
+    34.05274627099762
+   ],
+   "counts": {
+    "dry": 4698,
+    "flooded": 16
+   },
+   "date": [
+    "2007-06-27",
+    "2007-06-29"
+   ],
+   "id": "gfd_3115",
+   "label_sha256": "1fa7303a5765cbf546d16ec89a5829cd6ec20c55f35bc90420f2698992de016d",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "fewer than 50 flooded or 50 dry cells",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3115_From_20070627_to_20070629.zip"
+  },
+  {
+   "box": [
+    11.20758,
+    5.99182,
+    11.38668,
+    6.1711
+   ],
+   "cause": "Torrential rain",
+   "centre": [
+    11.297046124238447,
+    6.081980790268455
+   ],
+   "chip_sha256": "3c766ef307443adeeb885c5ee02e13468e6551b98537e4758692eb458459ca30",
+   "counts": {
+    "dry": 5677,
+    "flooded": 611
+   },
+   "counts_usable": {
+    "dry": 5677,
+    "flooded": 611
+   },
+   "date": [
+    "2008-08-02",
+    "2008-08-08"
+   ],
+   "event": "gfd_3348",
+   "id": "gfd_3348",
+   "label_sha256": "e915c67392ef88b392d03a5e5d1fd675ddadbc49cd3396d8a441f6f143a1f9fe",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3348_From_20080802_to_20080808.zip"
+  },
+  {
+   "box": [
+    -74.76238,
+    8.90048,
+    -74.58254,
+    9.07927
+   ],
+   "cause": "Brief Torrential Rain",
+   "centre": [
+    -74.67257454361621,
+    8.99061470680358
+   ],
+   "chip_sha256": "2d3281c2feb67b51f988a8c73f1459e6065f423c7a7e4e42f89c775a7426f681",
+   "counts": {
+    "dry": 2247,
+    "flooded": 3703
+   },
+   "counts_usable": {
+    "dry": 2197,
+    "flooded": 3686
+   },
+   "date": [
+    "2008-12-13",
+    "2008-12-14"
+   ],
+   "event": "gfd_3421",
+   "id": "gfd_3421",
+   "label_sha256": "ff7ab398282a4ffddaa60429a0392578c3882bb9791d8f4daafaee6abcbed188",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3421_From_20081213_to_20081214.zip"
+  },
+  {
+   "box": [
+    92.14558,
+    26.34908,
+    92.34481,
+    26.52844
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    92.24625039525242,
+    26.439853034093673
+   ],
+   "chip_sha256": "dd6342361d06c3ed70821058d20f5a2715a3c10e8fa3adf0434d8ace67426551",
+   "counts": {
+    "dry": 4361,
+    "flooded": 1843
+   },
+   "counts_usable": {
+    "dry": 4346,
+    "flooded": 1725
+   },
+   "date": [
+    "2009-07-03",
+    "2009-07-06"
+   ],
+   "event": "gfd_3495",
+   "id": "gfd_3495",
+   "label_sha256": "cdae7b191d2cdebede3bfba7f32dc2951dc3cad34d4478a5e8edeec620f36067",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3495_From_20090703_to_20090706.zip"
+  },
+  {
+   "box": [
+    92.14558,
+    26.34908,
+    92.34481,
+    26.52844
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    92.24625039525242,
+    26.43985303409367
+   ],
+   "chip_sha256": "dd6342361d06c3ed70821058d20f5a2715a3c10e8fa3adf0434d8ace67426551",
+   "counts": {
+    "dry": 4361,
+    "flooded": 1843
+   },
+   "counts_usable": {
+    "dry": 4346,
+    "flooded": 1725
+   },
+   "date": [
+    "2009-07-03",
+    "2009-07-06"
+   ],
+   "event": "gfd_3496",
+   "id": "gfd_3496",
+   "label_sha256": "cdae7b191d2cdebede3bfba7f32dc2951dc3cad34d4478a5e8edeec620f36067",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3496_From_20090703_to_20090706.zip"
+  },
+  {
+   "box": [
+    120.57672,
+    14.79108,
+    120.7621,
+    14.97136
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    120.66948935918325,
+    14.882288382347896
+   ],
+   "chip_sha256": "fe44936b7a2d1f162965fb2f7fabc97a1c2c0526640f6f38b3629347d31c5961",
+   "counts": {
+    "dry": 2491,
+    "flooded": 2095
+   },
+   "counts_usable": {
+    "dry": 2490,
+    "flooded": 2095
+   },
+   "date": [
+    "2009-07-25",
+    "2009-08-04"
+   ],
+   "event": "gfd_3518",
+   "id": "gfd_3518",
+   "label_sha256": "8299e88fede438e6c6b651817e777bcf05270a77cb330021ee3e5155adcd3ecf",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3518_From_20090725_to_20090804.zip"
+  },
+  {
+   "box": [
+    35.2169,
+    37.14619,
+    35.44486,
+    37.32845
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    35.32983543462864,
+    37.238458753586286
+   ],
+   "chip_sha256": "58f48f5c5676c06b49637956580539b23bc552ce5afff895630449516325bc50",
+   "counts": {
+    "dry": 2360,
+    "flooded": 751
+   },
+   "counts_usable": {
+    "dry": 2360,
+    "flooded": 751
+   },
+   "date": [
+    "2009-09-07",
+    "2009-09-10"
+   ],
+   "event": "gfd_3536",
+   "id": "gfd_3536",
+   "label_sha256": "f83f5720b57cfb2feed8e4a0fad72c5a2434a278d17aaf5df71feef892ecb6a6",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3536_From_20090907_to_20090910.zip"
+  },
+  {
+   "box": [
+    -56.75525,
+    -29.02134,
+    -56.55202,
+    -28.84256
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -56.65460473901627,
+    -28.932976441234114
+   ],
+   "chip_sha256": "0cade412399b76bf17eb8efb95762495b7cf149bcaf8ff906ef3555cb180cd30",
+   "counts": {
+    "dry": 4729,
+    "flooded": 1624
+   },
+   "counts_usable": {
+    "dry": 4729,
+    "flooded": 1624
+   },
+   "date": [
+    "2009-11-21",
+    "2009-12-08"
+   ],
+   "event": "gfd_3577",
+   "id": "gfd_3577",
+   "label_sha256": "0b99973178a12274fdcc5124da10c54c201851608fe6d52521e6ea1bd9595dfc",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3577_From_20091121_to_20091208.zip"
+  },
+  {
+   "box": [
+    42.62606,
+    13.64415,
+    42.81032,
+    13.82428
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    42.718447591216226,
+    13.7351159281758
+   ],
+   "chip_sha256": "5ec16d448143016d7632ed179eacf360ea552c89b2b4a42684aeb6c77b338161",
+   "counts": {
+    "dry": 371,
+    "flooded": 70
+   },
+   "counts_usable": {
+    "dry": 368,
+    "flooded": 70
+   },
+   "date": [
+    "2010-05-05",
+    "2010-05-06"
+   ],
+   "event": "gfd_3642",
+   "id": "gfd_3642",
+   "label_sha256": "40f6f9e8ee9bb76d8bf19ffc11da8d41e40ff36ab102db2730fc42d0e837a643",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3642_From_20100505_to_20100506.zip"
+  },
+  {
+   "box": [
+    57.25958,
+    41.61927,
+    57.49801,
+    41.79794
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    57.377718537675655,
+    41.709420955581386
+   ],
+   "counts": {
+    "dry": 2,
+    "flooded": 1693
+   },
+   "date": [
+    "2010-05-04",
+    "2010-05-14"
+   ],
+   "id": "gfd_3643",
+   "label_sha256": "2ec2c247d9e948bd1e8ce08936c5c04cca94ffe7f4427667f1365da10d2a1f6f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "fewer than 50 flooded or 50 dry cells",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3643_From_20100504_to_20100514.zip"
+  },
+  {
+   "box": [
+    120.57897,
+    14.79788,
+    120.76435,
+    14.97816
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    120.67109095794383,
+    14.887803884202572
+   ],
+   "chip_sha256": "f9d922499041eb85670c9cd981880c6cafdc350a7fe232a200d14a56e8475447",
+   "counts": {
+    "dry": 2834,
+    "flooded": 1959
+   },
+   "counts_usable": {
+    "dry": 2833,
+    "flooded": 1959
+   },
+   "date": [
+    "2010-05-29",
+    "2010-06-01"
+   ],
+   "event": "gfd_3656",
+   "id": "gfd_3656",
+   "label_sha256": "2929ffc6c4214f5af1d2c9989689b63d97d9902fcf9fb89027a3816edcfb1fa4",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3656_From_20100529_to_20100601.zip"
+  },
+  {
+   "box": [
+    -92.22538,
+    31.41826,
+    -92.01575,
+    31.59787
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -92.12018526412677,
+    31.50789321089011
+   ],
+   "chip_sha256": "f4e7e75156437479ce224b387cb066c4f498bd94ed75440c19c32a68500c2ff9",
+   "counts": {
+    "dry": 5536,
+    "flooded": 665
+   },
+   "counts_usable": {
+    "dry": 5536,
+    "flooded": 665
+   },
+   "date": [
+    "2010-06-11",
+    "2010-06-11"
+   ],
+   "event": "gfd_3659",
+   "id": "gfd_3659",
+   "label_sha256": "3349c40dffa243f8d544b77ce79a64b7dcffaa4fa132a1f031d42a07c2f862bb",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3659_From_20100611_to_20100611.zip"
+  },
+  {
+   "box": [
+    0.52336,
+    40.47918,
+    0.76273,
+    40.66172
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    0.6441536688327396,
+    40.56999508807632
+   ],
+   "chip_sha256": "adf25ebd27b87b5a87095a6178fa920a7445d8280c74964230133057282a18fb",
+   "counts": {
+    "dry": 947,
+    "flooded": 216
+   },
+   "counts_usable": {
+    "dry": 933,
+    "flooded": 209
+   },
+   "date": [
+    "2010-06-16",
+    "2010-06-17"
+   ],
+   "event": "gfd_3661",
+   "id": "gfd_3661",
+   "label_sha256": "eddb776556bf3cee57bf3e781a55abe796388811fed34b12885f3aa0d5918e85",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3661_From_20100616_to_20100617.zip"
+  },
+  {
+   "box": [
+    70.2201,
+    34.41292,
+    70.43801,
+    34.59332
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    70.32800057384414,
+    34.50356465356466
+   ],
+   "chip_sha256": "2665ee4a2ec5cde3286788e20cdc5c19f4fa79b84c97e596d42281dfa30ef28b",
+   "counts": {
+    "dry": 3957,
+    "flooded": 93
+   },
+   "counts_usable": {
+    "dry": 3957,
+    "flooded": 93
+   },
+   "date": [
+    "2010-06-22",
+    "2010-06-24"
+   ],
+   "event": "gfd_3666",
+   "id": "gfd_3666",
+   "label_sha256": "4633cf464254babffbb4db3239ead999d354abf361d2cd0aafd7595901665553",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3666_From_20100622_to_20100624.zip"
+  },
+  {
+   "box": [
+    120.00103,
+    22.9591,
+    120.19739,
+    23.14081
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    120.10001173188004,
+    23.050415286152447
+   ],
+   "chip_sha256": "5849cb7e804f243fef6f90fc88a6e41c58b8fbce3101a0999c28e06e12c34841",
+   "counts": {
+    "dry": 2260,
+    "flooded": 546
+   },
+   "counts_usable": {
+    "dry": 2255,
+    "flooded": 526
+   },
+   "date": [
+    "2010-06-25",
+    "2010-06-27"
+   ],
+   "event": "gfd_3668",
+   "id": "gfd_3668",
+   "label_sha256": "a01ed8771dfd8676aa007255417d8813dc0ec71de461ef9549a7ac640e30f6fc",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3668_From_20100625_to_20100627.zip"
+  },
+  {
+   "box": [
+    -72.7894,
+    19.23776,
+    -72.59903,
+    19.41848
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -72.69381212742725,
+    19.328410571205925
+   ],
+   "chip_sha256": "07fa9e4320df041eefc6730004621bc2f564294736ab70182577f268dcf1a751",
+   "counts": {
+    "dry": 3466,
+    "flooded": 471
+   },
+   "counts_usable": {
+    "dry": 3457,
+    "flooded": 468
+   },
+   "date": [
+    "2010-06-25",
+    "2010-06-27"
+   ],
+   "event": "gfd_3670",
+   "id": "gfd_3670",
+   "label_sha256": "a67dd5847c7b1a3c8e10ebb0a827f8ebcf6b1d554f07dfba0020b19017c33469",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3670_From_20100625_to_20100627.zip"
+  },
+  {
+   "box": [
+    94.85536,
+    36.86469,
+    95.08165,
+    37.04629
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    94.96737000621314,
+    36.95477442996769
+   ],
+   "chip_sha256": "1abc6b3ec9c6da6818e3870ff8c75598bf929c6acfa411fb79f9a1428595b6d1",
+   "counts": {
+    "dry": 5193,
+    "flooded": 1008
+   },
+   "counts_usable": {
+    "dry": 5193,
+    "flooded": 1008
+   },
+   "date": [
+    "2010-07-06",
+    "2010-07-13"
+   ],
+   "event": "gfd_3676",
+   "id": "gfd_3676",
+   "label_sha256": "d6d59098a17032d339eec8ec94c9339904910b99e72ee3ac6d2f855f7bb801f3",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3676_From_20100706_to_20100713.zip"
+  },
+  {
+   "box": [
+    116.10449,
+    28.93962,
+    116.30867,
+    29.11906
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    116.20769050533148,
+    29.02893441334239
+   ],
+   "chip_sha256": "ec9782c3041aa281a55f5c880939f7115c6a3ec18c4494dd851141a14328c3c5",
+   "counts": {
+    "dry": 1291,
+    "flooded": 3690
+   },
+   "counts_usable": {
+    "dry": 1291,
+    "flooded": 3690
+   },
+   "date": [
+    "2010-07-01",
+    "2010-07-15"
+   ],
+   "event": "gfd_3678",
+   "id": "gfd_3678",
+   "label_sha256": "8809b519b1ef0cb4588e12184d3a8be824369aed12690a52430362a88c7bcace",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3678_From_20100701_to_20100715.zip"
+  },
+  {
+   "box": [
+    116.09673,
+    28.94634,
+    116.30093,
+    29.12579
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    116.19960928436487,
+    29.03544956146842
+   ],
+   "chip_sha256": "94d863cdeaab133c4ac5f7bbbf4440b92604f4594bd2013d6d9cea4e67cad6ee",
+   "counts": {
+    "dry": 1347,
+    "flooded": 3625
+   },
+   "counts_usable": {
+    "dry": 1347,
+    "flooded": 3625
+   },
+   "date": [
+    "2010-07-07",
+    "2010-07-23"
+   ],
+   "event": "gfd_3681",
+   "id": "gfd_3681",
+   "label_sha256": "1dac07e061a51f6bc58af15dd4f141d1f403635a00a0ed7906ee688d168d7320",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3681_From_20100707_to_20100723.zip"
+  },
+  {
+   "box": [
+    18.5314,
+    51.71206,
+    18.82672,
+    51.89514
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    18.677712351788053,
+    51.80296368768373
+   ],
+   "chip_sha256": "eff2a90a6d1d5157e562f5e0bdf500805dd7cf5be7fa1c4341d3f1d4bbafdb81",
+   "counts": {
+    "dry": 5913,
+    "flooded": 476
+   },
+   "counts_usable": {
+    "dry": 5913,
+    "flooded": 476
+   },
+   "date": [
+    "2010-07-27",
+    "2010-08-08"
+   ],
+   "event": "gfd_3698",
+   "id": "gfd_3698",
+   "label_sha256": "92c9a5370bd2eca97cba78ad47685427c6edcafd01fac0233f5d1cdf18475757",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3698_From_20100727_to_20100808.zip"
+  },
+  {
+   "box": [
+    93.34811,
+    26.714,
+    93.54753,
+    26.89294
+   ],
+   "cause": "Torrential Rains",
+   "centre": [
+    93.44757959584824,
+    26.80237533282574
+   ],
+   "chip_sha256": "4ae12d256c196edca943e964d9ed2fc8990b9bbaef1500213d1fe89e32611834",
+   "counts": {
+    "dry": 4420,
+    "flooded": 1841
+   },
+   "counts_usable": {
+    "dry": 4399,
+    "flooded": 1746
+   },
+   "date": [
+    "2010-09-05",
+    "2010-09-17"
+   ],
+   "event": "gfd_3713",
+   "id": "gfd_3713",
+   "label_sha256": "ca034527bf707ed80575d17fc9d75413e5c3781f057fdd7fbe25a97b54c432c1",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3713_From_20100905_to_20100917.zip"
+  },
+  {
+   "box": [
+    99.88797,
+    16.79218,
+    100.0743,
+    16.97158
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    99.98061308684873,
+    16.882347702106575
+   ],
+   "counts": {
+    "dry": 3577,
+    "flooded": 2823
+   },
+   "date": [
+    "2010-09-20",
+    "2010-09-30"
+   ],
+   "id": "gfd_3723",
+   "label_sha256": "314403160bda79de915baf29d3a7cf2a3d2e8f5cf2b91ac10a55146670e4e892",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:s1_sukhothai_2024",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3723_From_20100920_to_20100930.zip"
+  },
+  {
+   "box": [
+    132.11456,
+    -1.34992,
+    132.29207,
+    -1.17126
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    132.20439745048262,
+    -1.2600630609579535
+   ],
+   "chip_sha256": "e9fde54d5c8bc3f8530e4d8f8618ed8b07e04115c908b2aea1aaeada63a21aad",
+   "counts": {
+    "dry": 4697,
+    "flooded": 139
+   },
+   "counts_usable": {
+    "dry": 4697,
+    "flooded": 139
+   },
+   "date": [
+    "2010-10-02",
+    "2010-10-06"
+   ],
+   "event": "gfd_3726",
+   "id": "gfd_3726",
+   "label_sha256": "b29045d84c5f3c2eab2b37c849b854c09803f29991b6fef1db6f6f141ac40492",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3726_From_20101002_to_20101006.zip"
+  },
+  {
+   "box": [
+    -72.41364,
+    8.99208,
+    -72.23278,
+    9.17184
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -72.32378516896232,
+    9.083028903430222
+   ],
+   "chip_sha256": "776f907a2d81a333e7748791ac05be0faf4ec5398c25bbfa974555648c67b651",
+   "counts": {
+    "dry": 4439,
+    "flooded": 1907
+   },
+   "counts_usable": {
+    "dry": 4439,
+    "flooded": 1907
+   },
+   "date": [
+    "2010-11-25",
+    "2010-12-20"
+   ],
+   "event": "gfd_3754",
+   "id": "gfd_3754",
+   "label_sha256": "de489b2931c4f4a766d46dd4c79c721de54a238d7c3d17de83f50ec6b1443021",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3754_From_20101125_to_20101220.zip"
+  },
+  {
+   "box": [
+    19.1097,
+    42.1993,
+    19.35413,
+    42.38078
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    19.231688937187407,
+    42.290219052516846
+   ],
+   "chip_sha256": "94b1e34caed28d7f7600b7c5b0ffaed2700db79f8165f29ccd4d55003e89ebf9",
+   "counts": {
+    "dry": 1572,
+    "flooded": 1920
+   },
+   "counts_usable": {
+    "dry": 1572,
+    "flooded": 1920
+   },
+   "date": [
+    "2010-12-03",
+    "2010-12-17"
+   ],
+   "event": "gfd_3756",
+   "id": "gfd_3756",
+   "label_sha256": "0daf72fd92549ee1558cf363546583c425b75491582782dca6009326ce93ac8b",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3756_From_20101203_to_20101217.zip"
+  },
+  {
+   "box": [
+    -57.02012,
+    -18.38585,
+    -56.83314,
+    -18.20727
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -56.92586213486727,
+    -18.297018238687215
+   ],
+   "chip_sha256": "dbe6b15d68abe0ec16493b5486c210dedfa678db6ae64357130b60ef6c427688",
+   "counts": {
+    "dry": 721,
+    "flooded": 5679
+   },
+   "counts_usable": {
+    "dry": 721,
+    "flooded": 5679
+   },
+   "date": [
+    "2011-01-30",
+    "2011-01-31"
+   ],
+   "event": "gfd_3775",
+   "id": "gfd_3775",
+   "label_sha256": "2d5ce3ebd0988ef3adbaeea63126f18afcdae2e8e0851a2391a336aa4d575113",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3775_From_20110130_to_20110131.zip"
+  },
+  {
+   "box": [
+    120.56044,
+    14.79317,
+    120.74582,
+    14.97346
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    120.65266861486306,
+    14.882602685233083
+   ],
+   "chip_sha256": "e06ef52a7bb915e2ab07f294a0a8edff18464fe51cb3c41e26327bc6ef3a515d",
+   "counts": {
+    "dry": 2445,
+    "flooded": 2060
+   },
+   "counts_usable": {
+    "dry": 2444,
+    "flooded": 2060
+   },
+   "date": [
+    "2011-02-01",
+    "2011-02-04"
+   ],
+   "event": "gfd_3777",
+   "id": "gfd_3777",
+   "label_sha256": "8c936010a4aab10119b2eb5dc875f0034eef35ad6448246dd3c601d991e61549",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3777_From_20110201_to_20110204.zip"
+  },
+  {
+   "box": [
+    -67.399,
+    -13.89211,
+    -67.21506,
+    -13.71234
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -67.30772558298474,
+    -13.80285984780976
+   ],
+   "chip_sha256": "834b99d18eb7192d5aad4edc72e96d1c99087010ffe71fc9dc535030055be56e",
+   "counts": {
+    "dry": 5588,
+    "flooded": 554
+   },
+   "counts_usable": {
+    "dry": 5588,
+    "flooded": 554
+   },
+   "date": [
+    "2011-02-14",
+    "2011-02-26"
+   ],
+   "event": "gfd_3782",
+   "id": "gfd_3782",
+   "label_sha256": "c2fc3c0d636c586b3dccc0131dbd7202e221084c2a2de3d5a08563121b8e6674",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3782_From_20110214_to_20110226.zip"
+  },
+  {
+   "box": [
+    147.17542,
+    -41.75081,
+    147.41346,
+    -41.57232
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    147.29371344823264,
+    -41.660648358717125
+   ],
+   "chip_sha256": "5cd01b4a0f70906dbe0a3b854812c794ac014a83e4991cd5c4351df0be858409",
+   "counts": {
+    "dry": 5346,
+    "flooded": 417
+   },
+   "counts_usable": {
+    "dry": 5346,
+    "flooded": 417
+   },
+   "date": [
+    "2011-03-22",
+    "2011-03-28"
+   ],
+   "event": "gfd_3793",
+   "id": "gfd_3793",
+   "label_sha256": "930eda52a868094f2a71fe01f45ad45c04c7aa2b7f00be5f9412d3c57584ea28",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3793_From_20110322_to_20110328.zip"
+  },
+  {
+   "box": [
+    -42.22834,
+    -9.90454,
+    -42.04693,
+    -9.72461
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -42.13746974788379,
+    -9.814760346130122
+   ],
+   "chip_sha256": "daa825715c0d8ffb044313a8308471f47966c8c07b42c6b2debf4393216d80bc",
+   "counts": {
+    "dry": 1049,
+    "flooded": 3420
+   },
+   "counts_usable": {
+    "dry": 1049,
+    "flooded": 3372
+   },
+   "date": [
+    "2011-05-08",
+    "2011-05-11"
+   ],
+   "event": "gfd_3810",
+   "id": "gfd_3810",
+   "label_sha256": "2a1cb487325b309090d71ee438ac22a7c301d77d76352ad8e65ba9c67f3b9155",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3810_From_20110508_to_20110511.zip"
+  },
+  {
+   "box": [
+    32.32213,
+    30.95332,
+    32.53016,
+    31.13244
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    32.425182998778,
+    31.043746120747734
+   ],
+   "chip_sha256": "59364ff3b54ce0732ceed3b6f538cd249c45fab40b86f364c91cae1baadc7b9d",
+   "counts": {
+    "dry": 4991,
+    "flooded": 1240
+   },
+   "counts_usable": {
+    "dry": 4991,
+    "flooded": 1239
+   },
+   "date": [
+    "2011-10-08",
+    "2011-10-10"
+   ],
+   "event": "gfd_3870",
+   "id": "gfd_3870",
+   "label_sha256": "ab549fd1dfe7cde5fcf46364b6db8054af8a2ddf2b502e2fff7d140ce670bbac",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3870_From_20111008_to_20111010.zip"
+  },
+  {
+   "box": [
+    0.38654,
+    5.73323,
+    0.56557,
+    5.91252
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    0.4764042599132807,
+    5.822700324173344
+   ],
+   "chip_sha256": "127b9f26025894f9eb6b463ac202e14d74687e8845626534f117d9bf9f7848c5",
+   "counts": {
+    "dry": 3437,
+    "flooded": 565
+   },
+   "counts_usable": {
+    "dry": 3406,
+    "flooded": 559
+   },
+   "date": [
+    "2011-10-26",
+    "2011-10-29"
+   ],
+   "event": "gfd_3872",
+   "id": "gfd_3872",
+   "label_sha256": "4d8a8affbaba03a72efb76e817e3af7c06eabee9619e4408ec960c28cdb4fdd1",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3872_From_20111026_to_20111029.zip"
+  },
+  {
+   "box": [
+    41.5392,
+    0.6405,
+    41.71662,
+    0.8191
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    41.628604002561715,
+    0.7305549048102007
+   ],
+   "counts": {
+    "dry": 6384,
+    "flooded": 16
+   },
+   "date": [
+    "2011-11-09",
+    "2011-11-15"
+   ],
+   "id": "gfd_3874",
+   "label_sha256": "f4b2ca18a7eb1d34af6f5a501347e44f3f13655c4a4e7b8ea831ff1964c9bc3c",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "fewer than 50 flooded or 50 dry cells",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3874_From_20111109_to_20111115.zip"
+  },
+  {
+   "box": [
+    34.76179,
+    4.85437,
+    34.94034,
+    5.03345
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    34.851529599106875,
+    4.944609226737248
+   ],
+   "chip_sha256": "5fe07fa12595c0232652a07e8469f150f5ae22683cba0ac8871474ef6f9c09b4",
+   "counts": {
+    "dry": 5035,
+    "flooded": 1365
+   },
+   "counts_usable": {
+    "dry": 5035,
+    "flooded": 1365
+   },
+   "date": [
+    "2011-11-09",
+    "2011-12-20"
+   ],
+   "event": "gfd_3875",
+   "id": "gfd_3875",
+   "label_sha256": "b52183c502f13c6f1bbf4be4b03909e1ee82e256879aa567512bfb2fe9c5ecd4",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3875_From_20111109_to_20111220.zip"
+  },
+  {
+   "box": [
+    -74.89201,
+    8.82824,
+    -74.71227,
+    9.00697
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -74.80297687066441,
+    8.91756913646353
+   ],
+   "chip_sha256": "06f81c144aff74488aac5c9e4edc3e4359d069b6cc10e92103ea4cedf9b1ab67",
+   "counts": {
+    "dry": 789,
+    "flooded": 5329
+   },
+   "counts_usable": {
+    "dry": 789,
+    "flooded": 5329
+   },
+   "date": [
+    "2011-11-09",
+    "2011-12-22"
+   ],
+   "event": "gfd_3876",
+   "id": "gfd_3876",
+   "label_sha256": "e73c02480378887974fc0afeafb68e2e3848f7196e5658d5a8a77affb401e752",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3876_From_20111109_to_20111222.zip"
+  },
+  {
+   "box": [
+    32.63806,
+    -26.31541,
+    32.83619,
+    -26.13672
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    32.736371985477305,
+    -26.22534743943555
+   ],
+   "chip_sha256": "ec0319b8b747871256b4a64e7d0ee3403c111927f157a7e6942d58c932d6c01a",
+   "counts": {
+    "dry": 1598,
+    "flooded": 688
+   },
+   "counts_usable": {
+    "dry": 1593,
+    "flooded": 621
+   },
+   "date": [
+    "2011-11-27",
+    "2011-12-02"
+   ],
+   "event": "gfd_3880",
+   "id": "gfd_3880",
+   "label_sha256": "592b480b834b679108cbef98ed8a3f63aab98ec55e15e8a00f903c6dfc80cd3c",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3880_From_20111127_to_20111202.zip"
+  },
+  {
+   "box": [
+    107.88591,
+    -6.41406,
+    108.06526,
+    -6.23461
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    107.97623822563203,
+    -6.323561375939242
+   ],
+   "chip_sha256": "fa38e1c0b7ac50561a4a79589f19cdca33759331ff07f5a50beb0a83d74a5700",
+   "counts": {
+    "dry": 2325,
+    "flooded": 2616
+   },
+   "counts_usable": {
+    "dry": 2325,
+    "flooded": 2615
+   },
+   "date": [
+    "2011-12-18",
+    "2012-01-04"
+   ],
+   "event": "gfd_3888",
+   "id": "gfd_3888",
+   "label_sha256": "30ed081c493d537db651ecd482c5452bb84f7c38bd34afe74172ea3084d757cf",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3888_From_20111218_to_20120104.zip"
+  },
+  {
+   "box": [
+    100.21636,
+    7.77,
+    100.39603,
+    7.94917
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    100.30713513471123,
+    7.858953176158655
+   ],
+   "chip_sha256": "bfb049fc21e11e9c7464742e68a21d6fb618ba2d21576f09739a1e368ba6017b",
+   "counts": {
+    "dry": 2197,
+    "flooded": 2290
+   },
+   "counts_usable": {
+    "dry": 2197,
+    "flooded": 2278
+   },
+   "date": [
+    "2012-01-01",
+    "2012-01-09"
+   ],
+   "event": "gfd_3889",
+   "id": "gfd_3889",
+   "label_sha256": "bb2c4beb2d14fc350a0555de447f2af7f7d64d48fe1b5614b00a2db1f15b4c27",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3889_From_20120101_to_20120109.zip"
+  },
+  {
+   "box": [
+    106.21167,
+    -6.09517,
+    106.39051,
+    -5.91612
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    106.30197476384757,
+    -6.005202945655337
+   ],
+   "chip_sha256": "619a05f396d15dc8aa3e7f810fde468c1946a75ff15095ed5b6e76f96b4395b1",
+   "counts": {
+    "dry": 2816,
+    "flooded": 759
+   },
+   "counts_usable": {
+    "dry": 2814,
+    "flooded": 745
+   },
+   "date": [
+    "2012-01-27",
+    "2012-01-29"
+   ],
+   "event": "gfd_3895",
+   "id": "gfd_3895",
+   "label_sha256": "744bb0c5de264ac62d678ed70e9c9f70dd90ea337840051ba57f3d70ee925f7f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3895_From_20120127_to_20120129.zip"
+  },
+  {
+   "box": [
+    28.41947,
+    41.00045,
+    28.6587,
+    41.18144
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    28.538915129424623,
+    41.090707599767946
+   ],
+   "chip_sha256": "55d65eeab98a7552a9d08963d298fbc12d31898c0537cc7c0a8e23fd39912654",
+   "counts": {
+    "dry": 3995,
+    "flooded": 168
+   },
+   "counts_usable": {
+    "dry": 3993,
+    "flooded": 167
+   },
+   "date": [
+    "2012-02-03",
+    "2012-02-06"
+   ],
+   "event": "gfd_3897",
+   "id": "gfd_3897",
+   "label_sha256": "e43f38f588220c9d3498f4ca059ab11203f5814d2a35775dfb435ef5c8eee34d",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3897_From_20120203_to_20120206.zip"
+  },
+  {
+   "box": [
+    107.35681,
+    -6.22921,
+    107.53597,
+    -6.0499
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    107.44697971969401,
+    -6.139178977418796
+   ],
+   "chip_sha256": "e70a53abc088165316ed3345c6f126bfd511650a1a18e7f2895028dc164c77df",
+   "counts": {
+    "dry": 1760,
+    "flooded": 2586
+   },
+   "counts_usable": {
+    "dry": 1760,
+    "flooded": 2552
+   },
+   "date": [
+    "2012-02-12",
+    "2012-02-14"
+   ],
+   "event": "gfd_3899",
+   "id": "gfd_3899",
+   "label_sha256": "70c376a1d36834159bd0dbd64f45e756260e775a62961917d0b068652b69516a",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3899_From_20120212_to_20120214.zip"
+  },
+  {
+   "box": [
+    120.59548,
+    14.77546,
+    120.78083,
+    14.95573
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    120.68894803422306,
+    14.865726345197878
+   ],
+   "chip_sha256": "38dfb3f6614f4d194a786b52ed03cf8b5100d3fed0335c5153d88d713b1829c2",
+   "counts": {
+    "dry": 1395,
+    "flooded": 2866
+   },
+   "counts_usable": {
+    "dry": 1395,
+    "flooded": 2865
+   },
+   "date": [
+    "2012-02-20",
+    "2012-02-27"
+   ],
+   "event": "gfd_3900",
+   "id": "gfd_3900",
+   "label_sha256": "15ac6cc5c44523867a9b4714c6c1beb006b312eca0def43934e95f0579c703ea",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3900_From_20120220_to_20120227.zip"
+  },
+  {
+   "box": [
+    112.45882,
+    -7.23626,
+    112.63822,
+    -7.05707
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    112.54865313038243,
+    -7.1473544452947815
+   ],
+   "chip_sha256": "7653a42cdc36ffb3452015efca952dc212f36f33b8c1e110a65a0609e78b135d",
+   "counts": {
+    "dry": 4050,
+    "flooded": 1732
+   },
+   "counts_usable": {
+    "dry": 4050,
+    "flooded": 1730
+   },
+   "date": [
+    "2012-02-20",
+    "2012-02-27"
+   ],
+   "event": "gfd_3902",
+   "id": "gfd_3902",
+   "label_sha256": "6ce379cc569e3a6616bd7638e6147343300d6c62381acba6ccdd7f8a1a4952dd",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3902_From_20120220_to_20120227.zip"
+  },
+  {
+   "box": [
+    -0.91326,
+    35.44988,
+    -0.69068,
+    35.6318
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -0.8028551202332492,
+    35.54131109903344
+   ],
+   "chip_sha256": "021eaa57d7e1442e739e66abe6c0fd25bf0f0ba528fb4a8f8e8a6bfb06bffb23",
+   "counts": {
+    "dry": 3538,
+    "flooded": 2187
+   },
+   "counts_usable": {
+    "dry": 3538,
+    "flooded": 2187
+   },
+   "date": [
+    "2012-02-25",
+    "2012-02-27"
+   ],
+   "event": "gfd_3904",
+   "id": "gfd_3904",
+   "label_sha256": "8232fe238efae0976a55ac6ed4a4ff1a03cda2db1d055216844e063902240e7f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3904_From_20120225_to_20120227.zip"
+  },
+  {
+   "box": [
+    124.31406,
+    7.08468,
+    124.49343,
+    7.26383
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    124.40478530986937,
+    7.173578606553521
+   ],
+   "chip_sha256": "0b5903cadea5feb29d81f73f5e34b76657ed50e5cbcac78cbf0899a8eccb82cf",
+   "counts": {
+    "dry": 5691,
+    "flooded": 552
+   },
+   "counts_usable": {
+    "dry": 5691,
+    "flooded": 552
+   },
+   "date": [
+    "2012-03-26",
+    "2012-03-30"
+   ],
+   "event": "gfd_3914",
+   "id": "gfd_3914",
+   "label_sha256": "363ce38a183fc71db1940dc18477a351daa050a70bafdf97ddbbca81767ab166",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3914_From_20120326_to_20120330.zip"
+  },
+  {
+   "box": [
+    -55.76739,
+    -15.01292,
+    -55.5827,
+    -14.83334
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -55.67551804473206,
+    -14.923594774418474
+   ],
+   "chip_sha256": "3f9db0d3ec467987bf9c061d2d8d82545ba2a80a62558224b64e56fd4951652c",
+   "counts": {
+    "dry": 3014,
+    "flooded": 2261
+   },
+   "counts_usable": {
+    "dry": 3014,
+    "flooded": 2261
+   },
+   "date": [
+    "2012-04-05",
+    "2012-04-26"
+   ],
+   "event": "gfd_3919",
+   "id": "gfd_3919",
+   "label_sha256": "7849aa18be1e4770329ce8c7a00d54113ebaeef5a9d91aae56d92267ce5c0feb",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3919_From_20120405_to_20120426.zip"
+  },
+  {
+   "box": [
+    -96.35257,
+    31.89517,
+    -96.13843,
+    32.07768
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -96.24502503249215,
+    31.985559771339762
+   ],
+   "chip_sha256": "b91dcd6c1822b3f60a3e4b8973e1933bacaf1eeeaf83bbc77e60fc7871400e04",
+   "counts": {
+    "dry": 4555,
+    "flooded": 1843
+   },
+   "counts_usable": {
+    "dry": 4555,
+    "flooded": 1843
+   },
+   "date": [
+    "2012-07-13",
+    "2012-07-16"
+   ],
+   "event": "gfd_3948",
+   "id": "gfd_3948",
+   "label_sha256": "a9d76852b6881eacaf3f54406e371e6bf54c5c0279555fa71ebd99b7166d8872",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3948_From_20120713_to_20120716.zip"
+  },
+  {
+   "box": [
+    -1.38461,
+    54.58785,
+    -1.07072,
+    54.76973
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -1.2269442549682106,
+    54.67778825079531
+   ],
+   "chip_sha256": "531dd2c9d6540ec6ac6068ada13939c1171f950801383838341b1591cbc77311",
+   "counts": {
+    "dry": 3360,
+    "flooded": 446
+   },
+   "counts_usable": {
+    "dry": 3358,
+    "flooded": 445
+   },
+   "date": [
+    "2012-08-04",
+    "2012-08-06"
+   ],
+   "event": "gfd_3962",
+   "id": "gfd_3962",
+   "label_sha256": "55a49c78638f4c4e3148bef93793460eab5422a00e67a163ed9ad0734fe1e2d2",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3962_From_20120804_to_20120806.zip"
+  },
+  {
+   "box": [
+    141.33389,
+    38.47236,
+    141.56167,
+    38.65121
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    141.4472679099721,
+    38.561822389254196
+   ],
+   "chip_sha256": "c9c2c71e63f76d6d6f3491df664d248e30b3e85a437dd3728315245ccc9cfcb7",
+   "counts": {
+    "dry": 578,
+    "flooded": 71
+   },
+   "counts_usable": {
+    "dry": 578,
+    "flooded": 70
+   },
+   "date": [
+    "2012-08-12",
+    "2012-08-20"
+   ],
+   "event": "gfd_3969",
+   "id": "gfd_3969",
+   "label_sha256": "39c282dc8835bb6947ce951be791dfea4c3efca078535111ac54b2f57ab2e54f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3969_From_20120812_to_20120820.zip"
+  },
+  {
+   "box": [
+    -15.84962,
+    13.51389,
+    -15.66649,
+    13.69301
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -15.75709033009531,
+    13.603133187711487
+   ],
+   "chip_sha256": "9010a716aae338f6d17f4dfd66dc743a799e53d47b7a0f79a1f28cda40045bc7",
+   "counts": {
+    "dry": 6095,
+    "flooded": 280
+   },
+   "counts_usable": {
+    "dry": 6095,
+    "flooded": 280
+   },
+   "date": [
+    "2012-08-24",
+    "2012-08-29"
+   ],
+   "event": "gfd_3971",
+   "id": "gfd_3971",
+   "label_sha256": "5447de5f68990c2cbac44322ca88a5a6a3b659fcadd5dbaaa12be764d4e51983",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3971_From_20120824_to_20120829.zip"
+  },
+  {
+   "box": [
+    109.58909,
+    40.4227,
+    109.82557,
+    40.60319
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    109.70871092810876,
+    40.51191645655711
+   ],
+   "chip_sha256": "805bf303bce558b97ce03fa72791819b94d69f702c5f06a9398804d1a72747d5",
+   "counts": {
+    "dry": 5130,
+    "flooded": 1240
+   },
+   "counts_usable": {
+    "dry": 5128,
+    "flooded": 1100
+   },
+   "date": [
+    "2012-08-25",
+    "2012-08-29"
+   ],
+   "event": "gfd_3975",
+   "id": "gfd_3975",
+   "label_sha256": "03c09e769fc538a24d3e7d8a33f4c37beb64194721c6eaf59ab324c2c960c9dc",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3975_From_20120825_to_20120829.zip"
+  },
+  {
+   "box": [
+    70.7144,
+    24.00978,
+    70.91114,
+    24.19038
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    70.81195162388632,
+    24.099579372188927
+   ],
+   "counts": {
+    "dry": 64,
+    "flooded": 6336
+   },
+   "date": [
+    "2012-09-16",
+    "2012-09-18"
+   ],
+   "id": "gfd_3983",
+   "label_sha256": "8f96e75a655114768cf7103da6e3ad5ace2d3d3bf2479605b81e76bf0ed17ee1",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r3pl_sindh_2017_002_021 (+1)",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3983_From_20120916_to_20120918.zip"
+  },
+  {
+   "box": [
+    37.47385,
+    35.92431,
+    37.69614,
+    36.10491
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    37.583995285537895,
+    36.01435648240407
+   ],
+   "chip_sha256": "6bf8126a3649b4d72b2c892851c39f3e1402f08f260033eada94d9cb49d9cabc",
+   "counts": {
+    "dry": 3409,
+    "flooded": 2536
+   },
+   "counts_usable": {
+    "dry": 3409,
+    "flooded": 2536
+   },
+   "date": [
+    "2012-12-02",
+    "2012-12-04"
+   ],
+   "event": "gfd_4006",
+   "id": "gfd_4006",
+   "label_sha256": "cb90125756a11aa4ef247683ef736308136bcb7a6aa00c8c75e89e6d9a44de90",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4006_From_20121202_to_20121204.zip"
+  },
+  {
+   "box": [
+    -67.13696,
+    -2.83367,
+    -66.95909,
+    -2.6548
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -67.04851742488222,
+    -2.7450483179073735
+   ],
+   "chip_sha256": "3d3a9af9a98a233deb8ebd2df023d303f6de0bdf73f37b8cd082b7a7cc23684a",
+   "counts": {
+    "dry": 5349,
+    "flooded": 240
+   },
+   "counts_usable": {
+    "dry": 5299,
+    "flooded": 235
+   },
+   "date": [
+    "2013-01-04",
+    "2013-01-10"
+   ],
+   "event": "gfd_4017",
+   "id": "gfd_4017",
+   "label_sha256": "a495f8cae2a4e4fb96961ba8b4f4fefd3d13415a2dcf8057bc1635444d752851",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4017_From_20130104_to_20130110.zip"
+  },
+  {
+   "box": [
+    -97.37296,
+    26.33549,
+    -97.17233,
+    26.51613
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -97.2722099165019,
+    26.42575323720213
+   ],
+   "chip_sha256": "af34a2460c8cd3ed0b59671f1a1d27c62ca6d79268b26d4d728a248d88d1549d",
+   "counts": {
+    "dry": 641,
+    "flooded": 1252
+   },
+   "counts_usable": {
+    "dry": 590,
+    "flooded": 1186
+   },
+   "date": [
+    "2013-10-31",
+    "2013-11-10"
+   ],
+   "event": "gfd_4101",
+   "id": "gfd_4101",
+   "label_sha256": "49ca30263537adf2a8ffff04e0ab23e4dad9a60c2ed620cb1139ed65cfcfcfbc",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4101_From_20131031_to_20131110.zip"
+  },
+  {
+   "box": [
+    150.44067,
+    -23.11643,
+    150.63648,
+    -22.93519
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    150.53911051710608,
+    -23.02631431591068
+   ],
+   "chip_sha256": "10bbb87fe9a91ccdcfec2ae387508844fed328c9f9ecca30d97b37fb393c34dc",
+   "counts": {
+    "dry": 5309,
+    "flooded": 708
+   },
+   "counts_usable": {
+    "dry": 5309,
+    "flooded": 708
+   },
+   "date": [
+    "2014-03-24",
+    "2014-03-30"
+   ],
+   "event": "gfd_4130",
+   "id": "gfd_4130",
+   "label_sha256": "442b15d51d4dbf13b1d57345229660d60b4d5ff4f66debba2b77798d9feb5a98",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4130_From_20140324_to_20140330.zip"
+  },
+  {
+   "box": [
+    36.51796,
+    -8.33322,
+    36.69821,
+    -8.15366
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    36.6080371691197,
+    -8.242512510505561
+   ],
+   "chip_sha256": "95ecc497bbed0c49274347b871c15c7d8ee5770cce4a3e352fe9f69cb1583c61",
+   "counts": {
+    "dry": 3548,
+    "flooded": 2800
+   },
+   "counts_usable": {
+    "dry": 3548,
+    "flooded": 2800
+   },
+   "date": [
+    "2014-04-18",
+    "2014-05-01"
+   ],
+   "event": "gfd_4137",
+   "id": "gfd_4137",
+   "label_sha256": "9ba7a4da72ff0473a75f6cc42382dc993aba7072aa38b466b9de360d04dc4269",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4137_From_20140418_to_20140501.zip"
+  },
+  {
+   "box": [
+    -13.85234,
+    28.91551,
+    -13.64746,
+    29.09562
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -13.75041372599019,
+    29.006726176668064
+   ],
+   "chip_sha256": "9dae32791c2bfd5250ad00ca08c36e53dbd7055d377f98817c3a4f9480b4d1d2",
+   "counts": {
+    "dry": 1345,
+    "flooded": 1997
+   },
+   "counts_usable": {
+    "dry": 1345,
+    "flooded": 1994
+   },
+   "date": [
+    "2014-10-19",
+    "2014-10-22"
+   ],
+   "event": "gfd_4199",
+   "id": "gfd_4199",
+   "label_sha256": "6a5a1f953c1dabc3a720f769cf577b20ae26d87e4f262df664aa739cc2e51de5",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4199_From_20141019_to_20141022.zip"
+  },
+  {
+   "box": [
+    -113.17727,
+    26.91274,
+    -112.97506,
+    27.09387
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -113.07647206757379,
+    27.00389381335101
+   ],
+   "chip_sha256": "41461313af4bdaaec2906dd0aae66100b94dcc8865c9d52a355d3ad4cfe144d8",
+   "counts": {
+    "dry": 4783,
+    "flooded": 975
+   },
+   "counts_usable": {
+    "dry": 4783,
+    "flooded": 974
+   },
+   "date": [
+    "2014-12-11",
+    "2014-12-14"
+   ],
+   "event": "gfd_4213",
+   "id": "gfd_4213",
+   "label_sha256": "d6c00c69ed7cf2425961d8baf93c78d6cf16d689f16bce8e96aca0bd5d6ff5a2",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4213_From_20141211_to_20141214.zip"
+  },
+  {
+   "box": [
+    112.40213,
+    -7.198,
+    112.5815,
+    -7.01883
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    112.4913735386036,
+    -7.107465016816942
+   ],
+   "chip_sha256": "a8925c7c36c658c6b1c83ba2b1cdcb96fd13c3349a966fc2ca49aec610b67c77",
+   "counts": {
+    "dry": 3219,
+    "flooded": 2980
+   },
+   "counts_usable": {
+    "dry": 3219,
+    "flooded": 2980
+   },
+   "date": [
+    "2015-03-15",
+    "2015-03-23"
+   ],
+   "event": "gfd_4231",
+   "id": "gfd_4231",
+   "label_sha256": "00078fc14ec256413b28bc2974f0f625a43ceb85ef381ff1f5659ec836d322a5",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4231_From_20150315_to_20150323.zip"
+  },
+  {
+   "box": [
+    15.64607,
+    -9.86337,
+    15.82653,
+    -9.68436
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    15.737065019439571,
+    -9.774638303380005
+   ],
+   "chip_sha256": "2e0812b76db41d2bb0e4c70bc156883a39d369568f11a34b393f883fb0444774",
+   "counts": {
+    "dry": 4987,
+    "flooded": 945
+   },
+   "counts_usable": {
+    "dry": 4987,
+    "flooded": 945
+   },
+   "date": [
+    "2015-03-09",
+    "2015-03-23"
+   ],
+   "event": "gfd_4233",
+   "id": "gfd_4233",
+   "label_sha256": "6c719e9fadadc25c34eaa37cb22229413ddee727e4d22fd59de0d4ae18c87a1e",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4233_From_20150309_to_20150323.zip"
+  },
+  {
+   "box": [
+    79.67655,
+    10.22309,
+    79.85758,
+    10.40236
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    79.76741609502108,
+    10.311844618182176
+   ],
+   "chip_sha256": "20020ce7d04644f86458ebd2ffc8cd6b847a7765cf506e5b5e2d08e3ce490825",
+   "counts": {
+    "dry": 3035,
+    "flooded": 797
+   },
+   "counts_usable": {
+    "dry": 3019,
+    "flooded": 765
+   },
+   "date": [
+    "2015-05-17",
+    "2015-05-21"
+   ],
+   "event": "gfd_4251",
+   "id": "gfd_4251",
+   "label_sha256": "018fad5b8f752a9e66df7272d6c5a7320d002549821972031404cec4f6f6bdd7",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4251_From_20150517_to_20150521.zip"
+  },
+  {
+   "box": [
+    -89.24725,
+    36.95181,
+    -89.02032,
+    37.13371
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -89.13389732825385,
+    37.04261598330059
+   ],
+   "chip_sha256": "711701c4a38b332a438f45e3a8dc51e74fcbe0151cc3745beec59ffc8990102b",
+   "counts": {
+    "dry": 3286,
+    "flooded": 869
+   },
+   "counts_usable": {
+    "dry": 3286,
+    "flooded": 869
+   },
+   "date": [
+    "2015-07-18",
+    "2015-07-21"
+   ],
+   "event": "gfd_4274",
+   "id": "gfd_4274",
+   "label_sha256": "58c8e5006c419e0343c81d697caa0dee1c98362f14da7dabde4ba093311e7adc",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4274_From_20150718_to_20150721.zip"
+  },
+  {
+   "box": [
+    106.49412,
+    9.78073,
+    106.67505,
+    9.96014
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    106.58449665136845,
+    9.870358561709637
+   ],
+   "chip_sha256": "8fa04e214d5d47106549cc3dee3891eeebd1a5314137c0a5ad5d4d80ddfef049",
+   "counts": {
+    "dry": 2919,
+    "flooded": 1196
+   },
+   "counts_usable": {
+    "dry": 2877,
+    "flooded": 1181
+   },
+   "date": [
+    "2015-07-25",
+    "2015-08-05"
+   ],
+   "event": "gfd_4280",
+   "id": "gfd_4280",
+   "label_sha256": "3361c4caae7cc5314c2dcc8f221756488474357c4e6e77c99d1056ecb165f523",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4280_From_20150725_to_20150805.zip"
+  },
+  {
+   "box": [
+    105.06247,
+    17.6852,
+    105.24895,
+    17.86386
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    105.1548929655325,
+    17.77470497266178
+   ],
+   "chip_sha256": "155ae3929963bb541e0f34e125cae7423230a1a9a692225ec81ade74ccbedd18",
+   "counts": {
+    "dry": 3960,
+    "flooded": 1234
+   },
+   "counts_usable": {
+    "dry": 3960,
+    "flooded": 1234
+   },
+   "date": [
+    "2015-09-07",
+    "2015-09-11"
+   ],
+   "event": "gfd_4293",
+   "id": "gfd_4293",
+   "label_sha256": "7d13dad1c27f8f06f3860e937746dbe25a6a64d88b7b8e8f7e9130e39ea85ef6",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4293_From_20150907_to_20150911.zip"
+  },
+  {
+   "box": [
+    32.01591,
+    18.74705,
+    32.2043,
+    18.92642
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    32.10956083130929,
+    18.835643912469486
+   ],
+   "chip_sha256": "f3c529b9febccd56844b44a27d6b72ca7aaf1ddab7aad4d8ca0aa3e56f9f9370",
+   "counts": {
+    "dry": 2096,
+    "flooded": 4131
+   },
+   "counts_usable": {
+    "dry": 2096,
+    "flooded": 4030
+   },
+   "date": [
+    "2015-10-24",
+    "2015-10-28"
+   ],
+   "event": "gfd_4305",
+   "id": "gfd_4305",
+   "label_sha256": "b62b1c635a9f4dac38eff917ce38fed2fb9fa7f4a3a31bf5fc91a7acb4ad7cd3",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4305_From_20151024_to_20151028.zip"
+  },
+  {
+   "box": [
+    -79.71548,
+    -1.99781,
+    -79.53781,
+    -1.81904
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -79.6256401383154,
+    -1.9073415104690312
+   ],
+   "counts": {
+    "dry": 5917,
+    "flooded": 401
+   },
+   "date": [
+    "2016-01-19",
+    "2016-01-29"
+   ],
+   "id": "gfd_4326",
+   "label_sha256": "d7153407c98e8c57e4c027d72f08e9ef3ee2ed4afaa54682b9f32eef75c5a991",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3-dev:emsr870_aoi13 (+1)",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4326_From_20160119_to_20160129.zip"
+  },
+  {
+   "box": [
+    148.15694,
+    -35.52717,
+    148.37728,
+    -35.34685
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    148.26831007005555,
+    -35.43711562598194
+   ],
+   "chip_sha256": "7544cc021c2b83f94d228418c0cfd0bef9d66fa6e7b41ea5aa45bc9a50208dc3",
+   "counts": {
+    "dry": 1215,
+    "flooded": 64
+   },
+   "counts_usable": {
+    "dry": 1215,
+    "flooded": 64
+   },
+   "date": [
+    "2016-01-27",
+    "2016-01-29"
+   ],
+   "event": "gfd_4327",
+   "id": "gfd_4327",
+   "label_sha256": "61740a18f0ab72f740357adad1c33d5ee89325f41588a7eb48bca31eb89d7c64",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4327_From_20160127_to_20160129.zip"
+  },
+  {
+   "box": [
+    112.4021,
+    -7.18896,
+    112.58146,
+    -7.00979
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    112.49147733492549,
+    -7.098556517235658
+   ],
+   "chip_sha256": "b99ab29478e2db479c8060bd29072949331301adf452fb987589c4c4c00163fe",
+   "counts": {
+    "dry": 3388,
+    "flooded": 2807
+   },
+   "counts_usable": {
+    "dry": 3388,
+    "flooded": 2807
+   },
+   "date": [
+    "2016-01-18",
+    "2016-03-10"
+   ],
+   "event": "gfd_4330",
+   "id": "gfd_4330",
+   "label_sha256": "87213b5b1607e91ee70b619b87ef892b50d597cea8e6a10ea9495d330c1cbf6a",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4330_From_20160118_to_20160310.zip"
+  },
+  {
+   "box": [
+    108.10844,
+    -6.43986,
+    108.28777,
+    -6.26044
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    108.1982317916917,
+    -6.351069388835894
+   ],
+   "chip_sha256": "43c2fd8740059d5fe1e985d557bcbf5239e7e987bd7ae04dd0803a736e866c5e",
+   "counts": {
+    "dry": 2605,
+    "flooded": 2158
+   },
+   "counts_usable": {
+    "dry": 2605,
+    "flooded": 2158
+   },
+   "date": [
+    "2016-06-17",
+    "2016-06-24"
+   ],
+   "event": "gfd_4364",
+   "id": "gfd_4364",
+   "label_sha256": "3b28422da152e5b21becafe8725da474a1e6bce3ee9124fa5fd44e2e585e0adc",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4364_From_20160617_to_20160624.zip"
+  },
+  {
+   "box": [
+    32.39696,
+    15.49462,
+    32.58161,
+    15.67359
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    32.48848327747535,
+    15.584138805019046
+   ],
+   "chip_sha256": "63ddf2213a2d3c5e6dd8f6254416ef41d3d52ad0e49247a652e1f2ed553372fe",
+   "counts": {
+    "dry": 5646,
+    "flooded": 89
+   },
+   "counts_usable": {
+    "dry": 5603,
+    "flooded": 79
+   },
+   "date": [
+    "2016-06-30",
+    "2016-07-06"
+   ],
+   "event": "gfd_4369",
+   "id": "gfd_4369",
+   "label_sha256": "c014057012e1238fc075d5364bc1f8e46308c1a9261720528f2d25aa26dc7303",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4369_From_20160630_to_20160706.zip"
+  },
+  {
+   "box": [
+    99.0058,
+    14.33356,
+    99.1891,
+    14.51221
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    99.09837378757715,
+    14.423574780644067
+   ],
+   "chip_sha256": "894f1b2b7751fc5602f0916aa1d23401cd6b2f4a2409ad1732b7791c4c9d6a8d",
+   "counts": {
+    "dry": 1910,
+    "flooded": 119
+   },
+   "counts_usable": {
+    "dry": 1910,
+    "flooded": 119
+   },
+   "date": [
+    "2016-07-18",
+    "2016-07-19"
+   ],
+   "event": "gfd_4376",
+   "id": "gfd_4376",
+   "label_sha256": "c4b465d942eb3b1c2c5783d9f377ef57938646202818179e67686e28d863371a",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4376_From_20160718_to_20160719.zip"
+  },
+  {
+   "box": [
+    -77.2971,
+    38.48057,
+    -77.06517,
+    38.66265
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -77.18143530568712,
+    38.57080787659457
+   ],
+   "counts": {
+    "dry": 3405,
+    "flooded": 16
+   },
+   "date": [
+    "2016-07-30",
+    "2016-07-31"
+   ],
+   "id": "gfd_4386",
+   "label_sha256": "216846d35a06ace0485903bb44142f8a35eb07f3034c7c2852d1aa51b0ae1e31",
+   "licence": "CC BY-NC 4.0",
+   "qa": "excluded",
+   "reason": "fewer than 50 flooded or 50 dry cells",
+   "source": "GFD v1",
+   "status": "excluded",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4386_From_20160730_to_20160731.zip"
+  },
+  {
+   "box": [
+    118.58399,
+    -8.63738,
+    118.76416,
+    -8.45804
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    118.67348838156514,
+    -8.547925155737172
+   ],
+   "chip_sha256": "d24df77fb5b4d84d9f9ed47f20dcaae1ce09f54fa3401da0123c7a96281c07bb",
+   "counts": {
+    "dry": 2866,
+    "flooded": 113
+   },
+   "counts_usable": {
+    "dry": 2861,
+    "flooded": 104
+   },
+   "date": [
+    "2018-03-05",
+    "2018-03-06"
+   ],
+   "event": "gfd_4584",
+   "id": "gfd_4584",
+   "label_sha256": "c4338620751883ba88a3bdd79072186bfc33ffc55427ea3d15801d5f2ce2e94d",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4584_From_20180305_to_20180306.zip"
+  },
+  {
+   "box": [
+    -88.19918,
+    37.76013,
+    -87.97211,
+    37.94017
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    -88.08494450332935,
+    37.84916279336933
+   ],
+   "chip_sha256": "e97abdeb3b630c128467489ad6f293722399d999665a170573f4c0c050e131c4",
+   "counts": {
+    "dry": 4141,
+    "flooded": 1932
+   },
+   "counts_usable": {
+    "dry": 4140,
+    "flooded": 1929
+   },
+   "date": [
+    "2018-04-03",
+    "2018-04-08"
+   ],
+   "event": "gfd_4594",
+   "id": "gfd_4594",
+   "label_sha256": "3e31578bdbc0d4dd0c15d0b580ebc17d9419ac550ce3a7b106322b586d180e54",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4594_From_20180403_to_20180408.zip"
+  },
+  {
+   "box": [
+    31.13862,
+    -5.01105,
+    31.31715,
+    -4.83199
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    31.227016827631275,
+    -4.920605383755346
+   ],
+   "chip_sha256": "24424f5e4d1c02ec6a330f0287ff00e5f4695647fda9f281bfdc785296d48da5",
+   "counts": {
+    "dry": 3878,
+    "flooded": 2424
+   },
+   "counts_usable": {
+    "dry": 3878,
+    "flooded": 2424
+   },
+   "date": [
+    "2018-04-28",
+    "2018-05-01"
+   ],
+   "event": "gfd_4602",
+   "id": "gfd_4602",
+   "label_sha256": "05b824c643b0894432764bcd7ebb2dae6e64921730352eb3df95e352d7c92b88",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "not drawn",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4602_From_20180428_to_20180501.zip"
+  },
+  {
+   "box": [
+    31.16113,
+    -5.02015,
+    31.33966,
+    -4.84109
+   ],
+   "cause": "Torrential Rain",
+   "centre": [
+    31.25031395148042,
+    -4.929971499349225
+   ],
+   "chip_sha256": "f7e102c04f0e7ef86bbd30b2fa6c9f43848e8d302f7772ee801e33fb64f9e506",
+   "counts": {
+    "dry": 4525,
+    "flooded": 1809
+   },
+   "counts_usable": {
+    "dry": 4525,
+    "flooded": 1809
+   },
+   "date": [
+    "2018-04-23",
+    "2018-04-25"
+   ],
+   "event": "gfd_4603",
+   "id": "gfd_4603",
+   "label_sha256": "f5fe5910298b724ffdffc7dd4a583d47cd4ea5debe22dd27b76da31f2b10fa5c",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "used",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4603_From_20180423_to_20180425.zip"
+  },
+  {
+   "box": [
+    73.44405,
+    32.15364,
+    73.52987,
+    32.22662
+   ],
+   "cause": "Flood: Flash flood",
+   "centre": [
+    73.48699570055587,
+    32.190147178245496
+   ],
+   "counts": {
+    "dry": 11903,
+    "flooded": 59386
+   },
+   "date": [
+    "2025-08-29",
+    "2025-08-29"
+   ],
+   "id": "ems_emsr838",
+   "label_sha256": "3ef67eb8c717506c7f52eb22521cf9ebdd916b2c1e314d3558f1216a15a1730f",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "development registry: overlaps or within 1 km of round3:r3pl_punjab_2020_024_020",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR838"
+  },
+  {
+   "box": null,
+   "cause": "Flood: Flash flood",
+   "date": [
+    "2026-08-25",
+    "2026-08-25"
+   ],
+   "id": "ems_emsr927",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "no observed flood polygon in a public DEL or GRA product",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR927"
+  },
+  {
+   "box": [
+    25.40019,
+    35.15097,
+    25.48918,
+    35.22403
+   ],
+   "cause": "Flood: Flash flood",
+   "centre": [
+    25.44461142668455,
+    35.187490793463745
+   ],
+   "chip_sha256": "9b37b0062187782bbd5713d37abf540f5f4ae13b8799324c8027eb640b33baef",
+   "counts": {
+    "dry": 58277,
+    "flooded": 3575
+   },
+   "counts_usable": {
+    "dry": 58277,
+    "flooded": 3575
+   },
+   "date": [
+    "2026-10-01",
+    "2026-10-01"
+   ],
+   "event": "ems_emsr933",
+   "id": "ems_emsr933",
+   "label_sha256": "b7f1185cca7e3076bf87799de2823d868a3fc97a5c0176c999ac7ebbf5c1e5c7",
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "pass",
+   "reason": null,
+   "source": "Copernicus EMS",
+   "status": "used",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR933"
+  }
+ ],
+ "same_source_near_pairs_left_separate": 3,
+ "seed": 20261203,
+ "type": "flash_flood"
+}
