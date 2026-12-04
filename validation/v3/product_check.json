@@ -1,0 +1,32 @@
+{
+ "compound": {
+  "ok": null,
+  "reason": "not run: the type stopped at step 1 (1 qualifying compound event cluster, 2 are needed)",
+  "run": false
+ },
+ "embankment_dam_breach": {
+  "ok": null,
+  "reason": "not run: the type stopped at step 1 (fewer than 2 qualifying events (0 of 6 test candidates has both a published footprint with a usable licence and a published released volume))",
+  "run": false
+ },
+ "ice_jam": {
+  "area": "2 km x 2 km at the centre of v1 M8 snowmelt event gfd_2007",
+  "box_cells": 6400,
+  "centre": [
+   -158.6459597561908,
+   63.14038666890176
+  ],
+  "limits": {
+   "job_timeout_s": 900,
+   "peak_mb": 400.0,
+   "seconds": 240
+  },
+  "non_hosted_modules": [],
+  "ok": true,
+  "peak_mb": 157.2,
+  "reason": "within the limits",
+  "runtime": "local, hosted pins (deploy/requirements-api.txt), 1 thread, fresh process",
+  "scored_cells": 6122,
+  "seconds": 11.0
+ }
+}

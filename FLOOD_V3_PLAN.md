@@ -120,3 +120,16 @@ There's **no max and no OR**. Waterlogging isn't used (its model is trained on 5
 - Changing v1 or v2 records, events or code paths the app uses.
 - New types, new label sources (beyond the GFD, EMS and published maps listed here), extra methods or a second v3 attempt.
 - Claims of forecasting, depth, evacuation safety or building suitability.
+
+## 8. Decisions log (before `flood-v3-lock`, with nothing scored)
+Sections 1–7 are unchanged. Every choice the plan leaves open is in `validation/v3/protocol.py`, marked CHOICE.
+
+- **§3 says the compound events are "listed in v1's manifests" with the ambiguous-cause reason; they are not** (v1 dropped them before QA). They were derived from the same GFD/EMS metadata with v1's own rule (`validation/protocol.py` `cause_group`): 21 GFD events, no EMS activation. Their labels were not cached, so they were cut with v1's GFD cutter.
+- **M9, dam-breach component:** dam breach ships no classification method (M7 is `unavailable`, a scenario type), so "the average of the z-scores of the methods each component ships" is undefined for an event with that component; such events are excluded (rule 7). Decided from causes alone, before any label was read. It excluded 7 of the 21.
+- **M9, river component:** the river ships the v2 model, whose feature 7 (Dynamic World built-up share, the event year) exists only from 2015, so an event with a river component before 2015 has a missing input (v2's own rule). It excluded 10 of the 21.
+- **M9 result of step 1:** 1 qualifying cluster (gfd_4580 Albania + gfd_4581 Croatia, March 2018, joined by rule 5); 2 are needed, so M9 stays `unavailable`.
+- **M8, EMS:** the EMS event-type list has no ice-jam value; an activation counts when its own type, name or reason says ice jam (v1's M2 text rule). EMSR657 (Daugava 2023) says "melted snow and ice, as well as precipitation" and is listed as not an ice-jam activation.
+- **M8 split:** 4 qualifying clusters, so all are test and the fixed form is used (§4). The jam-site score's open details (channel = MERIT upstream area ≥ 10 km², 83 m grid, 1 km bend arms, width drop over 1 km, downstream by rising upstream area) are fixed in the protocol.
+- **M7 sources:** a footprint licence is usable only when stated (v1 used only CC BY / CC BY-SA). 0 of the 6 test candidates has an allowed footprint and a published volume (`data/validation/manifests_v3/embankment_dam_breach.json` lists what was found, every failed fetch, and why each fails). Two near misses: Patel/Solai has a CC BY satellite-derived extent, but from the Netherlands Red Cross 510 (an NGO, not a source §5 allows); Fundão has Minas Gerais government maps with no stated licence. M7 stays `unavailable`.
+- **Product check:** run only for M8, the one type with a test (11 s, 157 MB, within the limits); M9 and M7 stopped at step 1. M8 has no training events, so the area is the centre of v1's first M8 snowmelt event (a seen box, never a v3 test box).
+- **M7 development check** (Brumadinho, Sardoba; decides nothing): `validation/v3/dev_m7.json`.
