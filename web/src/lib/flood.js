@@ -41,7 +41,7 @@ export function recordText(record) {
 
 /** What the area's own result says, in one line. */
 function resultText(v) {
-  if (v?.kind === 'ranking') return `Ranks the area's own cells (${v.cells} of ${v.cell_m} m): the top 10 % and 25 % are the first to flood if such a flood happens.`
+  if (v?.kind === 'ranking') return `Ranks the area's own cells (${v.cells} of ${v.cell_m} m): the top 10 % and 25 % rank as the most flood-prone within it.`
   if (v?.kind === 'scenario') return `If ${v.lakes === 1 ? 'this lake' : `one of these ${v.lakes} lakes`} failed, water would run through the marked part of the area.`
   return null
 }
