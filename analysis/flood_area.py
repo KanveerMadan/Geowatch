@@ -18,6 +18,7 @@ import io
 import json
 import math
 import os
+import threading
 
 import numpy as np
 
@@ -186,11 +187,44 @@ def coastal(bbox) -> dict:
                    event=lv)
 
 
-def waterlogging(bbox) -> dict:
+_STARTED = {}
+
+
+def prefetch(bbox, root=None):
+    """Start M3's reads in the background. waterlogging() of the same area waits for them."""
+    from susceptibility import waterlogging_r3 as W
+    rec = R.load("waterlogging", root)
+    if rec is None or rec["outcome"] != R.VALIDATED:
+        return
+    w, s, e, n = bbox
+    box, done = {}, threading.Event()
+
+    def work():
+        try:
+            box["value"] = W.area_score((w + e) / 2, (s + n) / 2)
+        except BaseException as ex:             # noqa: BLE001  raised again by the stage
+            box["error"] = ex
+        done.set()
+    _STARTED[tuple(bbox)] = (box, done)
+    threading.Thread(target=work, daemon=True, name="flood:waterlogging:reads").start()
+
+
+def _scored(bbox):
     from susceptibility import waterlogging_r3 as W
     w, s, e, n = bbox
+    if tuple(bbox) not in _STARTED:
+        return W.area_score((w + e) / 2, (s + n) / 2)
+    box, done = _STARTED.pop(tuple(bbox))
+    done.wait()
+    if "error" in box:
+        raise box["error"]
+    return box["value"]
+
+
+def waterlogging(bbox) -> dict:
+    from susceptibility import waterlogging_r3 as W
     try:
-        a = W.area_score((w + e) / 2, (s + n) / 2)
+        a = _scored(bbox)
     except W.Missing as ex:
         raise Missing(str(ex)) from ex
     g = a["grid"]
@@ -341,6 +375,7 @@ def outputs(bbox, mv, stage, root=None) -> dict:
         v = o["value"] if o["status"] == "ok" else None
         if v is None or "absent" in v:
             why = v["reason"] if v else ("an input took too long to read" if o["status"] == "timeout"
+                                         else "still being computed" if o["status"] == "pending"
                                          else "an input could not be read")
             out[m] = C.absent(v["absent"] if v else "unavailable", reason=why, validation_status=R.UNAVAILABLE,
                               data_sources=["none: no score is computed for this area"], model_version=mv,

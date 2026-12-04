@@ -231,3 +231,35 @@ console.log(JSON.stringify([out.map((r) => [r.key, r.available, r.mapped, r.reas
     assert [r[:3] for r in rows] == [["fluvial", True, True], ["coastal", False, False], ["pluvial", False, False],
                                      ["compound", False, False]]
     assert rows[3][3] == "why" and "0.82" in text and "not a forecast" in summary
+
+
+def test_reads_started_early_are_used_once_and_their_failure_is_kept(monkeypatch):
+    calls = []
+
+    def score(*a):
+        calls.append(a)
+        raise W.Missing("input not available here: x")
+    monkeypatch.setattr(W, "area_score", score)
+    A.prefetch(BBOX)
+    with pytest.raises(A.Missing, match="input not available here: x"):
+        A.waterlogging(BBOX)
+    assert len(calls) == 1 and tuple(BBOX) not in A._STARTED
+    with pytest.raises(A.Missing):
+        A.waterlogging(BBOX)
+    assert len(calls) == 2
+
+
+def test_no_reads_start_without_a_passed_record(tmp_path, monkeypatch):
+    monkeypatch.setattr(W, "area_score", lambda *a: 1 / 0)
+    A.prefetch(BBOX, str(tmp_path))
+    assert tuple(BBOX) not in A._STARTED
+
+
+def test_the_late_type_is_pending_until_change_is_over(land):
+    seen = []
+    d = {**S.deps(), "flood_area": lambda bbox, mv, st: A.outputs(bbox, mv, st)}
+    r, _ = S.run(deps=d, progress=lambda e: seen.append(e))
+    groups = [e["outputs"]["susceptibility"]["waterlogging"]["reason"] for e in seen if "susceptibility" in e.get("outputs", {})]
+    assert groups[0] == "still being computed" and "look-up failed" in groups[-1]
+    assert "look-up failed" in r["outputs"]["susceptibility"]["waterlogging"]["reason"]
+    assert sum(e.get("stage") == "flood:fluvial" and e["status"] == "ok" for e in seen) == 1

@@ -90,6 +90,10 @@ def _default_deps():
         from analysis.change_history import run_history
         return run_history(layer, epochs)
 
+    def flood_prefetch(bbox):
+        from analysis.flood_area import prefetch
+        prefetch(bbox)
+
     def flood_area(bbox, mv, stage):
         from analysis.flood_area import outputs
         return outputs(bbox, mv, stage)
@@ -99,7 +103,8 @@ def _default_deps():
         return f(layer, transform, shape, window, cloud_cover_threshold)
 
     return {"annual_comparison": comparison, "init_ee": init_ee, "load_layer": load_layer,
-            "run_change": run_change, "fetch_cause_counts": fetch_cause_counts, "flood_area": flood_area}
+            "run_change": run_change, "fetch_cause_counts": fetch_cause_counts, "flood_area": flood_area,
+            "flood_prefetch": flood_prefetch}
 
 
 # ── output builders ─────────────────────────────────────────────────────
@@ -272,6 +277,7 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     defaults = _default_deps()
     annual_provider = (defaults if deps is None else deps).get("annual_comparison")
     flood_provider = (defaults if deps is None else deps).get("flood_area")
+    flood_prefetch = (defaults if deps is None else deps).get("flood_prefetch")
     deps = {**defaults, **(deps or {})}
     art = producer.artifact()
     mv = version_for(producer, commit)
@@ -296,6 +302,9 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
         raise RuntimeError(f"road layer {lo['status']}: {lo.get('error')}")
     layer = lo["value"]
 
+    if flood_prefetch:          # M3's reads take minutes: they run beside the stages below
+        flood_prefetch(bbox)
+
     # 2. item 20: coverage, derived from the layer as built.
     cov = score_layer(layer)
 
@@ -318,12 +327,18 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     emit({"outputs": {"observability": obs_out, "estimate_quality": eq_out}})
 
     # 4. flood types: what each signed record says; where it passed, the
-    # method that passed, run on the area.
-    hz = H.hazard_outputs(mv)
-    if flood_provider:
-        def flood_stage(key, fn):
-            return stage(key, fn, timeout_key="flood:waterlogging" if key == "flood:waterlogging" else "flood")
-        hz = flood_provider(bbox, mv, flood_stage)
+    # method that passed, run on the area. M3's reads (started above) take
+    # minutes, so it's collected after change; the rest is served now.
+    flood_done, change_over = {}, False
+
+    def flood_stage(key, fn):
+        late = key == "flood:waterlogging"
+        if late and not change_over:
+            return {"status": "pending"}
+        if key not in flood_done:
+            flood_done[key] = stage(key, fn, timeout_key=key if late else "flood")
+        return flood_done[key]
+    hz = flood_provider(bbox, mv, flood_stage) if flood_provider else H.hazard_outputs(mv)
     emit({"outputs": {"susceptibility": hz}})
 
     # 5. item 25: change.
@@ -332,6 +347,10 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     change = co["value"] if co["status"] == "ok" else None
     change_outputs = C.relabel(_change_outputs(change, stages["change"], epochs, fset, mv))
     emit({"outputs": {"change": change_outputs}})
+    if flood_provider:
+        change_over = True
+        hz = flood_provider(bbox, mv, flood_stage)
+        emit({"outputs": {"susceptibility": hz}})
 
     # 6. item 22: aggregation units and wards.
     from analysis.wards import build_unit_sets, change_cells
