@@ -1,0 +1,194 @@
+{
+ "draw_order": [
+  "gfd_2182",
+  "gfd_3298",
+  "gfd_3306",
+  "gfd_3282"
+ ],
+ "join_days": 7,
+ "join_km": 500.0,
+ "method": "fixed",
+ "n_candidates": 5,
+ "n_qualifying_clusters": 4,
+ "n_test_events": 4,
+ "n_train_events": 0,
+ "plan_name": "M8 Ice jam",
+ "protocol": "FLOOD_V3_PLAN.md",
+ "records": [
+  {
+   "box": [
+    -96.49782,
+    50.24553,
+    -96.21073,
+    50.42927
+   ],
+   "cause": "Ice Jams",
+   "centre": [
+    -96.35450253206943,
+    50.33653601273047
+   ],
+   "chip_sha256": {
+    "fluvial": "8e544a5fe3c7860bf0fc751c4e7e4234846d24673e95783731807963d53a1bdb"
+   },
+   "cluster": "gfd_2182",
+   "counts": {
+    "dry": 3788,
+    "flooded": 2612
+   },
+   "counts_usable": {
+    "dry": 3788,
+    "flooded": 2612
+   },
+   "date": [
+    "2003-03-17",
+    "2003-03-21"
+   ],
+   "id": "gfd_2182",
+   "label_sha256": "924adecc9478a4f470a0aaa496e431b2bb4b3fe7a5b0592f50b0a98fc19d997f",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "test",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_2182_From_20030317_to_20030321.zip"
+  },
+  {
+   "box": [
+    108.6104,
+    40.52605,
+    108.84972,
+    40.70842
+   ],
+   "cause": "Ice jam/break-up",
+   "centre": [
+    108.72896457395022,
+    40.61812166813692
+   ],
+   "chip_sha256": {
+    "fluvial": "feccd6c9549b30ced3a07b34fd3e9c3391f0744bf5233009c78572ef7392621c"
+   },
+   "cluster": "gfd_3282",
+   "counts": {
+    "dry": 3096,
+    "flooded": 2529
+   },
+   "counts_usable": {
+    "dry": 3096,
+    "flooded": 2529
+   },
+   "date": [
+    "2008-03-03",
+    "2008-04-01"
+   ],
+   "id": "gfd_3282",
+   "label_sha256": "248307869ef2cc74f4406c55edef458f704b7eabb27d3e3837bbf0415efe6754",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "test",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3282_From_20080303_to_20080401.zip"
+  },
+  {
+   "box": [
+    -81.74949,
+    52.32434,
+    -81.45671,
+    52.50336
+   ],
+   "cause": "Ice jam/break-up",
+   "centre": [
+    -81.60253920082327,
+    52.41422646134276
+   ],
+   "chip_sha256": {
+    "fluvial": "14bc8d8be17203987dbd97515bb36f2d2dd407180c5bf0a8326ec45e4e24b7db"
+   },
+   "cluster": "gfd_3298",
+   "counts": {
+    "dry": 2279,
+    "flooded": 2082
+   },
+   "counts_usable": {
+    "dry": 2244,
+    "flooded": 2059
+   },
+   "date": [
+    "2008-04-26",
+    "2008-05-01"
+   ],
+   "id": "gfd_3298",
+   "label_sha256": "3cac58b028ad671e09ea12cc16ce23cccc9a02290cbb9ddbb0c96b45b9dcb6ed",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "test",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3298_From_20080426_to_20080501.zip"
+  },
+  {
+   "box": [
+    126.10616,
+    63.94781,
+    126.52711,
+    64.13231
+   ],
+   "cause": "Ice jam/break-up",
+   "centre": [
+    126.31562688775097,
+    64.0412586278649
+   ],
+   "chip_sha256": {
+    "fluvial": "c970d3c69a27b8818ca277afbdbe75078507a81011e2df1c308adbb1d8b517f2"
+   },
+   "cluster": "gfd_3306",
+   "counts": {
+    "dry": 237,
+    "flooded": 5417
+   },
+   "counts_usable": {
+    "dry": 237,
+    "flooded": 5417
+   },
+   "date": [
+    "2008-05-12",
+    "2008-05-25"
+   ],
+   "id": "gfd_3306",
+   "label_sha256": "2dc9cf3bd303e444ac11dbbae0a62e43d2bd16c97ca99a66817d065d415df566",
+   "licence": "CC BY-NC 4.0",
+   "qa": "pass",
+   "reason": null,
+   "source": "GFD v1",
+   "status": "test",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_3306_From_20080512_to_20080525.zip"
+  },
+  {
+   "box": null,
+   "cause": "Flood: Coastal flood",
+   "centre": null,
+   "date": [
+    "2023-03-30",
+    "2023-03-30"
+   ],
+   "id": "ems_emsr657",
+   "label_sha256": null,
+   "licence": "Copernicus EMS open data (free, attribution)",
+   "qa": "excluded",
+   "reason": "not an ice-jam activation: the EMS text gives \"flood: coastal flood flood in daugava river valley, latvia as of 30 march 2023 a flood due to melted snow and ice, as well as precipitation has been observed in\"",
+   "source": "Copernicus EMS",
+   "status": "excluded",
+   "url": "https://rapidmapping.emergency.copernicus.eu/EMSR657"
+  }
+ ],
+ "registry": "data/validation/manifests/registry.json",
+ "seed": 20261205,
+ "test_clusters": [
+  "gfd_2182",
+  "gfd_3298",
+  "gfd_3306",
+  "gfd_3282"
+ ],
+ "train_clusters": [],
+ "type": "ice_jam"
+}

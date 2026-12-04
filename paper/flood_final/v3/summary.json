@@ -1,0 +1,18 @@
+{
+ "compound": {
+  "outcome": "unavailable",
+  "reason": "1 qualifying compound event cluster, 2 are needed",
+  "result_sha256": "50028b04f349db6534d1c0a9e210e644a0a71a58045e81f5f9382cabe1c71cda"
+ },
+ "embankment_dam_breach": {
+  "outcome": "unavailable",
+  "reason": "fewer than 2 qualifying events (0 of 6 test candidates has both a published footprint with a usable licence and a published released volume)",
+  "result_sha256": "01e598855515c00665eab888f5cf7502f14b639c50174e3b767e33d3306bf372"
+ },
+ "ice_jam": {
+  "figures": 4,
+  "outcome": "validated_baseline",
+  "reason": "plain elevation's mean AUC 0.796 over 4 events reaches 0.70 and the method (0.779) does not beat it",
+  "result_sha256": "de78f3ea6fda2ed1fbe8c16e6e472ee1f453fa67594fdaf9b77cef67faedd3d6"
+ }
+}
