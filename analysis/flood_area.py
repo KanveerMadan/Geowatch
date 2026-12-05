@@ -47,6 +47,10 @@ METHOD = {
     "fluvial_v2": "Low ground, corrected by a model trained on 48 other river floods (height above drainage, distance to "
                   "channels, upstream area, slope, past water, soil clay, built-up share), ranks higher. 250 m cells, "
                   "scored in the 20 km box around the area as in its test.",
+    "snowmelt_v21": "Low ground, corrected by a model trained on 22 other snowmelt floods (height above drainage, "
+                    "distance to channels, upstream area, slope, relief, past water, soil clay, built-up share, snow "
+                    "lost upstream in last year's main 14-day melt), ranks higher. 250 m cells, scored in the 20 km box "
+                    "around the area as in its test.",
     "debris_flow_glof": "If this lake failed, water would run here (LAHARZ section from its volume, down the steepest "
                         "path). Small patches cut off from the path are artefacts of the tested method: 12 % and 7 % "
                         "of the cells in its two test events, and none of them flooded.",
@@ -352,8 +356,23 @@ def river_v2(bbox) -> dict:
                     "JRC Global Surface Water 1.4", "SoilGrids 2.0 clay", "Dynamic World V1"])
 
 
+def snowmelt_v21(bbox) -> dict:
+    """M8 snowmelt as validated under FLOOD_V21_PLAN.md (results_v21/snowmelt.json): elevation plus the frozen
+    correction."""
+    from validation.v21 import area as V21
+    try:
+        g, sc, ok = V21.area_score("snowmelt", bbox)
+    except V21.Missing as ex:
+        raise Missing(str(ex)) from ex
+    return ranking(sc, g, bbox, ok, CELL["snowmelt_ice_jam"], METHOD["snowmelt_v21"],
+                   ["frozen v2.1 snowmelt model (validation/v21/models/snowmelt.npz)", "FABDEM v1-2 elevation",
+                    "MERIT Hydro", "HydroSHEDS", "JRC Global Surface Water 1.4", "SoilGrids 2.0 clay", "GHSL GHS-BUILT-S",
+                    "ERA5-Land"])
+
+
 # ── every type, as contract outputs ─────────────────────────────────────
-CANDIDATE = {"coastal": coastal, "waterlogging": waterlogging, "debris_flow_glof": glof, "fluvial": river_v2}
+CANDIDATE = {"coastal": coastal, "waterlogging": waterlogging, "debris_flow_glof": glof, "fluvial": river_v2,
+             "snowmelt_ice_jam": snowmelt_v21}
 
 
 def compute(module, outcome, bbox, shared=None) -> dict:

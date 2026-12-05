@@ -50,6 +50,8 @@ def land(monkeypatch):
         sc = -terrain(g)["elevation_m"]
         return g, sc, np.ones(sc.shape, bool)
     monkeypatch.setattr(V2, "area_score", v2)
+    from validation.v21 import area as V21
+    monkeypatch.setattr(V21, "area_score", v2)             # the v2.1 snowmelt method without Earth Engine
 
 
 def test_every_signed_record_is_readable_by_the_app():
@@ -61,6 +63,11 @@ def test_every_signed_record_is_readable_by_the_app():
     for f in sorted(os.listdir(R.v2_dir())):
         rec = json.load(open(os.path.join(R.v2_dir(), f)))
         assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
+        r21 = R.load(f[:-5]) if f[:-5] in R.V21_TYPES and R.is_v21(R.load(f[:-5])) else None
+        assert R.load(f[:-5]) == (r21 or (rec if rec["outcome"] == "validated" else R.load(f[:-5], v2=False)))
+    for f in sorted(os.listdir(R.v21_dir())):
+        rec = json.load(open(os.path.join(R.v21_dir(), f)))
+        assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
         assert R.load(f[:-5]) == (rec if rec["outcome"] == "validated" else R.load(f[:-5], v2=False))
 
 
@@ -70,8 +77,33 @@ def test_a_validated_v2_record_replaces_v1_and_links_itself():
     sm = R.summary(rec)
     assert "results_v2/fluvial.json" in sm["url"] and set(sm["means"]) == {"candidate", "baseline"}
     assert R.load("fluvial", v2=False)["outcome"] == "validated_baseline"            # v1 is unchanged
-    for t in ("flash_flood", "snowmelt", "pluvial"):                                  # stayed on elevation
+    for t in ("flash_flood", "pluvial"):                                              # stayed on elevation
         assert R.load(t)["outcome"] == "validated_baseline" and not R.is_v2(R.load(t))
+
+
+def test_a_validated_v21_record_replaces_v1_and_v2_for_snowmelt_and_links_itself():
+    rec = R.load("snowmelt")
+    assert rec["protocol"] == "FLOOD_V21_PLAN.md" and rec["outcome"] == "validated" and R.is_v21(rec)
+    sm = R.summary(rec)
+    assert sm["url"].endswith("flood-v21-results/results_v21/snowmelt.json")
+    assert set(sm["means"]) == {"candidate", "baseline"}
+    assert R.load("snowmelt", v2=False)["outcome"] == "validated_baseline"           # v1 is unchanged
+    v2 = json.load(open(os.path.join(R.v2_dir(), "snowmelt.json")))
+    assert v2["outcome"] == "validated_baseline"                                      # v2 is unchanged
+    for t in ("fluvial", "flash_flood", "pluvial", "ice_jam"):                        # no other type reads v2.1
+        assert not R.is_v21(R.load(t))
+
+
+def test_an_edited_v21_record_falls_back(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results_v21").mkdir()
+    v1 = json.load(open(os.path.join(R.RESULTS_DIR, "snowmelt.json")))
+    v21 = json.load(open(os.path.join(R.v21_dir(), "snowmelt.json")))
+    (tmp_path / "results" / "snowmelt.json").write_text(json.dumps(v1))
+    (tmp_path / "results_v21" / "snowmelt.json").write_text(json.dumps(dict(v21, reason="edited")))
+    assert R.load("snowmelt", str(tmp_path / "results")) == v1
+    (tmp_path / "results_v21" / "snowmelt.json").write_text(json.dumps(v21))
+    assert R.load("snowmelt", str(tmp_path / "results")) == v21
 
 
 def test_an_edited_v2_record_falls_back_to_v1(tmp_path):
@@ -104,6 +136,9 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
     assert out["coastal"]["status"] == "not_applicable" and out["debris_flow_glof"]["status"] == "not_applicable"
     assert "fewer than 2 qualifying events" in out["embankment_dam_breach"]["reason"]          # its v3 record
     assert "Ice jam: validated_baseline" in out["snowmelt_ice_jam"]["also"]                # its v3 record
+    assert out["snowmelt_ice_jam"]["validation_status"] == "validated"                     # its v2.1 record
+    assert out["snowmelt_ice_jam"]["method"] == A.METHOD["snowmelt_v21"]
+    assert "results_v21/snowmelt.json" in out["snowmelt_ice_jam"]["record"]["url"]
     C.check_result({"model_version": MV, "outputs": {"susceptibility": out}})
 
 

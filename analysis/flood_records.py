@@ -37,6 +37,11 @@ V3_TYPES = ("ice_jam", "compound", "embankment_dam_breach")
 V3_PROTOCOL = "FLOOD_V3_PLAN.md"
 V3_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v3-results/results_v3/{}.json"
 V3_METHOD = {"ice_jam": "It ships plain elevation, the same ranking as this map."}
+# FLOOD_V21_PLAN.md: M8 snowmelt's v2.1 record (results_v21/snowmelt.json), when `validated`, takes the place of its v1
+# and v2 records; otherwise they stand. The v1, v2 and v3 records are never changed.
+V21_TYPES = ("snowmelt",)
+V21_PROTOCOL = "FLOOD_V21_PLAN.md"
+V21_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v21-results/results_v21/{}.json"
 
 
 def record_name(module: str) -> str:
@@ -66,6 +71,10 @@ def v2_dir(root: str | None = None) -> str:
     return os.path.join(os.path.dirname(os.path.abspath(root or RESULTS_DIR)), "results_v2")
 
 
+def v21_dir(root: str | None = None) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(root or RESULTS_DIR)), "results_v21")
+
+
 def v3_dir(root: str | None = None) -> str:
     return os.path.join(os.path.dirname(os.path.abspath(root or RESULTS_DIR)), "results_v3")
 
@@ -73,13 +82,17 @@ def v3_dir(root: str | None = None) -> str:
 def load(flood_type: str, root: str | None = None, v2: bool = True) -> dict | None:
     """The type's record, or None. A record that is unreadable, is for another
     type, has an unknown outcome or fails its own hash counts as no record.
-    With v2 (the app), a `validated` v2 record of the type takes the v1 record's place, and a v3 record of a v3 type
-    takes it whatever its outcome."""
+    With v2 (the app), a `validated` v2.1 or v2 record of the type takes the v1 record's place (v2.1 first), and a v3
+    record of a v3 type takes it whatever its outcome."""
     rec = _read(os.path.join(root or RESULTS_DIR, f"{flood_type}.json"), flood_type)
     if v2 and flood_type in V3_TYPES:
         r3 = _read(os.path.join(v3_dir(root), f"{flood_type}.json"), flood_type)
         if r3 is not None and r3.get("protocol") == V3_PROTOCOL:
             return r3
+    if v2 and flood_type in V21_TYPES:
+        r21 = _read(os.path.join(v21_dir(root), f"{flood_type}.json"), flood_type)
+        if r21 is not None and r21.get("protocol") == V21_PROTOCOL and r21["outcome"] == VALIDATED:
+            return r21
     if v2 and flood_type in V2_TYPES:
         r2 = _read(os.path.join(v2_dir(root), f"{flood_type}.json"), flood_type)
         if r2 is not None and r2.get("protocol") == V2_PROTOCOL and r2["outcome"] == VALIDATED:
@@ -89,6 +102,10 @@ def load(flood_type: str, root: str | None = None, v2: bool = True) -> dict | No
 
 def is_v2(rec: dict | None) -> bool:
     return bool(rec) and rec.get("protocol") == V2_PROTOCOL
+
+
+def is_v21(rec: dict | None) -> bool:
+    return bool(rec) and rec.get("protocol") == V21_PROTOCOL
 
 
 def is_v3(rec: dict | None) -> bool:
@@ -104,9 +121,10 @@ def version(root: str | None = None) -> str:
 def summary(rec: dict) -> dict:
     """What an output carries of its record."""
     m = rec.get("means")
-    if (is_v2(rec) or is_v3(rec)) and m:     # the app reads candidate / baseline
+    if (is_v2(rec) or is_v21(rec) or is_v3(rec)) and m:     # the app reads candidate / baseline
         m = {"candidate": m["method"], "baseline": m["elevation"]}
-    url = V3_RECORD_URL if is_v3(rec) else V2_RECORD_URL if is_v2(rec) else RECORD_URL
+    url = (V3_RECORD_URL if is_v3(rec) else V21_RECORD_URL if is_v21(rec) else V2_RECORD_URL if is_v2(rec)
+           else RECORD_URL)
     return {"type": rec["type"], "outcome": rec["outcome"], "reason": rec.get("reason"),
             "n_events": rec.get("n_events"), "means": m, "result_sha256": rec["result_sha256"],
             "url": url.format(rec["type"])}
