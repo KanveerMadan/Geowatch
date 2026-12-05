@@ -75,7 +75,7 @@ def build(root=None) -> str:
           *notes, "", "## Records", ""]
     L += [f"- [{mid} {name}](results/{n}.json): `result_sha256` `{(R.load(n, root, v2=False) or {}).get('result_sha256', 'none')}`"
           for mid, n, name, _ in ROWS]
-    return "\n".join(L) + "\n" + build_v2(root) + build_v3(root)
+    return "\n".join(L) + "\n" + build_v2(root) + build_v3(root) + build_v21(root)
 
 
 V2_DIR = os.path.join(ROOT, "results_v2")
@@ -182,6 +182,73 @@ def build_v3(root=None) -> str:
     L += ["", "### v3 records", ""]
     L += [f"- [{mid} {name}](results_v3/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
           for mid, n, name in V3_ROWS]
+    return "\n".join(L) + "\n"
+
+
+V21_DIR = os.path.join(ROOT, "results_v21")
+V21_ROWS = [("M8", "snowmelt", "Snowmelt")]
+
+
+def build_v21(root=None) -> str:
+    """The v2.1 section (FLOOD_V21_PLAN.md), from results_v21/*.json. Empty until a v2.1 record exists; every section
+    above it is unchanged."""
+    d = os.path.join(os.path.dirname(root), "results_v21") if root else V21_DIR
+    recs = {n: R.load(n, d, v2=False) for _, n, _ in V21_ROWS}
+    if not any(recs.values()):
+        return ""
+    L = ["", "## v2.1: M8 Snowmelt with a GHSL built-up feature", "",
+         "Generated from `results_v21/*.json`. Under `FLOOD_V21_PLAN.md` (approved 4 Dec 2026; M8 only by the owner's "
+         "amendment), v2's method and rules were run once more with one change: the built-up feature comes from GHSL "
+         "(JRC GHS-BUILT-S, the epoch at or just before each flood's year) instead of Dynamic World, which starts in 2015 "
+         "and left M8 with no test floods in v2. One locked test (tag `flood-v21-lock`); `validated` only if the mean AUC "
+         "on floods the model never saw is at least 0.70 and strictly above plain elevation's on the same floods. The v1, "
+         "v2 and v3 sections above are unchanged.", "",
+         "| Type | v2.1 outcome | v2.1 method | Plain elevation | Test events | λ | Gain, 95 % CI (reporting only) | Reason |",
+         "|---|---|---|---|---|---|---|---|"]
+    for mid, n, name in V21_ROWS:
+        r = recs[n]
+        if r is None:
+            L.append(f"| {mid} {name} | no v2.1 record | – | – | – | – | – | – |")
+            continue
+        m = r.get("means") or {}
+        g = r.get("gain_bootstrap")
+        ci = f"{g['mean_gain']:+.3f} [{g['ci95'][0]:+.3f}, {g['ci95'][1]:+.3f}]" if g else "–"
+        lam = "–" if r.get("lambda") is None else f"{r['lambda']:g}"
+        L.append(f"| {mid} {name} | **`{r['outcome']}`** | {f3(m.get('method'))} | {f3(m.get('elevation'))} | "
+                 f"{r['n_events']} | {lam} | {ci} | {r['reason']} |")
+    for mid, n, name in V21_ROWS:
+        r = recs[n] or {}
+        ev = r.get("events") or []
+        if ev:
+            L.append("")
+            L.append(f"- **{mid} {name}** per test flood (v2.1 method / plain elevation): "
+                     + "; ".join(f"{e['event']} {e['date'][0][:4]} {e['method_auc']:.3f} / {e['elevation_auc']:.3f}"
+                                 for e in ev) + ".")
+            wins = sum(e["method_auc"] > e["elevation_auc"] for e in ev)
+            g = r.get("gain_bootstrap") or {}
+            ci = g.get("ci95")
+            gains = sorted(((e["method_auc"] - e["elevation_auc"], e["event"]) for e in ev), reverse=True)
+            top = gains[:2]
+            total = sum(x for x, _ in gains)
+            share = (f"; the two largest gains ({', '.join(f'{k} {x:+.3f}' for x, k in top)}) sum to "
+                     f"{sum(x for x, _ in top):+.3f} of the total {total:+.3f}") if len(gains) > 2 else ""
+            L.append(f"- **{mid} {name}:** the method beats plain elevation on {wins} of {len(ev)} test floods{share}"
+                     + (f", and the 95 % interval of the gain ({ci[0]:+.3f} to {ci[1]:+.3f}) "
+                        f"{'includes' if ci[0] <= 0 <= ci[1] else 'excludes'} zero (reported only; the bar decides)"
+                        if ci else "") + ".")
+        u = r.get("unavailable_events") or {}
+        if u:
+            L.append(f"- **{mid} {name}:** {len(u)} test flood{'s' if len(u) != 1 else ''} unavailable and not replaced: "
+                     + "; ".join(f"{k} ({v.removeprefix('unavailable: ')})" for k, v in sorted(u.items())) + ".")
+    L += ["- Test floods are whole clusters (7 days and 500 km, whatever their source) with none of v1's scored floods, "
+          "at least 1 km from every training box; the split is in `data/validation/manifests_v21/snowmelt.json`."]
+    passed = [f"{mid} {name}" for mid, n, name in V21_ROWS if (recs[n] or {}).get("outcome") == "validated"]
+    if passed:
+        L.append(f"- Under the plan's step 5 the app's tab for {', '.join(passed)} switches to the v2.1 method and links its "
+                 "v2.1 record; from then on the v1 and v2 notes above that it ships plain elevation no longer describe the app.")
+    L += ["", "### v2.1 records", ""]
+    L += [f"- [{mid} {name}](results_v21/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
+          for mid, n, name in V21_ROWS]
     return "\n".join(L) + "\n"
 
 

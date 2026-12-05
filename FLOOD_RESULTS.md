@@ -86,3 +86,21 @@ Generated from `results_v3/*.json`. Under `FLOOD_V3_PLAN.md` (approved 4 Dec 202
 - [M9 Compound](results_v3/compound.json): `result_sha256` `50028b04f349db6534d1c0a9e210e644a0a71a58045e81f5f9382cabe1c71cda`
 - [M8 Ice jam](results_v3/ice_jam.json): `result_sha256` `de78f3ea6fda2ed1fbe8c16e6e472ee1f453fa67594fdaf9b77cef67faedd3d6`
 - [M7 Dam / embankment breach (scenario)](results_v3/embankment_dam_breach.json): `result_sha256` `01e598855515c00665eab888f5cf7502f14b639c50174e3b767e33d3306bf372`
+
+## v2.1: M8 Snowmelt with a GHSL built-up feature
+
+Generated from `results_v21/*.json`. Under `FLOOD_V21_PLAN.md` (approved 4 Dec 2026; M8 only by the owner's amendment), v2's method and rules were run once more with one change: the built-up feature comes from GHSL (JRC GHS-BUILT-S, the epoch at or just before each flood's year) instead of Dynamic World, which starts in 2015 and left M8 with no test floods in v2. One locked test (tag `flood-v21-lock`); `validated` only if the mean AUC on floods the model never saw is at least 0.70 and strictly above plain elevation's on the same floods. The v1, v2 and v3 sections above are unchanged.
+
+| Type | v2.1 outcome | v2.1 method | Plain elevation | Test events | λ | Gain, 95 % CI (reporting only) | Reason |
+|---|---|---|---|---|---|---|---|
+| M8 Snowmelt | **`validated`** | 0.898 | 0.811 | 8 | 2 | +0.087 [-0.001, +0.193] | the v2.1 method's mean AUC 0.898 over 8 unseen test events reaches 0.70 and beats plain elevation (0.811) |
+
+- **M8 Snowmelt** per test flood (v2.1 method / plain elevation): gfd_1910 2002 0.942 / 0.956; gfd_2463 2004 0.932 / 0.948; gfd_2640 2005 0.926 / 0.931; gfd_2827 2006 0.978 / 0.587; gfd_3076 2007 0.969 / 0.962; gfd_3092 2007 0.586 / 0.491; gfd_3285 2008 0.874 / 0.626; gfd_3300 2008 0.979 / 0.988.
+- **M8 Snowmelt:** the method beats plain elevation on 4 of 8 test floods; the two largest gains (gfd_2827 +0.390, gfd_3285 +0.247) sum to +0.638 of the total +0.697, and the 95 % interval of the gain (-0.001 to +0.193) includes zero (reported only; the bar decides).
+- **M8 Snowmelt:** 2 test floods unavailable and not replaced: gfd_1725 (0 flooded and 0 dry cells with every input, 50 of each are needed); gfd_2803 (2 flooded and 4940 dry cells with every input, 50 of each are needed).
+- Test floods are whole clusters (7 days and 500 km, whatever their source) with none of v1's scored floods, at least 1 km from every training box; the split is in `data/validation/manifests_v21/snowmelt.json`.
+- Under the plan's step 5 the app's tab for M8 Snowmelt switches to the v2.1 method and links its v2.1 record; from then on the v1 and v2 notes above that it ships plain elevation no longer describe the app.
+
+### v2.1 records
+
+- [M8 Snowmelt](results_v21/snowmelt.json): `result_sha256` `696a9712be91913c7003830bd0e4025e9cef19d16f8ed316987717c15b8fec69`
