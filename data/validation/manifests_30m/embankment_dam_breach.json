@@ -1,0 +1,14 @@
+{
+ "boxes": [],
+ "draw_order": [],
+ "draws": {},
+ "n_clusters": 0,
+ "plan_name": "M7 Dam / embankment breach (scenario)",
+ "records": [],
+ "seed": 20261205,
+ "split_rule": "0 qualifying clusters (2 are needed): M7 Dam / embankment breach (scenario) is unavailable at 30 m",
+ "stop": "0 qualifying clusters (2 are needed): M7 Dam / embankment breach (scenario) is unavailable at 30 m",
+ "test_clusters": [],
+ "train_clusters": [],
+ "type": "embankment_dam_breach"
+}

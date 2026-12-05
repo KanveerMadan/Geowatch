@@ -1,0 +1,7395 @@
+{
+ "boxes": [
+  {
+   "box": "s1v3_bangladesh_2015#3_9_7",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 4317,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 171,
+   "label_sha256": "70a7d049f75abc4e7344f91193d96ca59810d40e8dbb66661899810692d3360a",
+   "lonlat_bounds": [
+    90.7227643854351,
+    22.264085177748605,
+    90.74225667039063,
+    22.282227194576862
+   ],
+   "observed_land": 0.9997772332368011,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    265350.0,
+    0.0,
+    -30.0,
+    2465820.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_2_1",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 2817,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 1672,
+   "label_sha256": "92c9b24277eaf38392402971fe5de8f81a05000ca1cfe59e833c192da221a7d4",
+   "lonlat_bounds": [
+    90.58828509919938,
+    22.332837274283694,
+    90.60780306663212,
+    22.35099414975649
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    251610.0,
+    0.0,
+    -30.0,
+    2473650.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_9_6",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 4273,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 200,
+   "label_sha256": "10fe40d2ebaabeb0ea7e31126eb481e71238a71fa63b12ac734fc81cc31b471f",
+   "lonlat_bounds": [
+    90.7233419588109,
+    22.425533313349085,
+    90.74285863091166,
+    22.443676750484244
+   ],
+   "observed_land": 0.9964357317888171,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    265680.0,
+    0.0,
+    -30.0,
+    2483700.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_6_2",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 1406,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 1396,
+   "label_sha256": "bfb6966b1549725c14fbccb9d6f6013ce82beac8ab95b437a2fc8e27f680a050",
+   "lonlat_bounds": [
+    90.66600038401513,
+    22.352123389692572,
+    90.68551245350446,
+    22.370272238157273
+   ],
+   "observed_land": 0.6241924704834039,
+   "perm_water": 0.37580752951659613,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    259650.0,
+    0.0,
+    -30.0,
+    2475660.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#4_4_8",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 4368,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 119,
+   "label_sha256": "f40425c7c328cbf4b52e4d8a945794e842f282b6171525d48dbbe127b1a4d779",
+   "lonlat_bounds": [
+    90.82146447615845,
+    22.28087957828154,
+    90.84094803307745,
+    22.299011269508018
+   ],
+   "observed_land": 0.9995544664736021,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    275550.0,
+    0.0,
+    -30.0,
+    2467530.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_3_6",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 2896,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 1593,
+   "label_sha256": "41d2b3887cc544e525cb52132052b7079fb3759e653b81109ac8259808dc1fdf",
+   "lonlat_bounds": [
+    90.60623577939988,
+    22.42384006563132,
+    90.62576558553305,
+    22.441995935896635
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    253620.0,
+    0.0,
+    -30.0,
+    2483700.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_3_7",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 2925,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 1562,
+   "label_sha256": "371d0d4dc244d460dadd7d6a82dfe1d91474e9cf30b1abee6c7e5a9a55ae6e63",
+   "lonlat_bounds": [
+    90.60592416518743,
+    22.44198266007368,
+    90.62545678078956,
+    22.460138740268373
+   ],
+   "observed_land": 0.9995544664736021,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    253620.0,
+    0.0,
+    -30.0,
+    2485710.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_0_1",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 2346,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 2141,
+   "label_sha256": "a89c1d60cdd317bf3cafe61884935d4ed216ea00aefe81208ddba4ddaa9dff78",
+   "lonlat_bounds": [
+    90.54927814952646,
+    22.332251950821448,
+    90.56880044385628,
+    22.350412928306692
+   ],
+   "observed_land": 0.9995544664736021,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    247590.0,
+    0.0,
+    -30.0,
+    2473650.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_9_5",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 4423,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 66,
+   "label_sha256": "eee36773f51a5cfb02eea4396b6af58bc92a78753b0b96ba4fc9e927ec4b176a",
+   "lonlat_bounds": [
+    90.72363805719361,
+    22.407389158778262,
+    90.74315193685652,
+    22.425532398091303
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    265680.0,
+    0.0,
+    -30.0,
+    2481690.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_3_2",
+   "cluster": "s1v3_bangladesh_2015",
+   "crs": "EPSG:32646",
+   "dry": 3687,
+   "event": "s1v3_bangladesh_2015",
+   "flooded": 544,
+   "label_sha256": "f5dc6667c50e7e6efab4e885d7bfebcd088acae6cac8f1231e6002692354a344",
+   "lonlat_bounds": [
+    90.60747904032,
+    22.351269239971742,
+    90.62699763597871,
+    22.369424270857884
+   ],
+   "observed_land": 0.9425261750946758,
+   "perm_water": 0.05702829137892627,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    253620.0,
+    0.0,
+    -30.0,
+    2475660.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#5_0_2",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 4027,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 76,
+   "label_sha256": "b01b98fdaeffa6b30d8ab97f38bb1b09d4c5dbfad0fb1a8a5f195a5c54a7cf42",
+   "lonlat_bounds": [
+    90.74521144739231,
+    22.1709450659612,
+    90.76468717887,
+    22.18908385965785
+   ],
+   "observed_land": 0.9140120294052128,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    267510.0,
+    0.0,
+    -30.0,
+    2455470.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#4_4_0",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3920,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 518,
+   "label_sha256": "9d4a3ea7f9af853c7ea9cb8d866712d561af5adffc18f9d1609454f58fef3d94",
+   "lonlat_bounds": [
+    90.62742546830908,
+    22.135685585732592,
+    90.64690919125746,
+    22.15383642305225
+   ],
+   "observed_land": 0.9886388950768545,
+   "perm_water": 0.009801737580752952,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    255300.0,
+    0.0,
+    -30.0,
+    2451750.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#4_9_4",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3414,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 1073,
+   "label_sha256": "2ae5d75daf8c29a61cd390f2142c1584ca7d288f0f812b07fff29271b48cc78c",
+   "lonlat_bounds": [
+    90.7236449142148,
+    22.209651520785727,
+    90.74312890158399,
+    22.2277929440715
+   ],
+   "observed_land": 0.9995544664736021,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    265350.0,
+    0.0,
+    -30.0,
+    2459790.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#4_1_8",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3261,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 1208,
+   "label_sha256": "5a285d3247b62098e8e133dd80b68176f15369685b3c7dc069f018cbf5404dcf",
+   "lonlat_bounds": [
+    90.56649103715463,
+    22.27996614923637,
+    90.58600342990059,
+    22.29812479377815
+   ],
+   "observed_land": 0.9955446647360214,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    249270.0,
+    0.0,
+    -30.0,
+    2467830.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#5_0_5",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3753,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 708,
+   "label_sha256": "ef31814124c34fab382122892bc817f58ca374e6b37fe7b10bd5b0ea7145002d",
+   "lonlat_bounds": [
+    90.74434093604599,
+    22.225379796199842,
+    90.76382493995577,
+    22.243519176766036
+   ],
+   "observed_land": 0.99376253063043,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    267510.0,
+    0.0,
+    -30.0,
+    2461500.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#5_1_1",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3777,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 712,
+   "label_sha256": "d09ce0070151907025a3aac9101a394aab1b5f748591e89f6707ba070452bb80",
+   "lonlat_bounds": [
+    90.7649822284463,
+    22.153068238790325,
+    90.78445304260802,
+    22.171204785197272
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    269520.0,
+    0.0,
+    -30.0,
+    2453460.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#3_5_8",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3101,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 722,
+   "label_sha256": "b6d86824f8d17ad837c6f6063651ff891395eb5d8886626cbfdb4d612d57506f",
+   "lonlat_bounds": [
+    90.44806542187348,
+    22.101290661318206,
+    90.46756399173971,
+    22.11945981413188
+   ],
+   "observed_land": 0.8516373357095122,
+   "perm_water": 0.14702606371129429,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    236730.0,
+    0.0,
+    -30.0,
+    2448240.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#3_1_5",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3934,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 161,
+   "label_sha256": "464024ef61038428ea1c8030f9f7ecf05b2b08f2b833ed6ad1a702654548d788",
+   "lonlat_bounds": [
+    90.3711977932436,
+    22.04563511578856,
+    90.39069645121381,
+    22.063811594358185
+   ],
+   "observed_land": 0.9122298952996213,
+   "perm_water": 0.0768545333036311,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    228690.0,
+    0.0,
+    -30.0,
+    2442210.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#3_2_2",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3686,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 457,
+   "label_sha256": "62e98d7363f1e5589ceb68011555ae405c6a9bb83b5a1f0b1b165d0aefbf847d",
+   "lonlat_bounds": [
+    90.39165679061618,
+    21.991524953524564,
+    90.41114502542226,
+    22.00969873857878
+   ],
+   "observed_land": 0.92292269993317,
+   "perm_water": 0.07707730006683003,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    230700.0,
+    0.0,
+    -30.0,
+    2436180.0
+   ]
+  },
+  {
+   "box": "s1v3_bangladesh_2026#5_2_9",
+   "cluster": "s1v3_bangladesh_2026",
+   "crs": "EPSG:32646",
+   "dry": 3651,
+   "event": "s1v3_bangladesh_2026",
+   "flooded": 836,
+   "label_sha256": "4796ed47742665a78fddf2d489f3559b3f68693d4b10a83fcf3f7ad5d1d19660",
+   "lonlat_bounds": [
+    90.78217887031259,
+    22.29849670340527,
+    90.80166957088736,
+    22.316632729047583
+   ],
+   "observed_land": 0.9995544664736021,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    271530.0,
+    0.0,
+    -30.0,
+    2469540.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_7_5",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 4291,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 198,
+   "label_sha256": "8ba076357cd15b10986223a9af7540ff16c873c69ecf75d87224c214fdc593b3",
+   "lonlat_bounds": [
+    9.514496202099687,
+    12.16010874525882,
+    9.532730570906274,
+    12.178048174862608
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    555960.0,
+    0.0,
+    -30.0,
+    1346310.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_0_5",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 4383,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 106,
+   "label_sha256": "b8f395c4af86a0da3245f4673ee235c13800c2623a9a61ed9558660b723d1b82",
+   "lonlat_bounds": [
+    9.385173687182617,
+    12.160327684498261,
+    9.40339974273811,
+    12.178258920631336
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    541890.0,
+    0.0,
+    -30.0,
+    1346310.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_7_7",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 3901,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 183,
+   "label_sha256": "912d46a267fcda3bb4a796a0d0558c9c7b607869fcc90b85a3b5105bf4cb9830",
+   "lonlat_bounds": [
+    9.514566205969725,
+    12.196461113784832,
+    9.532803165348902,
+    12.214400602194425
+   ],
+   "observed_land": 0.9097794609044331,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    555960.0,
+    0.0,
+    -30.0,
+    1350330.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_5_4",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 4371,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 118,
+   "label_sha256": "b90a31ac0755403b813a7474e3a45d11577e7b8bafb2bc7a203f7ecd48ed8483",
+   "lonlat_bounds": [
+    9.477514752603618,
+    12.142001145743894,
+    9.495745467880228,
+    12.159938218078992
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    551940.0,
+    0.0,
+    -30.0,
+    1344300.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_5_3",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 4388,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 101,
+   "label_sha256": "3103a04f0f9e68480cc92dcef1bc60c90cf5095a15728e7a7cc8cadb3f753612",
+   "lonlat_bounds": [
+    9.477482394515674,
+    12.123824795862417,
+    9.495711823459446,
+    12.14176184245784
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    551940.0,
+    0.0,
+    -30.0,
+    1342290.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#2_1_2",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32633",
+   "dry": 3437,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 55,
+   "label_sha256": "2fdc40a5ec3c5c24e182ce4a73bf1d294c4fca290f72fcf113b36277c727dad0",
+   "lonlat_bounds": [
+    13.234352040409185,
+    11.925293097683875,
+    13.252642963940408,
+    11.943304119042146
+   ],
+   "observed_land": 0.7779015370906661,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    307710.0,
+    0.0,
+    -30.0,
+    1320900.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_3_2",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 4421,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 61,
+   "label_sha256": "83468497e77f66a64c4e431e512766b3d1678e57d6f6d14abdb423d769beb305",
+   "lonlat_bounds": [
+    9.440508350958478,
+    12.10571191628976,
+    9.458734134183285,
+    12.12364660920132
+   ],
+   "observed_land": 0.9984406326576075,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    547920.0,
+    0.0,
+    -30.0,
+    1340280.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#4_8_2",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32633",
+   "dry": 4436,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 53,
+   "label_sha256": "ae16a19d32f85191c5bc22a87d31bf53d0abeffba4e42ff05baaad4c9417049c",
+   "lonlat_bounds": [
+    13.546267937500266,
+    12.1058112425049,
+    13.564554781841567,
+    12.123806012478411
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    341790.0,
+    0.0,
+    -30.0,
+    1340670.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_1_0",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 4423,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 59,
+   "label_sha256": "8a62c3a86015056766a842ba7c892a59177ae07e40dc285ee1cc974d2d95e6b1",
+   "lonlat_bounds": [
+    9.403511938991427,
+    12.069417299027464,
+    9.421732805926384,
+    12.087349619782067
+   ],
+   "observed_land": 0.9984406326576075,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    543900.0,
+    0.0,
+    -30.0,
+    1336260.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_0_7",
+   "cluster": "s1v3_nigeria_2015",
+   "crs": "EPSG:32632",
+   "dry": 4076,
+   "event": "s1v3_nigeria_2015",
+   "flooded": 392,
+   "label_sha256": "941b722c8688d414b45a4d94ba98bfd94c43e2e5bd4ecf9985b66a8cddbe4f9f",
+   "lonlat_bounds": [
+    9.385226096288536,
+    12.19668072693682,
+    9.403454714803232,
+    12.214611995757213
+   ],
+   "observed_land": 0.9953218979728224,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    541890.0,
+    0.0,
+    -30.0,
+    1350330.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_4_6",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4436,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 53,
+   "label_sha256": "47d9fed092196b87197630bf51d4f43a27129be296e3a6361b389f4b6e5758f2",
+   "lonlat_bounds": [
+    13.289250004617838,
+    11.998311263866546,
+    13.307543439476518,
+    12.016319829158464
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    313740.0,
+    0.0,
+    -30.0,
+    1328940.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_0_3",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4311,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 131,
+   "label_sha256": "48029a155de28c2e069ca58c355283b53864c19437441975c7a587cee8143b9c",
+   "lonlat_bounds": [
+    13.215781542954561,
+    11.943345197327181,
+    13.234074886877464,
+    11.961357386161591
+   ],
+   "observed_land": 0.9895299621296503,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    305700.0,
+    0.0,
+    -30.0,
+    1322910.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_8_0",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4399,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 90,
+   "label_sha256": "35b6071a9df87d89997494a7e02b11d0ff18c4057359061ba814779403786520",
+   "lonlat_bounds": [
+    13.363735417479496,
+    11.889733828311313,
+    13.382016380329546,
+    11.907737429729895
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    321780.0,
+    0.0,
+    -30.0,
+    1316880.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#1_5_0",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 3889,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 600,
+   "label_sha256": "5a705262419e6c9adc230a894197b90df73fd527acf25dff2565590b24bd0991",
+   "lonlat_bounds": [
+    14.4028421631485,
+    11.171109345297417,
+    14.421012981624271,
+    11.189050950560846
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    434790.0,
+    0.0,
+    -30.0,
+    1236960.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#6_5_7",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4431,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 58,
+   "label_sha256": "a22aaf26a960b6859401ab52424594cef99ab7c4108c9e1ee883c4086b314ee8",
+   "lonlat_bounds": [
+    13.672888091932636,
+    12.196223200678332,
+    13.691174296745052,
+    12.214211145959437
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    355620.0,
+    0.0,
+    -30.0,
+    1350600.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_1_8",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4226,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 263,
+   "label_sha256": "e756b9f9a5a7da8fdd6f3c15ccd398eaa1b400d1bbf86c78a2633af249be1855",
+   "lonlat_bounds": [
+    13.233642336704781,
+    12.034304383832193,
+    13.251941682007018,
+    12.052316326051148
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    307710.0,
+    0.0,
+    -30.0,
+    1332960.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#1_0_1",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4439,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 50,
+   "label_sha256": "523ae664f74f37c14337249c9c16d686c83739d8b6839ed635bd35b9e78cbafb",
+   "lonlat_bounds": [
+    14.310749850873277,
+    11.189088600756548,
+    14.328927183575379,
+    11.207035509526825
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    424740.0,
+    0.0,
+    -30.0,
+    1238970.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#6_1_0",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4433,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 56,
+   "label_sha256": "3e3d744829a841ccae537d1f2d5a563c73e21fafb373b909d49aa4f57143f395",
+   "lonlat_bounds": [
+    13.59965876200837,
+    12.068656579286301,
+    13.617939666350837,
+    12.086648036457222
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    347580.0,
+    0.0,
+    -30.0,
+    1336530.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_0_2",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4326,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 117,
+   "label_sha256": "f988c75166594d8bbbb536af64e2e459c4bf29aa4fa16fbce131fa139e0105d6",
+   "lonlat_bounds": [
+    13.215900575659203,
+    11.925176770340993,
+    13.234192519131694,
+    11.943188803827022
+   ],
+   "observed_land": 0.9897527288928492,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    305700.0,
+    0.0,
+    -30.0,
+    1320900.0
+   ]
+  },
+  {
+   "box": "s1v3_nigeria_2026#1_3_0",
+   "cluster": "s1v3_nigeria_2026",
+   "crs": "EPSG:32633",
+   "dry": 4350,
+   "event": "s1v3_nigeria_2026",
+   "flooded": 139,
+   "label_sha256": "98f24834d7a4df56a6b01a16cbbab87191cd57e560ee5168ddf5f0d8549c3305",
+   "lonlat_bounds": [
+    14.366022235199903,
+    11.17103367637183,
+    14.384195184190524,
+    11.188977389953232
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    430770.0,
+    0.0,
+    -30.0,
+    1236960.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#1_6_9",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4407,
+   "event": "s1v3_punjab_2015",
+   "flooded": 81,
+   "label_sha256": "db42e6e8c38f6aabc6eefb82b9208f885d368ec2aef8a970a6f56729a7ae288d",
+   "lonlat_bounds": [
+    73.36939516143515,
+    29.8384079254173,
+    73.39017337064186,
+    29.85652135066544
+   ],
+   "observed_land": 0.9997772332368011,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    342480.0,
+    0.0,
+    -30.0,
+    3303990.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#4_8_0",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 398,
+   "event": "s1v3_punjab_2015",
+   "flooded": 4091,
+   "label_sha256": "4b79d2842fe9ea277725cf47f3e28ad18753b983e43509c18c67179fe874ea7d",
+   "lonlat_bounds": [
+    73.62195542623695,
+    30.035106260564767,
+    73.64273334390484,
+    30.053183287290782
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    367140.0,
+    0.0,
+    -30.0,
+    3325470.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#3_6_6",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4202,
+   "event": "s1v3_punjab_2015",
+   "flooded": 108,
+   "label_sha256": "b128752dab060510a46c4267fd9d99438cb2b41eb613d2ab7f63cbdb3ba548ce",
+   "lonlat_bounds": [
+    73.57847319867585,
+    29.96399192471257,
+    73.59924317688608,
+    29.98207513190528
+   ],
+   "observed_land": 0.9601247493873915,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    362850.0,
+    0.0,
+    -30.0,
+    3317640.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#6_2_3",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4268,
+   "event": "s1v3_punjab_2015",
+   "flooded": 55,
+   "label_sha256": "f3cebb548fbdee5e17486d01b60f4996e88dd2ddb3f63deb99d6cfcddde238ea",
+   "lonlat_bounds": [
+    74.11990619768972,
+    30.44842542984568,
+    74.14068700564299,
+    30.46642831717711
+   ],
+   "observed_land": 0.9630207173089775,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    415500.0,
+    0.0,
+    -30.0,
+    3370800.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#3_0_9",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 3660,
+   "event": "s1v3_punjab_2015",
+   "flooded": 803,
+   "label_sha256": "046e935f07ea68641783ae89c985f0e1f59f6e370ced34cdd03c495ca50aa132",
+   "lonlat_bounds": [
+    73.45265288356116,
+    30.016982987600812,
+    73.47345569643787,
+    30.035085014615934
+   ],
+   "observed_land": 0.9942080641568278,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    350790.0,
+    0.0,
+    -30.0,
+    3323670.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#4_3_4",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4178,
+   "event": "s1v3_punjab_2015",
+   "flooded": 255,
+   "label_sha256": "d13679d71006d98d6be3d30334f9f676d7c4a7f66d2ab5f45fc3cfd7c2ac0cda",
+   "lonlat_bounds": [
+    73.51664924636096,
+    30.106506174929372,
+    73.53746062732647,
+    30.12459911836931
+   ],
+   "observed_land": 0.9875250612608599,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    357090.0,
+    0.0,
+    -30.0,
+    3333510.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#3_6_4",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4282,
+   "event": "s1v3_punjab_2015",
+   "flooded": 107,
+   "label_sha256": "83f576bb1e4996989500e75566552411dad257c79b3dc1610acb4062415c10c0",
+   "lonlat_bounds": [
+    73.57898935268668,
+    29.927723890117367,
+    73.59975142946155,
+    29.945806879811837
+   ],
+   "observed_land": 0.977723323680107,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    362850.0,
+    0.0,
+    -30.0,
+    3313620.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#3_7_4",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4009,
+   "event": "s1v3_punjab_2015",
+   "flooded": 319,
+   "label_sha256": "845813e1910b564b14a0c5d7e378cdd838c5cf00df3e77d39e6dfe676a3c977f",
+   "lonlat_bounds": [
+    73.59981199947246,
+    29.92794663646314,
+    73.62057058719725,
+    29.946026546722496
+   ],
+   "observed_land": 0.9641345511249722,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    364860.0,
+    0.0,
+    -30.0,
+    3313620.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#4_7_8",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4376,
+   "event": "s1v3_punjab_2015",
+   "flooded": 71,
+   "label_sha256": "3df0862d2aebfdad59d1ee44f23b0b31bee74e7474af77de4ca3a42a74c0e168",
+   "lonlat_bounds": [
+    73.59906334029563,
+    30.179956210231254,
+    73.61987660121993,
+    30.198037184477755
+   ],
+   "observed_land": 0.9906437959456449,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    365130.0,
+    0.0,
+    -30.0,
+    3341550.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2015#2_0_5",
+   "cluster": "s1v3_punjab_2015",
+   "crs": "EPSG:32643",
+   "dry": 4017,
+   "event": "s1v3_punjab_2015",
+   "flooded": 52,
+   "label_sha256": "6da380a4a66a0ba48351f65d3d4deca14623d985bb0d5757795d768466ddbd3f",
+   "lonlat_bounds": [
+    73.2458157192705,
+    29.944013331670423,
+    73.26663756115053,
+    29.962145370219908
+   ],
+   "observed_land": 0.9064379594564491,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    330720.0,
+    0.0,
+    -30.0,
+    3315870.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#2_4_0",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 3857,
+   "event": "s1v3_punjab_2026",
+   "flooded": 586,
+   "label_sha256": "b29e2d6fef709e11599dfa816769596a142c513119029daf8f4a9e89429afc54",
+   "lonlat_bounds": [
+    74.16374713813018,
+    32.01104166548437,
+    74.18487200306527,
+    32.02903942539198
+   ],
+   "observed_land": 0.9897527288928492,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    421020.0,
+    0.0,
+    -30.0,
+    3543960.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#2_8_1",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 3150,
+   "event": "s1v3_punjab_2026",
+   "flooded": 160,
+   "label_sha256": "1ed5fa043f7fbb0a24f1d13a17fb7afcac8fee108f722e6b4aa19233282b7e21",
+   "lonlat_bounds": [
+    74.24873743091744,
+    32.02970639304891,
+    74.26985058938465,
+    32.04769048004845
+   ],
+   "observed_land": 0.7373579861884607,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    429060.0,
+    0.0,
+    -30.0,
+    3545970.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#6_8_9",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 4234,
+   "event": "s1v3_punjab_2026",
+   "flooded": 149,
+   "label_sha256": "b8a44ddbbb40b327fef760a60c9d46a42b43cf40e4bb3d1a4988d1f56a808709",
+   "lonlat_bounds": [
+    74.2480790350041,
+    32.53416102943997,
+    74.26931157324172,
+    32.55214549434444
+   ],
+   "observed_land": 0.9763867231009133,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    429390.0,
+    0.0,
+    -30.0,
+    3601890.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#2_8_5",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 4146,
+   "event": "s1v3_punjab_2026",
+   "flooded": 269,
+   "label_sha256": "66990b6dea31fdfcbc431896b2e426deffd9a905862b690029300fa962ddae33",
+   "lonlat_bounds": [
+    74.24814385173524,
+    32.10223476192523,
+    74.26927408740289,
+    32.12021898509908
+   ],
+   "observed_land": 0.9835152595232791,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    429060.0,
+    0.0,
+    -30.0,
+    3554010.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#5_7_8",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 4181,
+   "event": "s1v3_punjab_2026",
+   "flooded": 162,
+   "label_sha256": "c1da5f326976dafe7302f4da983073a573a6181834d4bb7d0fafda0b3662d1d7",
+   "lonlat_bounds": [
+    74.01886043259375,
+    32.51580408492193,
+    74.04013266012588,
+    32.533825881816284
+   ],
+   "observed_land": 0.9674760525729561,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    407850.0,
+    0.0,
+    -30.0,
+    3600030.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#5_5_1",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 3584,
+   "event": "s1v3_punjab_2026",
+   "flooded": 559,
+   "label_sha256": "8ca753d67c60c5208bfb21d22199a79356b55903f6b05314e402203064f594a9",
+   "lonlat_bounds": [
+    73.97749292824255,
+    32.38855555068624,
+    73.99874248173163,
+    32.406583832064214
+   ],
+   "observed_land": 0.92292269993317,
+   "perm_water": 0.013811539318333704,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    403830.0,
+    0.0,
+    -30.0,
+    3585960.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#5_8_1",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 3903,
+   "event": "s1v3_punjab_2026",
+   "flooded": 572,
+   "label_sha256": "dcc2f6448c74db72e5aefcd318c6fc4b947cc118e91316e60d8f1885b6f71418",
+   "lonlat_bounds": [
+    74.04160764548529,
+    32.389059141838274,
+    74.06284510257868,
+    32.40707706013079
+   ],
+   "observed_land": 0.9968812653152149,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    409860.0,
+    0.0,
+    -30.0,
+    3585960.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#2_8_9",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 3864,
+   "event": "s1v3_punjab_2026",
+   "flooded": 424,
+   "label_sha256": "a37699da0c77a0b7caacc55bc03eb9e6c2340103598cd7a221f71ec00a43e05b",
+   "lonlat_bounds": [
+    74.24754813295708,
+    32.17476228935013,
+    74.26869550719361,
+    32.19274664897263
+   ],
+   "observed_land": 0.9552238805970149,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    429060.0,
+    0.0,
+    -30.0,
+    3562050.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#6_8_3",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 3424,
+   "event": "s1v3_punjab_2026",
+   "flooded": 760,
+   "label_sha256": "26bd95edbad3865769c40777b2eacec2db771c192cf785d7c348bcd44804b7f0",
+   "lonlat_bounds": [
+    74.24898362870157,
+    32.425375610543,
+    74.27019002544735,
+    32.44335987118121
+   ],
+   "observed_land": 0.9320561372243261,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    429390.0,
+    0.0,
+    -30.0,
+    3589830.0
+   ]
+  },
+  {
+   "box": "s1v3_punjab_2026#3_0_4",
+   "cluster": "s1v3_punjab_2026",
+   "crs": "EPSG:32643",
+   "dry": 3916,
+   "event": "s1v3_punjab_2026",
+   "flooded": 571,
+   "label_sha256": "7927eccb8fdbb66c54297ed45f281be18e3710067a4b8903b86bd211a99a7eb1",
+   "lonlat_bounds": [
+    73.86996448950893,
+    32.262341728831366,
+    73.89120421335026,
+    32.28038705515618
+   ],
+   "observed_land": 0.9995544664736021,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    393570.0,
+    0.0,
+    -30.0,
+    3572070.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#4_3_6",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4167,
+   "event": "s1v3_sindh_2015",
+   "flooded": 123,
+   "label_sha256": "6d8388d819505f125555361559a6876bdd041ba6ecb9330ce253d5fdce612122",
+   "lonlat_bounds": [
+    67.95873449963136,
+    24.426780738613907,
+    67.97841002074681,
+    24.444793899467363
+   ],
+   "observed_land": 0.9556694141234128,
+   "perm_water": 0.04388505235018935,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    394440.0,
+    0.0,
+    -30.0,
+    2703870.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#4_6_2",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4365,
+   "event": "s1v3_sindh_2015",
+   "flooded": 114,
+   "label_sha256": "d405c9287e5ef70a468dc69ab6c93e30846ffb34ccac9b2a5bbd2ee2fffed6d7",
+   "lonlat_bounds": [
+    68.01877839740516,
+    24.354573096943568,
+    68.03843425448002,
+    24.372578660379467
+   ],
+   "observed_land": 0.9977723323680107,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    400470.0,
+    0.0,
+    -30.0,
+    2695830.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#1_1_3",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 3662,
+   "event": "s1v3_sindh_2015",
+   "flooded": 120,
+   "label_sha256": "d363e22bd9f63f6f92bdec5b6126119a93cef6b03a5cb577a41b84122e7d2b76",
+   "lonlat_bounds": [
+    67.91958921198352,
+    24.19215571014213,
+    67.93923246562919,
+    24.210173010934266
+   ],
+   "observed_land": 0.8425038984183559,
+   "perm_water": 0.157496101581644,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    390270.0,
+    0.0,
+    -30.0,
+    2677920.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#4_4_0",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4387,
+   "event": "s1v3_sindh_2015",
+   "flooded": 102,
+   "label_sha256": "9dc6f49320967868fa654aa5af2f783a9658644b9c863f0ca594e0e448b4595d",
+   "lonlat_bounds": [
+    67.97943702130198,
+    24.318009139458926,
+    67.99909232988048,
+    24.33601945765539
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    396450.0,
+    0.0,
+    -30.0,
+    2691810.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#1_6_7",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4170,
+   "event": "s1v3_sindh_2015",
+   "flooded": 319,
+   "label_sha256": "f6667b457f541385353f5d8eb424abbc2205e078fbea08d8de95ab52e7e3b8b9",
+   "lonlat_bounds": [
+    68.01798668780789,
+    24.26543161928059,
+    68.03762844482488,
+    24.283437062448304
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    400320.0,
+    0.0,
+    -30.0,
+    2685960.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#5_4_1",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4360,
+   "event": "s1v3_sindh_2015",
+   "flooded": 125,
+   "label_sha256": "602fd578a3fbc4495d99dffa02229139a3577c2999437a72dbcf2ee7a37b8dd7",
+   "lonlat_bounds": [
+    68.58023597686582,
+    24.875477673277043,
+    68.59989769681943,
+    24.893412888107246
+   ],
+   "observed_land": 0.9991089329472043,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    457590.0,
+    0.0,
+    -30.0,
+    2753220.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#5_3_1",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4193,
+   "event": "s1v3_sindh_2015",
+   "flooded": 294,
+   "label_sha256": "2d8e22aae6e08e1a3ecd50ea99fbcf8b24f795bf73f05eff9c8546028c934cf4",
+   "lonlat_bounds": [
+    68.56033489044347,
+    24.87542041313586,
+    68.57999941614673,
+    24.893358195560378
+   ],
+   "observed_land": 0.9995544664736021,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    455580.0,
+    0.0,
+    -30.0,
+    2753220.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#3_8_2",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 2894,
+   "event": "s1v3_sindh_2015",
+   "flooded": 1595,
+   "label_sha256": "44b73970e608eae0e91364e7649ca7c80c9fc86578d212c98194834a84e8e30b",
+   "lonlat_bounds": [
+    68.45849596209513,
+    24.175242866494813,
+    68.47806399225956,
+    24.19319358203404
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    444990.0,
+    0.0,
+    -30.0,
+    2675730.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#1_5_4",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4257,
+   "event": "s1v3_sindh_2015",
+   "flooded": 232,
+   "label_sha256": "fd4017dd5f4ab77fc09c19b24a3f4f1bc819c9e33bba25ab1b393fa6b17b423c",
+   "lonlat_bounds": [
+    67.99861080810533,
+    24.21084783901581,
+    68.01824649036439,
+    24.228855524630646
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    398310.0,
+    0.0,
+    -30.0,
+    2679930.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2015#5_4_0",
+   "cluster": "s1v3_sindh_2015",
+   "crs": "EPSG:32642",
+   "dry": 4276,
+   "event": "s1v3_sindh_2015",
+   "flooded": 176,
+   "label_sha256": "9c099bec4e5c2e18e6fd3cd4f5b6a98a4080d43b8505f4600c703d21f0dd64a8",
+   "lonlat_bounds": [
+    68.58029732010858,
+    24.857325341569716,
+    68.59995611919233,
+    24.875260555502745
+   ],
+   "observed_land": 0.9917576297616396,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    457590.0,
+    0.0,
+    -30.0,
+    2751210.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#3_3_2",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 3970,
+   "event": "s1v3_sindh_2026",
+   "flooded": 508,
+   "label_sha256": "0322b975645ee3239ed6b931d71bf2485787aba04546b3e204a3ad58ff8d65a7",
+   "lonlat_bounds": [
+    69.16041811595996,
+    24.714208291684212,
+    69.18002021696154,
+    24.732112656626867
+   ],
+   "observed_land": 0.9975495656048118,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    516210.0,
+    0.0,
+    -30.0,
+    2735310.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#3_7_8",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4431,
+   "event": "s1v3_sindh_2026",
+   "flooded": 58,
+   "label_sha256": "4568e51d9453bf49bfbae715ebb78eee6cd7c81de44303e3698736e8b3f69af0",
+   "lonlat_bounds": [
+    69.24011925853894,
+    24.823009087094267,
+    69.25974990359254,
+    24.840923639988628
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    524250.0,
+    0.0,
+    -30.0,
+    2747370.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#2_2_8",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4198,
+   "event": "s1v3_sindh_2026",
+   "flooded": 207,
+   "label_sha256": "431458111e25bc7033be27ea74c24f3ab5c1f72083ada01cabd03d4f0a9c3e5a",
+   "lonlat_bounds": [
+    68.94035645066467,
+    24.64358795029647,
+    68.95993037749591,
+    24.661476827355127
+   ],
+   "observed_land": 0.9812875918912898,
+   "perm_water": 0.0011138338159946536,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    493950.0,
+    0.0,
+    -30.0,
+    2727480.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#6_2_1",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4400,
+   "event": "s1v3_sindh_2026",
+   "flooded": 52,
+   "label_sha256": "bd36c09e3b345bc834ea47b3ac2fc4e4fef034ef265f6feb2d72d4c5efadd1e3",
+   "lonlat_bounds": [
+    69.34020763136587,
+    25.05526091817575,
+    69.35988979232408,
+    25.073188271089222
+   ],
+   "observed_land": 0.9917576297616396,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    534300.0,
+    0.0,
+    -30.0,
+    2773110.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#3_1_7",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 3557,
+   "event": "s1v3_sindh_2026",
+   "flooded": 905,
+   "label_sha256": "a2a196fc76d7b238baf5de658a8a1f40ad22aa6bb87c418566d93a60f8fa90d0",
+   "lonlat_bounds": [
+    69.12075978596461,
+    24.805015839153587,
+    69.14037057585884,
+    24.822914902277095
+   ],
+   "observed_land": 0.9939852973936288,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    512190.0,
+    0.0,
+    -30.0,
+    2745360.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#5_9_4",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4262,
+   "event": "s1v3_sindh_2026",
+   "flooded": 144,
+   "label_sha256": "bc81ebd57363e9ea6534df0ea3a86a4c3177f0cd367350160fff96c2100de919",
+   "lonlat_bounds": [
+    69.47980655717032,
+    24.929689176174197,
+    69.4994882818426,
+    24.947634663851865
+   ],
+   "observed_land": 0.9815103586544888,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    548430.0,
+    0.0,
+    -30.0,
+    2759250.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#5_5_8",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4339,
+   "event": "s1v3_sindh_2026",
+   "flooded": 104,
+   "label_sha256": "144afc9a93ea1b6672d517d7a2fd371cc6d80b0da97dd1ed3ee4400c4d94c51b",
+   "lonlat_bounds": [
+    69.40041376016961,
+    25.002543034195597,
+    69.42009599151494,
+    25.020478242154432
+   ],
+   "observed_land": 0.9897527288928492,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    540390.0,
+    0.0,
+    -30.0,
+    2767290.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#5_5_2",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4275,
+   "event": "s1v3_sindh_2026",
+   "flooded": 182,
+   "label_sha256": "0310074f5ca643ea2afc8b542cdef0c22f0ce117874346c081c414a478b55e5d",
+   "lonlat_bounds": [
+    69.40006177153572,
+    24.893630239191502,
+    69.41972640121018,
+    24.911565442117933
+   ],
+   "observed_land": 0.9928714635776342,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    540390.0,
+    0.0,
+    -30.0,
+    2755230.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#2_9_3",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4091,
+   "event": "s1v3_sindh_2026",
+   "flooded": 371,
+   "label_sha256": "61400de25824bca5423b03fe2a2ba28f261f02d87cdd31763bd8b03202399b88",
+   "lonlat_bounds": [
+    69.07934086477776,
+    24.552799991182216,
+    69.09890620024316,
+    24.570694140988532
+   ],
+   "observed_land": 0.9939852973936288,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    508020.0,
+    0.0,
+    -30.0,
+    2717430.0
+   ]
+  },
+  {
+   "box": "s1v3_sindh_2026#4_9_2",
+   "cluster": "s1v3_sindh_2026",
+   "crs": "EPSG:32642",
+   "dry": 4241,
+   "event": "s1v3_sindh_2026",
+   "flooded": 157,
+   "label_sha256": "99b00b60effa4005e2070561e7192888850432f6c742cb1a6ce55c1ffeedcd92",
+   "lonlat_bounds": [
+    69.27976181541399,
+    24.893649129713676,
+    69.29940936455138,
+    24.911568752637702
+   ],
+   "observed_land": 0.9797282245488973,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "train",
+   "transform": [
+    30.0,
+    0.0,
+    528240.0,
+    0.0,
+    -30.0,
+    2755200.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#2_2_4",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4363,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 126,
+   "label_sha256": "b4202e67031dfd07db47737791f4bc8edcb752a78547d63cf203aad523782b1e",
+   "lonlat_bounds": [
+    32.12046726515446,
+    6.0724736688269445,
+    32.13838778146993,
+    6.090412081303527
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    402660.0,
+    0.0,
+    -30.0,
+    673290.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_6_3",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4333,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 156,
+   "label_sha256": "62993fbb1b6eda725c3f369e77b1a22d3dfd6635a02d9f14005b9cd6a02c48f7",
+   "lonlat_bounds": [
+    32.011794389337396,
+    6.054377048331342,
+    32.029717255057996,
+    6.072318423315561
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    390630.0,
+    0.0,
+    -30.0,
+    671310.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#5_7_7",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4368,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 121,
+   "label_sha256": "d3fc7adc6d1eb6e3d953a2c4dcbc94cd706331b0cf131cdcab3e0f653550d236",
+   "lonlat_bounds": [
+    32.21120642757579,
+    6.306799347140186,
+    32.229133251346994,
+    6.324735998876934
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    412740.0,
+    0.0,
+    -30.0,
+    699180.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#3_7_2",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4421,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 68,
+   "label_sha256": "6232e5c0833d0d101f5eae9a82f4c0310b6ef197d2a33c59be6f0bfaae263bb9",
+   "lonlat_bounds": [
+    32.392692119168295,
+    6.036212209022142,
+    32.410603412495675,
+    6.0541426107360286
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    432780.0,
+    0.0,
+    -30.0,
+    669240.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_4_2",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4437,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 52,
+   "label_sha256": "1978f9e733df47385732f7cd6a104429bd02997a7441232a1274db7244baa95e",
+   "lonlat_bounds": [
+    31.975505130771115,
+    6.036129534347287,
+    31.99342829297967,
+    6.054071820184236
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    386610.0,
+    0.0,
+    -30.0,
+    669300.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#5_6_7",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4415,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 74,
+   "label_sha256": "779ba8bde7caacdc094dae28dc611be286c3db784ef431b1554054ee9994675e",
+   "lonlat_bounds": [
+    32.19303496230987,
+    6.306771533551627,
+    32.21096233083684,
+    6.324708731309744
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    410730.0,
+    0.0,
+    -30.0,
+    699180.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#2_3_0",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4374,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 115,
+   "label_sha256": "87cefb658c14d10dc5e6608fb3a80944736a8f28b88c33e172d6d3a0630b2d9e",
+   "lonlat_bounds": [
+    32.13874555440891,
+    5.9997788357055635,
+    32.156662824991365,
+    6.017716441104896
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    404670.0,
+    0.0,
+    -30.0,
+    665250.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_5_0",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4417,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 63,
+   "label_sha256": "79ef9900ed95e209adff976c83c955507b1d23e8aef9ced33f365ad523e051e5",
+   "lonlat_bounds": [
+    31.993733338036403,
+    5.9998028761059,
+    32.01165461341461,
+    6.017744489976803
+   ],
+   "observed_land": 0.9979950991312097,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    388620.0,
+    0.0,
+    -30.0,
+    665280.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_7_2",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4386,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 103,
+   "label_sha256": "c7f3b2995202dcbe348a584602d18a24b29bbec63c9c6c1c6ce1c0ab8f790924",
+   "lonlat_bounds": [
+    32.029988804560865,
+    6.036229366759301,
+    32.04791047441854,
+    6.054170155323717
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    392640.0,
+    0.0,
+    -30.0,
+    669300.0
+   ]
+  },
+  {
+   "box": "s1v3_south_sudan_2015#5_8_8",
+   "cluster": "s1v3_south_sudan_2015",
+   "crs": "EPSG:32636",
+   "dry": 4399,
+   "event": "s1v3_south_sudan_2015",
+   "flooded": 90,
+   "label_sha256": "53f17e3297439dd8e8ccca3eae5e0176588410ea9dc93c3552bc6f044b0ff90d",
+   "lonlat_bounds": [
+    32.22935100794324,
+    6.325007762671036,
+    32.24727798732405,
+    6.3429439299459425
+   ],
+   "observed_land": 1.0,
+   "perm_water": 0.0,
+   "shape": [
+    67,
+    67
+   ],
+   "split": "test",
+   "transform": [
+    30.0,
+    0.0,
+    414750.0,
+    0.0,
+    -30.0,
+    701190.0
+   ]
+  }
+ ],
+ "draw_order": [
+  "s1v3_nigeria_2015",
+  "s1v3_nigeria_2026",
+  "s1v3_punjab_2026",
+  "s1v3_bangladesh_2015",
+  "s1v3_south_sudan_2015",
+  "s1v3_punjab_2015",
+  "s1v3_sindh_2015",
+  "s1v3_sindh_2026",
+  "s1v3_bangladesh_2026"
+ ],
+ "draws": {
+  "s1v3_bangladesh_2015": {
+   "checked": [
+    {
+     "box": "s1v3_bangladesh_2015#3_1_2",
+     "counts": false,
+     "dry": 2492,
+     "flooded": 50,
+     "observed_land": 0.5662731120516818,
+     "perm_water": 0.23301403430608153,
+     "why": "observed land 0.57 (0.60 needed)"
+    },
+    {
+     "box": "s1v3_bangladesh_2015#3_9_7",
+     "counts": true,
+     "dry": 4317,
+     "flooded": 171,
+     "observed_land": 0.9997772332368011,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_2_1",
+     "counts": true,
+     "dry": 2817,
+     "flooded": 1672,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_9_6",
+     "counts": true,
+     "dry": 4273,
+     "flooded": 200,
+     "observed_land": 0.9964357317888171,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_6_2",
+     "counts": true,
+     "dry": 1406,
+     "flooded": 1396,
+     "observed_land": 0.6241924704834039,
+     "perm_water": 0.37580752951659613,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#4_3_0",
+     "counts": false,
+     "dry": 2240,
+     "flooded": 82,
+     "observed_land": 0.5172644241479172,
+     "perm_water": 0.4827355758520829,
+     "why": "observed land 0.52 (0.60 needed)"
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_5_2",
+     "counts": false,
+     "dry": 517,
+     "flooded": 608,
+     "observed_land": 0.2506126085987971,
+     "perm_water": 0.7493873914012029,
+     "why": "observed land 0.25 (0.60 needed); permanent water 0.75 (at most 0.50)"
+    },
+    {
+     "box": "s1v3_bangladesh_2015#4_4_8",
+     "counts": true,
+     "dry": 4368,
+     "flooded": 119,
+     "observed_land": 0.9995544664736021,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_3_6",
+     "counts": true,
+     "dry": 2896,
+     "flooded": 1593,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#4_6_9",
+     "counts": false,
+     "dry": 0,
+     "flooded": 0,
+     "observed_land": 0.0,
+     "perm_water": 0.5460013366005791,
+     "why": "0 flooded cells (50 needed); 0 dry cells (50 needed); observed land 0.00 (0.60 needed); permanent water 0.55 (at most 0.50)"
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_3_7",
+     "counts": true,
+     "dry": 2925,
+     "flooded": 1562,
+     "observed_land": 0.9995544664736021,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#4_0_2",
+     "skipped": "within 1 km of a training box"
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_0_1",
+     "counts": true,
+     "dry": 2346,
+     "flooded": 2141,
+     "observed_land": 0.9995544664736021,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_9_5",
+     "counts": true,
+     "dry": 4423,
+     "flooded": 66,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_6_1",
+     "counts": false,
+     "dry": 1594,
+     "flooded": 892,
+     "observed_land": 0.5537981733125418,
+     "perm_water": 0.44330585876587214,
+     "why": "observed land 0.55 (0.60 needed)"
+    },
+    {
+     "box": "s1v3_bangladesh_2015#3_3_9",
+     "counts": false,
+     "dry": 910,
+     "flooded": 251,
+     "observed_land": 0.2586322120739586,
+     "perm_water": 0.7409222543996435,
+     "why": "observed land 0.26 (0.60 needed); permanent water 0.74 (at most 0.50)"
+    },
+    {
+     "box": "s1v3_bangladesh_2015#6_3_2",
+     "counts": true,
+     "dry": 3687,
+     "flooded": 544,
+     "observed_land": 0.9425261750946758,
+     "perm_water": 0.05702829137892627,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_bangladesh_2015#3_9_7",
+    "s1v3_bangladesh_2015#6_2_1",
+    "s1v3_bangladesh_2015#6_9_6",
+    "s1v3_bangladesh_2015#6_6_2",
+    "s1v3_bangladesh_2015#4_4_8",
+    "s1v3_bangladesh_2015#6_3_6",
+    "s1v3_bangladesh_2015#6_3_7",
+    "s1v3_bangladesh_2015#6_0_1",
+    "s1v3_bangladesh_2015#6_9_5",
+    "s1v3_bangladesh_2015#6_3_2"
+   ],
+   "n_pool": 150
+  },
+  "s1v3_bangladesh_2026": {
+   "checked": [
+    {
+     "box": "s1v3_bangladesh_2026#5_0_2",
+     "counts": true,
+     "dry": 4027,
+     "flooded": 76,
+     "observed_land": 0.9140120294052128,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#4_4_0",
+     "counts": true,
+     "dry": 3920,
+     "flooded": 518,
+     "observed_land": 0.9886388950768545,
+     "perm_water": 0.009801737580752952,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#4_9_4",
+     "counts": true,
+     "dry": 3414,
+     "flooded": 1073,
+     "observed_land": 0.9995544664736021,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#4_1_8",
+     "counts": true,
+     "dry": 3261,
+     "flooded": 1208,
+     "observed_land": 0.9955446647360214,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#5_0_5",
+     "counts": true,
+     "dry": 3753,
+     "flooded": 708,
+     "observed_land": 0.99376253063043,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#5_1_1",
+     "counts": true,
+     "dry": 3777,
+     "flooded": 712,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#5_3_0",
+     "counts": false,
+     "dry": 1422,
+     "flooded": 900,
+     "observed_land": 0.5172644241479172,
+     "perm_water": 0.4827355758520829,
+     "why": "observed land 0.52 (0.60 needed)"
+    },
+    {
+     "box": "s1v3_bangladesh_2026#3_5_8",
+     "counts": true,
+     "dry": 3101,
+     "flooded": 722,
+     "observed_land": 0.8516373357095122,
+     "perm_water": 0.14702606371129429,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#3_1_5",
+     "counts": true,
+     "dry": 3934,
+     "flooded": 161,
+     "observed_land": 0.9122298952996213,
+     "perm_water": 0.0768545333036311,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#3_2_2",
+     "counts": true,
+     "dry": 3686,
+     "flooded": 457,
+     "observed_land": 0.92292269993317,
+     "perm_water": 0.07707730006683003,
+     "why": null
+    },
+    {
+     "box": "s1v3_bangladesh_2026#4_6_9",
+     "counts": false,
+     "dry": 1074,
+     "flooded": 168,
+     "observed_land": 0.27667631989307195,
+     "perm_water": 0.723323680106928,
+     "why": "observed land 0.28 (0.60 needed); permanent water 0.72 (at most 0.50)"
+    },
+    {
+     "box": "s1v3_bangladesh_2026#3_6_8",
+     "counts": false,
+     "dry": 145,
+     "flooded": 60,
+     "observed_land": 0.0456671864557808,
+     "perm_water": 0.9538872800178213,
+     "why": "observed land 0.05 (0.60 needed); permanent water 0.95 (at most 0.50)"
+    },
+    {
+     "box": "s1v3_bangladesh_2026#4_5_8",
+     "counts": false,
+     "dry": 1062,
+     "flooded": 384,
+     "observed_land": 0.32212073958565385,
+     "perm_water": 0.6778792604143462,
+     "why": "observed land 0.32 (0.60 needed); permanent water 0.68 (at most 0.50)"
+    },
+    {
+     "box": "s1v3_bangladesh_2026#5_7_5",
+     "counts": false,
+     "dry": 621,
+     "flooded": 536,
+     "observed_land": 0.25774114502116285,
+     "perm_water": 0.556471374470929,
+     "why": "observed land 0.26 (0.60 needed); permanent water 0.56 (at most 0.50)"
+    },
+    {
+     "box": "s1v3_bangladesh_2026#5_2_9",
+     "counts": true,
+     "dry": 3651,
+     "flooded": 836,
+     "observed_land": 0.9995544664736021,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_bangladesh_2026#5_0_2",
+    "s1v3_bangladesh_2026#4_4_0",
+    "s1v3_bangladesh_2026#4_9_4",
+    "s1v3_bangladesh_2026#4_1_8",
+    "s1v3_bangladesh_2026#5_0_5",
+    "s1v3_bangladesh_2026#5_1_1",
+    "s1v3_bangladesh_2026#3_5_8",
+    "s1v3_bangladesh_2026#3_1_5",
+    "s1v3_bangladesh_2026#3_2_2",
+    "s1v3_bangladesh_2026#5_2_9"
+   ],
+   "n_pool": 120
+  },
+  "s1v3_nigeria_2015": {
+   "checked": [
+    {
+     "box": "s1v3_nigeria_2015#3_7_5",
+     "counts": true,
+     "dry": 4291,
+     "flooded": 198,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#3_0_5",
+     "counts": true,
+     "dry": 4383,
+     "flooded": 106,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#3_7_7",
+     "counts": true,
+     "dry": 3901,
+     "flooded": 183,
+     "observed_land": 0.9097794609044331,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#3_5_4",
+     "counts": true,
+     "dry": 4371,
+     "flooded": 118,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#3_5_3",
+     "counts": true,
+     "dry": 4388,
+     "flooded": 101,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#2_1_2",
+     "counts": true,
+     "dry": 3437,
+     "flooded": 55,
+     "observed_land": 0.7779015370906661,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#3_3_2",
+     "counts": true,
+     "dry": 4421,
+     "flooded": 61,
+     "observed_land": 0.9984406326576075,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#4_8_2",
+     "counts": true,
+     "dry": 4436,
+     "flooded": 53,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#3_1_0",
+     "counts": true,
+     "dry": 4423,
+     "flooded": 59,
+     "observed_land": 0.9984406326576075,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2015#3_0_7",
+     "counts": true,
+     "dry": 4076,
+     "flooded": 392,
+     "observed_land": 0.9953218979728224,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_nigeria_2015#3_7_5",
+    "s1v3_nigeria_2015#3_0_5",
+    "s1v3_nigeria_2015#3_7_7",
+    "s1v3_nigeria_2015#3_5_4",
+    "s1v3_nigeria_2015#3_5_3",
+    "s1v3_nigeria_2015#2_1_2",
+    "s1v3_nigeria_2015#3_3_2",
+    "s1v3_nigeria_2015#4_8_2",
+    "s1v3_nigeria_2015#3_1_0",
+    "s1v3_nigeria_2015#3_0_7"
+   ],
+   "n_pool": 28
+  },
+  "s1v3_nigeria_2026": {
+   "checked": [
+    {
+     "box": "s1v3_nigeria_2026#5_4_6",
+     "counts": true,
+     "dry": 4436,
+     "flooded": 53,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#5_0_3",
+     "counts": true,
+     "dry": 4311,
+     "flooded": 131,
+     "observed_land": 0.9895299621296503,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#5_8_0",
+     "counts": true,
+     "dry": 4399,
+     "flooded": 90,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#1_5_0",
+     "counts": true,
+     "dry": 3889,
+     "flooded": 600,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#6_5_7",
+     "counts": true,
+     "dry": 4431,
+     "flooded": 58,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#5_1_8",
+     "counts": true,
+     "dry": 4226,
+     "flooded": 263,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#1_0_1",
+     "counts": true,
+     "dry": 4439,
+     "flooded": 50,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#6_1_0",
+     "counts": true,
+     "dry": 4433,
+     "flooded": 56,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#5_0_2",
+     "counts": true,
+     "dry": 4326,
+     "flooded": 117,
+     "observed_land": 0.9897527288928492,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_nigeria_2026#1_3_0",
+     "counts": true,
+     "dry": 4350,
+     "flooded": 139,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_nigeria_2026#5_4_6",
+    "s1v3_nigeria_2026#5_0_3",
+    "s1v3_nigeria_2026#5_8_0",
+    "s1v3_nigeria_2026#1_5_0",
+    "s1v3_nigeria_2026#6_5_7",
+    "s1v3_nigeria_2026#5_1_8",
+    "s1v3_nigeria_2026#1_0_1",
+    "s1v3_nigeria_2026#6_1_0",
+    "s1v3_nigeria_2026#5_0_2",
+    "s1v3_nigeria_2026#1_3_0"
+   ],
+   "n_pool": 100
+  },
+  "s1v3_punjab_2015": {
+   "checked": [
+    {
+     "box": "s1v3_punjab_2015#1_6_9",
+     "counts": true,
+     "dry": 4407,
+     "flooded": 81,
+     "observed_land": 0.9997772332368011,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#4_8_0",
+     "counts": true,
+     "dry": 398,
+     "flooded": 4091,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#3_6_6",
+     "counts": true,
+     "dry": 4202,
+     "flooded": 108,
+     "observed_land": 0.9601247493873915,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#6_2_3",
+     "counts": true,
+     "dry": 4268,
+     "flooded": 55,
+     "observed_land": 0.9630207173089775,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#3_0_9",
+     "counts": true,
+     "dry": 3660,
+     "flooded": 803,
+     "observed_land": 0.9942080641568278,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#4_3_4",
+     "counts": true,
+     "dry": 4178,
+     "flooded": 255,
+     "observed_land": 0.9875250612608599,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#3_6_4",
+     "counts": true,
+     "dry": 4282,
+     "flooded": 107,
+     "observed_land": 0.977723323680107,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#3_7_4",
+     "counts": true,
+     "dry": 4009,
+     "flooded": 319,
+     "observed_land": 0.9641345511249722,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#4_7_8",
+     "counts": true,
+     "dry": 4376,
+     "flooded": 71,
+     "observed_land": 0.9906437959456449,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2015#2_0_5",
+     "counts": true,
+     "dry": 4017,
+     "flooded": 52,
+     "observed_land": 0.9064379594564491,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_punjab_2015#1_6_9",
+    "s1v3_punjab_2015#4_8_0",
+    "s1v3_punjab_2015#3_6_6",
+    "s1v3_punjab_2015#6_2_3",
+    "s1v3_punjab_2015#3_0_9",
+    "s1v3_punjab_2015#4_3_4",
+    "s1v3_punjab_2015#3_6_4",
+    "s1v3_punjab_2015#3_7_4",
+    "s1v3_punjab_2015#4_7_8",
+    "s1v3_punjab_2015#2_0_5"
+   ],
+   "n_pool": 317
+  },
+  "s1v3_punjab_2026": {
+   "checked": [
+    {
+     "box": "s1v3_punjab_2026#2_4_0",
+     "counts": true,
+     "dry": 3857,
+     "flooded": 586,
+     "observed_land": 0.9897527288928492,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#2_8_1",
+     "counts": true,
+     "dry": 3150,
+     "flooded": 160,
+     "observed_land": 0.7373579861884607,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#6_8_9",
+     "counts": true,
+     "dry": 4234,
+     "flooded": 149,
+     "observed_land": 0.9763867231009133,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#2_8_5",
+     "counts": true,
+     "dry": 4146,
+     "flooded": 269,
+     "observed_land": 0.9835152595232791,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#5_7_8",
+     "counts": true,
+     "dry": 4181,
+     "flooded": 162,
+     "observed_land": 0.9674760525729561,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#5_5_1",
+     "counts": true,
+     "dry": 3584,
+     "flooded": 559,
+     "observed_land": 0.92292269993317,
+     "perm_water": 0.013811539318333704,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#5_8_1",
+     "counts": true,
+     "dry": 3903,
+     "flooded": 572,
+     "observed_land": 0.9968812653152149,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#2_8_9",
+     "counts": true,
+     "dry": 3864,
+     "flooded": 424,
+     "observed_land": 0.9552238805970149,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#6_8_3",
+     "counts": true,
+     "dry": 3424,
+     "flooded": 760,
+     "observed_land": 0.9320561372243261,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_punjab_2026#3_0_4",
+     "counts": true,
+     "dry": 3916,
+     "flooded": 571,
+     "observed_land": 0.9995544664736021,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_punjab_2026#2_4_0",
+    "s1v3_punjab_2026#2_8_1",
+    "s1v3_punjab_2026#6_8_9",
+    "s1v3_punjab_2026#2_8_5",
+    "s1v3_punjab_2026#5_7_8",
+    "s1v3_punjab_2026#5_5_1",
+    "s1v3_punjab_2026#5_8_1",
+    "s1v3_punjab_2026#2_8_9",
+    "s1v3_punjab_2026#6_8_3",
+    "s1v3_punjab_2026#3_0_4"
+   ],
+   "n_pool": 368
+  },
+  "s1v3_sindh_2015": {
+   "checked": [
+    {
+     "box": "s1v3_sindh_2015#4_3_6",
+     "counts": true,
+     "dry": 4167,
+     "flooded": 123,
+     "observed_land": 0.9556694141234128,
+     "perm_water": 0.04388505235018935,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#4_6_2",
+     "counts": true,
+     "dry": 4365,
+     "flooded": 114,
+     "observed_land": 0.9977723323680107,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#1_1_3",
+     "counts": true,
+     "dry": 3662,
+     "flooded": 120,
+     "observed_land": 0.8425038984183559,
+     "perm_water": 0.157496101581644,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#4_4_0",
+     "counts": true,
+     "dry": 4387,
+     "flooded": 102,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#1_6_7",
+     "counts": true,
+     "dry": 4170,
+     "flooded": 319,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#5_4_1",
+     "counts": true,
+     "dry": 4360,
+     "flooded": 125,
+     "observed_land": 0.9991089329472043,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#5_3_1",
+     "counts": true,
+     "dry": 4193,
+     "flooded": 294,
+     "observed_land": 0.9995544664736021,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#3_8_2",
+     "counts": true,
+     "dry": 2894,
+     "flooded": 1595,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#1_5_4",
+     "counts": true,
+     "dry": 4257,
+     "flooded": 232,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2015#5_4_0",
+     "counts": true,
+     "dry": 4276,
+     "flooded": 176,
+     "observed_land": 0.9917576297616396,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_sindh_2015#4_3_6",
+    "s1v3_sindh_2015#4_6_2",
+    "s1v3_sindh_2015#1_1_3",
+    "s1v3_sindh_2015#4_4_0",
+    "s1v3_sindh_2015#1_6_7",
+    "s1v3_sindh_2015#5_4_1",
+    "s1v3_sindh_2015#5_3_1",
+    "s1v3_sindh_2015#3_8_2",
+    "s1v3_sindh_2015#1_5_4",
+    "s1v3_sindh_2015#5_4_0"
+   ],
+   "n_pool": 278
+  },
+  "s1v3_sindh_2026": {
+   "checked": [
+    {
+     "box": "s1v3_sindh_2026#3_3_2",
+     "counts": true,
+     "dry": 3970,
+     "flooded": 508,
+     "observed_land": 0.9975495656048118,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#3_7_8",
+     "counts": true,
+     "dry": 4431,
+     "flooded": 58,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#2_2_8",
+     "counts": true,
+     "dry": 4198,
+     "flooded": 207,
+     "observed_land": 0.9812875918912898,
+     "perm_water": 0.0011138338159946536,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#6_2_1",
+     "counts": true,
+     "dry": 4400,
+     "flooded": 52,
+     "observed_land": 0.9917576297616396,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#3_1_7",
+     "counts": true,
+     "dry": 3557,
+     "flooded": 905,
+     "observed_land": 0.9939852973936288,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#5_9_4",
+     "counts": true,
+     "dry": 4262,
+     "flooded": 144,
+     "observed_land": 0.9815103586544888,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#5_5_8",
+     "counts": true,
+     "dry": 4339,
+     "flooded": 104,
+     "observed_land": 0.9897527288928492,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#5_5_2",
+     "counts": true,
+     "dry": 4275,
+     "flooded": 182,
+     "observed_land": 0.9928714635776342,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#2_9_3",
+     "counts": true,
+     "dry": 4091,
+     "flooded": 371,
+     "observed_land": 0.9939852973936288,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_sindh_2026#4_9_2",
+     "counts": true,
+     "dry": 4241,
+     "flooded": 157,
+     "observed_land": 0.9797282245488973,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_sindh_2026#3_3_2",
+    "s1v3_sindh_2026#3_7_8",
+    "s1v3_sindh_2026#2_2_8",
+    "s1v3_sindh_2026#6_2_1",
+    "s1v3_sindh_2026#3_1_7",
+    "s1v3_sindh_2026#5_9_4",
+    "s1v3_sindh_2026#5_5_8",
+    "s1v3_sindh_2026#5_5_2",
+    "s1v3_sindh_2026#2_9_3",
+    "s1v3_sindh_2026#4_9_2"
+   ],
+   "n_pool": 405
+  },
+  "s1v3_south_sudan_2015": {
+   "checked": [
+    {
+     "box": "s1v3_south_sudan_2015#2_2_4",
+     "counts": true,
+     "dry": 4363,
+     "flooded": 126,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#1_6_3",
+     "counts": true,
+     "dry": 4333,
+     "flooded": 156,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#5_7_7",
+     "counts": true,
+     "dry": 4368,
+     "flooded": 121,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#3_7_2",
+     "counts": true,
+     "dry": 4421,
+     "flooded": 68,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#1_4_2",
+     "counts": true,
+     "dry": 4437,
+     "flooded": 52,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#5_6_7",
+     "counts": true,
+     "dry": 4415,
+     "flooded": 74,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#2_3_0",
+     "counts": true,
+     "dry": 4374,
+     "flooded": 115,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#1_5_0",
+     "counts": true,
+     "dry": 4417,
+     "flooded": 63,
+     "observed_land": 0.9979950991312097,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#1_7_2",
+     "counts": true,
+     "dry": 4386,
+     "flooded": 103,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    },
+    {
+     "box": "s1v3_south_sudan_2015#5_8_8",
+     "counts": true,
+     "dry": 4399,
+     "flooded": 90,
+     "observed_land": 1.0,
+     "perm_water": 0.0,
+     "why": null
+    }
+   ],
+   "kept": [
+    "s1v3_south_sudan_2015#2_2_4",
+    "s1v3_south_sudan_2015#1_6_3",
+    "s1v3_south_sudan_2015#5_7_7",
+    "s1v3_south_sudan_2015#3_7_2",
+    "s1v3_south_sudan_2015#1_4_2",
+    "s1v3_south_sudan_2015#5_6_7",
+    "s1v3_south_sudan_2015#2_3_0",
+    "s1v3_south_sudan_2015#1_5_0",
+    "s1v3_south_sudan_2015#1_7_2",
+    "s1v3_south_sudan_2015#5_8_8"
+   ],
+   "n_pool": 141
+  }
+ },
+ "n_clusters": 9,
+ "plan_name": "M3 Waterlogging",
+ "records": [
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_bangladesh_2015_006_011",
+     "dry_cells": 230327,
+     "flooded_cells": 34482,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 150
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-06",
+         "orbit": 150
+        }
+       ],
+       "square": [
+        90.157485,
+        21.777973,
+        90.35362,
+        21.957636
+       ],
+       "window": [
+        "2015-06-23",
+        "2015-07-08"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_bangladesh_2015_008_012",
+     "dry_cells": 360822,
+     "flooded_cells": 46818,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 150
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-01",
+         "orbit": 77
+        },
+        {
+         "date": "2015-07-06",
+         "orbit": 150
+        }
+       ],
+       "square": [
+        90.35362,
+        22.137298,
+        90.549755,
+        22.31696
+       ],
+       "window": [
+        "2015-06-23",
+        "2015-07-08"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_bangladesh_2015_008_013",
+     "dry_cells": 332274,
+     "flooded_cells": 25339,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 150
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-01",
+         "orbit": 77
+        },
+        {
+         "date": "2015-07-06",
+         "orbit": 150
+        }
+       ],
+       "square": [
+        90.549755,
+        22.137298,
+        90.74589,
+        22.31696
+       ],
+       "window": [
+        "2015-06-23",
+        "2015-07-08"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_bangladesh_2015_008_014",
+     "dry_cells": 244872,
+     "flooded_cells": 11518,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 150
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-01",
+         "orbit": 77
+        },
+        {
+         "date": "2015-07-06",
+         "orbit": 150
+        }
+       ],
+       "square": [
+        90.74589,
+        22.137298,
+        90.942025,
+        22.31696
+       ],
+       "window": [
+        "2015-06-23",
+        "2015-07-08"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_bangladesh_2015_008_015",
+     "dry_cells": 288227,
+     "flooded_cells": 22709,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 77
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-01",
+         "orbit": 77
+        }
+       ],
+       "square": [
+        90.942025,
+        22.137298,
+        91.13816,
+        22.31696
+       ],
+       "window": [
+        "2015-06-23",
+        "2015-07-08"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_bangladesh_2015_009_013",
+     "dry_cells": 304452,
+     "flooded_cells": 67975,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 150
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-01",
+         "orbit": 77
+        },
+        {
+         "date": "2015-07-06",
+         "orbit": 150
+        }
+       ],
+       "square": [
+        90.549755,
+        22.31696,
+        90.74589,
+        22.496622
+       ],
+       "window": [
+        "2015-06-23",
+        "2015-07-08"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    90.35,
+    23.65
+   ],
+   "cluster": "s1v3_bangladesh_2015",
+   "code": null,
+   "date": [
+    "2015-06-24",
+    "2015-06-24"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_bangladesh_2015",
+   "n_label_boxes": 415,
+   "n_type_boxes": 150,
+   "name": "bangladesh 2015 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [
+    "s1v3_bangladesh_2015#1_0_1",
+    "s1v3_bangladesh_2015#1_0_2",
+    "s1v3_bangladesh_2015#1_0_4",
+    "s1v3_bangladesh_2015#1_0_5",
+    "s1v3_bangladesh_2015#1_0_6",
+    "s1v3_bangladesh_2015#1_0_7",
+    "s1v3_bangladesh_2015#1_0_8",
+    "s1v3_bangladesh_2015#1_0_9",
+    "s1v3_bangladesh_2015#1_1_1",
+    "s1v3_bangladesh_2015#1_1_2",
+    "s1v3_bangladesh_2015#1_1_3",
+    "s1v3_bangladesh_2015#1_1_4",
+    "s1v3_bangladesh_2015#1_1_5",
+    "s1v3_bangladesh_2015#1_1_6",
+    "s1v3_bangladesh_2015#1_1_7",
+    "s1v3_bangladesh_2015#1_1_8",
+    "s1v3_bangladesh_2015#1_1_9",
+    "s1v3_bangladesh_2015#1_2_1",
+    "s1v3_bangladesh_2015#1_2_2",
+    "s1v3_bangladesh_2015#1_2_3",
+    "s1v3_bangladesh_2015#1_2_4",
+    "s1v3_bangladesh_2015#1_2_5",
+    "s1v3_bangladesh_2015#1_2_6",
+    "s1v3_bangladesh_2015#1_2_7",
+    "s1v3_bangladesh_2015#1_2_8",
+    "s1v3_bangladesh_2015#1_2_9",
+    "s1v3_bangladesh_2015#1_3_1",
+    "s1v3_bangladesh_2015#1_3_2",
+    "s1v3_bangladesh_2015#1_3_3",
+    "s1v3_bangladesh_2015#1_3_4",
+    "s1v3_bangladesh_2015#1_3_5",
+    "s1v3_bangladesh_2015#1_3_6",
+    "s1v3_bangladesh_2015#1_3_7",
+    "s1v3_bangladesh_2015#1_3_8",
+    "s1v3_bangladesh_2015#1_3_9",
+    "s1v3_bangladesh_2015#1_4_2",
+    "s1v3_bangladesh_2015#1_4_3",
+    "s1v3_bangladesh_2015#1_4_4",
+    "s1v3_bangladesh_2015#1_4_5",
+    "s1v3_bangladesh_2015#1_4_6",
+    "s1v3_bangladesh_2015#1_4_7",
+    "s1v3_bangladesh_2015#1_4_8",
+    "s1v3_bangladesh_2015#1_4_9",
+    "s1v3_bangladesh_2015#1_5_4",
+    "s1v3_bangladesh_2015#1_5_5",
+    "s1v3_bangladesh_2015#1_5_6",
+    "s1v3_bangladesh_2015#1_5_7",
+    "s1v3_bangladesh_2015#1_5_8",
+    "s1v3_bangladesh_2015#1_5_9",
+    "s1v3_bangladesh_2015#1_6_6",
+    "s1v3_bangladesh_2015#1_6_7",
+    "s1v3_bangladesh_2015#1_6_8",
+    "s1v3_bangladesh_2015#1_6_9",
+    "s1v3_bangladesh_2015#1_7_8",
+    "s1v3_bangladesh_2015#1_7_9",
+    "s1v3_bangladesh_2015#1_8_3",
+    "s1v3_bangladesh_2015#1_8_4",
+    "s1v3_bangladesh_2015#1_8_5",
+    "s1v3_bangladesh_2015#1_8_6",
+    "s1v3_bangladesh_2015#1_9_3",
+    "s1v3_bangladesh_2015#1_9_4",
+    "s1v3_bangladesh_2015#1_9_5",
+    "s1v3_bangladesh_2015#1_9_6",
+    "s1v3_bangladesh_2015#1_9_7",
+    "s1v3_bangladesh_2015#1_9_8",
+    "s1v3_bangladesh_2015#1_9_9",
+    "s1v3_bangladesh_2015#2_0_0",
+    "s1v3_bangladesh_2015#2_0_1",
+    "s1v3_bangladesh_2015#2_0_5",
+    "s1v3_bangladesh_2015#2_0_6",
+    "s1v3_bangladesh_2015#2_0_7",
+    "s1v3_bangladesh_2015#2_0_8",
+    "s1v3_bangladesh_2015#2_0_9",
+    "s1v3_bangladesh_2015#2_1_0",
+    "s1v3_bangladesh_2015#2_1_1",
+    "s1v3_bangladesh_2015#2_1_2",
+    "s1v3_bangladesh_2015#2_1_4",
+    "s1v3_bangladesh_2015#2_1_6",
+    "s1v3_bangladesh_2015#2_1_7",
+    "s1v3_bangladesh_2015#2_1_8",
+    "s1v3_bangladesh_2015#2_1_9",
+    "s1v3_bangladesh_2015#2_2_2",
+    "s1v3_bangladesh_2015#2_2_3",
+    "s1v3_bangladesh_2015#2_2_4",
+    "s1v3_bangladesh_2015#2_2_5",
+    "s1v3_bangladesh_2015#2_2_7",
+    "s1v3_bangladesh_2015#2_2_8",
+    "s1v3_bangladesh_2015#2_2_9",
+    "s1v3_bangladesh_2015#2_3_0",
+    "s1v3_bangladesh_2015#2_3_1",
+    "s1v3_bangladesh_2015#2_3_2",
+    "s1v3_bangladesh_2015#2_3_3",
+    "s1v3_bangladesh_2015#2_3_4",
+    "s1v3_bangladesh_2015#2_3_5",
+    "s1v3_bangladesh_2015#2_3_6",
+    "s1v3_bangladesh_2015#2_3_7",
+    "s1v3_bangladesh_2015#2_3_8",
+    "s1v3_bangladesh_2015#2_3_9",
+    "s1v3_bangladesh_2015#2_4_0",
+    "s1v3_bangladesh_2015#2_4_1",
+    "s1v3_bangladesh_2015#2_4_2",
+    "s1v3_bangladesh_2015#2_4_3",
+    "s1v3_bangladesh_2015#2_4_4",
+    "s1v3_bangladesh_2015#2_4_5",
+    "s1v3_bangladesh_2015#2_4_6",
+    "s1v3_bangladesh_2015#2_4_7",
+    "s1v3_bangladesh_2015#2_4_9",
+    "s1v3_bangladesh_2015#2_5_0",
+    "s1v3_bangladesh_2015#2_5_1",
+    "s1v3_bangladesh_2015#2_5_2",
+    "s1v3_bangladesh_2015#2_5_3",
+    "s1v3_bangladesh_2015#2_5_4",
+    "s1v3_bangladesh_2015#2_5_5",
+    "s1v3_bangladesh_2015#2_5_6",
+    "s1v3_bangladesh_2015#2_5_7",
+    "s1v3_bangladesh_2015#2_5_8",
+    "s1v3_bangladesh_2015#2_5_9",
+    "s1v3_bangladesh_2015#2_6_0",
+    "s1v3_bangladesh_2015#2_6_1",
+    "s1v3_bangladesh_2015#2_6_2",
+    "s1v3_bangladesh_2015#2_6_3",
+    "s1v3_bangladesh_2015#2_6_4",
+    "s1v3_bangladesh_2015#2_6_5",
+    "s1v3_bangladesh_2015#2_6_6",
+    "s1v3_bangladesh_2015#2_6_7",
+    "s1v3_bangladesh_2015#2_6_8",
+    "s1v3_bangladesh_2015#2_6_9",
+    "s1v3_bangladesh_2015#2_7_0",
+    "s1v3_bangladesh_2015#2_7_1",
+    "s1v3_bangladesh_2015#2_7_2",
+    "s1v3_bangladesh_2015#2_7_3",
+    "s1v3_bangladesh_2015#2_7_4",
+    "s1v3_bangladesh_2015#2_7_5",
+    "s1v3_bangladesh_2015#2_7_6",
+    "s1v3_bangladesh_2015#2_7_7",
+    "s1v3_bangladesh_2015#2_7_8",
+    "s1v3_bangladesh_2015#2_7_9",
+    "s1v3_bangladesh_2015#2_8_2",
+    "s1v3_bangladesh_2015#2_8_3",
+    "s1v3_bangladesh_2015#2_8_4",
+    "s1v3_bangladesh_2015#2_8_5",
+    "s1v3_bangladesh_2015#2_8_6",
+    "s1v3_bangladesh_2015#2_8_7",
+    "s1v3_bangladesh_2015#2_8_8",
+    "s1v3_bangladesh_2015#2_8_9",
+    "s1v3_bangladesh_2015#2_9_0",
+    "s1v3_bangladesh_2015#2_9_1",
+    "s1v3_bangladesh_2015#2_9_2",
+    "s1v3_bangladesh_2015#2_9_4",
+    "s1v3_bangladesh_2015#2_9_5",
+    "s1v3_bangladesh_2015#2_9_6",
+    "s1v3_bangladesh_2015#2_9_7",
+    "s1v3_bangladesh_2015#2_9_8",
+    "s1v3_bangladesh_2015#2_9_9",
+    "s1v3_bangladesh_2015#3_0_0",
+    "s1v3_bangladesh_2015#3_0_1",
+    "s1v3_bangladesh_2015#3_0_5",
+    "s1v3_bangladesh_2015#3_0_6",
+    "s1v3_bangladesh_2015#3_0_7",
+    "s1v3_bangladesh_2015#3_0_8",
+    "s1v3_bangladesh_2015#3_0_9",
+    "s1v3_bangladesh_2015#3_2_2",
+    "s1v3_bangladesh_2015#3_3_2",
+    "s1v3_bangladesh_2015#3_3_3",
+    "s1v3_bangladesh_2015#3_3_4",
+    "s1v3_bangladesh_2015#3_3_5",
+    "s1v3_bangladesh_2015#3_3_6",
+    "s1v3_bangladesh_2015#3_3_7",
+    "s1v3_bangladesh_2015#3_4_2",
+    "s1v3_bangladesh_2015#3_4_3",
+    "s1v3_bangladesh_2015#3_4_4",
+    "s1v3_bangladesh_2015#3_4_5",
+    "s1v3_bangladesh_2015#3_4_7",
+    "s1v3_bangladesh_2015#3_5_4",
+    "s1v3_bangladesh_2015#3_5_5",
+    "s1v3_bangladesh_2015#3_5_6",
+    "s1v3_bangladesh_2015#3_5_7",
+    "s1v3_bangladesh_2015#3_6_6",
+    "s1v3_bangladesh_2015#3_6_7",
+    "s1v3_bangladesh_2015#3_7_3",
+    "s1v3_bangladesh_2015#3_7_6",
+    "s1v3_bangladesh_2015#3_7_7",
+    "s1v3_bangladesh_2015#3_8_5",
+    "s1v3_bangladesh_2015#3_8_7",
+    "s1v3_bangladesh_2015#4_1_3",
+    "s1v3_bangladesh_2015#4_1_4",
+    "s1v3_bangladesh_2015#4_1_6",
+    "s1v3_bangladesh_2015#4_2_2",
+    "s1v3_bangladesh_2015#4_2_3",
+    "s1v3_bangladesh_2015#4_3_2",
+    "s1v3_bangladesh_2015#4_3_3",
+    "s1v3_bangladesh_2015#4_3_4",
+    "s1v3_bangladesh_2015#4_3_5",
+    "s1v3_bangladesh_2015#4_4_3",
+    "s1v3_bangladesh_2015#4_4_4",
+    "s1v3_bangladesh_2015#4_4_5",
+    "s1v3_bangladesh_2015#4_4_6",
+    "s1v3_bangladesh_2015#4_4_7",
+    "s1v3_bangladesh_2015#4_6_2",
+    "s1v3_bangladesh_2015#4_6_3",
+    "s1v3_bangladesh_2015#4_9_0",
+    "s1v3_bangladesh_2015#4_9_1",
+    "s1v3_bangladesh_2015#4_9_2",
+    "s1v3_bangladesh_2015#4_9_9",
+    "s1v3_bangladesh_2015#5_0_0",
+    "s1v3_bangladesh_2015#5_0_1",
+    "s1v3_bangladesh_2015#5_0_2",
+    "s1v3_bangladesh_2015#5_0_3",
+    "s1v3_bangladesh_2015#5_0_4",
+    "s1v3_bangladesh_2015#5_0_5",
+    "s1v3_bangladesh_2015#5_1_1",
+    "s1v3_bangladesh_2015#5_1_2",
+    "s1v3_bangladesh_2015#5_1_3",
+    "s1v3_bangladesh_2015#5_1_4",
+    "s1v3_bangladesh_2015#5_1_5",
+    "s1v3_bangladesh_2015#5_1_6",
+    "s1v3_bangladesh_2015#5_1_8",
+    "s1v3_bangladesh_2015#5_1_9",
+    "s1v3_bangladesh_2015#5_2_7",
+    "s1v3_bangladesh_2015#5_2_8",
+    "s1v3_bangladesh_2015#5_2_9",
+    "s1v3_bangladesh_2015#5_4_3",
+    "s1v3_bangladesh_2015#5_4_4",
+    "s1v3_bangladesh_2015#5_5_0",
+    "s1v3_bangladesh_2015#5_5_1",
+    "s1v3_bangladesh_2015#5_5_2",
+    "s1v3_bangladesh_2015#5_5_5",
+    "s1v3_bangladesh_2015#5_6_0",
+    "s1v3_bangladesh_2015#5_6_1",
+    "s1v3_bangladesh_2015#5_6_2",
+    "s1v3_bangladesh_2015#5_6_3",
+    "s1v3_bangladesh_2015#5_6_4",
+    "s1v3_bangladesh_2015#5_6_6",
+    "s1v3_bangladesh_2015#5_6_7",
+    "s1v3_bangladesh_2015#5_6_9",
+    "s1v3_bangladesh_2015#5_7_0",
+    "s1v3_bangladesh_2015#5_7_1",
+    "s1v3_bangladesh_2015#5_7_2",
+    "s1v3_bangladesh_2015#5_7_3",
+    "s1v3_bangladesh_2015#5_7_4",
+    "s1v3_bangladesh_2015#5_7_6",
+    "s1v3_bangladesh_2015#5_7_7",
+    "s1v3_bangladesh_2015#5_7_8",
+    "s1v3_bangladesh_2015#5_7_9",
+    "s1v3_bangladesh_2015#5_8_0",
+    "s1v3_bangladesh_2015#5_8_1",
+    "s1v3_bangladesh_2015#5_8_2",
+    "s1v3_bangladesh_2015#5_8_3",
+    "s1v3_bangladesh_2015#5_8_4",
+    "s1v3_bangladesh_2015#5_8_5",
+    "s1v3_bangladesh_2015#5_8_6",
+    "s1v3_bangladesh_2015#5_8_7",
+    "s1v3_bangladesh_2015#5_8_8",
+    "s1v3_bangladesh_2015#5_8_9",
+    "s1v3_bangladesh_2015#5_9_0",
+    "s1v3_bangladesh_2015#5_9_1",
+    "s1v3_bangladesh_2015#5_9_2",
+    "s1v3_bangladesh_2015#5_9_3",
+    "s1v3_bangladesh_2015#5_9_4",
+    "s1v3_bangladesh_2015#5_9_5",
+    "s1v3_bangladesh_2015#5_9_6",
+    "s1v3_bangladesh_2015#5_9_7",
+    "s1v3_bangladesh_2015#5_9_8",
+    "s1v3_bangladesh_2015#5_9_9",
+    "s1v3_bangladesh_2015#6_0_0"
+   ],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "test",
+   "status": "test",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_bangladesh_2026_006_011",
+     "dry_cells": 211272,
+     "flooded_cells": 53537,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 114
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 150
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-07-13",
+         "orbit": 114
+        },
+        {
+         "date": "2026-07-15",
+         "orbit": 150
+        }
+       ],
+       "square": [
+        90.157485,
+        21.777973,
+        90.35362,
+        21.957636
+       ],
+       "window": [
+        "2026-07-07",
+        "2026-07-22"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_bangladesh_2026_007_011",
+     "dry_cells": 352944,
+     "flooded_cells": 45271,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 114
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 150
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-07-13",
+         "orbit": 114
+        },
+        {
+         "date": "2026-07-15",
+         "orbit": 150
+        }
+       ],
+       "square": [
+        90.157485,
+        21.957636,
+        90.35362,
+        22.137298
+       ],
+       "window": [
+        "2026-07-07",
+        "2026-07-22"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_bangladesh_2026_007_012",
+     "dry_cells": 244840,
+     "flooded_cells": 87227,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 114
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 150
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-07-10",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-13",
+         "orbit": 114
+        },
+        {
+         "date": "2026-07-15",
+         "orbit": 150
+        },
+        {
+         "date": "2026-07-16",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-22",
+         "orbit": 77
+        }
+       ],
+       "square": [
+        90.35362,
+        21.957636,
+        90.549755,
+        22.137298
+       ],
+       "window": [
+        "2026-07-07",
+        "2026-07-22"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_bangladesh_2026_008_013",
+     "dry_cells": 290970,
+     "flooded_cells": 66643,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 114
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 150
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-07-10",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-13",
+         "orbit": 114
+        },
+        {
+         "date": "2026-07-15",
+         "orbit": 150
+        },
+        {
+         "date": "2026-07-16",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-22",
+         "orbit": 77
+        }
+       ],
+       "square": [
+        90.549755,
+        22.137298,
+        90.74589,
+        22.31696
+       ],
+       "window": [
+        "2026-07-07",
+        "2026-07-22"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_bangladesh_2026_008_014",
+     "dry_cells": 195312,
+     "flooded_cells": 61078,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 114
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 150
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-07-10",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-13",
+         "orbit": 114
+        },
+        {
+         "date": "2026-07-15",
+         "orbit": 150
+        },
+        {
+         "date": "2026-07-16",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-22",
+         "orbit": 77
+        }
+       ],
+       "square": [
+        90.74589,
+        22.137298,
+        90.942025,
+        22.31696
+       ],
+       "window": [
+        "2026-07-07",
+        "2026-07-22"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_bangladesh_2026_008_015",
+     "dry_cells": 187838,
+     "flooded_cells": 123098,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 114
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 77
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-07-10",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-13",
+         "orbit": 114
+        },
+        {
+         "date": "2026-07-16",
+         "orbit": 77
+        },
+        {
+         "date": "2026-07-22",
+         "orbit": 77
+        }
+       ],
+       "square": [
+        90.942025,
+        22.137298,
+        91.13816,
+        22.31696
+       ],
+       "window": [
+        "2026-07-07",
+        "2026-07-22"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    90.35,
+    23.65
+   ],
+   "cluster": "s1v3_bangladesh_2026",
+   "code": null,
+   "date": [
+    "2026-07-08",
+    "2026-07-08"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_bangladesh_2026",
+   "n_label_boxes": 491,
+   "n_type_boxes": 120,
+   "name": "bangladesh 2026 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [
+    "s1v3_bangladesh_2026#1_0_1",
+    "s1v3_bangladesh_2026#1_0_2",
+    "s1v3_bangladesh_2026#1_0_3",
+    "s1v3_bangladesh_2026#1_0_4",
+    "s1v3_bangladesh_2026#1_0_5",
+    "s1v3_bangladesh_2026#1_0_6",
+    "s1v3_bangladesh_2026#1_0_7",
+    "s1v3_bangladesh_2026#1_0_8",
+    "s1v3_bangladesh_2026#1_0_9",
+    "s1v3_bangladesh_2026#1_1_1",
+    "s1v3_bangladesh_2026#1_1_2",
+    "s1v3_bangladesh_2026#1_1_3",
+    "s1v3_bangladesh_2026#1_1_4",
+    "s1v3_bangladesh_2026#1_1_5",
+    "s1v3_bangladesh_2026#1_1_6",
+    "s1v3_bangladesh_2026#1_1_7",
+    "s1v3_bangladesh_2026#1_1_8",
+    "s1v3_bangladesh_2026#1_1_9",
+    "s1v3_bangladesh_2026#1_2_1",
+    "s1v3_bangladesh_2026#1_2_2",
+    "s1v3_bangladesh_2026#1_2_3",
+    "s1v3_bangladesh_2026#1_2_4",
+    "s1v3_bangladesh_2026#1_2_5",
+    "s1v3_bangladesh_2026#1_2_6",
+    "s1v3_bangladesh_2026#1_2_7",
+    "s1v3_bangladesh_2026#1_2_8",
+    "s1v3_bangladesh_2026#1_2_9",
+    "s1v3_bangladesh_2026#1_3_1",
+    "s1v3_bangladesh_2026#1_3_2",
+    "s1v3_bangladesh_2026#1_3_3",
+    "s1v3_bangladesh_2026#1_3_4",
+    "s1v3_bangladesh_2026#1_3_5",
+    "s1v3_bangladesh_2026#1_3_6",
+    "s1v3_bangladesh_2026#1_3_7",
+    "s1v3_bangladesh_2026#1_3_8",
+    "s1v3_bangladesh_2026#1_3_9",
+    "s1v3_bangladesh_2026#1_4_2",
+    "s1v3_bangladesh_2026#1_4_3",
+    "s1v3_bangladesh_2026#1_4_4",
+    "s1v3_bangladesh_2026#1_4_5",
+    "s1v3_bangladesh_2026#1_4_6",
+    "s1v3_bangladesh_2026#1_4_7",
+    "s1v3_bangladesh_2026#1_4_8",
+    "s1v3_bangladesh_2026#1_4_9",
+    "s1v3_bangladesh_2026#1_5_4",
+    "s1v3_bangladesh_2026#1_5_5",
+    "s1v3_bangladesh_2026#1_5_6",
+    "s1v3_bangladesh_2026#1_5_7",
+    "s1v3_bangladesh_2026#1_5_8",
+    "s1v3_bangladesh_2026#1_5_9",
+    "s1v3_bangladesh_2026#1_6_6",
+    "s1v3_bangladesh_2026#1_6_7",
+    "s1v3_bangladesh_2026#1_6_8",
+    "s1v3_bangladesh_2026#1_6_9",
+    "s1v3_bangladesh_2026#1_7_9",
+    "s1v3_bangladesh_2026#1_8_4",
+    "s1v3_bangladesh_2026#1_8_5",
+    "s1v3_bangladesh_2026#1_8_6",
+    "s1v3_bangladesh_2026#1_9_3",
+    "s1v3_bangladesh_2026#1_9_4",
+    "s1v3_bangladesh_2026#1_9_5",
+    "s1v3_bangladesh_2026#1_9_6",
+    "s1v3_bangladesh_2026#1_9_7",
+    "s1v3_bangladesh_2026#1_9_8",
+    "s1v3_bangladesh_2026#1_9_9",
+    "s1v3_bangladesh_2026#2_0_0",
+    "s1v3_bangladesh_2026#2_0_1",
+    "s1v3_bangladesh_2026#2_0_2",
+    "s1v3_bangladesh_2026#2_0_3",
+    "s1v3_bangladesh_2026#2_0_4",
+    "s1v3_bangladesh_2026#2_0_5",
+    "s1v3_bangladesh_2026#2_0_6",
+    "s1v3_bangladesh_2026#2_0_7",
+    "s1v3_bangladesh_2026#2_0_8",
+    "s1v3_bangladesh_2026#2_1_0",
+    "s1v3_bangladesh_2026#2_1_1",
+    "s1v3_bangladesh_2026#2_1_2",
+    "s1v3_bangladesh_2026#2_1_3",
+    "s1v3_bangladesh_2026#2_1_4",
+    "s1v3_bangladesh_2026#2_1_5",
+    "s1v3_bangladesh_2026#2_1_6",
+    "s1v3_bangladesh_2026#2_1_7",
+    "s1v3_bangladesh_2026#2_2_0",
+    "s1v3_bangladesh_2026#2_2_1",
+    "s1v3_bangladesh_2026#2_2_2",
+    "s1v3_bangladesh_2026#2_2_3",
+    "s1v3_bangladesh_2026#2_2_4",
+    "s1v3_bangladesh_2026#2_2_5",
+    "s1v3_bangladesh_2026#2_2_6",
+    "s1v3_bangladesh_2026#2_2_7",
+    "s1v3_bangladesh_2026#2_3_0",
+    "s1v3_bangladesh_2026#2_3_1",
+    "s1v3_bangladesh_2026#2_3_2",
+    "s1v3_bangladesh_2026#2_3_3",
+    "s1v3_bangladesh_2026#2_3_4",
+    "s1v3_bangladesh_2026#2_3_5",
+    "s1v3_bangladesh_2026#2_3_6",
+    "s1v3_bangladesh_2026#2_3_7",
+    "s1v3_bangladesh_2026#2_4_0",
+    "s1v3_bangladesh_2026#2_4_1",
+    "s1v3_bangladesh_2026#2_4_2",
+    "s1v3_bangladesh_2026#2_4_3",
+    "s1v3_bangladesh_2026#2_4_4",
+    "s1v3_bangladesh_2026#2_4_5",
+    "s1v3_bangladesh_2026#2_4_6",
+    "s1v3_bangladesh_2026#2_4_7",
+    "s1v3_bangladesh_2026#2_4_8",
+    "s1v3_bangladesh_2026#2_4_9",
+    "s1v3_bangladesh_2026#2_5_0",
+    "s1v3_bangladesh_2026#2_5_1",
+    "s1v3_bangladesh_2026#2_5_2",
+    "s1v3_bangladesh_2026#2_5_3",
+    "s1v3_bangladesh_2026#2_5_4",
+    "s1v3_bangladesh_2026#2_5_5",
+    "s1v3_bangladesh_2026#2_5_6",
+    "s1v3_bangladesh_2026#2_5_7",
+    "s1v3_bangladesh_2026#2_5_8",
+    "s1v3_bangladesh_2026#2_5_9",
+    "s1v3_bangladesh_2026#2_6_0",
+    "s1v3_bangladesh_2026#2_6_1",
+    "s1v3_bangladesh_2026#2_6_2",
+    "s1v3_bangladesh_2026#2_6_3",
+    "s1v3_bangladesh_2026#2_6_4",
+    "s1v3_bangladesh_2026#2_6_5",
+    "s1v3_bangladesh_2026#2_6_6",
+    "s1v3_bangladesh_2026#2_6_7",
+    "s1v3_bangladesh_2026#2_6_8",
+    "s1v3_bangladesh_2026#2_6_9",
+    "s1v3_bangladesh_2026#2_7_2",
+    "s1v3_bangladesh_2026#2_7_3",
+    "s1v3_bangladesh_2026#2_7_4",
+    "s1v3_bangladesh_2026#2_7_5",
+    "s1v3_bangladesh_2026#2_7_6",
+    "s1v3_bangladesh_2026#2_7_7",
+    "s1v3_bangladesh_2026#2_7_8",
+    "s1v3_bangladesh_2026#2_7_9",
+    "s1v3_bangladesh_2026#2_8_3",
+    "s1v3_bangladesh_2026#2_8_4",
+    "s1v3_bangladesh_2026#2_8_5",
+    "s1v3_bangladesh_2026#2_8_6",
+    "s1v3_bangladesh_2026#2_8_7",
+    "s1v3_bangladesh_2026#2_8_8",
+    "s1v3_bangladesh_2026#2_8_9",
+    "s1v3_bangladesh_2026#2_9_3",
+    "s1v3_bangladesh_2026#2_9_7",
+    "s1v3_bangladesh_2026#2_9_8",
+    "s1v3_bangladesh_2026#2_9_9",
+    "s1v3_bangladesh_2026#3_0_0",
+    "s1v3_bangladesh_2026#3_0_1",
+    "s1v3_bangladesh_2026#3_0_3",
+    "s1v3_bangladesh_2026#3_0_4",
+    "s1v3_bangladesh_2026#3_0_5",
+    "s1v3_bangladesh_2026#3_0_6",
+    "s1v3_bangladesh_2026#3_0_7",
+    "s1v3_bangladesh_2026#3_0_8",
+    "s1v3_bangladesh_2026#3_0_9",
+    "s1v3_bangladesh_2026#3_1_9",
+    "s1v3_bangladesh_2026#3_2_9",
+    "s1v3_bangladesh_2026#3_3_1",
+    "s1v3_bangladesh_2026#3_3_2",
+    "s1v3_bangladesh_2026#3_3_3",
+    "s1v3_bangladesh_2026#3_3_4",
+    "s1v3_bangladesh_2026#3_3_6",
+    "s1v3_bangladesh_2026#3_3_9",
+    "s1v3_bangladesh_2026#3_4_1",
+    "s1v3_bangladesh_2026#3_4_2",
+    "s1v3_bangladesh_2026#3_4_3",
+    "s1v3_bangladesh_2026#3_4_4",
+    "s1v3_bangladesh_2026#3_4_5",
+    "s1v3_bangladesh_2026#3_4_6",
+    "s1v3_bangladesh_2026#3_4_7",
+    "s1v3_bangladesh_2026#3_4_9",
+    "s1v3_bangladesh_2026#3_5_1",
+    "s1v3_bangladesh_2026#3_5_2",
+    "s1v3_bangladesh_2026#3_5_3",
+    "s1v3_bangladesh_2026#3_5_4",
+    "s1v3_bangladesh_2026#3_5_5",
+    "s1v3_bangladesh_2026#3_5_7",
+    "s1v3_bangladesh_2026#3_5_9",
+    "s1v3_bangladesh_2026#3_6_1",
+    "s1v3_bangladesh_2026#3_6_2",
+    "s1v3_bangladesh_2026#3_6_3",
+    "s1v3_bangladesh_2026#3_6_4",
+    "s1v3_bangladesh_2026#3_6_5",
+    "s1v3_bangladesh_2026#3_6_6",
+    "s1v3_bangladesh_2026#3_6_9",
+    "s1v3_bangladesh_2026#3_7_1",
+    "s1v3_bangladesh_2026#3_7_2",
+    "s1v3_bangladesh_2026#3_7_3",
+    "s1v3_bangladesh_2026#3_7_4",
+    "s1v3_bangladesh_2026#3_7_5",
+    "s1v3_bangladesh_2026#3_7_6",
+    "s1v3_bangladesh_2026#3_7_7",
+    "s1v3_bangladesh_2026#3_7_9",
+    "s1v3_bangladesh_2026#3_8_1",
+    "s1v3_bangladesh_2026#3_8_2",
+    "s1v3_bangladesh_2026#3_8_3",
+    "s1v3_bangladesh_2026#3_8_4",
+    "s1v3_bangladesh_2026#3_8_5",
+    "s1v3_bangladesh_2026#3_8_6",
+    "s1v3_bangladesh_2026#3_8_7",
+    "s1v3_bangladesh_2026#3_9_2",
+    "s1v3_bangladesh_2026#3_9_3",
+    "s1v3_bangladesh_2026#3_9_4",
+    "s1v3_bangladesh_2026#3_9_5",
+    "s1v3_bangladesh_2026#3_9_6",
+    "s1v3_bangladesh_2026#3_9_9",
+    "s1v3_bangladesh_2026#4_0_0",
+    "s1v3_bangladesh_2026#4_0_1",
+    "s1v3_bangladesh_2026#4_0_2",
+    "s1v3_bangladesh_2026#4_0_3",
+    "s1v3_bangladesh_2026#4_0_5",
+    "s1v3_bangladesh_2026#4_0_6",
+    "s1v3_bangladesh_2026#4_0_7",
+    "s1v3_bangladesh_2026#4_0_8",
+    "s1v3_bangladesh_2026#4_0_9",
+    "s1v3_bangladesh_2026#4_2_2",
+    "s1v3_bangladesh_2026#4_3_2",
+    "s1v3_bangladesh_2026#4_3_3",
+    "s1v3_bangladesh_2026#4_3_4",
+    "s1v3_bangladesh_2026#4_3_5",
+    "s1v3_bangladesh_2026#4_3_6",
+    "s1v3_bangladesh_2026#4_3_7",
+    "s1v3_bangladesh_2026#4_4_2",
+    "s1v3_bangladesh_2026#4_4_3",
+    "s1v3_bangladesh_2026#4_4_4",
+    "s1v3_bangladesh_2026#4_4_5",
+    "s1v3_bangladesh_2026#4_4_6",
+    "s1v3_bangladesh_2026#4_4_7",
+    "s1v3_bangladesh_2026#4_5_2",
+    "s1v3_bangladesh_2026#4_5_3",
+    "s1v3_bangladesh_2026#4_5_4",
+    "s1v3_bangladesh_2026#4_5_5",
+    "s1v3_bangladesh_2026#4_5_6",
+    "s1v3_bangladesh_2026#4_5_7",
+    "s1v3_bangladesh_2026#4_6_2",
+    "s1v3_bangladesh_2026#4_6_3",
+    "s1v3_bangladesh_2026#4_6_4",
+    "s1v3_bangladesh_2026#4_6_5",
+    "s1v3_bangladesh_2026#4_6_6",
+    "s1v3_bangladesh_2026#4_6_7",
+    "s1v3_bangladesh_2026#4_7_2",
+    "s1v3_bangladesh_2026#4_7_3",
+    "s1v3_bangladesh_2026#4_7_4",
+    "s1v3_bangladesh_2026#4_7_5",
+    "s1v3_bangladesh_2026#4_7_6",
+    "s1v3_bangladesh_2026#4_7_7",
+    "s1v3_bangladesh_2026#4_8_5",
+    "s1v3_bangladesh_2026#4_8_6",
+    "s1v3_bangladesh_2026#4_8_7",
+    "s1v3_bangladesh_2026#5_1_2",
+    "s1v3_bangladesh_2026#5_1_3",
+    "s1v3_bangladesh_2026#5_1_4",
+    "s1v3_bangladesh_2026#5_1_5",
+    "s1v3_bangladesh_2026#5_1_6",
+    "s1v3_bangladesh_2026#5_1_7",
+    "s1v3_bangladesh_2026#5_2_2",
+    "s1v3_bangladesh_2026#5_2_3",
+    "s1v3_bangladesh_2026#5_2_4",
+    "s1v3_bangladesh_2026#5_2_5",
+    "s1v3_bangladesh_2026#5_2_6",
+    "s1v3_bangladesh_2026#5_2_7",
+    "s1v3_bangladesh_2026#5_3_2",
+    "s1v3_bangladesh_2026#5_3_3",
+    "s1v3_bangladesh_2026#5_3_4",
+    "s1v3_bangladesh_2026#5_3_5",
+    "s1v3_bangladesh_2026#5_3_6",
+    "s1v3_bangladesh_2026#5_3_7",
+    "s1v3_bangladesh_2026#5_4_3",
+    "s1v3_bangladesh_2026#5_4_4",
+    "s1v3_bangladesh_2026#5_4_5",
+    "s1v3_bangladesh_2026#5_4_6",
+    "s1v3_bangladesh_2026#5_4_7",
+    "s1v3_bangladesh_2026#5_5_2",
+    "s1v3_bangladesh_2026#5_6_2",
+    "s1v3_bangladesh_2026#5_9_0",
+    "s1v3_bangladesh_2026#5_9_1",
+    "s1v3_bangladesh_2026#5_9_2",
+    "s1v3_bangladesh_2026#5_9_3",
+    "s1v3_bangladesh_2026#5_9_5",
+    "s1v3_bangladesh_2026#5_9_6",
+    "s1v3_bangladesh_2026#5_9_7",
+    "s1v3_bangladesh_2026#5_9_8",
+    "s1v3_bangladesh_2026#5_9_9",
+    "s1v3_bangladesh_2026#6_0_0",
+    "s1v3_bangladesh_2026#6_0_1",
+    "s1v3_bangladesh_2026#6_0_2",
+    "s1v3_bangladesh_2026#6_0_3",
+    "s1v3_bangladesh_2026#6_0_4",
+    "s1v3_bangladesh_2026#6_0_5",
+    "s1v3_bangladesh_2026#6_0_6",
+    "s1v3_bangladesh_2026#6_0_8",
+    "s1v3_bangladesh_2026#6_1_1",
+    "s1v3_bangladesh_2026#6_1_2",
+    "s1v3_bangladesh_2026#6_1_3",
+    "s1v3_bangladesh_2026#6_1_4",
+    "s1v3_bangladesh_2026#6_1_5",
+    "s1v3_bangladesh_2026#6_1_6",
+    "s1v3_bangladesh_2026#6_1_7",
+    "s1v3_bangladesh_2026#6_1_8",
+    "s1v3_bangladesh_2026#6_1_9",
+    "s1v3_bangladesh_2026#6_2_3",
+    "s1v3_bangladesh_2026#6_2_4",
+    "s1v3_bangladesh_2026#6_2_5",
+    "s1v3_bangladesh_2026#6_2_6",
+    "s1v3_bangladesh_2026#6_2_7",
+    "s1v3_bangladesh_2026#6_2_8",
+    "s1v3_bangladesh_2026#6_2_9",
+    "s1v3_bangladesh_2026#6_3_2",
+    "s1v3_bangladesh_2026#6_3_6",
+    "s1v3_bangladesh_2026#6_3_7",
+    "s1v3_bangladesh_2026#6_3_8",
+    "s1v3_bangladesh_2026#6_3_9",
+    "s1v3_bangladesh_2026#6_4_0",
+    "s1v3_bangladesh_2026#6_4_2",
+    "s1v3_bangladesh_2026#6_4_3",
+    "s1v3_bangladesh_2026#6_4_4",
+    "s1v3_bangladesh_2026#6_4_5",
+    "s1v3_bangladesh_2026#6_4_6",
+    "s1v3_bangladesh_2026#6_4_7",
+    "s1v3_bangladesh_2026#6_4_8",
+    "s1v3_bangladesh_2026#6_4_9",
+    "s1v3_bangladesh_2026#6_5_0",
+    "s1v3_bangladesh_2026#6_5_1",
+    "s1v3_bangladesh_2026#6_5_2",
+    "s1v3_bangladesh_2026#6_5_3",
+    "s1v3_bangladesh_2026#6_5_5",
+    "s1v3_bangladesh_2026#6_5_6",
+    "s1v3_bangladesh_2026#6_5_7",
+    "s1v3_bangladesh_2026#6_5_8",
+    "s1v3_bangladesh_2026#6_5_9",
+    "s1v3_bangladesh_2026#6_6_0",
+    "s1v3_bangladesh_2026#6_6_1",
+    "s1v3_bangladesh_2026#6_6_2",
+    "s1v3_bangladesh_2026#6_6_3",
+    "s1v3_bangladesh_2026#6_6_4",
+    "s1v3_bangladesh_2026#6_6_5",
+    "s1v3_bangladesh_2026#6_6_6",
+    "s1v3_bangladesh_2026#6_6_7",
+    "s1v3_bangladesh_2026#6_6_8",
+    "s1v3_bangladesh_2026#6_6_9",
+    "s1v3_bangladesh_2026#6_7_0",
+    "s1v3_bangladesh_2026#6_7_1",
+    "s1v3_bangladesh_2026#6_7_2",
+    "s1v3_bangladesh_2026#6_7_3",
+    "s1v3_bangladesh_2026#6_7_4",
+    "s1v3_bangladesh_2026#6_7_5",
+    "s1v3_bangladesh_2026#6_7_6",
+    "s1v3_bangladesh_2026#6_7_7",
+    "s1v3_bangladesh_2026#6_7_8",
+    "s1v3_bangladesh_2026#6_7_9",
+    "s1v3_bangladesh_2026#6_8_0",
+    "s1v3_bangladesh_2026#6_8_1",
+    "s1v3_bangladesh_2026#6_8_2",
+    "s1v3_bangladesh_2026#6_8_3",
+    "s1v3_bangladesh_2026#6_8_4",
+    "s1v3_bangladesh_2026#6_8_5",
+    "s1v3_bangladesh_2026#6_8_6",
+    "s1v3_bangladesh_2026#6_8_7",
+    "s1v3_bangladesh_2026#6_8_8",
+    "s1v3_bangladesh_2026#6_8_9",
+    "s1v3_bangladesh_2026#6_9_0",
+    "s1v3_bangladesh_2026#6_9_1",
+    "s1v3_bangladesh_2026#6_9_2",
+    "s1v3_bangladesh_2026#6_9_3",
+    "s1v3_bangladesh_2026#6_9_4",
+    "s1v3_bangladesh_2026#6_9_5",
+    "s1v3_bangladesh_2026#6_9_6",
+    "s1v3_bangladesh_2026#6_9_7",
+    "s1v3_bangladesh_2026#6_9_8",
+    "s1v3_bangladesh_2026#6_9_9"
+   ],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "train",
+   "status": "train",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_nigeria_2015_027_056",
+     "dry_cells": 446081,
+     "flooded_cells": 137,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 161
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-08-24",
+         "orbit": 161
+        }
+       ],
+       "square": [
+        13.216294,
+        11.35088,
+        13.398727,
+        11.530543
+       ],
+       "window": [
+        "2015-08-22",
+        "2015-09-06"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_nigeria_2015_030_056",
+     "dry_cells": 443167,
+     "flooded_cells": 469,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 161
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-08-24",
+         "orbit": 161
+        }
+       ],
+       "square": [
+        13.216294,
+        11.889867,
+        13.398727,
+        12.069529
+       ],
+       "window": [
+        "2015-08-22",
+        "2015-09-06"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_nigeria_2015_031_035",
+     "dry_cells": 364979,
+     "flooded_cells": 5413,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 132
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-08-22",
+         "orbit": 132
+        }
+       ],
+       "square": [
+        9.385184,
+        12.069529,
+        9.567617,
+        12.249192
+       ],
+       "window": [
+        "2015-08-22",
+        "2015-09-06"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_nigeria_2015_031_057",
+     "dry_cells": 443811,
+     "flooded_cells": 411,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 161
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-08-24",
+         "orbit": 161
+        }
+       ],
+       "square": [
+        13.398727,
+        12.069529,
+        13.581161,
+        12.249192
+       ],
+       "window": [
+        "2015-08-22",
+        "2015-09-06"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_nigeria_2015_032_048",
+     "dry_cells": 449310,
+     "flooded_cells": 24,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 7,
+         "orbit": 161
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-08-24",
+         "orbit": 161
+        }
+       ],
+       "square": [
+        11.756823,
+        12.249192,
+        11.939257,
+        12.428854
+       ],
+       "window": [
+        "2015-08-22",
+        "2015-09-06"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_nigeria_2015_032_049",
+     "dry_cells": 450594,
+     "flooded_cells": 24,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 7,
+         "orbit": 161
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-08-24",
+         "orbit": 161
+        }
+       ],
+       "square": [
+        11.939257,
+        12.249192,
+        12.121691,
+        12.428854
+       ],
+       "window": [
+        "2015-08-22",
+        "2015-09-06"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    8.75,
+    10.0
+   ],
+   "cluster": "s1v3_nigeria_2015",
+   "code": null,
+   "date": [
+    "2015-08-23",
+    "2015-08-23"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_nigeria_2015",
+   "n_label_boxes": 28,
+   "n_type_boxes": 28,
+   "name": "nigeria 2015 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "test",
+   "status": "test",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_nigeria_2026_026_062",
+     "dry_cells": 435547,
+     "flooded_cells": 6332,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 80
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 88
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 80
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-27",
+         "orbit": 80
+        },
+        {
+         "date": "2026-10-03",
+         "orbit": 88
+        },
+        {
+         "date": "2026-10-09",
+         "orbit": 80
+        }
+       ],
+       "square": [
+        14.310897,
+        11.171218,
+        14.49333,
+        11.35088
+       ],
+       "window": [
+        "2026-09-27",
+        "2026-10-12"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_nigeria_2026_027_061",
+     "dry_cells": 442145,
+     "flooded_cells": 727,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 80
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 88
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 80
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-27",
+         "orbit": 80
+        },
+        {
+         "date": "2026-10-03",
+         "orbit": 88
+        },
+        {
+         "date": "2026-10-09",
+         "orbit": 80
+        }
+       ],
+       "square": [
+        14.128463,
+        11.35088,
+        14.310897,
+        11.530543
+       ],
+       "window": [
+        "2026-09-27",
+        "2026-10-12"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_nigeria_2026_027_062",
+     "dry_cells": 442183,
+     "flooded_cells": 705,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 80
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 88
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 80
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-27",
+         "orbit": 80
+        },
+        {
+         "date": "2026-10-03",
+         "orbit": 88
+        },
+        {
+         "date": "2026-10-09",
+         "orbit": 80
+        }
+       ],
+       "square": [
+        14.310897,
+        11.35088,
+        14.49333,
+        11.530543
+       ],
+       "window": [
+        "2026-09-27",
+        "2026-10-12"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_nigeria_2026_028_062",
+     "dry_cells": 439681,
+     "flooded_cells": 3176,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 10,
+         "orbit": 80
+        },
+        {
+         "baseline": "pre",
+         "images": 8,
+         "orbit": 88
+        },
+        {
+         "baseline": "pre",
+         "images": 10,
+         "orbit": 80
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-27",
+         "orbit": 80
+        },
+        {
+         "date": "2026-10-03",
+         "orbit": 88
+        },
+        {
+         "date": "2026-10-09",
+         "orbit": 80
+        }
+       ],
+       "square": [
+        14.310897,
+        11.530543,
+        14.49333,
+        11.710205
+       ],
+       "window": [
+        "2026-09-27",
+        "2026-10-12"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_nigeria_2026_030_056",
+     "dry_cells": 432446,
+     "flooded_cells": 11190,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 88
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 161
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-10-03",
+         "orbit": 88
+        },
+        {
+         "date": "2026-10-08",
+         "orbit": 161
+        }
+       ],
+       "square": [
+        13.216294,
+        11.889867,
+        13.398727,
+        12.069529
+       ],
+       "window": [
+        "2026-09-27",
+        "2026-10-12"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_nigeria_2026_031_058",
+     "dry_cells": 439688,
+     "flooded_cells": 4534,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 88
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 161
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-10-03",
+         "orbit": 88
+        },
+        {
+         "date": "2026-10-08",
+         "orbit": 161
+        }
+       ],
+       "square": [
+        13.581161,
+        12.069529,
+        13.763595,
+        12.249192
+       ],
+       "window": [
+        "2026-09-27",
+        "2026-10-12"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    8.75,
+    10.0
+   ],
+   "cluster": "s1v3_nigeria_2026",
+   "code": null,
+   "date": [
+    "2026-09-28",
+    "2026-09-28"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_nigeria_2026",
+   "n_label_boxes": 100,
+   "n_type_boxes": 100,
+   "name": "nigeria 2026 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "test",
+   "status": "test",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_punjab_2015_011_019",
+     "dry_cells": 443058,
+     "flooded_cells": 3506,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 173
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-25",
+         "orbit": 100
+        },
+        {
+         "date": "2015-09-30",
+         "orbit": 173
+        }
+       ],
+       "square": [
+        73.247646,
+        29.676285,
+        73.455417,
+        29.855947
+       ],
+       "window": [
+        "2015-09-20",
+        "2015-10-05"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_punjab_2015_012_019",
+     "dry_cells": 417475,
+     "flooded_cells": 19566,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 173
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-25",
+         "orbit": 100
+        },
+        {
+         "date": "2015-09-30",
+         "orbit": 173
+        }
+       ],
+       "square": [
+        73.247646,
+        29.855947,
+        73.455417,
+        30.035609
+       ],
+       "window": [
+        "2015-09-20",
+        "2015-10-05"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_punjab_2015_012_020",
+     "dry_cells": 418152,
+     "flooded_cells": 25491,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 173
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-25",
+         "orbit": 100
+        },
+        {
+         "date": "2015-09-30",
+         "orbit": 173
+        }
+       ],
+       "square": [
+        73.455417,
+        29.855947,
+        73.663188,
+        30.035609
+       ],
+       "window": [
+        "2015-09-20",
+        "2015-10-05"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_punjab_2015_013_020",
+     "dry_cells": 412954,
+     "flooded_cells": 29909,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 173
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-25",
+         "orbit": 100
+        },
+        {
+         "date": "2015-09-30",
+         "orbit": 173
+        }
+       ],
+       "square": [
+        73.455417,
+        30.035609,
+        73.663188,
+        30.215271
+       ],
+       "window": [
+        "2015-09-20",
+        "2015-10-05"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_punjab_2015_013_021",
+     "dry_cells": 319014,
+     "flooded_cells": 127275,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 173
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-25",
+         "orbit": 100
+        },
+        {
+         "date": "2015-09-30",
+         "orbit": 173
+        }
+       ],
+       "square": [
+        73.663188,
+        30.035609,
+        73.870958,
+        30.215271
+       ],
+       "window": [
+        "2015-09-20",
+        "2015-10-05"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_punjab_2015_015_023",
+     "dry_cells": 428184,
+     "flooded_cells": 5903,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 100
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-25",
+         "orbit": 100
+        }
+       ],
+       "square": [
+        74.078729,
+        30.394934,
+        74.2865,
+        30.574596
+       ],
+       "window": [
+        "2015-09-20",
+        "2015-10-05"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    73.15,
+    30.15
+   ],
+   "cluster": "s1v3_punjab_2015",
+   "code": null,
+   "date": [
+    "2015-09-21",
+    "2015-09-21"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_punjab_2015",
+   "n_label_boxes": 323,
+   "n_type_boxes": 317,
+   "name": "punjab 2015 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [
+    "s1v3_punjab_2015#6_0_0",
+    "s1v3_punjab_2015#6_0_3",
+    "s1v3_punjab_2015#6_0_4",
+    "s1v3_punjab_2015#6_0_5",
+    "s1v3_punjab_2015#6_0_6",
+    "s1v3_punjab_2015#6_0_7"
+   ],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "train",
+   "status": "train",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_punjab_2026_014_015",
+     "dry_cells": 431932,
+     "flooded_cells": 13254,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 173
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 107
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 173
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-15",
+         "orbit": 173
+        },
+        {
+         "date": "2026-09-23",
+         "orbit": 107
+        },
+        {
+         "date": "2026-09-27",
+         "orbit": 173
+        }
+       ],
+       "square": [
+        72.416563,
+        30.215271,
+        72.624333,
+        30.394934
+       ],
+       "window": [
+        "2026-09-15",
+        "2026-09-30"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_punjab_2026_024_023",
+     "dry_cells": 310084,
+     "flooded_cells": 26616,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 107
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-18",
+         "orbit": 34
+        },
+        {
+         "date": "2026-09-22",
+         "orbit": 100
+        },
+        {
+         "date": "2026-09-23",
+         "orbit": 107
+        },
+        {
+         "date": "2026-09-30",
+         "orbit": 34
+        }
+       ],
+       "square": [
+        74.078729,
+        32.011894,
+        74.2865,
+        32.191556
+       ],
+       "window": [
+        "2026-09-15",
+        "2026-09-30"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_punjab_2026_025_022",
+     "dry_cells": 379423,
+     "flooded_cells": 48605,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        },
+        {
+         "baseline": "pre",
+         "images": 8,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 107
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-18",
+         "orbit": 34
+        },
+        {
+         "date": "2026-09-22",
+         "orbit": 100
+        },
+        {
+         "date": "2026-09-23",
+         "orbit": 107
+        },
+        {
+         "date": "2026-09-30",
+         "orbit": 34
+        }
+       ],
+       "square": [
+        73.870958,
+        32.191556,
+        74.078729,
+        32.371218
+       ],
+       "window": [
+        "2026-09-15",
+        "2026-09-30"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_punjab_2026_025_023",
+     "dry_cells": 356375,
+     "flooded_cells": 27145,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        },
+        {
+         "baseline": "pre",
+         "images": 8,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 107
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-18",
+         "orbit": 34
+        },
+        {
+         "date": "2026-09-22",
+         "orbit": 100
+        },
+        {
+         "date": "2026-09-23",
+         "orbit": 107
+        },
+        {
+         "date": "2026-09-30",
+         "orbit": 34
+        }
+       ],
+       "square": [
+        74.078729,
+        32.191556,
+        74.2865,
+        32.371218
+       ],
+       "window": [
+        "2026-09-15",
+        "2026-09-30"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_punjab_2026_026_022",
+     "dry_cells": 383903,
+     "flooded_cells": 34418,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 107
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-18",
+         "orbit": 34
+        },
+        {
+         "date": "2026-09-22",
+         "orbit": 100
+        },
+        {
+         "date": "2026-09-23",
+         "orbit": 107
+        },
+        {
+         "date": "2026-09-30",
+         "orbit": 34
+        }
+       ],
+       "square": [
+        73.870958,
+        32.371218,
+        74.078729,
+        32.55088
+       ],
+       "window": [
+        "2026-09-15",
+        "2026-09-30"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_punjab_2026_026_023",
+     "dry_cells": 369135,
+     "flooded_cells": 41430,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 100
+        },
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 107
+        },
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 34
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-09-18",
+         "orbit": 34
+        },
+        {
+         "date": "2026-09-22",
+         "orbit": 100
+        },
+        {
+         "date": "2026-09-23",
+         "orbit": 107
+        },
+        {
+         "date": "2026-09-30",
+         "orbit": 34
+        }
+       ],
+       "square": [
+        74.078729,
+        32.371218,
+        74.2865,
+        32.55088
+       ],
+       "window": [
+        "2026-09-15",
+        "2026-09-30"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    73.15,
+    30.15
+   ],
+   "cluster": "s1v3_punjab_2026",
+   "code": null,
+   "date": [
+    "2026-09-16",
+    "2026-09-16"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_punjab_2026",
+   "n_label_boxes": 473,
+   "n_type_boxes": 368,
+   "name": "punjab 2026 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [
+    "s1v3_punjab_2026#3_2_2",
+    "s1v3_punjab_2026#3_2_3",
+    "s1v3_punjab_2026#3_2_4",
+    "s1v3_punjab_2026#3_2_5",
+    "s1v3_punjab_2026#3_2_6",
+    "s1v3_punjab_2026#3_2_7",
+    "s1v3_punjab_2026#3_3_2",
+    "s1v3_punjab_2026#3_3_3",
+    "s1v3_punjab_2026#3_3_4",
+    "s1v3_punjab_2026#3_3_5",
+    "s1v3_punjab_2026#3_3_6",
+    "s1v3_punjab_2026#3_3_7",
+    "s1v3_punjab_2026#3_4_2",
+    "s1v3_punjab_2026#3_4_3",
+    "s1v3_punjab_2026#3_4_4",
+    "s1v3_punjab_2026#3_4_5",
+    "s1v3_punjab_2026#3_4_6",
+    "s1v3_punjab_2026#3_4_7",
+    "s1v3_punjab_2026#3_5_2",
+    "s1v3_punjab_2026#3_5_3",
+    "s1v3_punjab_2026#3_5_4",
+    "s1v3_punjab_2026#3_5_5",
+    "s1v3_punjab_2026#3_5_6",
+    "s1v3_punjab_2026#3_5_7",
+    "s1v3_punjab_2026#3_6_2",
+    "s1v3_punjab_2026#3_6_3",
+    "s1v3_punjab_2026#3_6_4",
+    "s1v3_punjab_2026#3_6_5",
+    "s1v3_punjab_2026#3_6_6",
+    "s1v3_punjab_2026#3_6_7",
+    "s1v3_punjab_2026#3_7_2",
+    "s1v3_punjab_2026#3_7_3",
+    "s1v3_punjab_2026#3_7_4",
+    "s1v3_punjab_2026#3_7_5",
+    "s1v3_punjab_2026#3_7_6",
+    "s1v3_punjab_2026#3_7_7",
+    "s1v3_punjab_2026#4_3_4",
+    "s1v3_punjab_2026#4_3_5",
+    "s1v3_punjab_2026#4_3_7",
+    "s1v3_punjab_2026#4_3_8",
+    "s1v3_punjab_2026#4_4_3",
+    "s1v3_punjab_2026#4_4_4",
+    "s1v3_punjab_2026#4_4_5",
+    "s1v3_punjab_2026#4_4_6",
+    "s1v3_punjab_2026#4_4_7",
+    "s1v3_punjab_2026#4_4_8",
+    "s1v3_punjab_2026#4_5_3",
+    "s1v3_punjab_2026#4_5_4",
+    "s1v3_punjab_2026#4_5_5",
+    "s1v3_punjab_2026#4_5_6",
+    "s1v3_punjab_2026#4_5_7",
+    "s1v3_punjab_2026#4_5_8",
+    "s1v3_punjab_2026#4_6_3",
+    "s1v3_punjab_2026#4_6_4",
+    "s1v3_punjab_2026#4_6_5",
+    "s1v3_punjab_2026#4_6_6",
+    "s1v3_punjab_2026#4_6_7",
+    "s1v3_punjab_2026#4_6_8",
+    "s1v3_punjab_2026#4_7_3",
+    "s1v3_punjab_2026#4_7_4",
+    "s1v3_punjab_2026#4_7_5",
+    "s1v3_punjab_2026#4_7_6",
+    "s1v3_punjab_2026#4_7_7",
+    "s1v3_punjab_2026#4_7_8",
+    "s1v3_punjab_2026#4_8_3",
+    "s1v3_punjab_2026#4_8_4",
+    "s1v3_punjab_2026#4_8_5",
+    "s1v3_punjab_2026#4_8_6",
+    "s1v3_punjab_2026#4_8_7",
+    "s1v3_punjab_2026#4_8_8",
+    "s1v3_punjab_2026#6_2_2",
+    "s1v3_punjab_2026#6_2_3",
+    "s1v3_punjab_2026#6_2_4",
+    "s1v3_punjab_2026#6_2_5",
+    "s1v3_punjab_2026#6_2_6",
+    "s1v3_punjab_2026#6_3_1",
+    "s1v3_punjab_2026#6_3_2",
+    "s1v3_punjab_2026#6_3_3",
+    "s1v3_punjab_2026#6_3_4",
+    "s1v3_punjab_2026#6_3_5",
+    "s1v3_punjab_2026#6_3_6",
+    "s1v3_punjab_2026#6_4_1",
+    "s1v3_punjab_2026#6_4_2",
+    "s1v3_punjab_2026#6_4_3",
+    "s1v3_punjab_2026#6_4_4",
+    "s1v3_punjab_2026#6_4_5",
+    "s1v3_punjab_2026#6_4_6",
+    "s1v3_punjab_2026#6_5_1",
+    "s1v3_punjab_2026#6_5_2",
+    "s1v3_punjab_2026#6_5_3",
+    "s1v3_punjab_2026#6_5_4",
+    "s1v3_punjab_2026#6_5_5",
+    "s1v3_punjab_2026#6_5_6",
+    "s1v3_punjab_2026#6_6_1",
+    "s1v3_punjab_2026#6_6_2",
+    "s1v3_punjab_2026#6_6_3",
+    "s1v3_punjab_2026#6_6_4",
+    "s1v3_punjab_2026#6_6_5",
+    "s1v3_punjab_2026#6_6_6",
+    "s1v3_punjab_2026#6_7_1",
+    "s1v3_punjab_2026#6_7_2",
+    "s1v3_punjab_2026#6_7_3",
+    "s1v3_punjab_2026#6_7_4",
+    "s1v3_punjab_2026#6_7_5",
+    "s1v3_punjab_2026#6_7_6"
+   ],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "test",
+   "status": "test",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_sindh_2015_003_007",
+     "dry_cells": 398214,
+     "flooded_cells": 47762,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 78
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-26",
+         "orbit": 78
+        }
+       ],
+       "square": [
+        67.900442,
+        24.138987,
+        68.100505,
+        24.318649
+       ],
+       "window": [
+        "2015-07-26",
+        "2015-08-10"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_sindh_2015_003_008",
+     "dry_cells": 416745,
+     "flooded_cells": 28574,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 78
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-26",
+         "orbit": 78
+        }
+       ],
+       "square": [
+        68.100505,
+        24.138987,
+        68.300568,
+        24.318649
+       ],
+       "window": [
+        "2015-07-26",
+        "2015-08-10"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_sindh_2015_003_009",
+     "dry_cells": 357427,
+     "flooded_cells": 90626,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 78
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-26",
+         "orbit": 78
+        }
+       ],
+       "square": [
+        68.300568,
+        24.138987,
+        68.500632,
+        24.318649
+       ],
+       "window": [
+        "2015-07-26",
+        "2015-08-10"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_sindh_2015_004_007",
+     "dry_cells": 439805,
+     "flooded_cells": 9956,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 78
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-26",
+         "orbit": 78
+        }
+       ],
+       "square": [
+        67.900442,
+        24.318649,
+        68.100505,
+        24.498311
+       ],
+       "window": [
+        "2015-07-26",
+        "2015-08-10"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_sindh_2015_007_010",
+     "dry_cells": 436370,
+     "flooded_cells": 8555,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 78
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-26",
+         "orbit": 78
+        }
+       ],
+       "square": [
+        68.500632,
+        24.857636,
+        68.700695,
+        25.037298
+       ],
+       "window": [
+        "2015-07-26",
+        "2015-08-10"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_sindh_2015_007_011",
+     "dry_cells": 263430,
+     "flooded_cells": 2820,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 2,
+         "orbit": 78
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-07-26",
+         "orbit": 78
+        }
+       ],
+       "square": [
+        68.700695,
+        24.857636,
+        68.900758,
+        25.037298
+       ],
+       "window": [
+        "2015-07-26",
+        "2015-08-10"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    68.85,
+    26.1
+   ],
+   "cluster": "s1v3_sindh_2015",
+   "code": null,
+   "date": [
+    "2015-07-27",
+    "2015-07-27"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_sindh_2015",
+   "n_label_boxes": 373,
+   "n_type_boxes": 278,
+   "name": "sindh 2015 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [
+    "s1v3_sindh_2015#1_9_0",
+    "s1v3_sindh_2015#1_9_1",
+    "s1v3_sindh_2015#1_9_2",
+    "s1v3_sindh_2015#1_9_3",
+    "s1v3_sindh_2015#1_9_4",
+    "s1v3_sindh_2015#1_9_5",
+    "s1v3_sindh_2015#1_9_6",
+    "s1v3_sindh_2015#1_9_7",
+    "s1v3_sindh_2015#1_9_8",
+    "s1v3_sindh_2015#2_0_0",
+    "s1v3_sindh_2015#2_0_1",
+    "s1v3_sindh_2015#2_0_2",
+    "s1v3_sindh_2015#2_0_3",
+    "s1v3_sindh_2015#2_0_4",
+    "s1v3_sindh_2015#2_0_5",
+    "s1v3_sindh_2015#2_0_6",
+    "s1v3_sindh_2015#2_1_0",
+    "s1v3_sindh_2015#2_1_1",
+    "s1v3_sindh_2015#2_1_2",
+    "s1v3_sindh_2015#2_1_4",
+    "s1v3_sindh_2015#2_1_5",
+    "s1v3_sindh_2015#2_1_6",
+    "s1v3_sindh_2015#2_1_7",
+    "s1v3_sindh_2015#2_1_8",
+    "s1v3_sindh_2015#2_2_0",
+    "s1v3_sindh_2015#2_2_1",
+    "s1v3_sindh_2015#2_2_2",
+    "s1v3_sindh_2015#2_2_4",
+    "s1v3_sindh_2015#2_2_5",
+    "s1v3_sindh_2015#2_2_6",
+    "s1v3_sindh_2015#2_2_7",
+    "s1v3_sindh_2015#2_2_8",
+    "s1v3_sindh_2015#2_3_0",
+    "s1v3_sindh_2015#2_3_1",
+    "s1v3_sindh_2015#2_3_2",
+    "s1v3_sindh_2015#2_3_3",
+    "s1v3_sindh_2015#2_3_5",
+    "s1v3_sindh_2015#2_3_6",
+    "s1v3_sindh_2015#2_4_0",
+    "s1v3_sindh_2015#2_4_1",
+    "s1v3_sindh_2015#2_4_2",
+    "s1v3_sindh_2015#2_4_3",
+    "s1v3_sindh_2015#2_4_4",
+    "s1v3_sindh_2015#2_4_5",
+    "s1v3_sindh_2015#2_4_6",
+    "s1v3_sindh_2015#2_5_0",
+    "s1v3_sindh_2015#2_5_1",
+    "s1v3_sindh_2015#2_5_2",
+    "s1v3_sindh_2015#2_5_3",
+    "s1v3_sindh_2015#2_5_4",
+    "s1v3_sindh_2015#2_5_5",
+    "s1v3_sindh_2015#2_5_6",
+    "s1v3_sindh_2015#2_6_0",
+    "s1v3_sindh_2015#2_6_1",
+    "s1v3_sindh_2015#2_6_2",
+    "s1v3_sindh_2015#2_6_3",
+    "s1v3_sindh_2015#2_6_4",
+    "s1v3_sindh_2015#2_6_5",
+    "s1v3_sindh_2015#2_6_6",
+    "s1v3_sindh_2015#2_6_7",
+    "s1v3_sindh_2015#2_6_8",
+    "s1v3_sindh_2015#2_7_0",
+    "s1v3_sindh_2015#2_7_1",
+    "s1v3_sindh_2015#2_7_2",
+    "s1v3_sindh_2015#2_7_3",
+    "s1v3_sindh_2015#2_7_4",
+    "s1v3_sindh_2015#2_7_5",
+    "s1v3_sindh_2015#2_7_6",
+    "s1v3_sindh_2015#2_7_8",
+    "s1v3_sindh_2015#2_8_0",
+    "s1v3_sindh_2015#2_8_1",
+    "s1v3_sindh_2015#2_8_2",
+    "s1v3_sindh_2015#2_8_3",
+    "s1v3_sindh_2015#2_8_4",
+    "s1v3_sindh_2015#2_8_5",
+    "s1v3_sindh_2015#2_8_6",
+    "s1v3_sindh_2015#2_8_7",
+    "s1v3_sindh_2015#2_9_0",
+    "s1v3_sindh_2015#2_9_1",
+    "s1v3_sindh_2015#2_9_2",
+    "s1v3_sindh_2015#2_9_3",
+    "s1v3_sindh_2015#2_9_4",
+    "s1v3_sindh_2015#2_9_5",
+    "s1v3_sindh_2015#2_9_8",
+    "s1v3_sindh_2015#3_0_0",
+    "s1v3_sindh_2015#3_0_1",
+    "s1v3_sindh_2015#3_0_2",
+    "s1v3_sindh_2015#3_0_3",
+    "s1v3_sindh_2015#3_0_4",
+    "s1v3_sindh_2015#4_9_2",
+    "s1v3_sindh_2015#4_9_3",
+    "s1v3_sindh_2015#4_9_5",
+    "s1v3_sindh_2015#4_9_6",
+    "s1v3_sindh_2015#4_9_7",
+    "s1v3_sindh_2015#4_9_8"
+   ],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "train",
+   "status": "train",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_sindh_2026_004_012",
+     "dry_cells": 409210,
+     "flooded_cells": 31295,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 5
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-08-11",
+         "orbit": 5
+        }
+       ],
+       "square": [
+        68.900758,
+        24.318649,
+        69.100821,
+        24.498311
+       ],
+       "window": [
+        "2026-07-31",
+        "2026-08-15"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_sindh_2026_005_012",
+     "dry_cells": 410272,
+     "flooded_cells": 32008,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 5
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-08-11",
+         "orbit": 5
+        }
+       ],
+       "square": [
+        68.900758,
+        24.498311,
+        69.100821,
+        24.677973
+       ],
+       "window": [
+        "2026-07-31",
+        "2026-08-15"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_sindh_2026_006_013",
+     "dry_cells": 408546,
+     "flooded_cells": 34213,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 5
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-08-11",
+         "orbit": 5
+        }
+       ],
+       "square": [
+        69.100821,
+        24.677973,
+        69.300884,
+        24.857636
+       ],
+       "window": [
+        "2026-07-31",
+        "2026-08-15"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_sindh_2026_007_013",
+     "dry_cells": 425324,
+     "flooded_cells": 14862,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 5
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-08-11",
+         "orbit": 5
+        }
+       ],
+       "square": [
+        69.100821,
+        24.857636,
+        69.300884,
+        25.037298
+       ],
+       "window": [
+        "2026-07-31",
+        "2026-08-15"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_sindh_2026_007_014",
+     "dry_cells": 423797,
+     "flooded_cells": 14630,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 5,
+         "orbit": 5
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-08-11",
+         "orbit": 5
+        }
+       ],
+       "square": [
+        69.300884,
+        24.857636,
+        69.500947,
+        25.037298
+       ],
+       "window": [
+        "2026-07-31",
+        "2026-08-15"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_sindh_2026_008_014",
+     "dry_cells": 430361,
+     "flooded_cells": 16268,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 10,
+         "orbit": 5
+        }
+       ],
+       "passes": [
+        {
+         "date": "2026-08-11",
+         "orbit": 5
+        }
+       ],
+       "square": [
+        69.300884,
+        25.037298,
+        69.500947,
+        25.21696
+       ],
+       "window": [
+        "2026-07-31",
+        "2026-08-15"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    68.85,
+    26.1
+   ],
+   "cluster": "s1v3_sindh_2026",
+   "code": null,
+   "date": [
+    "2026-08-01",
+    "2026-08-01"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_sindh_2026",
+   "n_label_boxes": 439,
+   "n_type_boxes": 405,
+   "name": "sindh 2026 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [
+    "s1v3_sindh_2026#1_1_0",
+    "s1v3_sindh_2026#1_2_0",
+    "s1v3_sindh_2026#1_3_0",
+    "s1v3_sindh_2026#1_4_0",
+    "s1v3_sindh_2026#1_5_0",
+    "s1v3_sindh_2026#6_2_2",
+    "s1v3_sindh_2026#6_2_3",
+    "s1v3_sindh_2026#6_2_4",
+    "s1v3_sindh_2026#6_2_5",
+    "s1v3_sindh_2026#6_2_6",
+    "s1v3_sindh_2026#6_2_7",
+    "s1v3_sindh_2026#6_3_2",
+    "s1v3_sindh_2026#6_3_3",
+    "s1v3_sindh_2026#6_3_4",
+    "s1v3_sindh_2026#6_3_5",
+    "s1v3_sindh_2026#6_3_6",
+    "s1v3_sindh_2026#6_3_7",
+    "s1v3_sindh_2026#6_4_3",
+    "s1v3_sindh_2026#6_4_4",
+    "s1v3_sindh_2026#6_4_5",
+    "s1v3_sindh_2026#6_4_6",
+    "s1v3_sindh_2026#6_4_7",
+    "s1v3_sindh_2026#6_5_3",
+    "s1v3_sindh_2026#6_5_4",
+    "s1v3_sindh_2026#6_5_5",
+    "s1v3_sindh_2026#6_5_6",
+    "s1v3_sindh_2026#6_6_3",
+    "s1v3_sindh_2026#6_6_4",
+    "s1v3_sindh_2026#6_6_5",
+    "s1v3_sindh_2026#6_6_6",
+    "s1v3_sindh_2026#6_6_7",
+    "s1v3_sindh_2026#6_7_5",
+    "s1v3_sindh_2026#6_7_6",
+    "s1v3_sindh_2026#6_7_7"
+   ],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "train",
+   "status": "train",
+   "type": "waterlogging",
+   "url": null
+  },
+  {
+   "aois": [
+    {
+     "aoi": 1,
+     "aoi_name": "wl30_south_sudan_2015_sudan_000_016",
+     "dry_cells": 437361,
+     "flooded_cells": 8161,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 4,
+         "orbit": 21
+        },
+        {
+         "baseline": "pre",
+         "images": 6,
+         "orbit": 123
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-08",
+         "orbit": 21
+        },
+        {
+         "date": "2015-09-15",
+         "orbit": 123
+        }
+       ],
+       "square": [
+        31.902846,
+        6.0,
+        32.084274,
+        6.179662
+       ],
+       "window": [
+        "2015-09-03",
+        "2015-09-18"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 2,
+     "aoi_name": "wl30_south_sudan_2015_sudan_000_017",
+     "dry_cells": 436905,
+     "flooded_cells": 8639,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 123
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-15",
+         "orbit": 123
+        }
+       ],
+       "square": [
+        32.084274,
+        6.0,
+        32.265702,
+        6.179662
+       ],
+       "window": [
+        "2015-09-03",
+        "2015-09-18"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 3,
+     "aoi_name": "wl30_south_sudan_2015_sudan_000_018",
+     "dry_cells": 443172,
+     "flooded_cells": 2372,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 123
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-15",
+         "orbit": 123
+        }
+       ],
+       "square": [
+        32.265702,
+        6.0,
+        32.44713,
+        6.179662
+       ],
+       "window": [
+        "2015-09-03",
+        "2015-09-18"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 4,
+     "aoi_name": "wl30_south_sudan_2015_sudan_000_019",
+     "dry_cells": 442959,
+     "flooded_cells": 1251,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 123
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-15",
+         "orbit": 123
+        }
+       ],
+       "square": [
+        32.44713,
+        6.0,
+        32.628558,
+        6.179662
+       ],
+       "window": [
+        "2015-09-03",
+        "2015-09-18"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 5,
+     "aoi_name": "wl30_south_sudan_2015_sudan_001_017",
+     "dry_cells": 442332,
+     "flooded_cells": 3212,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 123
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-15",
+         "orbit": 123
+        }
+       ],
+       "square": [
+        32.084274,
+        6.179662,
+        32.265702,
+        6.359324
+       ],
+       "window": [
+        "2015-09-03",
+        "2015-09-18"
+       ]
+      }
+     ],
+     "why": null
+    },
+    {
+     "aoi": 6,
+     "aoi_name": "wl30_south_sudan_2015_sudan_002_019",
+     "dry_cells": 442688,
+     "flooded_cells": 1520,
+     "layout": "S1v3",
+     "product": "Sentinel-1 v3 label",
+     "sources": [
+      {
+       "baselines": [
+        {
+         "baseline": "pre",
+         "images": 3,
+         "orbit": 123
+        }
+       ],
+       "passes": [
+        {
+         "date": "2015-09-15",
+         "orbit": 123
+        }
+       ],
+       "square": [
+        32.44713,
+        6.359324,
+        32.628558,
+        6.538987
+       ],
+       "window": [
+        "2015-09-03",
+        "2015-09-18"
+       ]
+      }
+     ],
+     "why": null
+    }
+   ],
+   "centre": [
+    31.5,
+    8.0
+   ],
+   "cluster": "s1v3_south_sudan_2015",
+   "code": null,
+   "date": [
+    "2015-09-04",
+    "2015-09-04"
+   ],
+   "date_source": "plain IMERG peak",
+   "event_type": "waterlogging (plains route)",
+   "event_type_source": "round 3 plains route",
+   "groups": [],
+   "ice_text": [],
+   "id": "s1v3_south_sudan_2015",
+   "n_label_boxes": 141,
+   "n_type_boxes": 141,
+   "name": "south_sudan 2015 wet season",
+   "overlap_dropped": 0,
+   "rain_text": [],
+   "registry_dropped": [],
+   "source": "Sentinel-1 v3 labeller",
+   "split": "test",
+   "status": "test",
+   "type": "waterlogging",
+   "url": null
+  }
+ ],
+ "seed": 20261205,
+ "split_rule": "9 clusters (>= 6): the first 5 of the seeded shuffle are test, the rest training",
+ "stop": null,
+ "test_clusters": [
+  "s1v3_nigeria_2015",
+  "s1v3_nigeria_2026",
+  "s1v3_punjab_2026",
+  "s1v3_bangladesh_2015",
+  "s1v3_south_sudan_2015"
+ ],
+ "train_clusters": [
+  "s1v3_punjab_2015",
+  "s1v3_sindh_2015",
+  "s1v3_sindh_2026",
+  "s1v3_bangladesh_2026"
+ ],
+ "type": "waterlogging"
+}
