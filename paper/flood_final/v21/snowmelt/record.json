@@ -1,0 +1,153 @@
+{
+ "commit": "34116191f6ec9ececc263af0b4feaaf21bd19738",
+ "events": [
+  {
+   "cluster": "gfd_1910",
+   "date": [
+    "2002-04-22",
+    "2002-05-07"
+   ],
+   "dry": 3459,
+   "elevation_auc": 0.9556387902641528,
+   "event": "gfd_1910",
+   "features_sha256": "3e7f9c720b187d67e5909089456cb687dcc54a5a2b9a7e39d5c1aed9620ebd78",
+   "flooded": 2721,
+   "method_auc": 0.9424475657991409
+  },
+  {
+   "cluster": "gfd_2463",
+   "date": [
+    "2004-03-30",
+    "2004-05-05"
+   ],
+   "dry": 4622,
+   "elevation_auc": 0.9480644254403012,
+   "event": "gfd_2463",
+   "features_sha256": "7244cf97d5340550626ad6ea6bc5cadfee18af742f460393fc92c89a18d32d1a",
+   "flooded": 1179,
+   "method_auc": 0.9322792970448888
+  },
+  {
+   "cluster": "gfd_2640",
+   "date": [
+    "2005-03-17",
+    "2005-04-08"
+   ],
+   "dry": 4584,
+   "elevation_auc": 0.9312028867002689,
+   "event": "gfd_2640",
+   "features_sha256": "facc82d9f3a8074bb447720c9f77bc9ec104b7b6f3277e947c6947ac1c1da452",
+   "flooded": 1716,
+   "method_auc": 0.9261090313119109
+  },
+  {
+   "cluster": "gfd_2827",
+   "date": [
+    "2006-03-28",
+    "2006-05-09"
+   ],
+   "dry": 3737,
+   "elevation_auc": 0.5873071732605888,
+   "event": "gfd_2827",
+   "features_sha256": "3ec74661a064b21ef1a42f0f020b57baba20de64c00b4143093a51a6da22b117",
+   "flooded": 1390,
+   "method_auc": 0.9777313391459698
+  },
+  {
+   "cluster": "gfd_3076",
+   "date": [
+    "2007-05-11",
+    "2007-06-13"
+   ],
+   "dry": 207,
+   "elevation_auc": 0.9621638410923543,
+   "event": "gfd_3076",
+   "features_sha256": "34479cadee7973474912be6c7a4270b74aea8907303f0525c0d0b856df9dd64d",
+   "flooded": 4806,
+   "method_auc": 0.9694202697513776
+  },
+  {
+   "cluster": "gfd_3092",
+   "date": [
+    "2007-06-06",
+    "2007-06-14"
+   ],
+   "dry": 4249,
+   "elevation_auc": 0.49145073672108,
+   "event": "gfd_3092",
+   "features_sha256": "d08f0d74c65fd29530c82b5ddaea4712cb3412d1fed346c2c8bbfd8d51b1cc37",
+   "flooded": 244,
+   "method_auc": 0.5862170076662204
+  },
+  {
+   "cluster": "gfd_3285",
+   "date": [
+    "2008-03-17",
+    "2008-05-02"
+   ],
+   "dry": 5694,
+   "elevation_auc": 0.6261230836341122,
+   "event": "gfd_3285",
+   "features_sha256": "b609ad97152b6324750e6c930ecebb716f02e45958be87979ec128ad8aea1825",
+   "flooded": 649,
+   "method_auc": 0.8735497533965145
+  },
+  {
+   "cluster": "gfd_3300",
+   "date": [
+    "2008-04-25",
+    "2008-05-07"
+   ],
+   "dry": 3872,
+   "elevation_auc": 0.9880464364377046,
+   "event": "gfd_3300",
+   "features_sha256": "72272a353553a92d781cc5aba38e29526a30abb06f1e12f4d57ce159fbec86af",
+   "flooded": 1272,
+   "method_auc": 0.9793625984328708
+  }
+ ],
+ "gain_bootstrap": {
+  "ci95": [
+   -0.0008325078871324038,
+   0.19274802179279293
+  ],
+  "decides_nothing": true,
+  "mean_gain": 0.08713993612479137,
+  "resamples": 10000,
+  "seed": 20261204
+ },
+ "label_sha256": {
+  "gfd_1910": "55c714c93c34869c08f2c33bb23d0577aad1d60a53f7d9515381cc527dc868e1",
+  "gfd_2463": "c6575f9eb3d7927bf4467854f7de2ef9701d97b6d88175839b6fdb8c298a6261",
+  "gfd_2640": "d811985582c773cf7b4989fe90813e63a16c52435f1e6f5d73c16e2860252a9f",
+  "gfd_2827": "fc5b8e134b793ea0fd3c4fd915d7cda3af6875b75e817338b1e4a1f666569756",
+  "gfd_3076": "085ebe858f1429a8089c5e3a53e671a66e0224a0b2f62c8a9f7d3057d3f4ac6e",
+  "gfd_3092": "fc58eccb725ecfb29367b88832135587056909829dd9a1fdda33ccf0d0461139",
+  "gfd_3285": "2d9f67a663aff43807f5163d8795799c308a82caf92287307c9868008e57e747",
+  "gfd_3300": "250c60dd97b1d2438cc990db1052431d50f42df91b96ec1f9b4220615c57dfb8"
+ },
+ "lambda": 2.0,
+ "lock_commit": "34116191f6ec9ececc263af0b4feaaf21bd19738",
+ "lock_tag": "flood-v21-lock",
+ "manifest_sha256": "d37fd3f039615fd871679f90f7112a41a2a755cb4b0b6486014391b1bc7795eb",
+ "means": {
+  "elevation": 0.8112496716938203,
+  "method": 0.8983896078186117
+ },
+ "method": "z(-elevation) + lambda * z(f), f a LightGBM correction on terrain, drainage, water history, soil, built-up (GHSL) and snow-melt features, trained on other floods",
+ "model_sha256": "e8e357eb5931cc95775bad6d4cba496a379172fd4b69ba3f4a8c25febb29f055",
+ "n_events": 8,
+ "outcome": "validated",
+ "plan_name": "M8 Snowmelt",
+ "protocol": "FLOOD_V21_PLAN.md",
+ "reason": "the v2.1 method's mean AUC 0.898 over 8 unseen test events reaches 0.70 and beats plain elevation (0.811)",
+ "result_sha256": "696a9712be91913c7003830bd0e4025e9cef19d16f8ed316987717c15b8fec69",
+ "type": "snowmelt",
+ "unavailable_events": {
+  "gfd_1725": "unavailable: 0 flooded and 0 dry cells with every input, 50 of each are needed",
+  "gfd_2803": "unavailable: 2 flooded and 4940 dry cells with every input, 50 of each are needed"
+ },
+ "v1_record": "results/snowmelt.json",
+ "v2_record": "results_v2/snowmelt.json",
+ "written_utc": "2026-12-05T04:31:25+00:00"
+}

@@ -1,0 +1,19 @@
+{
+ "snowmelt": {
+  "figures": 8,
+  "importance_share": {
+   "built": 0.0136,
+   "chan_dist_m": 0.0159,
+   "clay": 0.1188,
+   "hand_mean": 0.0745,
+   "hand_min": 0.0146,
+   "log_upa": 0.0128,
+   "past_water": 0.351,
+   "relief_m": 0.0412,
+   "slope_mean": 0.1144,
+   "swe_loss_m": 0.2433
+  },
+  "outcome": "validated",
+  "reason": "the v2.1 method's mean AUC 0.898 over 8 unseen test events reaches 0.70 and beats plain elevation (0.811)"
+ }
+}
