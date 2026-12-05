@@ -255,6 +255,25 @@
   "built",
   "swe_loss_m"
  ],
+ "full_job_check": {
+  "confirmed_by": "the live smoke test after merge (plan step 5)",
+  "hosted_estimate": "627 s + about 45-95 s for the M8 stage (local x 1.4, the river stage's hosted/local ratio) is inside the 900 s job; the M8 stage is inside its 240 s limit",
+  "m8_stage_s": [
+   66.4,
+   32.1
+  ],
+  "ok": true,
+  "peak_mib_with": [
+   623.6,
+   719.6
+  ],
+  "peak_mib_without": [
+   637.3,
+   695.7
+  ],
+  "reading": "the job's peak is set by other stages; adding the model does not raise it beyond run-to-run variation. Local absolute memory runs above the hosted server's (hosted job 364 MiB), so only the with/without difference is used",
+  "what": "a local full analysis job (analysis.run.run_analysis) on a 2 km Sindh box [68.36, 25.38, 68.38, 25.40], as shipped and with the M8 tab computed by this model, twice each, hosted pins, 1 thread"
+ },
  "importance_gain": {
   "built": 14859.99186205864,
   "chan_dist_m": 17398.186336278915,
@@ -325,11 +344,11 @@
   },
   "non_hosted_modules": [],
   "ok": true,
-  "peak_mb": 360.0,
+  "peak_mb": 286.9,
   "reason": "within the limits",
   "runtime": "local, hosted pins (Python 3.12, numpy 2.4.6, scipy 1.18.0, earthengine-api 1.7.31), 1 thread",
   "scored_cells": 5858,
-  "seconds": 43.8
+  "seconds": 81.7
  },
  "stop": null,
  "training_events": [
