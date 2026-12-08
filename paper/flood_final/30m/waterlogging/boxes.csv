@@ -1,0 +1,51 @@
+box,event,flooded,dry,method_auc,elevation_auc,relief_m,unavailable
+s1v3_bangladesh_2015#3_9_7,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#4_4_8,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_0_1,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_2_1,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_3_2,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_3_6,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_3_7,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_6_2,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_9_5,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_bangladesh_2015#6_9_6,s1v3_bangladesh_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#2_1_2,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_0_5,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_0_7,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_1_0,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_3_2,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_5_3,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_5_4,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_7_5,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#3_7_7,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2015#4_8_2,s1v3_nigeria_2015,,,,,,inputs could not be read (KeyError: 's1')
+s1v3_nigeria_2026#1_0_1,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_nigeria_2026#1_3_0,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_nigeria_2026#1_5_0,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_nigeria_2026#5_0_2,s1v3_nigeria_2026,,,,,,inputs could not be read (RuntimeError: invalid area (area_id=3162733496))
+s1v3_nigeria_2026#5_0_3,s1v3_nigeria_2026,,,,,,inputs could not be read (RuntimeError: invalid area (area_id=3162733496))
+s1v3_nigeria_2026#5_1_8,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_nigeria_2026#5_4_6,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_nigeria_2026#5_8_0,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_nigeria_2026#6_1_0,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_nigeria_2026#6_5_7,s1v3_nigeria_2026,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_punjab_2026#2_4_0,s1v3_punjab_2026,586,3857,0.585815,0.568159,6.6,
+s1v3_punjab_2026#2_8_1,s1v3_punjab_2026,160,3150,0.66398,0.629663,9.4,
+s1v3_punjab_2026#2_8_5,s1v3_punjab_2026,269,4146,0.504601,0.49381,4.7,
+s1v3_punjab_2026#2_8_9,s1v3_punjab_2026,424,3864,0.654857,0.613824,13.4,
+s1v3_punjab_2026#3_0_4,s1v3_punjab_2026,571,3916,0.575892,0.39943,5.0,
+s1v3_punjab_2026#5_5_1,s1v3_punjab_2026,559,3584,0.734026,0.689697,7.3,
+s1v3_punjab_2026#5_7_8,s1v3_punjab_2026,162,4181,0.60648,0.502378,7.6,
+s1v3_punjab_2026#5_8_1,s1v3_punjab_2026,572,3903,0.540218,0.43546,5.8,
+s1v3_punjab_2026#6_8_3,s1v3_punjab_2026,760,3424,0.667538,0.608201,7.8,
+s1v3_punjab_2026#6_8_9,s1v3_punjab_2026,149,4234,0.570268,0.539961,6.6,
+s1v3_south_sudan_2015#1_4_2,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#1_5_0,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#1_6_3,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#1_7_2,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#2_2_4,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#2_3_0,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#3_7_2,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#5_6_7,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#5_7_7,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
+s1v3_south_sudan_2015#5_8_8,s1v3_south_sudan_2015,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"

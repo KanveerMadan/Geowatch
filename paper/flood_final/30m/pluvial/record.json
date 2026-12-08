@@ -1,0 +1,237 @@
+{
+ "boxes": [
+  {
+   "box": "ems_emsr092#1_2_2",
+   "cluster": "ems_emsr092",
+   "lonlat_bounds": [
+    27.90525876318647,
+    43.20336737589306,
+    27.929899026259545,
+    43.22138999781691
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr388#9_8_4",
+   "cluster": "ems_emsr388",
+   "dry": 4127,
+   "elevation_auc": 0.5310548500936839,
+   "features_sha256": "43159d646ea70fcc65798d161036bdb2d0d479d5c2de46f1fe87dabd47273061",
+   "flooded": 202,
+   "hilly": true,
+   "lonlat_bounds": [
+    -0.8934097084986039,
+    37.79066118956347,
+    -0.8704247126355128,
+    37.808899373526074
+   ],
+   "method_auc": 0.6144605555782136,
+   "relief_m": 122.56999588012695
+  },
+  {
+   "box": "ems_emsr472#4_23_15",
+   "cluster": "ems_emsr472",
+   "dry": 1502,
+   "elevation_auc": 0.9148903157372091,
+   "features_sha256": "2bec940fce8fd5fc281e2853dfdb45835b19fe9b5be8051c8f5b5b91b7218a52",
+   "flooded": 118,
+   "hilly": false,
+   "lonlat_bounds": [
+    108.46399783123616,
+    15.569365959141775,
+    108.48273210137937,
+    15.587524850021563
+   ],
+   "method_auc": 0.9062746846013225,
+   "relief_m": 5.03000020980835
+  },
+  {
+   "box": "ems_emsr475#2_2_2",
+   "cluster": "ems_emsr475",
+   "dry": 1190,
+   "elevation_auc": 0.9032169117647059,
+   "features_sha256": "e9b71ad75ca036cb556519f6034c533e011f0dbd73a81225fcfca059db2fd1b5",
+   "flooded": 64,
+   "hilly": false,
+   "lonlat_bounds": [
+    105.88523091523251,
+    18.336172120853618,
+    105.90406099809339,
+    18.354153737911375
+   ],
+   "method_auc": 0.8712907037815126,
+   "relief_m": 2.200000047683716
+  },
+  {
+   "box": "ems_emsr507#1_1_1",
+   "cluster": "ems_emsr507",
+   "lonlat_bounds": [
+    125.5447859584664,
+    -8.562551927564972,
+    125.5628797842542,
+    -8.544541435101836
+   ],
+   "unavailable": "0 flooded and 138 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr555#1_16_84",
+   "cluster": "ems_emsr555",
+   "lonlat_bounds": [
+    -2.664374179325668,
+    42.85783722936983,
+    -2.6400348381691545,
+    42.87574102633585
+   ],
+   "unavailable": "17 flooded and 823 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr586#2_17_4",
+   "cluster": "ems_emsr586",
+   "lonlat_bounds": [
+    150.93493474140095,
+    -33.78493134468071,
+    150.95673176455858,
+    -33.76672887739222
+   ],
+   "unavailable": "39 flooded and 88 dry cells with every input, 50 of each are needed"
+  }
+ ],
+ "commit": "7ac97667ff10d13a537766bfae78981ce16ec4b7",
+ "events": [
+  {
+   "boxes": 1,
+   "dates": [
+    "2019-09-12"
+   ],
+   "elevation_auc": 0.5310548500936839,
+   "event": "ems_emsr388",
+   "method_auc": 0.6144605555782136
+  },
+  {
+   "boxes": 1,
+   "dates": [
+    "2020-10-15"
+   ],
+   "elevation_auc": 0.9148903157372091,
+   "event": "ems_emsr472",
+   "method_auc": 0.9062746846013225
+  },
+  {
+   "boxes": 1,
+   "dates": [
+    "2020-10-27"
+   ],
+   "elevation_auc": 0.9032169117647059,
+   "event": "ems_emsr475",
+   "method_auc": 0.8712907037815126
+  }
+ ],
+ "gain_bootstrap": {
+  "ci95": [
+   -0.03192620798319323,
+   0.08340570548452964
+  ],
+  "decides_nothing": true,
+  "mean_gain": 0.014287955455149937,
+  "resamples": 10000,
+  "seed": 20261205
+ },
+ "label_sha256": {
+  "ems_emsr388#9_8_4": "a524c0a321af7e2f56b322ae0c779cb56207ca8408110d8d3cac8040cb9d1296",
+  "ems_emsr472#4_23_15": "5a04431ad85c2310efc933972f3987e4f48f903cd0886388e9d15f554bd346d9",
+  "ems_emsr475#2_2_2": "b06df9a1c580c39051d394f06dac1c9732b220e6ddab64700639659db176eb3a"
+ },
+ "lambda": 0.25,
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "a049db772604f5d475d5feb4eb728a57f4b6059a20876e961dd9fcd065163046",
+ "means": {
+  "elevation": 0.7830540258651997,
+  "method": 0.7973419813203496
+ },
+ "method": "z(-elevation) + 0.25 x z(f), f a LightGBM correction trained at 30 m on other floods (HAND, distance to river, upstream area, slope, relief, past water, clay, GHSL built-up, sink depth, flow accumulation)",
+ "model_sha256": "76abcf345f4fb8048613deb5b70d0063a66a395f5d6d25071dd67079f7df0e37",
+ "n_events": 3,
+ "outcome": "validated",
+ "plan_name": "M2 Rain / pluvial",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "the method's mean AUC 0.797 over 3 test events reaches 0.70 and beats plain elevation (0.783)",
+ "report_only": {
+  "decides_nothing": true,
+  "flat_vs_hilly": {
+   "flat": {
+    "elevation_auc": {
+     "max": 0.9148903157372091,
+     "mean": 0.9090536137509575,
+     "median": 0.9090536137509575,
+     "min": 0.9032169117647059,
+     "n": 2,
+     "p25": 0.9061352627578316,
+     "p75": 0.9119719647440834
+    },
+    "method_auc": {
+     "max": 0.9062746846013225,
+     "mean": 0.8887826941914176,
+     "median": 0.8887826941914176,
+     "min": 0.8712907037815126,
+     "n": 2,
+     "p25": 0.8800366989864651,
+     "p75": 0.8975286893963701
+    }
+   },
+   "hilly": {
+    "elevation_auc": {
+     "max": 0.5310548500936839,
+     "mean": 0.5310548500936839,
+     "median": 0.5310548500936839,
+     "min": 0.5310548500936839,
+     "n": 1,
+     "p25": 0.5310548500936839,
+     "p75": 0.5310548500936839
+    },
+    "method_auc": {
+     "max": 0.6144605555782136,
+     "mean": 0.6144605555782136,
+     "median": 0.6144605555782136,
+     "min": 0.6144605555782136,
+     "n": 1,
+     "p25": 0.6144605555782136,
+     "p75": 0.6144605555782136
+    }
+   }
+  },
+  "hilly_rule": "box FABDEM relief >= 30 m",
+  "per_box_spread": {
+   "elevation_auc": {
+    "max": 0.9148903157372091,
+    "mean": 0.7830540258651997,
+    "median": 0.9032169117647059,
+    "min": 0.5310548500936839,
+    "n": 3,
+    "p25": 0.7171358809291949,
+    "p75": 0.9090536137509575
+   },
+   "method_auc": {
+    "max": 0.9062746846013225,
+    "mean": 0.7973419813203496,
+    "median": 0.8712907037815126,
+    "min": 0.6144605555782136,
+    "n": 3,
+    "p25": 0.7428756296798631,
+    "p75": 0.8887826941914176
+   }
+  }
+ },
+ "result_sha256": "e1b22e3449ac7132e1472ecf7d8df83ca2d30d6b5f352c28efe85b15300f86f7",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": true,
+ "trained": true,
+ "type": "pluvial",
+ "unavailable_events": {
+  "ems_emsr092": "unavailable: no box of the event could be scored",
+  "ems_emsr507": "unavailable: no box of the event could be scored",
+  "ems_emsr555": "unavailable: no box of the event could be scored",
+  "ems_emsr586": "unavailable: no box of the event could be scored"
+ },
+ "written_utc": "2026-12-08T09:44:22+00:00"
+}
