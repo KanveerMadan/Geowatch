@@ -75,7 +75,7 @@ def build(root=None) -> str:
           *notes, "", "## Records", ""]
     L += [f"- [{mid} {name}](results/{n}.json): `result_sha256` `{(R.load(n, root, v2=False) or {}).get('result_sha256', 'none')}`"
           for mid, n, name, _ in ROWS]
-    return "\n".join(L) + "\n" + build_v2(root) + build_v3(root) + build_v21(root)
+    return "\n".join(L) + "\n" + build_v2(root) + build_v3(root) + build_v21(root) + build_30m(root)
 
 
 V2_DIR = os.path.join(ROOT, "results_v2")
@@ -249,6 +249,102 @@ def build_v21(root=None) -> str:
     L += ["", "### v2.1 records", ""]
     L += [f"- [{mid} {name}](results_v21/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
           for mid, n, name in V21_ROWS]
+    return "\n".join(L) + "\n"
+
+
+V30M_ROWS = [("M1", "fluvial", "River"), ("M3", "waterlogging", "Waterlogging"), ("M5", "coastal", "Coastal"),
+             ("M4", "flash_flood", "Flash"), ("M2", "pluvial", "Rain / pluvial"), ("M8", "snowmelt", "Snowmelt"),
+             ("M8", "ice_jam", "Ice jam"), ("M9", "compound", "Compound"),
+             ("M7", "embankment_dam_breach", "Dam / embankment breach (scenario)")]     # the plan's scoring order
+
+
+def _app_30m(n, root):
+    """What the app shows for a type after FLOOD_30M_PLAN.md §6, from the records (analysis/flood_records.load)."""
+    rec = R.load(n, root)
+    if rec is None or rec["outcome"] not in (R.VALIDATED, R.BASELINE):
+        return "unavailable"
+    if R.is_v30m(rec):
+        return "the 30 m map and 30 m record"
+    return f"250 m only, labelled \"{R.NEIGHBOURHOOD}\", with links to both records"
+
+
+def build_30m(root=None) -> str:
+    """The 30 m app-scale section (FLOOD_30M_PLAN.md), from results_30m/*.json. Empty until a 30 m record exists;
+    every section above it is unchanged."""
+    import json
+    d = R.v30m_dir(root)
+    recs = {n: R.load_30m(n, root) for _, n, _ in V30M_ROWS}
+    if not any(recs.values()):
+        return ""
+    man_dir = os.path.join(os.path.dirname(d), "data", "validation", "manifests_30m")
+
+    def man(n):
+        try:
+            return json.load(open(os.path.join(man_dir, f"{n}.json")))
+        except OSError:
+            return {}
+    L = ["", "## 30 m app-scale: every type on 30 m cells in 2 km × 2 km boxes", "",
+         "Generated from `results_30m/*.json`. Under `FLOOD_30M_PLAN.md` (approved 5 Dec 2026; it replaces v2.1 and "
+         "v2.2), each type was tested once on what the app shows: 30 m cells in 2 km × 2 km boxes, tiled over each "
+         "event's whole mapped area with a seeded draw (not centred on the flood). Locked at the tag `flood-30m-lock`; "
+         "results at `flood-30m-results`. Bar: mean AUC of at least 0.70 over at least 2 test events (clusters); "
+         "`validated` if the method's mean is strictly above plain elevation's, `validated_baseline` if elevation "
+         "reaches 0.70 and the method doesn't beat it, otherwise unavailable at 30 m. An event's score is the mean of its "
+         "boxes' AUCs. For the app the 30 m record is the authority (§6). The sections above are unchanged.", "",
+         "| Type | 30 m outcome | Method | Plain elevation | Test events scored / drawn | λ | Gain, 95 % CI (reporting only) | "
+         "App shows | Reason |", "|---|---|---|---|---|---|---|---|---|"]
+    for mid, n, name in V30M_ROWS:
+        r = recs[n]
+        if r is None:
+            L.append(f"| {mid} {name} | no 30 m record | – | – | – | – | – | {_app_30m(n, root)} | – |")
+            continue
+        m = r.get("means") or {}
+        g = r.get("gain_bootstrap")
+        ci = f"{g['mean_gain']:+.3f} [{g['ci95'][0]:+.3f}, {g['ci95'][1]:+.3f}]" if g else "–"
+        lam = "–" if r.get("lambda") is None else f"{r['lambda']:g}"
+        drawn = len(man(n).get("test_clusters") or [])
+        L.append(f"| {mid} {name} | **`{r['outcome']}`** | {f3(m.get('method'))} | {f3(m.get('elevation'))} | "
+                 f"{r.get('n_events', 0)} / {drawn} | {lam} | {ci} | {_app_30m(n, root)} | {r['reason']} |")
+    L.append("")
+    for mid, n, name in V30M_ROWS:
+        r = recs[n] or {}
+        ev = r.get("events") or []
+        if ev:
+            L.append(f"- **{mid} {name}** per test event (method / plain elevation, boxes): "
+                     + "; ".join(f"{e['event']} {e['dates'][0][:4] if e.get('dates') else ''} {e['method_auc']:.3f} / "
+                                 f"{e['elevation_auc']:.3f} ({e['boxes']})" for e in ev) + ".")
+            wins = sum(e["method_auc"] > e["elevation_auc"] for e in ev)
+            ci = (r.get("gain_bootstrap") or {}).get("ci95")
+            L.append(f"- **{mid} {name}:** the method beats plain elevation on {wins} of {len(ev)} scored test events"
+                     + (f"; the 95 % interval of the gain ({ci[0]:+.3f} to {ci[1]:+.3f}) "
+                        f"{'includes' if ci[0] <= 0 <= ci[1] else 'excludes'} zero (reported only; the bar decides)"
+                        if ci else "") + ".")
+        u = r.get("unavailable_events") or {}
+        if u:
+            whys = {}
+            for b in r.get("boxes") or []:
+                if "unavailable" in b:
+                    whys.setdefault(b["cluster"], set()).add(b["unavailable"])
+            L.append(f"- **{mid} {name}:** {len(u)} test event{'s' if len(u) != 1 else ''} with no scored box, not "
+                     "replaced: " + "; ".join(f"{k} ({'; '.join(sorted(whys.get(k, [v.removeprefix('unavailable: ')])))})"
+                                               for k, v in sorted(u.items())) + ".")
+    L += ["- Types with fewer than 2 qualifying test events are unavailable at 30 m. The public EMS records give a "
+          "flood's subtype (riverine, flash, coastal, …) only for activations used in earlier rounds, which this plan "
+          "excludes; unused activations say only \"Flood\" or \"Storm\", which v1's type keywords do not match, so "
+          "only v1's rain wording rule and v3's ice-jam rule could type new events. Every excluded event and its reason "
+          "is in `data/validation/manifests_30m/excluded.json`.",
+          "- Cells with a missing input are never scored (the plan's rule 3). The clay layer (SoilGrids) leaves built-up "
+          "land blank, which removed most cells of most rain boxes; the frozen waterlogging model's height-above-"
+          "drainage inputs were blank on plains boxes with no mapped water within reach, and its Sentinel-1 water "
+          "history cannot be computed before late 2014.",
+          f"- In the app (§6): a type that passed at 30 m shows the 30 m map; a type that failed at 30 m but passed "
+          f"earlier on 250 m cells (v1, v2, v2.1, v3) shows its earlier 250 m ranking only, labelled \"{R.NEIGHBOURHOOD}\", "
+          "with links to both records; any other type is unavailable. M2 and M3 were earlier tested on 30 m cells in 8 km "
+          "boxes, not on 250 m cells, so they have no 250 m pass to fall back on. M6 Glacial lake keeps its v1 scenario "
+          "result."]
+    L += ["", "### 30 m records", ""]
+    L += [f"- [{mid} {name}](results_30m/{n}.json): `result_sha256` `{(recs[n] or {}).get('result_sha256', 'none')}`"
+          for mid, n, name in V30M_ROWS]
     return "\n".join(L) + "\n"
 
 

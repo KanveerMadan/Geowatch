@@ -60,8 +60,15 @@ export default function FloodPanel({ job, type, onType }) {
                   )}
                   {r.record && (
                     <p className="caption fldetail">
+                      {r.record.scale_label && <strong className="flrow-scale">Shown as a {r.record.scale_label}. </strong>}
                       {r.recordText} {r.also ? `${r.also}. ` : ''}
-                      <a href={r.record.url} target="_blank" rel="noreferrer">Test record</a>
+                      <a href={r.record.url} target="_blank" rel="noreferrer">{r.record.record_30m ? '250 m test record' : 'Test record'}</a>
+                      {r.record.record_30m && (
+                        <>
+                          {' · '}
+                          <a href={r.record.record_30m.url} target="_blank" rel="noreferrer">30 m test record ({r.record.record_30m.outcome})</a>
+                        </>
+                      )}
                     </p>
                   )}
                 </li>

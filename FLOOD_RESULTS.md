@@ -104,3 +104,41 @@ Generated from `results_v21/*.json`. Under `FLOOD_V21_PLAN.md` (approved 4 Dec 2
 ### v2.1 records
 
 - [M8 Snowmelt](results_v21/snowmelt.json): `result_sha256` `696a9712be91913c7003830bd0e4025e9cef19d16f8ed316987717c15b8fec69`
+
+## 30 m app-scale: every type on 30 m cells in 2 km × 2 km boxes
+
+Generated from `results_30m/*.json`. Under `FLOOD_30M_PLAN.md` (approved 5 Dec 2026; it replaces v2.1 and v2.2), each type was tested once on what the app shows: 30 m cells in 2 km × 2 km boxes, tiled over each event's whole mapped area with a seeded draw (not centred on the flood). Locked at the tag `flood-30m-lock`; results at `flood-30m-results`. Bar: mean AUC of at least 0.70 over at least 2 test events (clusters); `validated` if the method's mean is strictly above plain elevation's, `validated_baseline` if elevation reaches 0.70 and the method doesn't beat it, otherwise unavailable at 30 m. An event's score is the mean of its boxes' AUCs. For the app the 30 m record is the authority (§6). The sections above are unchanged.
+
+| Type | 30 m outcome | Method | Plain elevation | Test events scored / drawn | λ | Gain, 95 % CI (reporting only) | App shows | Reason |
+|---|---|---|---|---|---|---|---|---|
+| M1 River | **`unavailable`** | – | – | 0 / 0 | – | – | 250 m only, labelled "neighbourhood-scale ranking (proven at 250 m, not at 30 m)", with links to both records | 0 qualifying clusters (2 are needed): M1 River is unavailable at 30 m |
+| M3 Waterlogging | **`unavailable`** | – | – | 1 / 5 | – | – | unavailable | 1 test event with a scored box, 2 are needed; M3 Waterlogging is unavailable at 30 m |
+| M5 Coastal | **`unavailable`** | – | – | 0 / 0 | – | – | 250 m only, labelled "neighbourhood-scale ranking (proven at 250 m, not at 30 m)", with links to both records | 0 qualifying clusters (2 are needed): M5 Coastal is unavailable at 30 m |
+| M4 Flash | **`unavailable`** | – | – | 0 / 0 | – | – | 250 m only, labelled "neighbourhood-scale ranking (proven at 250 m, not at 30 m)", with links to both records | 0 qualifying clusters (2 are needed): M4 Flash is unavailable at 30 m |
+| M2 Rain / pluvial | **`validated`** | 0.797 | 0.783 | 3 / 7 | 0.25 | +0.014 [-0.032, +0.083] | the 30 m map and 30 m record | the method's mean AUC 0.797 over 3 test events reaches 0.70 and beats plain elevation (0.783) |
+| M8 Snowmelt | **`unavailable`** | – | – | 0 / 0 | – | – | 250 m only, labelled "neighbourhood-scale ranking (proven at 250 m, not at 30 m)", with links to both records | 0 qualifying clusters (2 are needed): M8 Snowmelt is unavailable at 30 m |
+| M8 Ice jam | **`unavailable`** | – | – | 0 / 0 | – | – | 250 m only, labelled "neighbourhood-scale ranking (proven at 250 m, not at 30 m)", with links to both records | 0 qualifying clusters (2 are needed): M8 Ice jam is unavailable at 30 m |
+| M9 Compound | **`unavailable`** | – | – | 0 / 0 | – | – | unavailable | 0 qualifying clusters (2 are needed): M9 Compound is unavailable at 30 m |
+| M7 Dam / embankment breach (scenario) | **`unavailable`** | – | – | 0 / 0 | – | – | unavailable | 0 qualifying clusters (2 are needed): M7 Dam / embankment breach (scenario) is unavailable at 30 m |
+
+- **M3 Waterlogging** per test event (method / plain elevation, boxes): s1v3_punjab_2026 2026 0.610 / 0.548 (10).
+- **M3 Waterlogging:** the method beats plain elevation on 1 of 1 scored test events.
+- **M3 Waterlogging:** 4 test events with no scored box, not replaced: s1v3_bangladesh_2015 (inputs could not be read (KeyError: 's1')); s1v3_nigeria_2015 (inputs could not be read (KeyError: 's1')); s1v3_nigeria_2026 (0 flooded and 0 dry cells with every input, 50 of each are needed; inputs could not be read (RuntimeError: invalid area (area_id=3162733496))); s1v3_south_sudan_2015 (0 flooded and 0 dry cells with every input, 50 of each are needed).
+- **M2 Rain / pluvial** per test event (method / plain elevation, boxes): ems_emsr388 2019 0.614 / 0.531 (1); ems_emsr472 2020 0.906 / 0.915 (1); ems_emsr475 2020 0.871 / 0.903 (1).
+- **M2 Rain / pluvial:** the method beats plain elevation on 1 of 3 scored test events; the 95 % interval of the gain (-0.032 to +0.083) includes zero (reported only; the bar decides).
+- **M2 Rain / pluvial:** 4 test events with no scored box, not replaced: ems_emsr092 (0 flooded and 0 dry cells with every input, 50 of each are needed); ems_emsr507 (0 flooded and 138 dry cells with every input, 50 of each are needed); ems_emsr555 (17 flooded and 823 dry cells with every input, 50 of each are needed); ems_emsr586 (39 flooded and 88 dry cells with every input, 50 of each are needed).
+- Types with fewer than 2 qualifying test events are unavailable at 30 m. The public EMS records give a flood's subtype (riverine, flash, coastal, …) only for activations used in earlier rounds, which this plan excludes; unused activations say only "Flood" or "Storm", which v1's type keywords do not match, so only v1's rain wording rule and v3's ice-jam rule could type new events. Every excluded event and its reason is in `data/validation/manifests_30m/excluded.json`.
+- Cells with a missing input are never scored (the plan's rule 3). The clay layer (SoilGrids) leaves built-up land blank, which removed most cells of most rain boxes; the frozen waterlogging model's height-above-drainage inputs were blank on plains boxes with no mapped water within reach, and its Sentinel-1 water history cannot be computed before late 2014.
+- In the app (§6): a type that passed at 30 m shows the 30 m map; a type that failed at 30 m but passed earlier on 250 m cells (v1, v2, v2.1, v3) shows its earlier 250 m ranking only, labelled "neighbourhood-scale ranking (proven at 250 m, not at 30 m)", with links to both records; any other type is unavailable. M2 and M3 were earlier tested on 30 m cells in 8 km boxes, not on 250 m cells, so they have no 250 m pass to fall back on. M6 Glacial lake keeps its v1 scenario result.
+
+### 30 m records
+
+- [M1 River](results_30m/fluvial.json): `result_sha256` `b847e63db5d3f113bb7683bd90ad709f825507c639fd4a3afac0ebfb2f07bdad`
+- [M3 Waterlogging](results_30m/waterlogging.json): `result_sha256` `f8f6eb1701c2cdd53c64f721a0a8a71e8e609a98ae7d93db61411467a3527b4d`
+- [M5 Coastal](results_30m/coastal.json): `result_sha256` `1fdfd017233da49b9e50b73925378fa9a6cb16727a525e99c78c78e010bcc8a3`
+- [M4 Flash](results_30m/flash_flood.json): `result_sha256` `4e2362a4b4b25759ff96c337ea307a34079ecd4793a16956e4a39d9866f3230d`
+- [M2 Rain / pluvial](results_30m/pluvial.json): `result_sha256` `e1b22e3449ac7132e1472ecf7d8df83ca2d30d6b5f352c28efe85b15300f86f7`
+- [M8 Snowmelt](results_30m/snowmelt.json): `result_sha256` `bc188f1a21c56632481a81eff21a927f33cdfcc9a3dac8e19547d87656c7bdf2`
+- [M8 Ice jam](results_30m/ice_jam.json): `result_sha256` `fcce6f62836b217a11b9bf7d2a74f729dc8c60846ffa55718782026cfea303f5`
+- [M9 Compound](results_30m/compound.json): `result_sha256` `95f2d3e4aa702c0d322fe476c4395359fae5f5a32e0379a55e68a6bbeaf27a24`
+- [M7 Dam / embankment breach (scenario)](results_30m/embankment_dam_breach.json): `result_sha256` `b650571e8af2773cece7f2629f3a7dda8871e2b0078303902f893a4a372a3b5a`

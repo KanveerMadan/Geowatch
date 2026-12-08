@@ -51,6 +51,10 @@ METHOD = {
                     "distance to channels, upstream area, slope, relief, past water, soil clay, built-up share, snow "
                     "lost upstream in last year's main 14-day melt), ranks higher. 250 m cells, scored in the 20 km box "
                     "around the area as in its test.",
+    "pluvial_30m": "Low ground, corrected by a model trained at 30 m on 5 other rain floods in built-up areas (height "
+                   "above drainage, distance to channels, upstream area, slope, relief, past water, soil clay, built-up "
+                   "share, sink depth, flow accumulation), ranks higher. 30 m cells, scored in the 2 km box centred on the "
+                   "area as in its test.",
     "debris_flow_glof": "If this lake failed, water would run here (LAHARZ section from its volume, down the steepest "
                         "path). Small patches cut off from the path are artefacts of the tested method: 12 % and 7 % "
                         "of the cells in its two test events, and none of them flooded.",
@@ -371,8 +375,21 @@ def snowmelt_v21(bbox) -> dict:
 
 
 # ── every type, as contract outputs ─────────────────────────────────────
+def rain_30m(bbox) -> dict:
+    """M2 as validated under FLOOD_30M_PLAN.md (results_30m/pluvial.json): elevation plus the frozen 30 m correction,
+    on the 2 km box centred on the area (validation/v30m/area.py)."""
+    from validation.v30m import area as V30
+    try:
+        g, sc, ok = V30.area_score("pluvial", bbox)
+    except V30.Missing as ex:
+        raise Missing(str(ex)) from ex
+    return ranking(sc, g, bbox, ok, CELL["pluvial"], METHOD["pluvial_30m"],
+                   ["frozen 30 m rain model (validation/v30m/models/pluvial.npz)", "FABDEM v1-2 elevation", "MERIT Hydro",
+                    "JRC Global Surface Water", "SoilGrids clay", "GHSL built-up"])
+
+
 CANDIDATE = {"coastal": coastal, "waterlogging": waterlogging, "debris_flow_glof": glof, "fluvial": river_v2,
-             "snowmelt_ice_jam": snowmelt_v21}
+             "snowmelt_ice_jam": snowmelt_v21, "pluvial": rain_30m}
 
 
 def compute(module, outcome, bbox, shared=None) -> dict:
@@ -405,7 +422,7 @@ def outputs(bbox, mv, stage, root=None) -> dict:
             except (Missing, NotApplicable) as ex:
                 return {"absent": "not_applicable" if isinstance(ex, NotApplicable) else "unavailable", "reason": str(ex)}
         o = stage(f"flood:{m}", work)
-        base = dict(flood_type=fid, tier=None, offered=True, record=R.summary(rec), also=R.also(m, root))
+        base = dict(flood_type=fid, tier=None, offered=True, record=R.summary(rec, root), also=R.also(m, root))
         v = o["value"] if o["status"] == "ok" else None
         if v is None or "absent" in v:
             why = v["reason"] if v else ("an input took too long to read" if o["status"] == "timeout"

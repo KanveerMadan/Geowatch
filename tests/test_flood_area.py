@@ -52,6 +52,25 @@ def land(monkeypatch):
     monkeypatch.setattr(V2, "area_score", v2)
     from validation.v21 import area as V21
     monkeypatch.setattr(V21, "area_score", v2)             # the v2.1 snowmelt method without Earth Engine
+    from validation.v30m import area as V30
+
+    def v30(ty, bbox, year=None, root=None):              # the 30 m rain method without Earth Engine
+        w, s, e, n = bbox
+        g = G.box_grid((w + e) / 2, (s + n) / 2, 2000, 30)
+        sc = -terrain(g)["elevation_m"]
+        return g, sc, np.ones(sc.shape, bool)
+    monkeypatch.setattr(V30, "area_score", v30)
+
+
+def _earlier(t):
+    """The app's record before FLOOD_30M_PLAN.md: v3 for v3 types, a validated v2.1 or v2 record, else v1."""
+    for d, ok in ((R.v3_dir(), lambda r: t in R.V3_TYPES), (R.v21_dir(), lambda r: r["outcome"] == "validated"),
+                  (R.v2_dir(), lambda r: r["outcome"] == "validated")):
+        p = os.path.join(d, f"{t}.json")
+        if os.path.exists(p) and ok(json.load(open(p))) and (d != R.v21_dir() or t in R.V21_TYPES) \
+                and (d != R.v2_dir() or t in R.V2_TYPES):
+            return json.load(open(p))
+    return R.load(t, v2=False)
 
 
 def test_every_signed_record_is_readable_by_the_app():
@@ -60,15 +79,18 @@ def test_every_signed_record_is_readable_by_the_app():
         rec = json.load(open(os.path.join(R.RESULTS_DIR, f)))
         assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
         assert R.load(f[:-5], v2=False) == rec
-    for f in sorted(os.listdir(R.v2_dir())):
-        rec = json.load(open(os.path.join(R.v2_dir(), f)))
-        assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
-        r21 = R.load(f[:-5]) if f[:-5] in R.V21_TYPES and R.is_v21(R.load(f[:-5])) else None
-        assert R.load(f[:-5]) == (r21 or (rec if rec["outcome"] == "validated" else R.load(f[:-5], v2=False)))
-    for f in sorted(os.listdir(R.v21_dir())):
-        rec = json.load(open(os.path.join(R.v21_dir(), f)))
-        assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
-        assert R.load(f[:-5]) == (rec if rec["outcome"] == "validated" else R.load(f[:-5], v2=False))
+    for d in (R.v2_dir(), R.v21_dir(), R.v3_dir(), R.v30m_dir()):
+        for f in sorted(os.listdir(d)):
+            rec = json.load(open(os.path.join(d, f)))
+            assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
+    for f in sorted(os.listdir(R.v30m_dir())):                 # FLOOD_30M_PLAN.md §6 decides what the app reads
+        t, r30, before = f[:-5], R.load_30m(f[:-5]), _earlier(f[:-5])
+        if r30["outcome"] in ("validated", "validated_baseline"):
+            assert R.load(t) == r30
+        elif t in R.PROVEN_250M and before and before["outcome"] in ("validated", "validated_baseline"):
+            assert R.load(t) == before and R.summary(before)["scale_label"] == R.NEIGHBOURHOOD
+        else:
+            assert R.load(t) == r30
 
 
 def test_a_validated_v2_record_replaces_v1_and_links_itself():
@@ -77,8 +99,12 @@ def test_a_validated_v2_record_replaces_v1_and_links_itself():
     sm = R.summary(rec)
     assert "results_v2/fluvial.json" in sm["url"] and set(sm["means"]) == {"candidate", "baseline"}
     assert R.load("fluvial", v2=False)["outcome"] == "validated_baseline"            # v1 is unchanged
-    for t in ("flash_flood", "pluvial"):                                              # stayed on elevation
-        assert R.load(t)["outcome"] == "validated_baseline" and not R.is_v2(R.load(t))
+    assert sm["scale_label"] == R.NEIGHBOURHOOD and sm["record_30m"]["url"].endswith("results_30m/fluvial.json")
+    assert R.load("flash_flood")["outcome"] == "validated_baseline" and not R.is_v2(R.load("flash_flood"))
+    rain = R.load("pluvial")                                                         # passed at 30 m
+    assert R.is_v30m(rain) and rain["outcome"] == "validated" and "scale_label" not in R.summary(rain)
+    assert R.summary(rain)["url"].endswith("flood-30m-results/results_30m/pluvial.json")
+    assert R.load("pluvial", v2=False)["outcome"] == "validated_baseline"            # v1 is unchanged
 
 
 def test_a_validated_v21_record_replaces_v1_and_v2_for_snowmelt_and_links_itself():
@@ -132,9 +158,12 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
         else:
             assert o["validation_status"] == "unavailable" and o["reason"]
     assert {m for m, o in out.items() if o["value"]} == {"fluvial", "pluvial", "flash_flood", "snowmelt_ice_jam"}
-    assert "look-up failed" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
+    assert "unavailable at 30 m" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
+    assert out["pluvial"]["method"] == A.METHOD["pluvial_30m"] and out["pluvial"]["validation_status"] == "validated"
+    for m in ("fluvial", "flash_flood", "coastal", "snowmelt_ice_jam"):                # 250 m only, labelled (§6)
+        assert out[m]["record"]["scale_label"] == R.NEIGHBOURHOOD and out[m]["record"]["record_30m"]["url"]
     assert out["coastal"]["status"] == "not_applicable" and out["debris_flow_glof"]["status"] == "not_applicable"
-    assert "fewer than 2 qualifying events" in out["embankment_dam_breach"]["reason"]          # its v3 record
+    assert "unavailable at 30 m" in out["embankment_dam_breach"]["reason"]                   # its 30 m record
     assert "Ice jam: validated_baseline" in out["snowmelt_ice_jam"]["also"]                # its v3 record
     assert out["snowmelt_ice_jam"]["validation_status"] == "validated"                     # its v2.1 record
     assert out["snowmelt_ice_jam"]["method"] == A.METHOD["snowmelt_v21"]
@@ -324,7 +353,17 @@ def test_no_reads_start_without_a_passed_record(tmp_path, monkeypatch):
     assert tuple(BBOX) not in A._STARTED
 
 
-def test_the_late_type_is_pending_until_change_is_over(land):
+def test_waterlogging_is_never_computed_now_it_is_unavailable_at_30m(land):
+    out = A.outputs(BBOX, MV, stage)
+    assert out["waterlogging"]["validation_status"] == "unavailable" and out["waterlogging"]["value"] is None
+    assert R.is_v30m(R.load("waterlogging")) and "unavailable at 30 m" in out["waterlogging"]["reason"]
+
+
+def test_the_late_type_is_pending_until_change_is_over(land, monkeypatch):
+    # Waterlogging is the late type (analysis/run.py). It is unavailable at 30 m, so it is never computed in the app;
+    # to keep this path tested, the test reads its earlier (passed) record.
+    orig = R.load
+    monkeypatch.setattr(R, "load", lambda t, root=None, v2=True: orig(t, root, v2 and t != "waterlogging"))
     seen = []
     d = {**S.deps(), "flood_area": lambda bbox, mv, st: A.outputs(bbox, mv, st)}
     r, _ = S.run(deps=d, progress=lambda e: seen.append(e))

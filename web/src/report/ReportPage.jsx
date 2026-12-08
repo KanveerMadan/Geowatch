@@ -156,8 +156,10 @@ export default function ReportPage({ resultId, name }) {
                 <th scope="row">{x.name}</th>
                 <td><Badge of={x.trust.key} /></td>
                 <td className="rmuted">
+                  {x.record?.scale_label ? `Shown as a ${x.record.scale_label}. ` : ''}
                   {x.available ? x.text : x.reason} {x.method} {x.recordText} {x.also ? `${x.also}. ` : ''}
-                  {x.record && <a href={x.record.url}>Test record</a>}
+                  {x.record && <a href={x.record.url}>{x.record.record_30m ? '250 m test record' : 'Test record'}</a>}
+                  {x.record?.record_30m && <>{' · '}<a href={x.record.record_30m.url}>30 m test record ({x.record.record_30m.outcome})</a></>}
                 </td>
               </tr>
             ))}
