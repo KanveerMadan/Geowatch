@@ -5,7 +5,7 @@ import { Disclosure, StageList } from './PanelBits.jsx'
 
 /** The top of every tab: the place, its area against the limit, the one
  *  action, and the job's state while it runs or if it stopped. */
-export default function AreaStatus({ place, bbox, maxKm2, job, onAnalyse, onRetry, onCancel, onRedraw, onClear, reportHref }) {
+export default function AreaStatus({ place, bbox, maxKm2, job, starting, onAnalyse, onRetry, onCancel, onRedraw, onClear, reportHref }) {
   if (!bbox) {
     return (
       <div className="panel-empty">
@@ -51,7 +51,9 @@ export default function AreaStatus({ place, bbox, maxKm2, job, onAnalyse, onRetr
       )}
       {!job && st !== 'over' && (
         <section className="cta-block">
-          <button type="button" className="btn btn-primary" onClick={onAnalyse}>Analyse this area</button>
+          <button type="button" className="btn btn-primary" onClick={onAnalyse} disabled={starting}>
+            {starting ? 'Starting… the server may be waking up' : 'Analyse this area'}
+          </button>
           <p className="caption">
             {st === 'warn' ? `Near the ${maxKm2} km² limit. ` : ''}Takes a few minutes. Keep exploring while it runs.
           </p>
@@ -61,9 +63,9 @@ export default function AreaStatus({ place, bbox, maxKm2, job, onAnalyse, onRetr
       {running && (
         <section aria-live="polite">
           <p className="lead">{job.status === 'queued'
-            ? `You're #${job.queue_position ?? 1} in line${job.estimated_wait_s ? `, about ${Math.ceil(job.estimated_wait_s / 60)} minutes` : ''}.`
+            ? `You're #${job.queue_position ?? 1} in line${job.estimated_wait_s ? `, up to ${Math.ceil(job.estimated_wait_s / 60)} minutes` : ''}.`
             : 'Analysing this area…'}</p>
-          {job.status === 'queued' && <p className="caption">The server may be waking up. It will start automatically.</p>}
+          {job.status === 'queued' && <p className="caption">Analyses ahead of yours run first. Yours starts automatically.</p>}
           <StageList job={job} />
           <button type="button" className="btn-clear" onClick={onCancel}>Cancel analysis</button>
         </section>
