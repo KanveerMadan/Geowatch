@@ -72,6 +72,7 @@ export default function App() {
   const [bbox, setBbox] = useState(null)
   const [job, setJob] = useState(null)
   const [startNote, setStartNote] = useState(null)
+  const [starting, setStarting] = useState(false) // a cold server takes up to 90 s to accept a job
   // Read before any effect rewrites the URL.
   const link = useRef(parseLink(window.location.search))
   const [tab, setTab] = useState(link.current.tab)
@@ -219,8 +220,9 @@ export default function App() {
 
   // ── analysis job ──
   const analyse = useCallback(async () => {
-    if (!bbox) return
+    if (!bbox || starting) return
     resetArea()
+    setStarting(true)
     try {
       setJob(await startJob(bbox, aoiLabel(place?.name ?? 'drawn_area'), wardLayer?.boundary_layer_id))
       setService('ok')
@@ -229,8 +231,10 @@ export default function App() {
       else if (e instanceof ApiError && e.status === 401) setStartNote('This app is not allowed to start analyses: its access key is missing or wrong.')
       else if (e instanceof ApiError && e.status === 429) setStartNote(e.detail || 'The server is busy right now. Please try again in a few minutes.')
       else { setService('down'); setStartNote('The analysis could not start: the GeoWatch service is not answering. Try again shortly.') }
+    } finally {
+      setStarting(false)
     }
-  }, [bbox, place, resetArea, wardLayer])
+  }, [bbox, place, resetArea, wardLayer, starting])
 
   const cancelAnalysis = useCallback(async () => {
     if (!job?.job_id) return
@@ -266,7 +270,7 @@ export default function App() {
 
   // The scan: a sweep over the area while stages run.
   useEffect(() => {
-    if (!map || !bbox || !jobLive || reduce) return
+    if (!map || !bbox || job?.status !== 'running' || reduce) return
     let raf
     const t0 = performance.now()
     const tick = (now) => {
@@ -275,7 +279,7 @@ export default function App() {
     }
     raf = requestAnimationFrame(tick)
     return () => { cancelAnimationFrame(raf); clearScan(map) }
-  }, [map, bbox, jobLive, reduce])
+  }, [map, bbox, job?.status, reduce])
 
   // Each tab's default layer, once its group arrives.
   const chRows = useMemo(() => history ? [] : changeRows(outputs.change), [history, outputs.change])
@@ -475,7 +479,7 @@ export default function App() {
     { id: 'lasso', label: 'Draw freehand', icon: Lasso, run: () => setDrawMode('lasso') },
     { id: 'point', label: 'Click a point for a fixed box', icon: Crosshair, run: () => setDrawMode('point') },
     { id: 'view', label: 'Use the area in view', icon: FrameCorners, disabled: !map, run: useView },
-    { id: 'analyse', label: 'Analyse this area', icon: Play, disabled: !bbox || !!jobLive, run: analyse },
+    { id: 'analyse', label: 'Analyse this area', icon: Play, disabled: !bbox || !!jobLive || starting, run: analyse },
     ...TABS.map((t) => ({ id: `tab-${t.id}`, label: `Show ${t.label}`, icon: t.icon, kbd: t.key, run: () => setTab(t.id) })),
     { id: 'report', label: 'Open the area report', icon: FileText, disabled: !report, run: () => window.open(report, '_blank', 'noopener') },
     { id: 'panel', label: panelOpen ? 'Hide the panel' : 'Show the panel', icon: SidebarSimple, run: () => setPanelOpen((o) => !o) },
@@ -595,7 +599,7 @@ export default function App() {
               <p className="callout callout-warn" role="status">The GeoWatch service is not answering. Search still works; analysis resumes when it is back.</p>
             )}
             {startNote && <p className="callout callout-danger" role="alert">{startNote}</p>}
-            {!(tab === 'change' && resultId) && <AreaStatus place={place} bbox={bbox} maxKm2={maxKm2} job={job}
+            {!(tab === 'change' && resultId) && <AreaStatus place={place} bbox={bbox} maxKm2={maxKm2} job={job} starting={starting}
               onAnalyse={analyse} onRetry={analyse} onCancel={cancelAnalysis} onRedraw={() => setDrawMode('rect')} onClear={clearArea}
               reportHref={report} />}
             {mobile && dock && <div className="dock-inline">{dock}</div>}

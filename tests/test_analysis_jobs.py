@@ -215,6 +215,46 @@ def test_process_supervisor_cancels_a_running_live_worker(tmp_path, monkeypatch)
     assert done["status"] == "cancelled"
 
 
+def _big_result(*args, **kwargs):
+    return {"result_id": "rbig", "cached": False, "stored": True, "result": {"stages": {}, "blob": "x" * 300_000}}
+
+
+def test_process_supervisor_collects_a_result_larger_than_the_pipe_buffer(tmp_path, monkeypatch):
+    """A child cannot exit until its result is read: it must not end as a heartbeat timeout."""
+    monkeypatch.setattr(jobs, "HEARTBEAT_TIMEOUT_S", 2)
+    monkeypatch.setenv("GEOWATCH_ENV", "production")
+    monkeypatch.setattr(store, "analyze", _big_result)
+    monkeypatch.setattr(store, "cached", lambda *a, **kw: (None, None))
+    job = jobs.submit(BBOX, START, END, name="big", root=str(tmp_path))
+    done = _wait(job["job_id"], _done, timeout=10)
+    assert done["status"] == "complete", done["error"]
+    assert len(done["result"]["blob"]) == 300_000
+
+
+def test_repeated_clicks_during_a_slow_cache_lookup_make_one_job(tmp_path, monkeypatch):
+    gate = threading.Event()
+    monkeypatch.setattr(store, "cached", lambda *a, **kw: (time.sleep(0.2), (None, None))[1])
+    pool = ThreadPoolExecutor(1)
+    submit = lambda: jobs.submit(BBOX, START, END, name="clicks", root=str(tmp_path), executor=pool,
+                                 analyze=lambda *a, **kw: gate.wait(30) and _big_result())
+    with ThreadPoolExecutor(5) as clicks:
+        ids = {f.result()["job_id"] for f in [clicks.submit(submit) for _ in range(5)]}
+    gate.set()
+    assert len(ids) == 1
+    _wait(ids.pop(), _done)
+    pool.shutdown()
+
+
+def test_first_in_line_waits_for_the_running_job():
+    jid = "j" + "1" * 24
+    with jobs._guard:
+        jobs._jobs[jid] = {"job_id": jid, "status": "queued"}
+    try:
+        assert jobs.get(jid)["estimated_wait_s"] == jobs.JOB_TIMEOUT_S
+    finally:
+        jobs._jobs.pop(jid)
+
+
 # ── API ──
 
 @pytest.fixture

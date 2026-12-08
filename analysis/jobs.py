@@ -28,7 +28,7 @@ QUOTA_MESSAGE = "The satellite service is busy right now. Please try again in a 
 
 _jobs: "OrderedDict[str, dict]" = OrderedDict()
 _futures, _cancel, _processes = {}, {}, {}
-_guard = threading.Lock()
+_guard = threading.RLock()
 _pool = ThreadPoolExecutor(MAX_CONCURRENT_RUNS, thread_name_prefix="analysis-job")
 _quota_until = 0.0
 
@@ -61,7 +61,8 @@ def get(jid: str) -> dict | None:
         if out["status"] == "queued":
             out["queue_position"] = _queue_position(jid)
             out["queue_limit"] = MAX_QUEUE
-            out["estimated_wait_s"] = (out["queue_position"] - 1) * JOB_TIMEOUT_S
+            # Upper bound: the running job(s) ahead plus every queued one ahead.
+            out["estimated_wait_s"] = ((out["queue_position"] - 1) // MAX_CONCURRENT_RUNS + 1) * JOB_TIMEOUT_S
         return out
 
 
@@ -71,6 +72,11 @@ def _update(jid: str, fn) -> None:
         if job is not None:
             fn(job)
             _touch(job)
+
+
+def _twin(request: dict, name: str) -> str | None:
+    return next((job["job_id"] for job in _jobs.values() if job["status"] in ("queued", "running")
+                 and {**job["request"], "aoi_label": name} == request), None)
 
 
 def _remember(job: dict) -> None:
@@ -141,8 +147,15 @@ def _run_process(jid: str, args: tuple, kw: dict, cancelled: threading.Event) ->
     with _guard:
         _processes[jid] = process
     started = last = time.monotonic()
+    message = None
     try:
         while process.is_alive():
+            # A child cannot exit until its queued result is read (pipe buffer ~64 KB).
+            if message is None:
+                try:
+                    message = results.get_nowait()
+                except Empty:
+                    pass
             while True:
                 try:
                     event = events.get_nowait()
@@ -173,10 +186,12 @@ def _run_process(jid: str, args: tuple, kw: dict, cancelled: threading.Event) ->
         if cancelled.is_set():
             _fail(jid, "Cancelled", "Analysis cancelled by the user.", "cancelled")
             return
-        if results.empty():
-            _fail(jid, "WorkerExit", "Analysis worker exited without a result.")
-            return
-        message = results.get_nowait()
+        if message is None:
+            try:
+                message = results.get(timeout=1)
+            except Empty:
+                _fail(jid, "WorkerExit", "Analysis worker exited without a result.")
+                return
         if message[0] == "result":
             _finish(jid, message[1])
         elif message[3]:
@@ -247,8 +262,7 @@ def submit(bbox, start, end, *, name: str, boundary_id: str | None = None,
     with _guard:
         if time.monotonic() < _quota_until:
             raise RuntimeError(QUOTA_MESSAGE)
-        twin = next((job["job_id"] for job in _jobs.values() if job["status"] in ("queued", "running")
-                     and {**job["request"], "aoi_label": name} == request), None)
+        twin = _twin(request, name)
         if twin:
             return copy.deepcopy(_jobs[twin])
         if sum(job["status"] == "queued" for job in _jobs.values()) >= MAX_QUEUE:
@@ -264,7 +278,12 @@ def submit(bbox, start, end, *, name: str, boundary_id: str | None = None,
                    stored=True, result=hit, stages=hit.get("stages", {}))
         _remember(job)
         return get(jid)
-    _remember(job)
+    with _guard:
+        # Check again with the insert: repeated clicks arrive together during the slow cache lookup.
+        twin = _twin(request, name)
+        if twin:
+            return copy.deepcopy(_jobs[twin])
+        _remember(job)
     kw = {"name": name, "boundary_id": boundary_id, "root": root, **analyze_kw}
     cancelled = threading.Event()
     use_process = (os.getenv("GEOWATCH_ENV") == "production" and executor is None

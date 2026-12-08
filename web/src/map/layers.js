@@ -67,10 +67,6 @@ export function addLayers(map) {
     id: 'scan-trail', type: 'fill', source: 'scan', filter: ['==', ['geometry-type'], 'Polygon'],
     paint: { 'fill-color': color.select, 'fill-opacity': ['get', 'o'], 'fill-antialias': false },
   })
-  map.addLayer({
-    id: 'scan-line', type: 'line', source: 'scan', filter: ['==', ['geometry-type'], 'LineString'],
-    paint: { 'line-color': color.select, 'line-width': 1.5, 'line-opacity': 0.9 },
-  })
 }
 
 // The shown outline is built from the same [w, s, e, n] the analysis gets.
@@ -93,7 +89,8 @@ export function setDraft(map, shape, tone) {
   map.getSource('draft')?.setData(outline(ring, { tone }))
 }
 
-// ── the scan: a line sweeping west to east with a fading trail ──
+// ── the scan: a faint band sweeping west to east. No line: a white vertical
+// line in the box reads as the Change tab's swipe divider. ──
 
 const TRAIL_STRIPS = 14
 const TRAIL_SHARE = 0.18
@@ -102,7 +99,7 @@ export function scanFrame(map, bbox, phase) {
   const [w, s, e, n] = bbox
   const x = w + (e - w) * phase
   const strip = ((e - w) * TRAIL_SHARE) / TRAIL_STRIPS
-  const features = [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[x, s], [x, n]] }, properties: {} }]
+  const features = []
   for (let i = 0; i < TRAIL_STRIPS; i++) {
     const x1 = x - i * strip
     const x0 = Math.max(w, x1 - strip)
