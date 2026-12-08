@@ -1,0 +1,713 @@
+{
+ "boxes": [
+  {
+   "box": "s1v3_bangladesh_2015#3_9_7",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.7227643854351,
+    22.264085177748605,
+    90.74225667039063,
+    22.282227194576862
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#4_4_8",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.82146447615845,
+    22.28087957828154,
+    90.84094803307745,
+    22.299011269508018
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_0_1",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.54927814952646,
+    22.332251950821448,
+    90.56880044385628,
+    22.350412928306692
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_2_1",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.58828509919938,
+    22.332837274283694,
+    90.60780306663212,
+    22.35099414975649
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_3_2",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.60747904032,
+    22.351269239971742,
+    90.62699763597871,
+    22.369424270857884
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_3_6",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.60623577939988,
+    22.42384006563132,
+    90.62576558553305,
+    22.441995935896635
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_3_7",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.60592416518743,
+    22.44198266007368,
+    90.62545678078956,
+    22.460138740268373
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_6_2",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.66600038401513,
+    22.352123389692572,
+    90.68551245350446,
+    22.370272238157273
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_9_5",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.72363805719361,
+    22.407389158778262,
+    90.74315193685652,
+    22.425532398091303
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_bangladesh_2015#6_9_6",
+   "cluster": "s1v3_bangladesh_2015",
+   "lonlat_bounds": [
+    90.7233419588109,
+    22.425533313349085,
+    90.74285863091166,
+    22.443676750484244
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#2_1_2",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    13.234352040409185,
+    11.925293097683875,
+    13.252642963940408,
+    11.943304119042146
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_0_5",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.385173687182617,
+    12.160327684498261,
+    9.40339974273811,
+    12.178258920631336
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_0_7",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.385226096288536,
+    12.19668072693682,
+    9.403454714803232,
+    12.214611995757213
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_1_0",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.403511938991427,
+    12.069417299027464,
+    9.421732805926384,
+    12.087349619782067
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_3_2",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.440508350958478,
+    12.10571191628976,
+    9.458734134183285,
+    12.12364660920132
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_5_3",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.477482394515674,
+    12.123824795862417,
+    9.495711823459446,
+    12.14176184245784
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_5_4",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.477514752603618,
+    12.142001145743894,
+    9.495745467880228,
+    12.159938218078992
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_7_5",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.514496202099687,
+    12.16010874525882,
+    9.532730570906274,
+    12.178048174862608
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#3_7_7",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    9.514566205969725,
+    12.196461113784832,
+    9.532803165348902,
+    12.214400602194425
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2015#4_8_2",
+   "cluster": "s1v3_nigeria_2015",
+   "lonlat_bounds": [
+    13.546267937500266,
+    12.1058112425049,
+    13.564554781841567,
+    12.123806012478411
+   ],
+   "unavailable": "inputs could not be read (KeyError: 's1')"
+  },
+  {
+   "box": "s1v3_nigeria_2026#1_0_1",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    14.310749850873277,
+    11.189088600756548,
+    14.328927183575379,
+    11.207035509526825
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_nigeria_2026#1_3_0",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    14.366022235199903,
+    11.17103367637183,
+    14.384195184190524,
+    11.188977389953232
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_nigeria_2026#1_5_0",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    14.4028421631485,
+    11.171109345297417,
+    14.421012981624271,
+    11.189050950560846
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_0_2",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    13.215900575659203,
+    11.925176770340993,
+    13.234192519131694,
+    11.943188803827022
+   ],
+   "unavailable": "inputs could not be read (RuntimeError: invalid area (area_id=3162733496))"
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_0_3",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    13.215781542954561,
+    11.943345197327181,
+    13.234074886877464,
+    11.961357386161591
+   ],
+   "unavailable": "inputs could not be read (RuntimeError: invalid area (area_id=3162733496))"
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_1_8",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    13.233642336704781,
+    12.034304383832193,
+    13.251941682007018,
+    12.052316326051148
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_4_6",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    13.289250004617838,
+    11.998311263866546,
+    13.307543439476518,
+    12.016319829158464
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_nigeria_2026#5_8_0",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    13.363735417479496,
+    11.889733828311313,
+    13.382016380329546,
+    11.907737429729895
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_nigeria_2026#6_1_0",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    13.59965876200837,
+    12.068656579286301,
+    13.617939666350837,
+    12.086648036457222
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_nigeria_2026#6_5_7",
+   "cluster": "s1v3_nigeria_2026",
+   "lonlat_bounds": [
+    13.672888091932636,
+    12.196223200678332,
+    13.691174296745052,
+    12.214211145959437
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_punjab_2026#2_4_0",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 3857,
+   "elevation_auc": 0.5681593946027833,
+   "features_sha256": "7bc3a9a0e58bb837aa7bbc929d0f4336218080a130e798eb8ebf83f90e437819",
+   "flooded": 586,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.16374713813018,
+    32.01104166548437,
+    74.18487200306527,
+    32.02903942539198
+   ],
+   "method_auc": 0.5858153386290252,
+   "relief_m": 6.581756591796875
+  },
+  {
+   "box": "s1v3_punjab_2026#2_8_1",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 3150,
+   "elevation_auc": 0.6296626984126984,
+   "features_sha256": "7c2a1dc1a5d8b0cd5dad43734dbb610c59a843b7375c4048a01e4233a2aea31d",
+   "flooded": 160,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.24873743091744,
+    32.02970639304891,
+    74.26985058938465,
+    32.04769048004845
+   ],
+   "method_auc": 0.6639801587301587,
+   "relief_m": 9.35601806640625
+  },
+  {
+   "box": "s1v3_punjab_2026#2_8_5",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 4146,
+   "elevation_auc": 0.4938095929789451,
+   "features_sha256": "3129628dc28d8f86939d132a3eb38a973d2011e6f19b5ae8c2b705ce743c9cac",
+   "flooded": 269,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.24814385173524,
+    32.10223476192523,
+    74.26927408740289,
+    32.12021898509908
+   ],
+   "method_auc": 0.5046006631554218,
+   "relief_m": 4.7158203125
+  },
+  {
+   "box": "s1v3_punjab_2026#2_8_9",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 3864,
+   "elevation_auc": 0.6138243315168561,
+   "features_sha256": "d0d4fee295b68e933436c52dca7039ce856f2fdff89bfd18e22fb285b63128e8",
+   "flooded": 424,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.24754813295708,
+    32.17476228935013,
+    74.26869550719361,
+    32.19274664897263
+   ],
+   "method_auc": 0.6548571233251299,
+   "relief_m": 13.371841430664062
+  },
+  {
+   "box": "s1v3_punjab_2026#3_0_4",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 3916,
+   "elevation_auc": 0.39943006284335314,
+   "features_sha256": "3efaba111130278cab0cf4a1d26045f22fe65657b3aa58567b979f15dcba2914",
+   "flooded": 571,
+   "hilly": false,
+   "lonlat_bounds": [
+    73.86996448950893,
+    32.262341728831366,
+    73.89120421335026,
+    32.28038705515618
+   ],
+   "method_auc": 0.5758923380482246,
+   "relief_m": 4.9608917236328125
+  },
+  {
+   "box": "s1v3_punjab_2026#5_5_1",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 3584,
+   "elevation_auc": 0.6896972032328137,
+   "features_sha256": "e25bf7fac000f956aea6fa538471024e7872bdd0b7e46bf6b2fedc9082d2317a",
+   "flooded": 559,
+   "hilly": false,
+   "lonlat_bounds": [
+    73.97749292824255,
+    32.38855555068624,
+    73.99874248173163,
+    32.406583832064214
+   ],
+   "method_auc": 0.734026352462944,
+   "relief_m": 7.3066864013671875
+  },
+  {
+   "box": "s1v3_punjab_2026#5_7_8",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 4181,
+   "elevation_auc": 0.5023784846793696,
+   "features_sha256": "8057f09a92232cc41353691d3c713811c5969f65c7d33861f73a8838fcf4bf76",
+   "flooded": 162,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.01886043259375,
+    32.51580408492193,
+    74.04013266012588,
+    32.533825881816284
+   ],
+   "method_auc": 0.6064803741794892,
+   "relief_m": 7.64874267578125
+  },
+  {
+   "box": "s1v3_punjab_2026#5_8_1",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 3903,
+   "elevation_auc": 0.43546026097909263,
+   "features_sha256": "6ed1dfe3897b3d9db9055e2ccbf9b98e6f1eb12c68222340deaeb44849feacc0",
+   "flooded": 572,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.04160764548529,
+    32.389059141838274,
+    74.06284510257868,
+    32.40707706013079
+   ],
+   "method_auc": 0.540218300787094,
+   "relief_m": 5.7586669921875
+  },
+  {
+   "box": "s1v3_punjab_2026#6_8_3",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 3424,
+   "elevation_auc": 0.6082008192941466,
+   "features_sha256": "4c52772856d8e9a094796aa181f96a2d8109dc2b592330b6edfa3564c306bd76",
+   "flooded": 760,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.24898362870157,
+    32.425375610543,
+    74.27019002544735,
+    32.44335987118121
+   ],
+   "method_auc": 0.6675375830054108,
+   "relief_m": 7.84429931640625
+  },
+  {
+   "box": "s1v3_punjab_2026#6_8_9",
+   "cluster": "s1v3_punjab_2026",
+   "dry": 4234,
+   "elevation_auc": 0.5399609425773461,
+   "features_sha256": "47f8be8602f57bdffdd8cd8e9af75dcba7004f10d780786eadbaa1ca21ff01f2",
+   "flooded": 149,
+   "hilly": false,
+   "lonlat_bounds": [
+    74.2480790350041,
+    32.53416102943997,
+    74.26931157324172,
+    32.55214549434444
+   ],
+   "method_auc": 0.5702684880782923,
+   "relief_m": 6.616363525390625
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_4_2",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    31.975505130771115,
+    6.036129534347287,
+    31.99342829297967,
+    6.054071820184236
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_5_0",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    31.993733338036403,
+    5.9998028761059,
+    32.01165461341461,
+    6.017744489976803
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_6_3",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.011794389337396,
+    6.054377048331342,
+    32.029717255057996,
+    6.072318423315561
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#1_7_2",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.029988804560865,
+    6.036229366759301,
+    32.04791047441854,
+    6.054170155323717
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#2_2_4",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.12046726515446,
+    6.0724736688269445,
+    32.13838778146993,
+    6.090412081303527
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#2_3_0",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.13874555440891,
+    5.9997788357055635,
+    32.156662824991365,
+    6.017716441104896
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#3_7_2",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.392692119168295,
+    6.036212209022142,
+    32.410603412495675,
+    6.0541426107360286
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#5_6_7",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.19303496230987,
+    6.306771533551627,
+    32.21096233083684,
+    6.324708731309744
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#5_7_7",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.21120642757579,
+    6.306799347140186,
+    32.229133251346994,
+    6.324735998876934
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "s1v3_south_sudan_2015#5_8_8",
+   "cluster": "s1v3_south_sudan_2015",
+   "lonlat_bounds": [
+    32.22935100794324,
+    6.325007762671036,
+    32.24727798732405,
+    6.3429439299459425
+   ],
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  }
+ ],
+ "commit": "7ac97667ff10d13a537766bfae78981ce16ec4b7",
+ "events": [
+  {
+   "boxes": 10,
+   "dates": [
+    "2026-09-16"
+   ],
+   "elevation_auc": 0.5480583791117404,
+   "event": "s1v3_punjab_2026",
+   "method_auc": 0.610367672040119
+  }
+ ],
+ "gain_bootstrap": null,
+ "label_sha256": {
+  "s1v3_punjab_2026#2_4_0": "b29e2d6fef709e11599dfa816769596a142c513119029daf8f4a9e89429afc54",
+  "s1v3_punjab_2026#2_8_1": "1ed5fa043f7fbb0a24f1d13a17fb7afcac8fee108f722e6b4aa19233282b7e21",
+  "s1v3_punjab_2026#2_8_5": "66990b6dea31fdfcbc431896b2e426deffd9a905862b690029300fa962ddae33",
+  "s1v3_punjab_2026#2_8_9": "a37699da0c77a0b7caacc55bc03eb9e6c2340103598cd7a221f71ec00a43e05b",
+  "s1v3_punjab_2026#3_0_4": "7927eccb8fdbb66c54297ed45f281be18e3710067a4b8903b86bd211a99a7eb1",
+  "s1v3_punjab_2026#5_5_1": "8ca753d67c60c5208bfb21d22199a79356b55903f6b05314e402203064f594a9",
+  "s1v3_punjab_2026#5_7_8": "c1da5f326976dafe7302f4da983073a573a6181834d4bb7d0fafda0b3662d1d7",
+  "s1v3_punjab_2026#5_8_1": "dcc2f6448c74db72e5aefcd318c6fc4b947cc118e91316e60d8f1885b6f71418",
+  "s1v3_punjab_2026#6_8_3": "26bd95edbad3865769c40777b2eacec2db771c192cf785d7c348bcd44804b7f0",
+  "s1v3_punjab_2026#6_8_9": "b8a44ddbbb40b327fef760a60c9d46a42b43cf40e4bb3d1a4988d1f56a808709"
+ },
+ "lambda": null,
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "733b1f6882043ea64966502965c654ce3d8a7454000cd103a5f9b70818ad5fbb",
+ "means": null,
+ "method": "the frozen round-3 model (frozen_r3)",
+ "model_sha256": null,
+ "n_events": 1,
+ "outcome": "unavailable",
+ "plan_name": "M3 Waterlogging",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "1 test event with a scored box, 2 are needed; M3 Waterlogging is unavailable at 30 m",
+ "report_only": {
+  "decides_nothing": true,
+  "flat_vs_hilly": {
+   "flat": {
+    "elevation_auc": {
+     "max": 0.6896972032328137,
+     "mean": 0.5480583791117404,
+     "median": 0.5540601685900647,
+     "min": 0.39943006284335314,
+     "n": 10,
+     "p25": 0.49595181590405124,
+     "p75": 0.6124184534611787
+    },
+    "method_auc": {
+     "max": 0.734026352462944,
+     "mean": 0.610367672040119,
+     "median": 0.5961478564042573,
+     "min": 0.5046006631554218,
+     "n": 10,
+     "p25": 0.5716744505707754,
+     "p75": 0.6616993998789015
+    }
+   },
+   "hilly": {
+    "elevation_auc": null,
+    "method_auc": null
+   }
+  },
+  "hilly_rule": "box FABDEM relief >= 30 m",
+  "per_box_spread": {
+   "elevation_auc": {
+    "max": 0.6896972032328137,
+    "mean": 0.5480583791117404,
+    "median": 0.5540601685900647,
+    "min": 0.39943006284335314,
+    "n": 10,
+    "p25": 0.49595181590405124,
+    "p75": 0.6124184534611787
+   },
+   "method_auc": {
+    "max": 0.734026352462944,
+    "mean": 0.610367672040119,
+    "median": 0.5961478564042573,
+    "min": 0.5046006631554218,
+    "n": 10,
+    "p25": 0.5716744505707754,
+    "p75": 0.6616993998789015
+   }
+  }
+ },
+ "result_sha256": "f8f6eb1701c2cdd53c64f721a0a8a71e8e609a98ae7d93db61411467a3527b4d",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": true,
+ "trained": false,
+ "type": "waterlogging",
+ "unavailable_events": {
+  "s1v3_bangladesh_2015": "unavailable: no box of the event could be scored",
+  "s1v3_nigeria_2015": "unavailable: no box of the event could be scored",
+  "s1v3_nigeria_2026": "unavailable: no box of the event could be scored",
+  "s1v3_south_sudan_2015": "unavailable: no box of the event could be scored"
+ },
+ "written_utc": "2026-12-08T09:43:49+00:00"
+}

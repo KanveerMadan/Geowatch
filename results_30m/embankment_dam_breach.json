@@ -1,0 +1,18 @@
+{
+ "commit": "7ac97667ff10d13a537766bfae78981ce16ec4b7",
+ "events": [],
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "0b70ae7f6121a1c5e056accc7721d6ffe6dcf35bcd777f20bc1524d5bb2416c8",
+ "means": null,
+ "n_events": 0,
+ "outcome": "unavailable",
+ "plan_name": "M7 Dam / embankment breach (scenario)",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "0 qualifying clusters (2 are needed): M7 Dam / embankment breach (scenario) is unavailable at 30 m",
+ "result_sha256": "b650571e8af2773cece7f2629f3a7dda8871e2b0078303902f893a4a372a3b5a",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": false,
+ "type": "embankment_dam_breach",
+ "written_utc": "2026-12-08T09:44:31+00:00"
+}

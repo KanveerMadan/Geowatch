@@ -1,0 +1,18 @@
+{
+ "commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "events": [],
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "95e3c9f9ac3919f75c7fa34a8c77c42825dd245612af2c9d9422787a019718a9",
+ "means": null,
+ "n_events": 0,
+ "outcome": "unavailable",
+ "plan_name": "M1 River",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "0 qualifying clusters (2 are needed): M1 River is unavailable at 30 m",
+ "result_sha256": "b847e63db5d3f113bb7683bd90ad709f825507c639fd4a3afac0ebfb2f07bdad",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": false,
+ "type": "fluvial",
+ "written_utc": "2026-12-05T10:15:58+00:00"
+}

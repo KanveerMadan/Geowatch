@@ -1,0 +1,18 @@
+{
+ "commit": "7ac97667ff10d13a537766bfae78981ce16ec4b7",
+ "events": [],
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "38a898f8216ed3c9dbe6d7992ded632e258bd62f5785e2565f33cd4bb61c981e",
+ "means": null,
+ "n_events": 0,
+ "outcome": "unavailable",
+ "plan_name": "M8 Ice jam",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "0 qualifying clusters (2 are needed): M8 Ice jam is unavailable at 30 m",
+ "result_sha256": "fcce6f62836b217a11b9bf7d2a74f729dc8c60846ffa55718782026cfea303f5",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": false,
+ "type": "ice_jam",
+ "written_utc": "2026-12-08T09:44:30+00:00"
+}

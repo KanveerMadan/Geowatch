@@ -1,0 +1,18 @@
+{
+ "commit": "7ac97667ff10d13a537766bfae78981ce16ec4b7",
+ "events": [],
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "39db7d05e62a23ab6c3bf6130623e38fbb29277152eb9aa894da56c274ff8c75",
+ "means": null,
+ "n_events": 0,
+ "outcome": "unavailable",
+ "plan_name": "M5 Coastal",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "0 qualifying clusters (2 are needed): M5 Coastal is unavailable at 30 m",
+ "result_sha256": "1fdfd017233da49b9e50b73925378fa9a6cb16727a525e99c78c78e010bcc8a3",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": false,
+ "type": "coastal",
+ "written_utc": "2026-12-08T09:44:14+00:00"
+}

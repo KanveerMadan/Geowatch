@@ -1,0 +1,18 @@
+{
+ "commit": "7ac97667ff10d13a537766bfae78981ce16ec4b7",
+ "events": [],
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "031544e2232ad8c9b137758a7e7e637edc836b31af486beb4f149f52d4f038be",
+ "means": null,
+ "n_events": 0,
+ "outcome": "unavailable",
+ "plan_name": "M9 Compound",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "0 qualifying clusters (2 are needed): M9 Compound is unavailable at 30 m",
+ "result_sha256": "95f2d3e4aa702c0d322fe476c4395359fae5f5a32e0379a55e68a6bbeaf27a24",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": false,
+ "type": "compound",
+ "written_utc": "2026-12-08T09:44:30+00:00"
+}

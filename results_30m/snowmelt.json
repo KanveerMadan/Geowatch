@@ -1,0 +1,18 @@
+{
+ "commit": "7ac97667ff10d13a537766bfae78981ce16ec4b7",
+ "events": [],
+ "lock_commit": "f9a556df0fbab05f9367d251d57dd8e6cfd6e20d",
+ "lock_tag": "flood-30m-lock",
+ "manifest_sha256": "b91218d3bc1dc2ce0cec25783218f191b7d599c3d27d3b25ebc558e5bc5012a1",
+ "means": null,
+ "n_events": 0,
+ "outcome": "unavailable",
+ "plan_name": "M8 Snowmelt",
+ "protocol": "FLOOD_30M_PLAN.md",
+ "reason": "0 qualifying clusters (2 are needed): M8 Snowmelt is unavailable at 30 m",
+ "result_sha256": "bc188f1a21c56632481a81eff21a927f33cdfcc9a3dac8e19547d87656c7bdf2",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": false,
+ "type": "snowmelt",
+ "written_utc": "2026-12-08T09:44:29+00:00"
+}
