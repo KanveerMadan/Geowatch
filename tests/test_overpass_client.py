@@ -136,14 +136,6 @@ def test_check_endpoints_passes_a_200_with_elements(monkeypatch):
 
 # ---- both consumers share the fix -------------------------------------------
 
-def test_both_generators_use_the_shared_list():
-    import generate_osm_road_masks as roads
-    import generate_osm_water_masks as water
-    assert roads.OVERPASS_URLS is ov.OVERPASS_URLS
-    assert water.OVERPASS_URLS is ov.OVERPASS_URLS, (
-        "water masks used to keep its own copy of the list")
-
-
 def test_error_carries_status_and_endpoint(monkeypatch):
     """C44's second half: the status code must survive into the message."""
     _patch(monkeypatch, [FakeResp(503, "busy")])

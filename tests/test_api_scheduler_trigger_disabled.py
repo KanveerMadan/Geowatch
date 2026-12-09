@@ -59,21 +59,6 @@ def test_trigger_still_requires_auth_first():
     assert TestClient(api.app).post("/api/scheduler/trigger").status_code == 401
 
 
-def test_legacy_analyze_is_not_disabled(authed):
-    """The retired pipeline stays reachable, as legacy only, at its own route."""
-    api, client = authed
-    r = client.post("/api/legacy/analyze", json={"aoi_label": "dharavi", "west": 72.836,
-                                          "south": 19.037, "east": 72.862, "north": 19.060})
-    assert r.status_code == 200
-    assert r.json()["legacy_pipeline"]["retired"] is True
-
-
-def test_run_pipeline_marks_every_result():
-    src = (REPO / "pipeline.py").read_text()
-    block = src[src.index("def run_pipeline("):src.index("def run_inundation_analysis(")]
-    assert '"legacy_pipeline": legacy_pipeline_marker(),' in block
-
-
 def test_one_marker_wording():
     """The marker's one wording (the retired UI that echoed it, geowatch-ui/,
     was removed in Phase 4 Step B; web/ never renders legacy results)."""

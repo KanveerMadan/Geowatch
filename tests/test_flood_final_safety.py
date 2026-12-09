@@ -6,7 +6,6 @@ import numpy as np
 import pytest
 
 from analysis import contract as C, flood_records as R, store
-from perception.hydrological_surfaces import compute_hydrological_surfaces
 from susceptibility import coastal, flash_flood, fluvial, inputs, pluvial, waterlogging
 from tests import analysis_synth as S
 
@@ -23,14 +22,6 @@ def _rasters(drop=(), **over):
 def _no_score(out):
     assert out["status"] == "insufficient_evidence"
     assert out.get("aoi_mean_score") is None and out.get("aoi_mean_class") is None
-
-
-@pytest.mark.parametrize("cat", [{}, None, {"water": float("nan")}, {"water": -1.0},
-                                 {"water": 140.0}, {"water": 70.0, "bare": 60.0},
-                                 {"water": None, "bare": 40.0}])
-def test_empty_or_out_of_range_land_cover_is_not_a_surface(cat):
-    hs = compute_hydrological_surfaces(cat)
-    assert hs["status"] == "insufficient_evidence" and hs["impervious_fraction_pct"] is None
 
 
 @pytest.mark.parametrize("bad", [np.nan, -0.1, 1.2])

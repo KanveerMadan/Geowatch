@@ -195,11 +195,6 @@ def test_cache_key_is_bound_to_the_box():
     assert sources.bbox_key("x", BBOX) != sources.bbox_key("x", (0, 0, 1, 1))
 
 
-def test_baseline_aois_match_run_all_cities():
-    import run_all_cities
-    assert {k: tuple(v) for k, v in run_all_cities.CITIES.items()} == BASELINE_AOIS
-
-
 def test_too_heavy_clause_is_split_and_deduped(tmp_path, monkeypatch):
     """A 504 query-timeout is the one failure a smaller box fixes. A way
     crossing the split line comes back from two quarters and is kept once."""

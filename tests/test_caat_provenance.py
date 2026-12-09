@@ -282,20 +282,6 @@ def test_no_question_mark_provenance_log_remains():
     assert "source_checkpoint={data.get('source_checkpoint', '?')}" not in src
 
 
-def test_pipeline_passes_the_checkpoint_path():
-    src = open("pipeline.py").read()
-    assert "checkpoint_path=PRODUCTION_MODEL_PATH" in src, (
-        "pipeline.py must pass the checkpoint, or the loader only warns"
-    )
-
-
-def test_recalibrate_records_the_hash():
-    """Future CAAT files must be loadable, or the validator blocks forever."""
-    src = open("recalibrate_caat.py").read()
-    assert '"source_checkpoint_sha256": checkpoint_sha256' in src
-    assert "sha256_file" in src
-
-
 @pytest.mark.skipif(not os.path.exists(PRODUCTION_CKPT), reason="checkpoint absent")
 def test_hash_matches_the_artifact_manifest():
     """

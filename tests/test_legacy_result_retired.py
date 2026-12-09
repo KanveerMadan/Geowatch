@@ -9,7 +9,7 @@ import pytest
 from configs.legacy_pipeline import RETIRED, legacy_blocks, mark_retired
 
 FIXTURES = [os.path.join("tests", "fixtures", f) for f in sorted(os.listdir(os.path.join("tests", "fixtures")))
-            if f.startswith("result_")] + ["dharavi_latest_result.json"]
+            if f.startswith("result_")]
 
 
 def _load(p):
@@ -81,13 +81,6 @@ def test_maps_of_blocks_and_plain_data_gain_no_phantom_member():
 def test_stored_results_are_retired_too(path):
     r = mark_retired(_load(path))
     _assert_all_retired(r)
-
-
-def test_run_pipeline_stamps_before_writing():
-    src = open("pipeline.py").read()
-    body = src[src.index("def run_pipeline("):src.index("def run_inundation_analysis(")]
-    assert body.index("mark_retired(result)") < body.index("json.dump(result")
-    assert "return mark_retired(result)" in body      # the no-tiles early return too
 
 
 @pytest.fixture

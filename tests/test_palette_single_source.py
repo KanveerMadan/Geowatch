@@ -143,15 +143,6 @@ def test_palette_block_is_self_describing():
     assert block["unknown_index"] == 255
 
 
-def test_pipeline_emits_the_palette_into_the_landcover_block():
-    """The mechanism the whole item rests on."""
-    src = Path("pipeline.py").read_text()
-    assert '"palette": palette_for_result()' in src, (
-        "pipeline.py must emit the palette into result.json"
-    )
-    assert "from configs.palette import palette_for_result" in src
-
-
 def test_emitted_palette_is_json_serialisable():
     json.dumps(palette_for_result())
 
@@ -178,23 +169,6 @@ def test_backend_colours_are_not_hardcoded_in_the_frontend(hexval):
         f"{hexval} is hardcoded in web/src; read it from the result instead"
     )
 
-
-def test_annotate_third_copy_is_recorded_not_forgotten():
-    """
-    annotate.py holds a THIRD palette that also disagrees
-    (dense_informal_roofing 220 vs 224). It is out of scope for item 43, which
-    measured the backend-to-frontend path -- but it must be written down rather
-    than discovered again later.
-    """
-    assert "annotate.py" in palette_mod.__doc__
-    from annotate import CATEGORY_COLORS as annotate_palette
-    assert annotate_palette["dense_informal_roofing"] != \
-        ML_CATEGORY_COLORS_RGB["dense_informal_roofing"], (
-        "annotate.py now agrees -- update configs/palette.py's scope note"
-    )
-
-
-# ── The acceptance property, at the backend boundary ──
 
 def test_changing_a_backend_colour_changes_what_is_emitted(monkeypatch):
     """

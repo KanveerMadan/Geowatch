@@ -41,17 +41,6 @@ def _defs(path):
             if isinstance(n, (ast.FunctionDef, ast.ClassDef))]
 
 
-def test_run_event_hazard_analysis_is_deleted():
-    assert "run_event_hazard_analysis" not in _defs("pipeline.py")
-
-
-def test_verify_masks_has_no_private_rle_decoder():
-    """The fallback decoder reshaped as (w, h).T, a different layout from
-    segmentation.decode_mask_rle, behind a print-only warning. A verifier
-    that can silently check with a different decoder is not verifying."""
-    assert "decode_mask_rle" not in _defs("verify_masks.py")
-
-
 def test_only_one_decode_mask_rle_outside_experiments():
     owners = [p for p in ROOT.glob("*.py") if "decode_mask_rle" in _defs(p.name)]
     owners += [p for p in (ROOT / "ingestion").glob("*.py")
@@ -60,13 +49,10 @@ def test_only_one_decode_mask_rle_outside_experiments():
 
 
 @pytest.mark.parametrize("module", [
-    "pipeline", "api", "ingestion.inference", "ingestion.resnet_model",
+    "api", "ingestion.inference", "ingestion.resnet_model",
     "ingestion.segmentation",
 ])
 def test_live_modules_still_import(module):
     importlib.import_module(module)
 
 
-def test_verify_masks_still_imports():
-    import runpy
-    runpy.run_path(str(ROOT / "verify_masks.py"), run_name="not_main")

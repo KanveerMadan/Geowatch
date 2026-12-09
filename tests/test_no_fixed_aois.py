@@ -23,7 +23,7 @@ def test_no_dharavi_demo_endpoint(client):
     assert client.get("/api/demo").status_code == 404
 
 
-@pytest.mark.parametrize("route", ["/api/analyze", "/api/legacy/analyze"])
+@pytest.mark.parametrize("route", ["/api/analyze"])
 def test_demo_mode_is_refused_not_served_a_fixed_city(client, route):
     r = client.post(route, json={"west": 0, "south": 0, "east": 0.01, "north": 0.01,
                                  "aoi_label": "aoi", "demo": True})

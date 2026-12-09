@@ -1,8 +1,0 @@
-box,event,flooded,dry,method_auc,elevation_auc,relief_m,unavailable
-ems_emsr092#1_2_2,ems_emsr092,,,,,,"0 flooded and 0 dry cells with every input, 50 of each are needed"
-ems_emsr388#9_8_4,ems_emsr388,202,4127,0.614461,0.531055,122.6,
-ems_emsr472#4_23_15,ems_emsr472,118,1502,0.906275,0.91489,5.0,
-ems_emsr475#2_2_2,ems_emsr475,64,1190,0.871291,0.903217,2.2,
-ems_emsr507#1_1_1,ems_emsr507,,,,,,"0 flooded and 138 dry cells with every input, 50 of each are needed"
-ems_emsr555#1_16_84,ems_emsr555,,,,,,"17 flooded and 823 dry cells with every input, 50 of each are needed"
-ems_emsr586#2_17_4,ems_emsr586,,,,,,"39 flooded and 88 dry cells with every input, 50 of each are needed"

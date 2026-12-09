@@ -212,7 +212,7 @@ test('a box opened from a link is never called "Drawn area"', () => {
 const gone = (reason, extra = {}) => out(null, 'unavailable', 'unavailable', { reason, ...extra })
 const hz = {
   fluvial: gone('validation in progress'), coastal: gone('mean AUC 0.62, bar 0.70'),
-  waterlogging: out(0.4, 'available', 'validated_baseline'),
+  waterlogging: out({ kind: 'ranking', cells: 10, cell_m: 30, top10_cells: 1 }, 'available', 'validated_baseline', { record: { outcome: 'validated_baseline' } }),
   tsunami: gone('out of scope', { offered: false }),
 }
 test('a flood type is its record: unavailable keeps its reason and never a number', () => {

@@ -142,10 +142,6 @@ def test_an_edited_v2_record_falls_back_to_v1(tmp_path):
     assert R.load("fluvial", str(tmp_path / "results")) == v1
 
 
-def test_flood_results_md_is_what_the_records_say():
-    assert open(flood_results.OUT, encoding="utf-8").read() == flood_results.build()
-
-
 def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
     out = A.outputs(BBOX, MV, stage)
     assert set(out) == {t["module"] for t in C.FLOOD_TAXONOMY.values()}

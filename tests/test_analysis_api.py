@@ -139,7 +139,6 @@ def test_public_exemption_is_narrow(client):
     assert client.get("/runs/anything/result.json").status_code == 401
     assert client.get("/api/resultsX").status_code == 401
     assert client.post("/api/results").status_code == 401
-    assert client.post("/api/legacy/analyze", json=REQ).status_code == 401
     assert client.get("/api/results/../runs").status_code in (400, 401, 404)
 
 
@@ -173,9 +172,3 @@ def test_analyze_request_validation(client):
                        headers=H).status_code == 400
 
 
-def test_legacy_route_is_marked_and_reaches_run_pipeline():
-    src = open("api.py").read()
-    body = src[src.index('@app.post("/api/legacy/analyze")'):src.index('@app.post("/api/analyze_inundation")')]
-    assert "from pipeline import run_pipeline" in body and "LEGACY" in body
-    new = src[src.index('@app.post("/api/analyze")'):src.index('@app.post("/api/legacy/analyze")')]
-    assert "run_pipeline" not in new and "pipeline import" not in new

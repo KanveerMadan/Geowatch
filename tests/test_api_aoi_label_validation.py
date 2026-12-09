@@ -234,49 +234,13 @@ def test_analyze_valid_label_passes_validation_and_reaches_pipeline(client, stub
     is proof the label was accepted and forwarded, and that the 400s above are
     about the label rather than a blanket refusal.
     """
-    for route in ("/api/analyze", "/api/legacy/analyze"):
+    for route in ("/api/analyze",):
         stub_pipeline.calls.clear()
         resp = client.post(route, json={**VALID_BBOX, "aoi_label": "dharavi"})
         assert resp.status_code == 500, route
         assert "validation did not reject it" in resp.json()["detail"]
         assert stub_pipeline.calls[0]["aoi_label"] == "dharavi"
 
-
-@pytest.mark.parametrize("label", TRAVERSAL_PAYLOADS)
-def test_legacy_analyze_rejects_traversal_with_400(client, stub_pipeline, label):
-    resp = client.post("/api/legacy/analyze", json={**VALID_BBOX, "aoi_label": label})
-    assert resp.status_code == 400
-    assert stub_pipeline.calls == []
-
-
-# ── HTTP level: /api/analyze_inundation ──
-#
-# The second, easily-forgotten sink. It takes aoi_label on its own request
-# model and passes it to run_inundation_analysis(), which builds a run
-# directory the same way.
-
-@pytest.mark.parametrize("label", TRAVERSAL_PAYLOADS)
-def test_analyze_inundation_rejects_traversal_with_400(client, stub_pipeline, label):
-    resp = client.post(
-        "/api/analyze_inundation",
-        json={**VALID_BBOX, **INUNDATION_DATES, "aoi_label": label},
-    )
-    assert resp.status_code == 400, (
-        f"aoi_label={label!r} returned {resp.status_code}, expected 400"
-    )
-    assert stub_pipeline.calls == [], "pipeline was reached despite rejection"
-
-
-def test_analyze_inundation_valid_label_reaches_pipeline(client, stub_pipeline):
-    resp = client.post(
-        "/api/analyze_inundation",
-        json={**VALID_BBOX, **INUNDATION_DATES, "aoi_label": "dharavi"},
-    )
-    assert resp.status_code == 500
-    assert stub_pipeline.calls[0]["aoi_label"] == "dharavi"
-
-
-# ── The concrete escape the audit described ──
 
 def test_audit_payload_cannot_escape_data_root():
     """

@@ -4,7 +4,7 @@ Phase 0, requirement B: fake-HAND rename + honest metadata.
 from ingestion import osm_dem
 
 
-def test_deprecated_wrapper_still_callable(canonical_dharavi_bbox, mock_gee_proxy_success):
+def test_deprecated_wrapper_still_callable(canonical_dharavi_bbox):
     """Old callers using the pre-Phase-0 name must not hard-crash during
     migration -- the deprecated wrapper should delegate cleanly."""
     result = osm_dem.compute_hand_flood_susceptibility(**canonical_dharavi_bbox)
@@ -12,7 +12,7 @@ def test_deprecated_wrapper_still_callable(canonical_dharavi_bbox, mock_gee_prox
     assert result["true_hand"] is False
 
 
-def test_new_name_returns_honest_metadata(canonical_dharavi_bbox, mock_gee_proxy_success):
+def test_new_name_returns_honest_metadata(canonical_dharavi_bbox):
     result = osm_dem.compute_relative_elevation_proxy(**canonical_dharavi_bbox)
 
     assert result["true_hand"] is False

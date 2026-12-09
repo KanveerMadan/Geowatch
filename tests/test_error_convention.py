@@ -231,23 +231,6 @@ def api_module():
     return api
 
 
-def test_analyze_500_names_the_exception_class(api_module, monkeypatch):
-    """The API boundary's broad catch is a right one (it turns any failure
-    into a 500), so it records the class rather than only str(e)."""
-    from fastapi.testclient import TestClient
-    import pipeline
-
-    def boom(**kwargs):
-        raise ee.EEException("quota")
-
-    monkeypatch.setattr(pipeline, "run_pipeline", boom)
-    client = TestClient(api_module.app,
-                        headers={api_module.API_KEY_HEADER_NAME: api_module.API_KEY})
-    r = client.post("/api/legacy/analyze", json={**BBOX, "aoi_label": "dharavi"})
-    assert r.status_code == 500
-    assert "EEException" in r.json()["detail"]
-
-
 def test_new_analyze_500_names_the_exception_class(api_module, monkeypatch):
     """Same convention at the Phase 2 analysis route."""
     from fastapi.testclient import TestClient

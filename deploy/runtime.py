@@ -116,7 +116,7 @@ def install_ee_service_account(ee_module=None) -> str:
     if not path:
         if production():
             raise DeployConfigError("GEE_SERVICE_ACCOUNT_KEY_FILE is not set (production needs a "
-                                    "service account; see DEPLOY.md)")
+                                    "service account; see render.yaml)")
         return "default"
     if not os.path.isfile(path):
         raise DeployConfigError(f"GEE_SERVICE_ACCOUNT_KEY_FILE points to a missing file")

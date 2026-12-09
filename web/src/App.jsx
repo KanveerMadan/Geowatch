@@ -613,7 +613,7 @@ export default function App() {
               Non-commercial research tool. Uses Google Earth Engine under its non-commercial terms, and data under
               non-commercial licences (FABDEM, CC BY-NC-SA 4.0; MERIT Hydro, CC BY-NC 4.0). Data: Copernicus / ESA,
               NASA, JRC, Google, USGS, UCSB CHG, © OpenStreetMap contributors (ODbL).{' '}
-              <a href="https://github.com/KanveerMadan/Geowatch/blob/master/LICENCES.md" target="_blank" rel="noopener">Sources and licences</a>
+              <a href="https://github.com/KanveerMadan/Geowatch#data-sources-and-licences" target="_blank" rel="noopener">Sources and licences</a>
             </p>
           </m.aside>
         ) : (

@@ -30,7 +30,7 @@ from configs.legacy_pipeline import RETIRED, legacy_pipeline_marker, mark_retire
 # the secret was, from the operator's point of view, plainly set.
 #
 # ingestion/gee_client.py already calls load_dotenv() for GEE_PROJECT_ID, but
-# api.py imports pipeline lazily inside handlers, so that call happens long
+# api.py imports the analysis code lazily inside handlers, so that call happens long
 # after this module's import-time checks. The two entry points each need their
 # own load; dotenv is idempotent, so calling it twice is harmless.
 load_dotenv()
@@ -147,8 +147,7 @@ async def require_api_key(request: Request, call_next):
 #
 # Stored analysis results are public to READ: GET only, and only under
 # /api/results. Everything that triggers computation (POST /api/analyze,
-# /api/legacy/analyze, /api/analyze_inundation) and everything that serves
-# legacy run data (/api/runs, the /runs mount) still needs the key.
+# /api/jobs) and everything that serves legacy run data (/api/runs, the /runs mount) still needs the key.
 # The exemption is a fullmatch on the path, so /api/resultsX or a mount
 # cannot ride on it, and it sits in the same middleware as the key check, so
 # coverage stays a property of the perimeter (C35).
@@ -185,8 +184,8 @@ if not 0 < MAX_AOI_AREA_KM2 <= 100:
 # 100 because the downstream pipeline above that size was not measured.
 
 # ── AOI label validation — AUDIT_FINDINGS_V2 C16 (path traversal) ──
-# `aoi_label` flows from the request body into run_pipeline() /
-# run_inundation_analysis(), where it becomes a filesystem path component
+# `aoi_label` flows from the request body into the analysis run, where it
+# becomes a filesystem path component
 # (run_dir = <output_dir>/<aoi_label>_<timestamp>). Unvalidated,
 # '../../../../tmp/pwn' normalises to a path outside the data root.
 #
@@ -411,17 +410,6 @@ SCHEDULER_DISABLED_REASON = (
 )
 
 
-class AnalyzeRequest(BaseModel):
-    west: float
-    south: float
-    east: float
-    north: float
-    start_date: str = None
-    end_date: str = None
-    aoi_label: str = "aoi"
-    demo: bool = False
-
-
 class AnalysisRequest(BaseModel):
     west: float
     south: float
@@ -444,24 +432,6 @@ def validate_boundary_layer_id(bid: str) -> str:
         raise HTTPException(status_code=400, detail="Unknown boundary_layer_id.")
     return bid
 
-
-class InundationRequest(BaseModel):
-    """Phase 8: separate request shape, deliberately NOT reusing
-    AnalyzeRequest's single start_date/end_date pair, per the master
-    spec's rule against overloading one date range with multiple
-    meanings."""
-    west: float
-    south: float
-    east: float
-    north: float
-    pre_event_start: str
-    pre_event_end: str
-    event_start: str
-    event_end: str
-    aoi_label: str = "aoi"
-    # Optional: standing_water % from an existing run_pipeline() run over
-    # (ideally) the same event window, for cross-check display only.
-    optical_standing_water_pct: float = None
 
 @app.get("/")
 def root():
@@ -556,86 +526,6 @@ def cancel_job(job_id: str):
     if job is None:
         raise HTTPException(status_code=404, detail="Unknown job (jobs are kept in memory only).")
     return job
-
-
-@app.post("/api/legacy/analyze")
-def legacy_analyze(req: AnalyzeRequest):
-    """LEGACY: the retired 7-class pipeline (08_STATE.md §RETIRED), kept
-    reachable only here. Every block of its result is labelled "retired".
-    It currently fails at CAAT loading (CaatProvenanceError, C62)."""
-    # C16: validate first, unconditionally, and OUTSIDE the try/except below.
-    # That block catches bare `Exception`, and HTTPException IS an Exception,
-    # so a 400 raised inside it would be swallowed and re-raised as a 500.
-    # Unconditional (before the `demo` short-circuit) so there is no request
-    # shape that reaches path construction with an unchecked label.
-    validate_aoi_label(req.aoi_label)
-    if req.demo:
-        raise HTTPException(status_code=400, detail=DEMO_REMOVED_DETAIL)
-    if req.west >= req.east or req.south >= req.north:
-        raise HTTPException(status_code=400, detail="Invalid bounding box.")
-
-    aoi_geo = compute_aoi_geodesics(req.west, req.south, req.east, req.north)
-    if aoi_geo["area_km2"] > MAX_AOI_AREA_KM2:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"AOI too large: {aoi_geo['area_km2']:.2f} km² "
-                f"(width {aoi_geo['width_km']:.2f} km x height {aoi_geo['height_km']:.2f} km). "
-                f"Keep under {MAX_AOI_AREA_KM2} km²."
-            ),
-        )
-    try:
-        from pipeline import run_pipeline
-        result = run_pipeline(
-            west=req.west, south=req.south,
-            east=req.east, north=req.north,
-            start_date=req.start_date,
-            end_date=req.end_date,
-            aoi_label=req.aoi_label,
-        )
-        from analysis.flood_records import withdraw
-        return withdraw(result)
-    except Exception as e:
-        # Items 54/55: the right broad catch at the HTTP boundary, so it
-        # names the class. "EEException: quota" and "KeyError: 'hnd'" are
-        # different failures and must not read the same.
-        raise HTTPException(status_code=500, detail=f"{type(e).__name__}: {e}")
-
-@app.post("/api/analyze_inundation")
-def analyze_inundation(req: InundationRequest):
-    """Phase 8: JRC Global Surface Water baseline + Sentinel-1 SAR
-    change detection, kept fully separate from /api/analyze's stable
-    land-cover pipeline."""
-    # C16: same reasoning as /api/analyze — this endpoint passes aoi_label
-    # into run_inundation_analysis(), which builds a run directory from it.
-    validate_aoi_label(req.aoi_label)
-    if req.west >= req.east or req.south >= req.north:
-        raise HTTPException(status_code=400, detail="Invalid bounding box.")
-
-    aoi_geo = compute_aoi_geodesics(req.west, req.south, req.east, req.north)
-    if aoi_geo["area_km2"] > MAX_AOI_AREA_KM2:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                f"AOI too large: {aoi_geo['area_km2']:.2f} km². "
-                f"Keep under {MAX_AOI_AREA_KM2} km²."
-            ),
-        )
-    try:
-        from pipeline import run_inundation_analysis
-        result = run_inundation_analysis(
-            west=req.west, south=req.south, east=req.east, north=req.north,
-            pre_event_start=req.pre_event_start, pre_event_end=req.pre_event_end,
-            event_start=req.event_start, event_end=req.event_end,
-            aoi_label=req.aoi_label,
-            optical_standing_water_pct=req.optical_standing_water_pct,
-        )
-        return result
-    except Exception as e:
-        # Items 54/55: the right broad catch at the HTTP boundary, so it
-        # names the class. "EEException: quota" and "KeyError: 'hnd'" are
-        # different failures and must not read the same.
-        raise HTTPException(status_code=500, detail=f"{type(e).__name__}: {e}")
 
 
 @app.get("/api/runs")
@@ -1049,10 +939,9 @@ def scheduler_status():
 
 RETIRED_PIPELINE_DETAIL = (
     "The legacy 7-class pipeline is retired and not validated "
-    "(08_STATE.md; finding C46). POST /api/scheduler/trigger and the 5-day "
-    "auto-refresh are disabled. "
-    "POST /api/legacy/analyze still runs it, and its results are marked "
-    "'legacy_pipeline' and labelled 'retired'."
+    "(finding C46). POST /api/scheduler/trigger and the 5-day "
+    "auto-refresh are disabled, and the pipeline has been removed. "
+    "Stored legacy results are marked 'legacy_pipeline' and labelled 'retired'."
 )
 
 
