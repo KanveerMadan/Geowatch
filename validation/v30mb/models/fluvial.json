@@ -1,0 +1,3222 @@
+{
+ "baseline": "elevation",
+ "cv": [
+  {
+   "auc": {
+    "0.0": 0.8739897245348007,
+    "0.25": 0.9004185060607147,
+    "0.5": 0.8947802176040657,
+    "1.0": 0.8796818068740571,
+    "2.0": 0.8646709638955674
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr062",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7871556492124105,
+    "0.25": 0.7885438328208851,
+    "0.5": 0.7870590639198161,
+    "1.0": 0.7858695428528563,
+    "2.0": 0.7848324584679816
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr065",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.6830746477883295,
+    "0.25": 0.646510851959797,
+    "0.5": 0.6225430486371566,
+    "1.0": 0.5959701537308371,
+    "2.0": 0.5743783248579133
+   },
+   "boxes": 5,
+   "cluster": "ems_emsr067",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7231221624058961,
+    "0.25": 0.7161577003818566,
+    "0.5": 0.7125787870399815,
+    "1.0": 0.713093251881745,
+    "2.0": 0.7172805265997095
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr078",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7089977192494297,
+    "0.25": 0.6976118489755065,
+    "0.5": 0.6784618208685009,
+    "1.0": 0.6419374922126037,
+    "2.0": 0.6071960225592665
+   },
+   "boxes": 9,
+   "cluster": "ems_emsr086+ems_emsr088",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.6583357545855917,
+    "0.25": 0.6611576796679536,
+    "0.5": 0.6599632399340807,
+    "1.0": 0.6586859435113472,
+    "2.0": 0.6548811626593806
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr089",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.915193912031684,
+    "0.25": 0.8778232539504707,
+    "0.5": 0.8524576469968392,
+    "1.0": 0.829931928501118,
+    "2.0": 0.8125051375575787
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr122",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8151140163859416,
+    "0.25": 0.8180841475518601,
+    "0.5": 0.8162716220514292,
+    "1.0": 0.8136360764536639,
+    "2.0": 0.8117026396580925
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr192",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8635822875920148,
+    "0.25": 0.8774249149679404,
+    "0.5": 0.8837912272673432,
+    "1.0": 0.8917146407121699,
+    "2.0": 0.8980429495472702
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr215",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8526422389321362,
+    "0.25": 0.874009298251476,
+    "0.5": 0.8840818901611724,
+    "1.0": 0.8905884827380923,
+    "2.0": 0.8918966575405844
+   },
+   "boxes": 4,
+   "cluster": "ems_emsr261",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7037552737031055,
+    "0.25": 0.7158784369652287,
+    "0.5": 0.7217146220017704,
+    "1.0": 0.7249586179251127,
+    "2.0": 0.7256503392461513
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr275",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7968915828247032,
+    "0.25": 0.8109078328888287,
+    "0.5": 0.8071001772185727,
+    "1.0": 0.8042152691225114,
+    "2.0": 0.8063714760671875
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr279",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7623868661317572,
+    "0.25": 0.7618581377144966,
+    "0.5": 0.7634549737399465,
+    "1.0": 0.7608909546224656,
+    "2.0": 0.7564672944062643
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr324",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.5985262098760934,
+    "0.25": 0.6208820937949803,
+    "0.5": 0.6316592029076245,
+    "1.0": 0.6343667933606222,
+    "2.0": 0.6381714534429042
+   },
+   "boxes": 5,
+   "cluster": "ems_emsr352",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.6715257124111648,
+    "0.25": 0.6529870196424145,
+    "0.5": 0.6220518149247227,
+    "1.0": 0.572423032753601,
+    "2.0": 0.535351099964362
+   },
+   "boxes": 9,
+   "cluster": "ems_emsr404",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.870923908759872,
+    "0.25": 0.7553856582120845,
+    "0.5": 0.7489635386288759,
+    "1.0": 0.7455995712281476,
+    "2.0": 0.7440105931869414
+   },
+   "boxes": 1,
+   "cluster": "ems_emsr414",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8033837429091557,
+    "0.25": 0.8142286488155307,
+    "0.5": 0.8150612020584935,
+    "1.0": 0.8151675592412045,
+    "2.0": 0.8154518478867387
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr441",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.6704810357885179,
+    "0.25": 0.6662012063732803,
+    "0.5": 0.6594039437479007,
+    "1.0": 0.6479362061180841,
+    "2.0": 0.6364281747701448
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr456",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7370971735941453,
+    "0.25": 0.7333237200325965,
+    "0.5": 0.7251204077425129,
+    "1.0": 0.7153158340836785,
+    "2.0": 0.7052987124124839
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr468",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.758304654684084,
+    "0.25": 0.7509290626129785,
+    "0.5": 0.7361205002962528,
+    "1.0": 0.7105872557020558,
+    "2.0": 0.680598799053759
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr471",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7096955270103219,
+    "0.25": 0.7288076434841184,
+    "0.5": 0.7311852272010795,
+    "1.0": 0.7272978952791226,
+    "2.0": 0.7181954787808479
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr487",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8170647992724493,
+    "0.25": 0.8203007564032037,
+    "0.5": 0.8187880441019022,
+    "1.0": 0.8129838940549924,
+    "2.0": 0.8055213475942358
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr497",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8148674893158271,
+    "0.25": 0.804007423421317,
+    "0.5": 0.7963553235155802,
+    "1.0": 0.7880268647027286,
+    "2.0": 0.7803581149308755
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr511",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8106162631022181,
+    "0.25": 0.8311519009671924,
+    "0.5": 0.8365551910873229,
+    "1.0": 0.8367894720801126,
+    "2.0": 0.8332560375399464
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr550",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7546170110613701,
+    "0.25": 0.7624936753542375,
+    "0.5": 0.7597380190199543,
+    "1.0": 0.7503670524623482,
+    "2.0": 0.7347145666314081
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr554",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8884792884816128,
+    "0.25": 0.8882293628522786,
+    "0.5": 0.8865222953899959,
+    "1.0": 0.8825145538832373,
+    "2.0": 0.8772159478438661
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr565",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.931316237642213,
+    "0.25": 0.9230197305406683,
+    "0.5": 0.9174064520513394,
+    "1.0": 0.9113363300461353,
+    "2.0": 0.9057388855979249
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr570",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.857924426640737,
+    "0.25": 0.857293423335858,
+    "0.5": 0.8540087178263578,
+    "1.0": 0.8502232036198792,
+    "2.0": 0.8460177829098823
+   },
+   "boxes": 10,
+   "cluster": "ems_emsr574",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7035571733344954,
+    "0.25": 0.7710458026406763,
+    "0.5": 0.8020697266479457,
+    "1.0": 0.8180757590370864,
+    "2.0": 0.829381402813342
+   },
+   "boxes": 2,
+   "cluster": "ems_emsr577",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7704719649109764,
+    "0.25": 0.7659536708768568,
+    "0.5": 0.7606207507145943,
+    "1.0": 0.7522400308453925,
+    "2.0": 0.740451333816238
+   },
+   "boxes": 8,
+   "cluster": "ems_emsr637",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.6234512488329629,
+    "0.25": 0.6281254655260252,
+    "0.5": 0.6244840742373755,
+    "1.0": 0.616771676835945,
+    "2.0": 0.5963835909938477
+   },
+   "boxes": 9,
+   "cluster": "gfd_4221",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.6432164675959683,
+    "0.25": 0.644575766899662,
+    "0.5": 0.6428747860823226,
+    "1.0": 0.6386728997191099,
+    "2.0": 0.6279534998642269
+   },
+   "boxes": 10,
+   "cluster": "gfd_4515",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8983321044344894,
+    "0.25": 0.9001709290821044,
+    "0.5": 0.8993782661292498,
+    "1.0": 0.8947137217640211,
+    "2.0": 0.8857385768092527
+   },
+   "boxes": 10,
+   "cluster": "s1f11_ghana",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8368603198688372,
+    "0.25": 0.8545095059334354,
+    "0.5": 0.8545193530502617,
+    "1.0": 0.8511047854307356,
+    "2.0": 0.8472854876471374
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20210928tha",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7704419295116123,
+    "0.25": 0.7950641674106895,
+    "0.5": 0.8046035125031338,
+    "1.0": 0.8091385325339324,
+    "2.0": 0.8062818579616285
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20220526guy",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7849278187527402,
+    "0.25": 0.7862180315714534,
+    "0.5": 0.7833791711422557,
+    "1.0": 0.773140612010772,
+    "2.0": 0.7618129391815833
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20230327som",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8320159591009497,
+    "0.25": 0.8345504443638608,
+    "0.5": 0.8334986036228044,
+    "1.0": 0.8266434729665869,
+    "2.0": 0.8179703827752103
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20231105som",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7502749573618198,
+    "0.25": 0.7511157054402213,
+    "0.5": 0.7457786258013069,
+    "1.0": 0.738033862758824,
+    "2.0": 0.7330379990166483
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20231229cod",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.8625186883125343,
+    "0.25": 0.8529283659494465,
+    "0.5": 0.8446716044197826,
+    "1.0": 0.8257961212950751,
+    "2.0": 0.8022980597508026
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20240425ssd",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.6918841101036418,
+    "0.25": 0.7069441254202327,
+    "0.5": 0.7167761892562807,
+    "1.0": 0.7252011596130957,
+    "2.0": 0.7285268229993186
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20240826sdn",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.845501173066207,
+    "0.25": 0.8666635960945648,
+    "0.5": 0.8695091813668775,
+    "1.0": 0.8813152089388036,
+    "2.0": 0.8811154725908465
+   },
+   "boxes": 10,
+   "cluster": "unosat_fl20250728nga",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.7774230261869832,
+    "0.25": 0.7821008619152461,
+    "0.5": 0.7808077473468139,
+    "1.0": 0.7780480179715373,
+    "2.0": 0.7745384084323309
+   },
+   "boxes": 10,
+   "cluster": "unosat_tc20220124moz",
+   "type": "fluvial"
+  },
+  {
+   "auc": {
+    "0.0": 0.9039437350961436,
+    "0.25": 0.8990865768529313,
+    "0.5": 0.8961411087282128,
+    "1.0": 0.8925660599029351,
+    "2.0": 0.8888577774055895
+   },
+   "boxes": 10,
+   "cluster": "unosat_tc20240328mdg",
+   "type": "fluvial"
+  }
+ ],
+ "features": [
+  "hand_min",
+  "hand_mean",
+  "chan_dist_m",
+  "log_upa",
+  "slope_mean",
+  "relief_m",
+  "past_water",
+  "built",
+  "sink_depth_m",
+  "log_flowacc",
+  "log_upa_channel"
+ ],
+ "importance_gain": {
+  "built": 171217.8487253189,
+  "chan_dist_m": 208917.6146621704,
+  "hand_mean": 186916.19054794312,
+  "hand_min": 1478561.4620895386,
+  "log_flowacc": 17747.32772731781,
+  "log_upa": 788848.0360059738,
+  "log_upa_channel": 1578021.2596445084,
+  "past_water": 126309.94284248352,
+  "relief_m": 211051.27775001526,
+  "sink_depth_m": 187168.30133724213,
+  "slope_mean": 173924.70285224915
+ },
+ "lambda": 0.25,
+ "lambda_cv_mean_auc": {
+  "0.0": 0.7798578137766963,
+  "0.25": 0.7812716461390038,
+  "0.5": 0.7786583934648793,
+  "1.0": 0.7724086418925206,
+  "2.0": 0.7647404280852853
+ },
+ "lambda_rule": "best mean per-event score (the mean of the event's per-box AUCs) in leave-one-cluster-out cross-validation on the training clusters only; ties go to the smaller lambda",
+ "lightgbm_version": "4.7.0",
+ "model_sha256": "b3fcec7217314bbc433c0181b4c1472f6cc7fa9e9c31844961f3b98d07ec941e",
+ "monotone": {
+  "chan_dist_m": -1,
+  "hand_mean": -1,
+  "hand_min": -1,
+  "past_water": 1
+ },
+ "n_rows": 1658959,
+ "name": "fluvial",
+ "params": {
+  "deterministic": true,
+  "feature_fraction": 0.8,
+  "force_row_wise": true,
+  "learning_rate": 0.05,
+  "min_data_in_leaf": 200,
+  "num_iterations": 300,
+  "num_leaves": 31,
+  "num_threads": 4,
+  "objective": "binary",
+  "seed": 20261204,
+  "verbose": -1
+ },
+ "plan_name": "M1 River",
+ "product_check": {
+  "area": "2 km x 2 km at the centre of training box ems_emsr062#1_15_8",
+  "box_cells": 4489,
+  "centre": [
+   13.947481973648738,
+   42.72071258933792
+  ],
+  "full_job_note": "the flood stage is one stage of the hosted analysis job (900 s cap); the last measured hosted full job used 627 s (FLOOD_V21_PLAN.md decisions log), so a stage of 18.1 s keeps it under 900 s if it replaces a stage of similar length; the step-7 live smoke test measures the full job on the hosted server",
+  "limits": {
+   "job_timeout_s": 900,
+   "peak_mb": 400.0,
+   "seconds": 240
+  },
+  "non_hosted_modules": [],
+  "ok": true,
+  "peak_mb": 130.4,
+  "reason": "within the limits",
+  "runtime": "local, hosted pins (Python 3.12, numpy 2.4.6, scipy 1.18.0, earthengine-api 1.7.31), 1 thread",
+  "scored_cells": 4489,
+  "seconds": 18.1
+ },
+ "stop": null,
+ "training": "own training rows",
+ "training_clusters": [
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr062#4_3_10",
+     "cells": 4489,
+     "features_sha256": "1f33ebab4368650a49da85e01e94cea9120e54171f9cb9040bbbd0763371bfed",
+     "flooded": 118
+    },
+    {
+     "box": "ems_emsr062#4_21_14",
+     "cells": 4252,
+     "features_sha256": "dd124477e5f246f04533f136097f60d784a6a1d4598ac3249a1aca4171f60fa6",
+     "flooded": 667
+    },
+    {
+     "box": "ems_emsr062#3_4_18",
+     "cells": 3741,
+     "features_sha256": "ffb2fcc4cbf832a7bdd310f7e3f9aa9f9bb46f91dc3c4e2710e76c655d00f662",
+     "flooded": 1026
+    },
+    {
+     "box": "ems_emsr062#1_15_8",
+     "cells": 4489,
+     "features_sha256": "672de1d8107d4eb79b47fa0ad89f6e40c93846a8b1e9515870796f1deed4ed75",
+     "flooded": 276
+    },
+    {
+     "box": "ems_emsr062#1_16_9",
+     "cells": 3815,
+     "features_sha256": "0aa12cd819cbe9c466e5c183eb13a820b9aa0b4cf6764e440b256253017279d6",
+     "flooded": 144
+    },
+    {
+     "box": "ems_emsr062#2_6_5",
+     "cells": 4489,
+     "features_sha256": "da59f98c09fb162784280dc33fb9f903cadf8c62d04353358169ad7dbe07d9c6",
+     "flooded": 210
+    },
+    {
+     "box": "ems_emsr062#2_8_6",
+     "cells": 4489,
+     "features_sha256": "0f4915d6ba7ffdf7ff36d8eff7f612f7bce6b68a6abf573c9406f2d0144cfbfd",
+     "flooded": 72
+    },
+    {
+     "box": "ems_emsr062#3_5_18",
+     "cells": 2496,
+     "features_sha256": "fa216f17f7aa2df36c79a1b062f868ac97ec164bf7c82040e05d541c1e8e9a08",
+     "flooded": 704
+    },
+    {
+     "box": "ems_emsr062#4_11_16",
+     "cells": 4489,
+     "features_sha256": "4d3e4a16bd37b13a7995153b221893161cef3e4150bc012cd8cb056ac8da129e",
+     "flooded": 856
+    },
+    {
+     "box": "ems_emsr062#4_17_7",
+     "cells": 4360,
+     "features_sha256": "8c74f1a14244da4fb40a2175c5ee61234f546bc591c8cc822f368fa7846fa03d",
+     "flooded": 71
+    }
+   ],
+   "cluster": "ems_emsr062",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr065#1_25_15",
+     "cells": 4488,
+     "features_sha256": "e8002b367d95c80ed6f8ac1b58d009ae601c180778576b9569eb83f0abf19add",
+     "flooded": 244
+    },
+    {
+     "box": "ems_emsr065#3_12_11",
+     "cells": 4489,
+     "features_sha256": "2fee51c64fb2cf1c5dc9eee5c6abcf8da86f179504dceb88844d79d356692c30",
+     "flooded": 101
+    },
+    {
+     "box": "ems_emsr065#1_15_16",
+     "cells": 4454,
+     "features_sha256": "6a374eff5f22c9986d7c18010ddcc22f3ee478ccc74e81c4d31b8e4e1fc00a5f",
+     "flooded": 1212
+    },
+    {
+     "box": "ems_emsr065#1_23_12",
+     "cells": 4489,
+     "features_sha256": "8017c2c3588129ac73c0666aad1acb5ee0203327cfe764383dd1438776c1853c",
+     "flooded": 427
+    },
+    {
+     "box": "ems_emsr065#2_7_6",
+     "cells": 4460,
+     "features_sha256": "e859dad191fed15d7ba4276403980bf64a37d326637bc25852720817385beba5",
+     "flooded": 336
+    },
+    {
+     "box": "ems_emsr065#3_13_7",
+     "cells": 4489,
+     "features_sha256": "2f20cea071137f2a80532072cc2903827f7dd919e04603f8f9156cb10ada5d3f",
+     "flooded": 98
+    },
+    {
+     "box": "ems_emsr065#1_18_8",
+     "cells": 4489,
+     "features_sha256": "ad16e37f5642c8c5b56a7c9aef4de5fab28478a138650d95925f5e30935e87b0",
+     "flooded": 763
+    },
+    {
+     "box": "ems_emsr065#3_17_11",
+     "cells": 4201,
+     "features_sha256": "b3f4655917da1ef7318f03143b96cbcdbee733a95f07ea4650a2cfcbd792d85a",
+     "flooded": 70
+    },
+    {
+     "box": "ems_emsr065#2_10_16",
+     "cells": 4486,
+     "features_sha256": "55622874097861fa674d8480e9f9a5597ee623c74aea2504fe2fab39ed5387f0",
+     "flooded": 56
+    },
+    {
+     "box": "ems_emsr065#3_11_11",
+     "cells": 4489,
+     "features_sha256": "8c86c0d499919c1ac38ec1809304faa596d7b6cfdedfd36d06c8c04c3f6fb3cd",
+     "flooded": 207
+    }
+   ],
+   "cluster": "ems_emsr065",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr067#1_5_7",
+     "cells": 4489,
+     "features_sha256": "15ec4c26af3ed4b03c0d79475df6e6647c253463c764e0d6a4d215eb465733aa",
+     "flooded": 206
+    },
+    {
+     "box": "ems_emsr067#1_4_5",
+     "cells": 4489,
+     "features_sha256": "f9f6199ca9cb2d0c6cbb444e5489db4bf1567412643cc1f6d1039301f357a6ab",
+     "flooded": 1731
+    },
+    {
+     "box": "ems_emsr067#1_4_6",
+     "cells": 4489,
+     "features_sha256": "22be891cfe621f0c6c7a93c55489b446bfe6eabc2b176cc91dd7b427b447d537",
+     "flooded": 3441
+    },
+    {
+     "box": "ems_emsr067#1_5_6",
+     "cells": 4031,
+     "features_sha256": "778f25414c0c9846727eb49d2f7e64032b02243fb260408929e6d962a7bba275",
+     "flooded": 1767
+    },
+    {
+     "box": "ems_emsr067#1_4_7",
+     "cells": 4489,
+     "features_sha256": "16bc760fb3e6e245a9751c06c243f23205e9de83255470d8dd2e389b23ee54d4",
+     "flooded": 860
+    }
+   ],
+   "cluster": "ems_emsr067",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr078#1_17_11",
+     "cells": 4489,
+     "features_sha256": "ef4a1b47958bbdaffc61d687c17f4e4b47edaf3a05e0bb0a54b5abb685e58587",
+     "flooded": 82
+    },
+    {
+     "box": "ems_emsr078#1_6_30",
+     "cells": 4263,
+     "features_sha256": "63edefdc15b7cd86d62d7241cbf1dc91a947d3329d418fea316892d12cab31f2",
+     "flooded": 96
+    },
+    {
+     "box": "ems_emsr078#1_20_4",
+     "cells": 4489,
+     "features_sha256": "28ce340928d91672a0220c51619b1483e8f86298d22bb9dc76424d1465479014",
+     "flooded": 2268
+    },
+    {
+     "box": "ems_emsr078#1_1_34",
+     "cells": 4489,
+     "features_sha256": "50d479c4b0803828b62c8d6df9ed2eb7c6b90dce26b0628795401aca9b74bb74",
+     "flooded": 52
+    },
+    {
+     "box": "ems_emsr078#1_20_2",
+     "cells": 4385,
+     "features_sha256": "9882f2f123bf0cdfa9658ba78cb49926a3c83cf63594c72c7fa0b792dcc51bfe",
+     "flooded": 164
+    },
+    {
+     "box": "ems_emsr078#1_18_8",
+     "cells": 4489,
+     "features_sha256": "f7a12f89a7808ec30b127127744e82e940cb859c9bd0cc0e4693b7a88792971a",
+     "flooded": 106
+    },
+    {
+     "box": "ems_emsr078#1_21_4",
+     "cells": 4489,
+     "features_sha256": "931652b0b4986bd08a6e3cf6e2958b9eb8f7a5788c98063610e01b39a171df5b",
+     "flooded": 94
+    },
+    {
+     "box": "ems_emsr078#1_5_29",
+     "cells": 4489,
+     "features_sha256": "1753f54a3f5fa041d20f6f9c5babd74a54970f6139c093972a47aff2e84f91ff",
+     "flooded": 96
+    },
+    {
+     "box": "ems_emsr078#1_20_3",
+     "cells": 4489,
+     "features_sha256": "3e46a167f80cfdac03178fe06f1e2a2a32c2fd344e4f98662b6eaaed096c8027",
+     "flooded": 2302
+    },
+    {
+     "box": "ems_emsr078#1_3_29",
+     "cells": 4375,
+     "features_sha256": "0ecd7e4338196d3278dc7fd75aba1e5f5bed3dffed38314d33a42494d8c59b48",
+     "flooded": 343
+    }
+   ],
+   "cluster": "ems_emsr078",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr086#4_7_1",
+     "cells": 4489,
+     "features_sha256": "878eb34d580d9a4ca707ccae4e7e1ec3f877795a66f15064ff8735a9769d03c4",
+     "flooded": 1060
+    },
+    {
+     "box": "ems_emsr086#2_6_9",
+     "cells": 4489,
+     "features_sha256": "33794ece4e20bf247b4bf7bfd6ff7bc83b8db7a4628bd199993ac911b37e54da",
+     "flooded": 70
+    },
+    {
+     "box": "ems_emsr086#5_7_0",
+     "cells": 4087,
+     "features_sha256": "1bfbde9d5c93abff66486e90bc80f2baa094d416dffaf9448c71d1fe582a961e",
+     "flooded": 490
+    },
+    {
+     "box": "ems_emsr086#3_10_5",
+     "cells": 4489,
+     "features_sha256": "d2633743c778bdaca5e42cb2e5fabe2b434620e55ccddcab548cf61e546cf34e",
+     "flooded": 133
+    },
+    {
+     "box": "ems_emsr086#2_10_7",
+     "cells": 4489,
+     "features_sha256": "688bf7a8bda2e3e1f5b9797b605741f49cb9f5fc918572568e5c8cf9316155c3",
+     "flooded": 523
+    },
+    {
+     "box": "ems_emsr086#3_9_1",
+     "cells": 4479,
+     "features_sha256": "4e20913a3c993254d513defcae1e368a7392433bd16b2d28f9384c280b1e8eae",
+     "flooded": 680
+    },
+    {
+     "box": "ems_emsr086#3_2_19",
+     "cells": 4471,
+     "features_sha256": "b6ba8a5f35f3d9af19f36dbfd2cc67e43f824c39983838a22c372d8adfb8dcd0",
+     "flooded": 1046
+    },
+    {
+     "box": "ems_emsr088#1_22_2",
+     "cells": 4489,
+     "features_sha256": "71522be1dfc146160098c6ab68d85930fc6f425e4e083525fe9bbc9606423011",
+     "flooded": 3365
+    },
+    {
+     "box": "ems_emsr086#3_10_0",
+     "cells": 4338,
+     "features_sha256": "ebf1a63af3e45795458c02b33a84638a95648998b1b21e8a9da0bc9dc811d809",
+     "flooded": 189
+    }
+   ],
+   "cluster": "ems_emsr086+ems_emsr088",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr089#1_6_8",
+     "cells": 4489,
+     "features_sha256": "08781b90b3bc498db93b8a105f8732094f9aed54411ce76aaa6619483f615ff8",
+     "flooded": 50
+    },
+    {
+     "box": "ems_emsr089#1_9_7",
+     "cells": 4460,
+     "features_sha256": "d7b84e795367871a2e784c93c644e3df30712f9f5b08146bddf3f5f9479df0c7",
+     "flooded": 73
+    },
+    {
+     "box": "ems_emsr089#1_12_16",
+     "cells": 4070,
+     "features_sha256": "4526710c5b75c34b99a65e98d2156f86cf96aee8719ee04480fc3873e8535955",
+     "flooded": 170
+    },
+    {
+     "box": "ems_emsr089#1_5_1",
+     "cells": 3171,
+     "features_sha256": "72df9e147d7351a7b379467551dfc645d8be6d742e5cbd238d839bcb5f544bb9",
+     "flooded": 1089
+    },
+    {
+     "box": "ems_emsr089#1_13_4",
+     "cells": 4489,
+     "features_sha256": "386c2528b0e2551342b6c7d622aa6872d8517a63e2a161f4bda10400c8ff3cc2",
+     "flooded": 573
+    },
+    {
+     "box": "ems_emsr089#1_1_6",
+     "cells": 4483,
+     "features_sha256": "3d07fbd10ea654674ba1a82da0d6b1e195029ed95243353854033673811ae97f",
+     "flooded": 192
+    },
+    {
+     "box": "ems_emsr089#1_4_4",
+     "cells": 3728,
+     "features_sha256": "a22491005c4a9c1f5c6efdcf577c172be08e5f305b2cba9056c2f169ad1b5239",
+     "flooded": 72
+    },
+    {
+     "box": "ems_emsr089#1_11_4",
+     "cells": 4489,
+     "features_sha256": "57e5dca698916a9b1dbcbb5fc17e337418439bcb482b8a1b31c6387b4033f248",
+     "flooded": 50
+    },
+    {
+     "box": "ems_emsr089#1_8_8",
+     "cells": 4399,
+     "features_sha256": "d9ae06f22e98d0749b8d9addf2fbcfe3c2db5af6baee73d829ef88f2ac1ed1d1",
+     "flooded": 103
+    },
+    {
+     "box": "ems_emsr089#1_6_3",
+     "cells": 3909,
+     "features_sha256": "ca7b17fe22fbaa7e78d90b09403c3e81a846bfba0fc61b3e3284b5146afe141c",
+     "flooded": 54
+    }
+   ],
+   "cluster": "ems_emsr089",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr122#1_19_7",
+     "cells": 4489,
+     "features_sha256": "8e3f3acd958dcda8df5399db9c58ee45194a5f46e2cf563d597a28bf80cb82cd",
+     "flooded": 1128
+    },
+    {
+     "box": "ems_emsr122#1_15_11",
+     "cells": 4484,
+     "features_sha256": "004b4202839192ee28b64ad48f246cfc249fce8f087a17242e43b9ab9fefa141",
+     "flooded": 1226
+    },
+    {
+     "box": "ems_emsr122#1_13_11",
+     "cells": 4489,
+     "features_sha256": "eeb9f2fae2facdcc6e1d2cd8333899e4c01f14d034c4fa2ed4b77f9794fb8d87",
+     "flooded": 1743
+    },
+    {
+     "box": "ems_emsr122#1_16_11",
+     "cells": 4489,
+     "features_sha256": "95ba8305bb1518e38ab5d77390dc7b65636414d5d0a7f8c300e0d1397d385eba",
+     "flooded": 994
+    },
+    {
+     "box": "ems_emsr122#1_11_12",
+     "cells": 4489,
+     "features_sha256": "15f3cabc808b01e5b2644c4f6c101aa9c9c3cda7871e20ee55dd9e1b0791768a",
+     "flooded": 123
+    },
+    {
+     "box": "ems_emsr122#1_7_1",
+     "cells": 4489,
+     "features_sha256": "c26a152ba691974b32d77fcf1862e0603db81684b44018dcc37d85afa93d1fbe",
+     "flooded": 1664
+    },
+    {
+     "box": "ems_emsr122#1_8_0",
+     "cells": 3445,
+     "features_sha256": "d5ba9660d92e180271182e091437bc791354abd86b3d03fdd3836c695b66a93a",
+     "flooded": 1554
+    },
+    {
+     "box": "ems_emsr122#1_12_15",
+     "cells": 4489,
+     "features_sha256": "f9348e77b4771879e131c9a4161027c0754cd170f7e4ea0cd3f2cb3ac0a94a2b",
+     "flooded": 81
+    },
+    {
+     "box": "ems_emsr122#1_11_11",
+     "cells": 4489,
+     "features_sha256": "567886d00962f18e941a2a44883aa91ceed2d2294d76746fc730479d0632fe5b",
+     "flooded": 153
+    },
+    {
+     "box": "ems_emsr122#1_5_2",
+     "cells": 4489,
+     "features_sha256": "104126381762329ac358b9701ec0ababc4014780d7d5f8c5cb38941ee94326d9",
+     "flooded": 364
+    }
+   ],
+   "cluster": "ems_emsr122",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr192#6_8_7",
+     "cells": 4489,
+     "features_sha256": "a3e8ec3d846656a5cb42c5d9a6d3c62e597313eed4d926bae72a5b7eff1c7e5d",
+     "flooded": 78
+    },
+    {
+     "box": "ems_emsr192#2_7_5",
+     "cells": 4459,
+     "features_sha256": "eed992bd72b81a5e76c328e1848d8405b6b5064266af4095f65f0d65619bb030",
+     "flooded": 145
+    },
+    {
+     "box": "ems_emsr192#19_1_1",
+     "cells": 4489,
+     "features_sha256": "f5bd531aaa3b95229d26b81bc0dfb8d26716f8260b85a455dd1f8fb898d8ac29",
+     "flooded": 269
+    },
+    {
+     "box": "ems_emsr192#8_1_6",
+     "cells": 4433,
+     "features_sha256": "d6b254fd718b7605f5a737f2196c68c3162d57b50737ddb9636036d703fc1e81",
+     "flooded": 381
+    },
+    {
+     "box": "ems_emsr192#14_8_7",
+     "cells": 4410,
+     "features_sha256": "09632d9a92641fe69cd76e74e931a4e9fc7876405427b30b71f1f70e6f768e0e",
+     "flooded": 181
+    },
+    {
+     "box": "ems_emsr192#4_0_0",
+     "cells": 4070,
+     "features_sha256": "c842bc06c86e3435cb0f6f1c68e578499b316014f25023d903e8c61345a26efc",
+     "flooded": 141
+    },
+    {
+     "box": "ems_emsr192#7_6_1",
+     "cells": 3987,
+     "features_sha256": "56743f35d4649b141f26db2349592764da2dffb5f9b9a447e2257ad2d6af967b",
+     "flooded": 126
+    },
+    {
+     "box": "ems_emsr192#14_3_6",
+     "cells": 4489,
+     "features_sha256": "bb635fb7cf4050eafe7be95e45c988be01e8f156ba16453e34061e11e2a3e0c8",
+     "flooded": 1257
+    },
+    {
+     "box": "ems_emsr192#4_5_5",
+     "cells": 4489,
+     "features_sha256": "9093fdc8b84e966ca49a24ec3e9f390d7769a178fadadec5fa308e19b43a87f1",
+     "flooded": 53
+    },
+    {
+     "box": "ems_emsr192#19_2_0",
+     "cells": 3216,
+     "features_sha256": "cdb90aaeec096b644ac3d55bdb0eb0e1cbeeea3dab03b70e521218ce21da4494",
+     "flooded": 202
+    }
+   ],
+   "cluster": "ems_emsr192",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr215#1_3_6",
+     "cells": 4489,
+     "features_sha256": "1f4cae1570bf66b042d8c3a8f313572e79b14c834bba0bdca7ce5e82c94b32ba",
+     "flooded": 93
+    },
+    {
+     "box": "ems_emsr215#1_2_6",
+     "cells": 4410,
+     "features_sha256": "f12e3d5520465d34edfb3b18e4af713f1937539e43d5d8e37694a273eeb349d0",
+     "flooded": 586
+    },
+    {
+     "box": "ems_emsr215#1_4_4",
+     "cells": 4489,
+     "features_sha256": "f4810dc6f6ddcdea3b6e1fbc325b6341ff87a966409c2b1ad96abafdd0266631",
+     "flooded": 170
+    },
+    {
+     "box": "ems_emsr215#1_1_6",
+     "cells": 4489,
+     "features_sha256": "eab3ec8c860e32728249da8d3ddfce9eb8bb31d52d1536a830fcf95c47eba41f",
+     "flooded": 234
+    },
+    {
+     "box": "ems_emsr215#1_3_1",
+     "cells": 4463,
+     "features_sha256": "ac4d491ee393ef1510c0491a317c16ce109ffd487b773709ce89bfff3daa499f",
+     "flooded": 204
+    },
+    {
+     "box": "ems_emsr215#1_5_5",
+     "cells": 4451,
+     "features_sha256": "425e38cd12d5f834d4c8e92d2bfd66bbb21e76f8b2786b73465f5a24ceb41146",
+     "flooded": 103
+    },
+    {
+     "box": "ems_emsr215#1_3_5",
+     "cells": 4381,
+     "features_sha256": "7c198d6a4adca1a20dc64abffa00738f98b5f7fd33f7009238c64cbd5aecea2a",
+     "flooded": 60
+    },
+    {
+     "box": "ems_emsr215#1_2_5",
+     "cells": 4422,
+     "features_sha256": "24b9b550377664d9d396236b898cfbe892b7d096b714c678f8387acbcdd9831c",
+     "flooded": 254
+    },
+    {
+     "box": "ems_emsr215#1_3_0",
+     "cells": 4179,
+     "features_sha256": "59c76327fc55a9023086fb673d7c7555524a6c3802c378d076e3d073e5178ca2",
+     "flooded": 431
+    },
+    {
+     "box": "ems_emsr215#1_4_5",
+     "cells": 4486,
+     "features_sha256": "d65a927def6684feb37d0761a81aa53a7f1c0d22f4a607af0b6c4122f52f4694",
+     "flooded": 64
+    }
+   ],
+   "cluster": "ems_emsr215",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr261#1_11_11",
+     "cells": 4489,
+     "features_sha256": "5c8ae08bfdc0260326692efebb8770f61e2f676828bd2975ea7ca0326dca4b7c",
+     "flooded": 61
+    },
+    {
+     "box": "ems_emsr261#1_16_5",
+     "cells": 4445,
+     "features_sha256": "c46796eced378034a9563c813496244a1f34bd15d62bbe495f2e65c64b51896c",
+     "flooded": 55
+    },
+    {
+     "box": "ems_emsr261#1_10_11",
+     "cells": 4489,
+     "features_sha256": "7f902830037452cca8ec19369b38a35a58002d3c2126d61b1905537429389301",
+     "flooded": 222
+    },
+    {
+     "box": "ems_emsr261#1_15_5",
+     "cells": 4482,
+     "features_sha256": "44aaaa73ef64445d1c03d744603ea08565b0e61d3a1fbd982d92b383179759fe",
+     "flooded": 74
+    }
+   ],
+   "cluster": "ems_emsr261",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr275#1_12_6",
+     "cells": 4456,
+     "features_sha256": "3095d2038bf58ab2d490f375d1c0941dc123f81e551d4d07e9b391da85617bbd",
+     "flooded": 1813
+    },
+    {
+     "box": "ems_emsr275#2_8_7",
+     "cells": 4092,
+     "features_sha256": "501527483e53a454517fc169c6748e580e934616287bf55779d641b4bb322f85",
+     "flooded": 176
+    },
+    {
+     "box": "ems_emsr275#1_15_4",
+     "cells": 4356,
+     "features_sha256": "0717ee6b8e9c0a42b3dfdf7f52929d4f80a94c83e8b230263a8e63ddc033400e",
+     "flooded": 200
+    },
+    {
+     "box": "ems_emsr275#1_18_2",
+     "cells": 4062,
+     "features_sha256": "02a9fac28e36ddc82f7ba993f31e6651071c3192e53b64f95de18caada8d287b",
+     "flooded": 2879
+    },
+    {
+     "box": "ems_emsr275#1_9_5",
+     "cells": 3232,
+     "features_sha256": "d0dc90e45cf41c2eff8f2940f38324c924d382f43f83f0c54a25e6178bfd20d6",
+     "flooded": 690
+    },
+    {
+     "box": "ems_emsr275#1_16_5",
+     "cells": 3820,
+     "features_sha256": "2add25df784b8ce42df5a0aa4a6a0dd5180e2d3212c3f66380dd0aaaab41af4f",
+     "flooded": 251
+    },
+    {
+     "box": "ems_emsr275#3_12_4",
+     "cells": 4185,
+     "features_sha256": "b90c56562194fcca2421c973eeeb430ef9dd7feaae5b375eebef6ca5f645b172",
+     "flooded": 288
+    },
+    {
+     "box": "ems_emsr275#1_12_10",
+     "cells": 3113,
+     "features_sha256": "5a04bca6fdb1bdb16ad9cd7568fc497c612a73f2c2f311567c06e0aff1982469",
+     "flooded": 122
+    },
+    {
+     "box": "ems_emsr275#1_12_5",
+     "cells": 4489,
+     "features_sha256": "89134eb1eaa9252ef0e427f8937738299e57332ea9a77e5ef9b05bb57794436e",
+     "flooded": 720
+    },
+    {
+     "box": "ems_emsr275#2_12_2",
+     "cells": 4489,
+     "features_sha256": "eafce5d420df676fd741fb28c4665b0bafce8d932ece4cbad8bb30ed0367f385",
+     "flooded": 671
+    }
+   ],
+   "cluster": "ems_emsr275",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr279#5_14_12",
+     "cells": 4408,
+     "features_sha256": "7c57a7ddd9c2a001cd2bc6656d1ef3b003a30d271c8618ec670a702304d4fa17",
+     "flooded": 860
+    },
+    {
+     "box": "ems_emsr279#1_9_13",
+     "cells": 4489,
+     "features_sha256": "aeb28b65a205e38d34b167c2081b968e413986c19f77d001eb85231b45098cf2",
+     "flooded": 131
+    },
+    {
+     "box": "ems_emsr279#1_9_3",
+     "cells": 4489,
+     "features_sha256": "f0599d0bc99dd4c84d86904a548fe57bd6c0b5e7d2f71816c2357093db01fe51",
+     "flooded": 115
+    },
+    {
+     "box": "ems_emsr279#2_9_6",
+     "cells": 3515,
+     "features_sha256": "18eba923e150ef5adc779a941209a43b74e2ef973f5b7c75ba2b72ded682eccc",
+     "flooded": 155
+    },
+    {
+     "box": "ems_emsr279#5_20_9",
+     "cells": 4381,
+     "features_sha256": "6bb4cc7ab6c77cec58675d3cac749c80fa9fe617664a4e55db5014bd28e4753f",
+     "flooded": 287
+    },
+    {
+     "box": "ems_emsr279#2_8_5",
+     "cells": 4387,
+     "features_sha256": "1226919799f5f17b22a7f028b3610ec94a92045d257fa6e6aaad4bdde3c68d1b",
+     "flooded": 114
+    },
+    {
+     "box": "ems_emsr279#11_22_13",
+     "cells": 3178,
+     "features_sha256": "e3af1f064ac226d62ab2fb36b87b4d1746463dd5f4676cced118aeb310d7aa27",
+     "flooded": 56
+    },
+    {
+     "box": "ems_emsr279#6_5_16",
+     "cells": 4226,
+     "features_sha256": "35a83709201b9798c6ef52a6fea6720755dcc050dc70de750e63ab5b5255fef6",
+     "flooded": 69
+    },
+    {
+     "box": "ems_emsr279#5_26_5",
+     "cells": 4427,
+     "features_sha256": "f065155772bbea1a2fcf134fdee4847cccd90fb7f86d23f59c131bc64b7a5164",
+     "flooded": 615
+    },
+    {
+     "box": "ems_emsr279#5_25_8",
+     "cells": 4489,
+     "features_sha256": "f19754667ddeb1b87b39346978cae93755ef71876c55b020c0d5d4899271484a",
+     "flooded": 69
+    }
+   ],
+   "cluster": "ems_emsr279",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr324#4_1_9",
+     "cells": 4087,
+     "features_sha256": "7c40209348e3dfb71448a03afa5229d4b75383af64e92734b679aefaffacb60a",
+     "flooded": 101
+    },
+    {
+     "box": "ems_emsr324#4_1_4",
+     "cells": 4489,
+     "features_sha256": "51a5f21b35099f77c364d971614f553258ad731686534a6c1e0d48ae1e52b1f1",
+     "flooded": 803
+    },
+    {
+     "box": "ems_emsr324#3_9_8",
+     "cells": 4222,
+     "features_sha256": "be178cf59d2ffb83d09b15d6760041c9eb93bc05e3856060bcb2068be4a36b67",
+     "flooded": 167
+    },
+    {
+     "box": "ems_emsr324#3_9_4",
+     "cells": 4453,
+     "features_sha256": "662ff9b6e21bbed8be25673c0142ee32b96750132ddb0796dccc346ebf43504d",
+     "flooded": 84
+    },
+    {
+     "box": "ems_emsr324#3_6_4",
+     "cells": 4489,
+     "features_sha256": "795a72232e120455c96aa5d82f1cb1ce1165c7b6938063cff01aad96a903683a",
+     "flooded": 63
+    },
+    {
+     "box": "ems_emsr324#3_6_6",
+     "cells": 4489,
+     "features_sha256": "fa00a3aeecbc8dc3c089baaf01e301569d8b81e33268ca44f5559caee215b0d0",
+     "flooded": 323
+    },
+    {
+     "box": "ems_emsr324#4_1_3",
+     "cells": 4489,
+     "features_sha256": "34a50188ddee1426b6022306bcd71e1fc45ed4c131a961b34e271be81a86b933",
+     "flooded": 1399
+    },
+    {
+     "box": "ems_emsr324#3_9_3",
+     "cells": 4489,
+     "features_sha256": "6eda4468ebdf56e8b6a1414341a54c8e72abdd87668953a560e59e83778ff241",
+     "flooded": 151
+    },
+    {
+     "box": "ems_emsr324#3_8_7",
+     "cells": 4489,
+     "features_sha256": "cd2605ac1462ceb021844c21b1b05ce8a0539907a0eaaac6cfdacfb0cc5481b1",
+     "flooded": 286
+    },
+    {
+     "box": "ems_emsr324#3_5_4",
+     "cells": 4489,
+     "features_sha256": "82fffc58ea7e21acf6e5c9f21408da76d6161b9fe161d2e12922d219096fa98e",
+     "flooded": 110
+    }
+   ],
+   "cluster": "ems_emsr324",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr352#9_4_6",
+     "cells": 3301,
+     "features_sha256": "ffa8ea8e303885b75d49845a1c4d7c055e70871f64024151e7085cf32869d1c1",
+     "flooded": 83
+    },
+    {
+     "box": "ems_emsr352#9_5_2",
+     "cells": 3247,
+     "features_sha256": "4ba86bda96b5729b7945157f476765f9c06eccb5b6a4157e969770fae4fab96e",
+     "flooded": 189
+    },
+    {
+     "box": "ems_emsr352#9_4_4",
+     "cells": 3562,
+     "features_sha256": "2f02b4b68c296ddf3c9f37eaa2163b7188afe3dd4b26bbfeee3c940b8a2e69c8",
+     "flooded": 376
+    },
+    {
+     "box": "ems_emsr352#9_5_3",
+     "cells": 4489,
+     "features_sha256": "58b458e7c5032d060b2bc32561081998d25ac71acd928c18f40e59dde5ee95ce",
+     "flooded": 246
+    },
+    {
+     "box": "ems_emsr352#9_4_3",
+     "cells": 3469,
+     "features_sha256": "9708e0a22f78babc866c585d986830a260faeb80ad7539f672688415ffe5920a",
+     "flooded": 131
+    }
+   ],
+   "cluster": "ems_emsr352",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr404#1_2_1",
+     "cells": 4489,
+     "features_sha256": "cb079062ef6dcd19a5830e5d32049989b3066b2b73baebd75b32592d430b78a5",
+     "flooded": 3166
+    },
+    {
+     "box": "ems_emsr404#1_0_0",
+     "cells": 4489,
+     "features_sha256": "3f7dcf5498edbf91c39dd251f20885d3b4041ddfa030a6c54349d79d6a228d74",
+     "flooded": 2617
+    },
+    {
+     "box": "ems_emsr404#1_1_0",
+     "cells": 4489,
+     "features_sha256": "6455437789d3c5e19b575962ea2d0fe3ed3591dbd886188c068e941896306402",
+     "flooded": 3236
+    },
+    {
+     "box": "ems_emsr404#1_0_1",
+     "cells": 4489,
+     "features_sha256": "5f8ff7d493052ec9f5c2041fdfb7dd85406ff14aad410a364543dbfbe2e47a74",
+     "flooded": 1317
+    },
+    {
+     "box": "ems_emsr404#1_2_2",
+     "cells": 4489,
+     "features_sha256": "55a6fdc9c940175c4aa127a3c4e8dd033a1ce193fbccd22c7afe5638ee5edcc0",
+     "flooded": 1671
+    },
+    {
+     "box": "ems_emsr404#1_2_0",
+     "cells": 4489,
+     "features_sha256": "987b330a03b4612d959ba526bab626caf29fbdb3d5ed8a34b8d9e0659ae1453f",
+     "flooded": 1544
+    },
+    {
+     "box": "ems_emsr404#1_1_2",
+     "cells": 3882,
+     "features_sha256": "23bba4395dfc784528d2b10bc639edbcaa748d1e105878c5acd978569c5486ee",
+     "flooded": 2015
+    },
+    {
+     "box": "ems_emsr404#1_3_1",
+     "cells": 4489,
+     "features_sha256": "7499bbfaa00ae4d5b1b02894b669cfa5e01c8e1a692fd6abb50f364bd656a9b9",
+     "flooded": 115
+    },
+    {
+     "box": "ems_emsr404#1_1_1",
+     "cells": 4489,
+     "features_sha256": "28b4a2a0e68ffa444fe970e974b3a9ef3f5c04c146e48985c952995c8cd9ff83",
+     "flooded": 1858
+    }
+   ],
+   "cluster": "ems_emsr404",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr414#2_0_3",
+     "cells": 4094,
+     "features_sha256": "b161fd01ecffa7ad714329dcd1b1faac5d5a57f2f26fee4017001ce0f229e959",
+     "flooded": 79
+    }
+   ],
+   "cluster": "ems_emsr414",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr441#3_2_3",
+     "cells": 4383,
+     "features_sha256": "905109a271b25206d791adcb02042da674c586ab5adcb21d1260a848593e0bd0",
+     "flooded": 192
+    },
+    {
+     "box": "ems_emsr441#2_2_3",
+     "cells": 4420,
+     "features_sha256": "3ce3f3702006cd19307ee3c9a2335e8807be567503a613980c750c466f007a09",
+     "flooded": 245
+    },
+    {
+     "box": "ems_emsr441#3_2_2",
+     "cells": 4455,
+     "features_sha256": "80ca4fbdb55dc2a82e2bc91f7e271e65fd47f82f67a4ceab1c547122d6258b98",
+     "flooded": 570
+    },
+    {
+     "box": "ems_emsr441#5_3_1",
+     "cells": 3903,
+     "features_sha256": "c08e4fbd0ce01a810ac5a9afbd638c1ef97c3668440b906d06044e83374f9517",
+     "flooded": 839
+    },
+    {
+     "box": "ems_emsr441#2_2_2",
+     "cells": 3968,
+     "features_sha256": "9dd76bb794106caafdbdb0077e1056d22b0037f2735914ca4386180db023f503",
+     "flooded": 372
+    },
+    {
+     "box": "ems_emsr441#6_5_3",
+     "cells": 3250,
+     "features_sha256": "90c22c6460948cc0a33e4569187ec98aa68cf0cde2c12049d991339871363875",
+     "flooded": 73
+    },
+    {
+     "box": "ems_emsr441#7_2_3",
+     "cells": 3165,
+     "features_sha256": "077c4c187381236e7f5640196f58c71d467e181df751743dd7678e7cfdfd598c",
+     "flooded": 61
+    },
+    {
+     "box": "ems_emsr441#6_2_4",
+     "cells": 4011,
+     "features_sha256": "56ecc649678f74617ea735616f54ef6bdcebbf8c5f3a1b72df65f4baee597871",
+     "flooded": 454
+    },
+    {
+     "box": "ems_emsr441#2_1_4",
+     "cells": 4489,
+     "features_sha256": "8f52f0333130cfd148f16abe78905593f919f823f60d10b6bf03343e1e9dc4ae",
+     "flooded": 81
+    },
+    {
+     "box": "ems_emsr441#8_0_0",
+     "cells": 4194,
+     "features_sha256": "5026c17d3c4fc4b7f8adce4bacb05649b13b48e892f888acb801ef530c8bb32e",
+     "flooded": 237
+    }
+   ],
+   "cluster": "ems_emsr441",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr456#2_1_0",
+     "cells": 4355,
+     "features_sha256": "5d4d65621204665480d69e3da57b7cbda0a31422abdda7c54de21f959054de8a",
+     "flooded": 166
+    },
+    {
+     "box": "ems_emsr456#5_0_3",
+     "cells": 4376,
+     "features_sha256": "ec08d45c90b4adf6dd443d104d1e151430d9ce5c32b3361d14ffbc2e510992a7",
+     "flooded": 966
+    },
+    {
+     "box": "ems_emsr456#2_0_1",
+     "cells": 4389,
+     "features_sha256": "ade42605957a6a2390accc0530d15cd62f51d80de99f66becd48ef3586ff4eb5",
+     "flooded": 1539
+    },
+    {
+     "box": "ems_emsr456#5_3_2",
+     "cells": 4489,
+     "features_sha256": "383c05c1ae8c220f58ebea8b54562d8fa4e8f2939f53fff01c83e5a9a029d3d8",
+     "flooded": 545
+    },
+    {
+     "box": "ems_emsr456#2_3_0",
+     "cells": 4452,
+     "features_sha256": "d70c0c4a1932b11f5ce7ae8bbaae1d308a5d562a7373991327180a932f386234",
+     "flooded": 1335
+    },
+    {
+     "box": "ems_emsr456#2_0_2",
+     "cells": 4321,
+     "features_sha256": "d96a66db349d11debd838296b9be49a51932b5b0762ca168c311e6d35a5e37dd",
+     "flooded": 994
+    },
+    {
+     "box": "ems_emsr456#8_4_0",
+     "cells": 3929,
+     "features_sha256": "471ba4c4832aae20e375b3e03f63852d9c365c636a14753911c3204b6673dfc5",
+     "flooded": 220
+    },
+    {
+     "box": "ems_emsr456#5_0_2",
+     "cells": 4422,
+     "features_sha256": "09d0fac2f2758acee5442dfd23f9a4f7ca56389ad90d4b5dc2b2a309278f4b74",
+     "flooded": 683
+    },
+    {
+     "box": "ems_emsr456#2_2_3",
+     "cells": 4087,
+     "features_sha256": "fc16fe6859a27b9d434ba7a72b0705e8220b3bd185e9c6773b02106b38c835a8",
+     "flooded": 809
+    },
+    {
+     "box": "ems_emsr456#2_3_3",
+     "cells": 4087,
+     "features_sha256": "0fbd7054a52d02dc3d1cc5bbed2a221300314a6ea1b12e6934247c914bfb9679",
+     "flooded": 814
+    }
+   ],
+   "cluster": "ems_emsr456",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr468#5_6_7",
+     "cells": 4485,
+     "features_sha256": "31b75c5c3a3a16db0204ac1f63e5086202401f627afbca425e1fca4feca89e55",
+     "flooded": 285
+    },
+    {
+     "box": "ems_emsr468#3_1_0",
+     "cells": 3705,
+     "features_sha256": "155c136aebde9a11b1e5a03b11e5347759b283d6a9b6b3a57d145e78e7d33fc2",
+     "flooded": 62
+    },
+    {
+     "box": "ems_emsr468#5_8_5",
+     "cells": 4489,
+     "features_sha256": "45f8629f9ac59a949ccabfe271e8f2ed3665670f609bca9db54d3543cbf6afd6",
+     "flooded": 112
+    },
+    {
+     "box": "ems_emsr468#5_6_9",
+     "cells": 4489,
+     "features_sha256": "e03c87b1ab8df931522ed6ae025319bf6d94ae65d0a26032f8109d86224fc644",
+     "flooded": 167
+    },
+    {
+     "box": "ems_emsr468#2_10_5",
+     "cells": 4489,
+     "features_sha256": "9cfd6905302640813b80077b49d04b5ca7a8ba50942f53712de0e45b15b37f28",
+     "flooded": 106
+    },
+    {
+     "box": "ems_emsr468#2_15_15",
+     "cells": 4489,
+     "features_sha256": "36ab35c9585d9236a7f74a750390b31740e880d263b6e2af9989ade772b15681",
+     "flooded": 79
+    },
+    {
+     "box": "ems_emsr468#5_8_4",
+     "cells": 4489,
+     "features_sha256": "326ca9213c77fc8cf35309e4aae8eedf77c59e36e8d2c91c591d38f824175e99",
+     "flooded": 490
+    },
+    {
+     "box": "ems_emsr468#5_2_14",
+     "cells": 4489,
+     "features_sha256": "e546aab5651b89896a7cef54aefc82e1d04e52da782e88e674b358d7c3e53b11",
+     "flooded": 241
+    },
+    {
+     "box": "ems_emsr468#2_15_14",
+     "cells": 4489,
+     "features_sha256": "ebcb9a49022926193a5b70f48231879feade907fe1d2be3c008748513d4f24f2",
+     "flooded": 93
+    },
+    {
+     "box": "ems_emsr468#5_8_3",
+     "cells": 1736,
+     "features_sha256": "3da7f189da6c32dbf893e4f945acb196633edcd3b424a124eeff0ef55541d648",
+     "flooded": 76
+    }
+   ],
+   "cluster": "ems_emsr468",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr471#2_7_11",
+     "cells": 4489,
+     "features_sha256": "aaee1a805f6a406abaa8a6bf6af3055afb470715bdddb5f184484b89a350df8f",
+     "flooded": 53
+    },
+    {
+     "box": "ems_emsr471#1_15_25",
+     "cells": 4441,
+     "features_sha256": "2271a00912080a066536871c50fee37a3244d38eea3975f73273c2aa8b7f86c3",
+     "flooded": 90
+    },
+    {
+     "box": "ems_emsr471#5_2_22",
+     "cells": 4489,
+     "features_sha256": "d20ae0df6ed876bd229af5f362fc890d84da46b09d0cb5a706ae6c364351e1ea",
+     "flooded": 148
+    },
+    {
+     "box": "ems_emsr471#5_5_25",
+     "cells": 4489,
+     "features_sha256": "7842c35a5e6f6dbe4d83352541c95b31e1d09494a06da8a9dc7374a12543a97a",
+     "flooded": 506
+    },
+    {
+     "box": "ems_emsr471#4_5_7",
+     "cells": 4486,
+     "features_sha256": "fd170ec622f1ccd26d7791582376290147b6d6aace9ddc98cc0da503fc7cacef",
+     "flooded": 93
+    },
+    {
+     "box": "ems_emsr471#2_10_6",
+     "cells": 4489,
+     "features_sha256": "672daca76c0769db9da53546e31c13a16ced4462a74c47027a6cb3bacf81dad4",
+     "flooded": 50
+    },
+    {
+     "box": "ems_emsr471#3_4_9",
+     "cells": 4489,
+     "features_sha256": "51779cd2e0b1c0c1c3372d2a3970188bf9d4cb3b4d6f5bef77eaecbf6e55165a",
+     "flooded": 53
+    },
+    {
+     "box": "ems_emsr471#5_4_27",
+     "cells": 3199,
+     "features_sha256": "9dba1a2f0d3ad3cde04bc93d303a1efe57a2ac74824a1a0dede1f0f594ff9c25",
+     "flooded": 169
+    },
+    {
+     "box": "ems_emsr471#2_9_7",
+     "cells": 3811,
+     "features_sha256": "10d43f043f57d5c9864bcc25ea97ecc48ca270d037306c740ef8e0e56f896da6",
+     "flooded": 67
+    },
+    {
+     "box": "ems_emsr471#1_14_25",
+     "cells": 4365,
+     "features_sha256": "caec8bccce1fe06c3eb92c2d48d8af4522d86353f61a0b9d09c7cbc1f629a4fb",
+     "flooded": 164
+    }
+   ],
+   "cluster": "ems_emsr471",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr487#1_5_6",
+     "cells": 4489,
+     "features_sha256": "c12a54b6f46a27552e9aeba454038cb9618665d8c521ba40d7837dd2ed42f7b1",
+     "flooded": 1004
+    },
+    {
+     "box": "ems_emsr487#1_4_1",
+     "cells": 4410,
+     "features_sha256": "b5cf1cd250c6bfb9c8f9a9a5127f791f117eb798a5f938b38f167c9b7602e77b",
+     "flooded": 85
+    },
+    {
+     "box": "ems_emsr487#1_5_5",
+     "cells": 4489,
+     "features_sha256": "f5eea135121a25af8e657550e0d7732cb4fac7047de22c86bc47299ace99ec83",
+     "flooded": 141
+    },
+    {
+     "box": "ems_emsr487#1_7_6",
+     "cells": 4489,
+     "features_sha256": "6b9de519d875e30578c570784a94406f2c20dd817e9e5218732854944236e62f",
+     "flooded": 931
+    },
+    {
+     "box": "ems_emsr487#1_4_2",
+     "cells": 4489,
+     "features_sha256": "c058de80c7fa40f6b0853617ce583fe3bb11aeb27093688c19d36cd57b81eae2",
+     "flooded": 193
+    },
+    {
+     "box": "ems_emsr487#1_4_4",
+     "cells": 4489,
+     "features_sha256": "ee056a200989d975690312207097eeb1e16d278ab20c3aec90a9377108c483b0",
+     "flooded": 228
+    },
+    {
+     "box": "ems_emsr487#1_3_2",
+     "cells": 4474,
+     "features_sha256": "a1d050115c9bfb2adfc6f747051cb7e3fb6751d0baebc8601657cc52712183ae",
+     "flooded": 51
+    },
+    {
+     "box": "ems_emsr487#1_6_7",
+     "cells": 4489,
+     "features_sha256": "6b425bd1ef2b34cb5faaa5b474fc94bf8a04daae601d28bf31accf57df1f2160",
+     "flooded": 1198
+    },
+    {
+     "box": "ems_emsr487#1_6_6",
+     "cells": 4489,
+     "features_sha256": "696af85bd9bea12424e3a15090dbfd62a2b61034b37144b8c602945ed23f50f2",
+     "flooded": 959
+    },
+    {
+     "box": "ems_emsr487#1_7_7",
+     "cells": 3664,
+     "features_sha256": "f2b7d6a044aee63d333adebf27389f39ed50cc12e3bebd3e8509f79991c32070",
+     "flooded": 1078
+    }
+   ],
+   "cluster": "ems_emsr487",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr497#1_25_8",
+     "cells": 3863,
+     "features_sha256": "60be99b5a131e1794a11ba48c470b77181e77ad2ea7232fde0bc325d879408e2",
+     "flooded": 434
+    },
+    {
+     "box": "ems_emsr497#1_19_34",
+     "cells": 4145,
+     "features_sha256": "a9983c8d2c0497943aa49fc0b9ad02ebcbccd5d0a6b1f0a5fd8c7db1d51a555a",
+     "flooded": 1203
+    },
+    {
+     "box": "ems_emsr497#1_14_39",
+     "cells": 3079,
+     "features_sha256": "e295019fa04b2e6c919aa318bcbcd439a2251e281d41545e082660437771c8e1",
+     "flooded": 322
+    },
+    {
+     "box": "ems_emsr497#1_27_4",
+     "cells": 3699,
+     "features_sha256": "f8fb614e3fed69dc45b9b6b49f170bf4f5dd16907990a38bbe9587de0a168d4a",
+     "flooded": 1335
+    },
+    {
+     "box": "ems_emsr497#1_19_36",
+     "cells": 4122,
+     "features_sha256": "11f4c3cc44c8877f6429f6fcc7360421d05142d97abb5dfcad2889c959fdb7c9",
+     "flooded": 224
+    },
+    {
+     "box": "ems_emsr497#1_15_36",
+     "cells": 3897,
+     "features_sha256": "6deaaa0ab4960b7fe6b3f994fc8e1d80c568a27cd1728c23afac60f8de1e2654",
+     "flooded": 701
+    },
+    {
+     "box": "ems_emsr497#1_6_45",
+     "cells": 4489,
+     "features_sha256": "14c3fb77f63e32aa345f584dd275a5b61a30ce3d738ccbe96bff9e5db4af50fe",
+     "flooded": 51
+    },
+    {
+     "box": "ems_emsr497#1_23_13",
+     "cells": 3799,
+     "features_sha256": "96eaeb668bdd7e770ae4cb5bc9cc42a2c54e9e7924408913cc3e8d8239ed587b",
+     "flooded": 146
+    },
+    {
+     "box": "ems_emsr497#1_22_31",
+     "cells": 2495,
+     "features_sha256": "11d1a11a73f727d62a8082d19f91d89b8c8816387cf6962be7282a9d47c55ae6",
+     "flooded": 80
+    },
+    {
+     "box": "ems_emsr497#1_24_9",
+     "cells": 4246,
+     "features_sha256": "3c79114a6834540e8f4a2d4502654c04e5f6867986b72cf8e9d433d17e0883f8",
+     "flooded": 135
+    }
+   ],
+   "cluster": "ems_emsr497",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr511#1_4_2",
+     "cells": 4398,
+     "features_sha256": "4d040a48ca948d6c7636a27fa7b33cb0117f773958136812f28559228bd697b4",
+     "flooded": 1112
+    },
+    {
+     "box": "ems_emsr511#2_2_6",
+     "cells": 4341,
+     "features_sha256": "610ea0adf07a3d40df6c25dce7cf9995d500c67de222dbc836fe5e8de52c9da1",
+     "flooded": 280
+    },
+    {
+     "box": "ems_emsr511#1_4_4",
+     "cells": 4465,
+     "features_sha256": "fd97c68b8409386628abb298db5f6f76f6d5cfaf945edae2221f4930e657a7ec",
+     "flooded": 111
+    },
+    {
+     "box": "ems_emsr511#1_2_11",
+     "cells": 4125,
+     "features_sha256": "beac115e92b16be56952eccedbe4f02d929b070ea9db25f48a31eed04e6d95ab",
+     "flooded": 225
+    },
+    {
+     "box": "ems_emsr511#2_3_4",
+     "cells": 3964,
+     "features_sha256": "2264a6bd03519fd9e91f1032c0154d40ec2a7b8a7efc451bc3d88cebfbe99a35",
+     "flooded": 95
+    },
+    {
+     "box": "ems_emsr511#2_3_7",
+     "cells": 4414,
+     "features_sha256": "f18aa6ec7d4541c32b5888fc6b2f774f8685ea23318a65de848d9e7bc9e4a645",
+     "flooded": 57
+    },
+    {
+     "box": "ems_emsr511#1_4_12",
+     "cells": 4227,
+     "features_sha256": "96694897433132f796013844d0880c8d6d7a2bc00f7c979a1a7b78c68649bc65",
+     "flooded": 418
+    },
+    {
+     "box": "ems_emsr511#1_5_5",
+     "cells": 4453,
+     "features_sha256": "20839758555fe3bff9ff3ef20af0501a310c2830bb3233364cc3c306f29cc382",
+     "flooded": 332
+    },
+    {
+     "box": "ems_emsr511#1_6_11",
+     "cells": 4489,
+     "features_sha256": "1b9f89c1e362aa9f5d05e38a8b343e26400cbcfa1a11106d7298e220fd4ef982",
+     "flooded": 540
+    },
+    {
+     "box": "ems_emsr511#1_4_3",
+     "cells": 4403,
+     "features_sha256": "e441d504bc6a9b3f5bd9b40ff1475f798c0de760bfe36b51a4beaf048a2fdffa",
+     "flooded": 503
+    }
+   ],
+   "cluster": "ems_emsr511",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr550#15_2_0",
+     "cells": 4309,
+     "features_sha256": "b6e3420c5a4921489791d516e66f18ec5f3fb06f8ef1934a4e0635bacd8053a2",
+     "flooded": 156
+    },
+    {
+     "box": "ems_emsr550#14_1_1",
+     "cells": 4489,
+     "features_sha256": "73e957e39f2e4cf0034505def49267e335fb0fe938145143037be7c740bf8bed",
+     "flooded": 162
+    },
+    {
+     "box": "ems_emsr550#13_0_2",
+     "cells": 4422,
+     "features_sha256": "c115a09962186139812eccbf3a59cda5fcee12c699bcd9076f57e69f76493589",
+     "flooded": 229
+    },
+    {
+     "box": "ems_emsr550#13_3_0",
+     "cells": 4355,
+     "features_sha256": "6e195bef7f154e4e18e5caab3b8ca44fe5104c0856e01c190aeaa1f3dde07128",
+     "flooded": 74
+    },
+    {
+     "box": "ems_emsr550#14_3_1",
+     "cells": 4489,
+     "features_sha256": "d0fc1166622926cd0674b6a6545c4570ff41903b9764c17916864b96f556aee1",
+     "flooded": 212
+    },
+    {
+     "box": "ems_emsr550#1_7_1",
+     "cells": 2725,
+     "features_sha256": "deddb745d4f6d7dc4ec6ca0c65f80f7f47451df97bd26368ccd7b4327732a1fe",
+     "flooded": 285
+    },
+    {
+     "box": "ems_emsr550#14_2_2",
+     "cells": 4489,
+     "features_sha256": "f55f569dbd0c95ad4f73f38d5ac995a71c8e31b4ca4eeb9900367a5d4d702f0b",
+     "flooded": 106
+    },
+    {
+     "box": "ems_emsr550#14_1_2",
+     "cells": 4489,
+     "features_sha256": "f4c2dd8fbadd35aa5ac03d386ea8b0530211e2152808870b0853ab735274eaa4",
+     "flooded": 114
+    },
+    {
+     "box": "ems_emsr550#13_4_2",
+     "cells": 4489,
+     "features_sha256": "a129d4ce689af5f3199f4560f2c36d6f60e5ebaa261b54b4e25c2ea0ff9eb62c",
+     "flooded": 98
+    },
+    {
+     "box": "ems_emsr550#13_7_1",
+     "cells": 4181,
+     "features_sha256": "298fd54c1b430333f2faeaf8430951b26e7ed5a75a100ef5184f8177c8370632",
+     "flooded": 108
+    }
+   ],
+   "cluster": "ems_emsr550",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr554#2_29_7",
+     "cells": 3610,
+     "features_sha256": "679e16ec8c06b16ead0b10a30330af589230206dab65893d4edbd2e841c166ec",
+     "flooded": 538
+    },
+    {
+     "box": "ems_emsr554#3_3_5",
+     "cells": 4272,
+     "features_sha256": "e84148b60152904df9147faf75f12f7b1e3c39622f3771024bf5ff6f0b69b6ec",
+     "flooded": 1609
+    },
+    {
+     "box": "ems_emsr554#2_23_3",
+     "cells": 4489,
+     "features_sha256": "a7611fcb71bf63759aefe8f1c8246285507daa0e42c5221c2b1d84a563c2e3b4",
+     "flooded": 1057
+    },
+    {
+     "box": "ems_emsr554#2_25_6",
+     "cells": 1550,
+     "features_sha256": "b1440497bd4c4d94496d0eaca79f708712646459d63d5208f22a886953bf675d",
+     "flooded": 273
+    },
+    {
+     "box": "ems_emsr554#2_15_12",
+     "cells": 4350,
+     "features_sha256": "3fb87a56d4552729a5de5d9739750c2b2ad5fdbfb84d41359e878623757294ee",
+     "flooded": 1230
+    },
+    {
+     "box": "ems_emsr554#2_6_11",
+     "cells": 4489,
+     "features_sha256": "62e5c48d532c84618a4ebdfc8e3cc873594e82986226bb786ac2090c28ba966c",
+     "flooded": 243
+    },
+    {
+     "box": "ems_emsr554#1_9_3",
+     "cells": 4489,
+     "features_sha256": "fe253d0320d211f1678ca4c2eecfd50734774d34aab77379000e1acc5d5bdeb3",
+     "flooded": 983
+    },
+    {
+     "box": "ems_emsr554#2_16_4",
+     "cells": 4489,
+     "features_sha256": "8bf641e874fad2ee0b93ac522b6fa5b8b080c91759d12665586d521220916522",
+     "flooded": 51
+    },
+    {
+     "box": "ems_emsr554#2_14_9",
+     "cells": 4489,
+     "features_sha256": "94822cdd166d9ebdb88c78b2dbb5f3937df6dcccdd25cc28a3ed859667ea772a",
+     "flooded": 401
+    },
+    {
+     "box": "ems_emsr554#2_2_14",
+     "cells": 4487,
+     "features_sha256": "cfb641e10387ddbba7cf622830be6e42f642f1bfc7b0f643597ef52a04ab27c5",
+     "flooded": 238
+    }
+   ],
+   "cluster": "ems_emsr554",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr565#5_6_7",
+     "cells": 4474,
+     "features_sha256": "bb9b0c3c9d45705d7be48738128d2f264d06b364e58a90f5f15d6ec200548dd4",
+     "flooded": 2960
+    },
+    {
+     "box": "ems_emsr565#4_8_3",
+     "cells": 4192,
+     "features_sha256": "44e48413ad1a02f4cfdca2b6e7d1c5eb6957e62f16abccb08b84ac4f8bee6590",
+     "flooded": 1436
+    },
+    {
+     "box": "ems_emsr565#4_9_3",
+     "cells": 3906,
+     "features_sha256": "164dbb929954f676fe45383fa767ff7b86bdd4e5c39a278c58914eee69628425",
+     "flooded": 1976
+    },
+    {
+     "box": "ems_emsr565#4_4_10",
+     "cells": 4421,
+     "features_sha256": "24b67f3b88c8ca60f2ac8f28bfd9583f1781da75296029c9435bf27fe4c57539",
+     "flooded": 916
+    },
+    {
+     "box": "ems_emsr565#6_4_3",
+     "cells": 4267,
+     "features_sha256": "0fff26233b25309912e6408b6c58f7ba2dca0eb0e1512173f6682fe1e85a5bf8",
+     "flooded": 1378
+    },
+    {
+     "box": "ems_emsr565#2_3_2",
+     "cells": 4489,
+     "features_sha256": "0358783af6dea4c168583c4244ba9363f49ad2614a80cd8ca600f89794308724",
+     "flooded": 575
+    },
+    {
+     "box": "ems_emsr565#1_2_10",
+     "cells": 4489,
+     "features_sha256": "49e6f21224f84ee56e8a87c99f5a37c3920c15c90df62372a9a54d0e957f3dc4",
+     "flooded": 82
+    },
+    {
+     "box": "ems_emsr565#3_2_5",
+     "cells": 4489,
+     "features_sha256": "6491ff0b196b163868cdafe5406eef36419ea2f420325bd11bbf4248fc24f9b3",
+     "flooded": 192
+    },
+    {
+     "box": "ems_emsr565#3_0_2",
+     "cells": 4000,
+     "features_sha256": "73e7612a440592fa7663f8386f67b2fae3ce6077a3910b7098fcdb0e1055802a",
+     "flooded": 127
+    },
+    {
+     "box": "ems_emsr565#4_3_9",
+     "cells": 4131,
+     "features_sha256": "0499f10929943355816ebc95d95f0e268aa6fafa77bed0807c846d964356fe61",
+     "flooded": 683
+    }
+   ],
+   "cluster": "ems_emsr565",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr570#1_3_4",
+     "cells": 4305,
+     "features_sha256": "f0835cf07c53f6983cbcad5f233027a3128e03113a05ec60be02970d2464923a",
+     "flooded": 3142
+    },
+    {
+     "box": "ems_emsr570#1_8_5",
+     "cells": 4489,
+     "features_sha256": "b7f6a6a29bb63c35810cdd469f19284ffb49395cf48ece9e5b21ff17c2cbf620",
+     "flooded": 1363
+    },
+    {
+     "box": "ems_emsr570#2_9_8",
+     "cells": 3911,
+     "features_sha256": "d99a927d07dc4490314d253b172de58de03037ba030c327973b8a38aff2bfdc2",
+     "flooded": 950
+    },
+    {
+     "box": "ems_emsr570#2_4_3",
+     "cells": 4489,
+     "features_sha256": "323c5785426cd1c49c5cf0ea9b332f62b91387284f7c60369f582638671d91ec",
+     "flooded": 492
+    },
+    {
+     "box": "ems_emsr570#2_7_7",
+     "cells": 4489,
+     "features_sha256": "2879f2878c0fb76d3b5878024b1b10d5abf77b6fc5bcfa3a827f2a97ad91ce55",
+     "flooded": 2592
+    },
+    {
+     "box": "ems_emsr570#1_6_9",
+     "cells": 3520,
+     "features_sha256": "4d64d18b53d4ee1f162e4506d6d32ee06fe9094b81ce51daf0d9dda203d010bd",
+     "flooded": 574
+    },
+    {
+     "box": "ems_emsr570#1_0_2",
+     "cells": 3725,
+     "features_sha256": "8f5a8199bd32f873477c7aff17c63842a7d86aa783437d77c13a38d66273bb1a",
+     "flooded": 88
+    },
+    {
+     "box": "ems_emsr570#1_2_6",
+     "cells": 4489,
+     "features_sha256": "81b4d0ee11c752fa5516dcfbc358cf1878f7865502c47d0ea1ecb4b43e88195b",
+     "flooded": 1151
+    },
+    {
+     "box": "ems_emsr570#1_6_7",
+     "cells": 4313,
+     "features_sha256": "028d59dd3d9e0083281e26f3f7311ed937bd82b88e7d31cc8acdc626901336a6",
+     "flooded": 1385
+    },
+    {
+     "box": "ems_emsr570#2_3_4",
+     "cells": 4478,
+     "features_sha256": "2b1bf3f530579573bd6c9de03578e72330aacfafbf34476c20be4a68679621db",
+     "flooded": 102
+    }
+   ],
+   "cluster": "ems_emsr570",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr574#2_2_18",
+     "cells": 3683,
+     "features_sha256": "bf339f55373461beef972fceeeafd3ae287ea8a5e2373a5be336da4d00a3edf4",
+     "flooded": 328
+    },
+    {
+     "box": "ems_emsr574#2_5_14",
+     "cells": 4476,
+     "features_sha256": "f4409f9b5bb3fc60dc1f15573fb7e9524cd80665e7a37ff4d881a83f843ab943",
+     "flooded": 294
+    },
+    {
+     "box": "ems_emsr574#1_21_10",
+     "cells": 4489,
+     "features_sha256": "2fc2f6e4d780404b71e3c95ebf0535723900470635738029d4e90b5aa7df1f1d",
+     "flooded": 80
+    },
+    {
+     "box": "ems_emsr574#1_17_8",
+     "cells": 4489,
+     "features_sha256": "7bf84701548cc066019b93006b9033fa1445abf814af2b31f08c16e00b7d4fd2",
+     "flooded": 591
+    },
+    {
+     "box": "ems_emsr574#1_24_8",
+     "cells": 4489,
+     "features_sha256": "63daffccccaa668cd171ade86092c8806a33594226a0f681e3684d1a73dda4bd",
+     "flooded": 284
+    },
+    {
+     "box": "ems_emsr574#2_7_10",
+     "cells": 4489,
+     "features_sha256": "b0c68225034898cb3d8a933bf31880fe3f50ff56e599771b3ac6dfe8a0d32857",
+     "flooded": 54
+    },
+    {
+     "box": "ems_emsr574#2_1_13",
+     "cells": 4489,
+     "features_sha256": "31b558567a0c5bff283a7c97142340edcb5ef66ecb691a48d92cbaf6b564c9e2",
+     "flooded": 102
+    },
+    {
+     "box": "ems_emsr574#2_11_7",
+     "cells": 4489,
+     "features_sha256": "07387a2280f9047d96c455293c1b6e603853bab97958d37a6338966facec1b7d",
+     "flooded": 103
+    },
+    {
+     "box": "ems_emsr574#2_12_3",
+     "cells": 4489,
+     "features_sha256": "cb7b1f3f5128fadf8e504dae80f3472b433e7bbc68678d060fe6e8538c343a06",
+     "flooded": 132
+    },
+    {
+     "box": "ems_emsr574#1_16_2",
+     "cells": 3748,
+     "features_sha256": "760c483ea02fa5333d5b9dcb53f53b7748d23f94f02e9fde7c6a4db3120ad1cf",
+     "flooded": 207
+    }
+   ],
+   "cluster": "ems_emsr574",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr577#4_24_58",
+     "cells": 2959,
+     "features_sha256": "7e7f1f289772b34f7e8a689b4641ac889f065686f403331aebca941c5ccfa28f",
+     "flooded": 142
+    },
+    {
+     "box": "ems_emsr577#4_25_16",
+     "cells": 4070,
+     "features_sha256": "392101bd23230482bc796bd987aeff2d2dfc37b8deb8db303de0465ca9f4635d",
+     "flooded": 197
+    }
+   ],
+   "cluster": "ems_emsr577",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr637#14_4_2",
+     "cells": 2855,
+     "features_sha256": "b2683d39b43bb88dd44a881510c7a8721dbd3fe0885f9ca1ee7812b4e9bd57b7",
+     "flooded": 672
+    },
+    {
+     "box": "ems_emsr637#17_4_2",
+     "cells": 4489,
+     "features_sha256": "0c52a1d26a115310b9cfa8a9e56757c5acefe3346135c7e5801a7fa9f8ad7f67",
+     "flooded": 2816
+    },
+    {
+     "box": "ems_emsr637#17_20_6",
+     "cells": 3882,
+     "features_sha256": "94ffa38dc4ff1a90d3bb155c3af73293098419510ad6226fa41d9b6f4ef409c2",
+     "flooded": 894
+    },
+    {
+     "box": "ems_emsr637#17_11_7",
+     "cells": 3394,
+     "features_sha256": "ef9cf2d611924e28184a68b9bc29de30e1690d629ad6534366d755d77f67710d",
+     "flooded": 1629
+    },
+    {
+     "box": "ems_emsr637#16_4_2",
+     "cells": 4489,
+     "features_sha256": "ce38eb07293122dfb6ae993683bbb2179fa9a5d268c4aaaf17dccc9e257ba47f",
+     "flooded": 1603
+    },
+    {
+     "box": "ems_emsr637#17_15_1",
+     "cells": 4093,
+     "features_sha256": "39459a92a668abace39607b22001ae61512338e60468438235fb23de47e021ca",
+     "flooded": 1062
+    },
+    {
+     "box": "ems_emsr637#5_0_6",
+     "cells": 4200,
+     "features_sha256": "4ea3dba40d5c7d05f4689623b902e2876b021d01664bb5d901ee2313ddce8fde",
+     "flooded": 466
+    },
+    {
+     "box": "ems_emsr637#17_3_4",
+     "cells": 2259,
+     "features_sha256": "96101882c496e3d6142d1a3b632d544daccfbfd30e6eac50cfa7ed473b6e2699",
+     "flooded": 744
+    }
+   ],
+   "cluster": "ems_emsr637",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "gfd_4221#3_8_1",
+     "cells": 3891,
+     "features_sha256": "5f291b6a63d5ea23b98281f89e7e48cfedeb970d47b9d6973009c7ff65606b83",
+     "flooded": 62
+    },
+    {
+     "box": "gfd_4221#3_2_6",
+     "cells": 4250,
+     "features_sha256": "a977e1eede68c4a006d9b1e5b846de31bf9c60d7fedc382f306a11e9511a59cf",
+     "flooded": 620
+    },
+    {
+     "box": "gfd_4221#3_5_8",
+     "cells": 4441,
+     "features_sha256": "709a3d0a56261805162fcc5e5d959420b818730e16d251d59a66c2bccb4f94c1",
+     "flooded": 140
+    },
+    {
+     "box": "gfd_4221#3_2_9",
+     "cells": 4246,
+     "features_sha256": "de0ff0713704522fe1e2da2aad18c3771b840b62ead0d57fc4a3409f3c04cb8e",
+     "flooded": 215
+    },
+    {
+     "box": "gfd_4221#2_9_8",
+     "cells": 3830,
+     "features_sha256": "ced06dcbe59848f568f97624198476e8227bde2f8eef1d28a106005b7562a549",
+     "flooded": 112
+    },
+    {
+     "box": "gfd_4221#2_3_0",
+     "cells": 4328,
+     "features_sha256": "b5f18bf4a2b8973774166303abf67071ce6372fcc7efd9e0f7ef2f2ae5d18da1",
+     "flooded": 86
+    },
+    {
+     "box": "gfd_4221#3_1_9",
+     "cells": 4489,
+     "features_sha256": "73653e8c32f41de4ecde654703d21763421da8861621bf8d0f7f31e30d102664",
+     "flooded": 406
+    },
+    {
+     "box": "gfd_4221#3_7_7",
+     "cells": 4308,
+     "features_sha256": "510b2210a1311ec6ae6f13be987241fa8b5ef92e2e0d6a6260ed9c77c431a757",
+     "flooded": 315
+    },
+    {
+     "box": "gfd_4221#3_6_7",
+     "cells": 4239,
+     "features_sha256": "f0dbc1d73ccb76b586233927e3dfbbc87d188831d2ec00670dd8cda2e3c4606a",
+     "flooded": 1309
+    }
+   ],
+   "cluster": "gfd_4221",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "gfd_4515#3_3_1",
+     "cells": 3752,
+     "features_sha256": "e6a4f91b304527144b817114da29cb5a4acf638f003675383ffa4d2ebc2b1010",
+     "flooded": 55
+    },
+    {
+     "box": "gfd_4515#3_8_2",
+     "cells": 4293,
+     "features_sha256": "aca98a10d9684d3ed1a4b70a4bb77fe88e81ec8d4c77f74d05058493b1d9f5a4",
+     "flooded": 201
+    },
+    {
+     "box": "gfd_4515#3_1_1",
+     "cells": 4112,
+     "features_sha256": "19dae18fc686f06e3d02b2e093ee7ab7ceb9e9d3627fdc9c69311c9d54c08fee",
+     "flooded": 70
+    },
+    {
+     "box": "gfd_4515#3_5_0",
+     "cells": 3007,
+     "features_sha256": "02f874932108bd44f7aefebdb6d1a0ceb2170297823004a88159f088732fd69e",
+     "flooded": 207
+    },
+    {
+     "box": "gfd_4515#3_6_1",
+     "cells": 3419,
+     "features_sha256": "edddad51e01f142fd7ec599c41afe0a56182b7e72e764870f1917a02cff7bb32",
+     "flooded": 180
+    },
+    {
+     "box": "gfd_4515#3_5_1",
+     "cells": 4285,
+     "features_sha256": "0437b17eee92fdda3b7efb8d6e25cfedd6be925da45068a01287f5ba4b72253a",
+     "flooded": 166
+    },
+    {
+     "box": "gfd_4515#3_3_0",
+     "cells": 3922,
+     "features_sha256": "c1f3983113d030f778b43cd16fc143263de65eb47dde74ee972a6696a50b4986",
+     "flooded": 149
+    },
+    {
+     "box": "gfd_4515#3_4_0",
+     "cells": 3312,
+     "features_sha256": "7b9358e566f3473d13df4341612da9b01b91b6b508b6e5f000398e074d68fd9e",
+     "flooded": 154
+    },
+    {
+     "box": "gfd_4515#3_6_2",
+     "cells": 4124,
+     "features_sha256": "0299c2d5bbfc1d7734b81622e5851fd8a868292d7d8de269b0d35516592c5b5c",
+     "flooded": 87
+    },
+    {
+     "box": "gfd_4515#3_6_3",
+     "cells": 4066,
+     "features_sha256": "472a9ce6235a0bfca80c49418274aa82cc4bc02ef0eecab5b047b3fa99f0f931",
+     "flooded": 62
+    }
+   ],
+   "cluster": "gfd_4515",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "s1f11_ghana#41_1_1",
+     "cells": 4489,
+     "features_sha256": "27df0f515ea680176b9bfbd3815dac625cc9bfc442fab2ed4721487763fb62df",
+     "flooded": 107
+    },
+    {
+     "box": "s1f11_ghana#2_1_1",
+     "cells": 4489,
+     "features_sha256": "77a19f6cca390197f797ff25b97672f68551a0a0d5a270db3105d3b23b3553a2",
+     "flooded": 1751
+    },
+    {
+     "box": "s1f11_ghana#31_0_1",
+     "cells": 4061,
+     "features_sha256": "ed7d68b5fdffeb1735ea6b9dc037c803df02151e83529a3dab45a542e42cfa03",
+     "flooded": 218
+    },
+    {
+     "box": "s1f11_ghana#42_0_0",
+     "cells": 4448,
+     "features_sha256": "a53d3996fcef4125bf5033b2ba09c5a87eb7749e60b1ecafe442d360431c5369",
+     "flooded": 72
+    },
+    {
+     "box": "s1f11_ghana#50_0_0",
+     "cells": 4410,
+     "features_sha256": "9d761f6f3feeed7a9fbd65b12128a0bc6bf581cf14c41d48a7f47e27e3aa7bbf",
+     "flooded": 917
+    },
+    {
+     "box": "s1f11_ghana#48_1_1",
+     "cells": 4444,
+     "features_sha256": "eae6c445ba2108d6d42f409ba77f1f484b80ca22bb58b9dfcc461dd51f6cc57b",
+     "flooded": 2314
+    },
+    {
+     "box": "s1f11_ghana#33_1_0",
+     "cells": 4489,
+     "features_sha256": "484cecf8fbca48078aa5a4bea1a0d415ec43370cd37956cd4efe4b1436a47e02",
+     "flooded": 125
+    },
+    {
+     "box": "s1f11_ghana#2_0_1",
+     "cells": 4489,
+     "features_sha256": "ad63c4669cbcf06071faeb01a26ac51c546913b25bd7c80ab324e032ebed4d93",
+     "flooded": 3973
+    },
+    {
+     "box": "s1f11_ghana#53_0_0",
+     "cells": 2929,
+     "features_sha256": "995899ae581e759675ba4c5ef8af93a13bba6c1e9cc327ba5951fc77fb526b2f",
+     "flooded": 80
+    },
+    {
+     "box": "s1f11_ghana#48_0_1",
+     "cells": 4443,
+     "features_sha256": "b22c1b55c0d6ef6e93f95b3eb54666406cce983f086e22861d6ead6e5e84d28c",
+     "flooded": 4016
+    }
+   ],
+   "cluster": "s1f11_ghana",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20210928tha#1_24_67",
+     "cells": 4489,
+     "features_sha256": "97ceeb88457e7424b69c5d3348b65820c07c66398fd296f71993a37f826e1815",
+     "flooded": 461
+    },
+    {
+     "box": "unosat_fl20210928tha#1_69_83",
+     "cells": 4117,
+     "features_sha256": "c918070911441fc00e342473db4d9c2e5220b4aeb70259ada777ba00848782fd",
+     "flooded": 837
+    },
+    {
+     "box": "unosat_fl20210928tha#1_40_57",
+     "cells": 4481,
+     "features_sha256": "694319cf876f3db13bda529456022a2d070a363580bdd3292f35d860f30b7d03",
+     "flooded": 639
+    },
+    {
+     "box": "unosat_fl20210928tha#1_52_36",
+     "cells": 2857,
+     "features_sha256": "5b90b7aab7cbd924e9508ff9b48367ab1c4991953b00ecbd1a061c0f749f8676",
+     "flooded": 98
+    },
+    {
+     "box": "unosat_fl20210928tha#1_38_64",
+     "cells": 4489,
+     "features_sha256": "037746b616298ca32efaac8bf7ad3342267a171c8f12f3d957a3299797582fe4",
+     "flooded": 1536
+    },
+    {
+     "box": "unosat_fl20210928tha#1_21_46",
+     "cells": 4489,
+     "features_sha256": "d330b26752960465e5a90e8155af6da24c0a46062bc344b78d9fcce0f915e3d6",
+     "flooded": 373
+    },
+    {
+     "box": "unosat_fl20210928tha#1_63_120",
+     "cells": 3084,
+     "features_sha256": "d9cc907bf467d7326d99114150ece6a259365682cb8ab6da557ad44b3b45404b",
+     "flooded": 250
+    },
+    {
+     "box": "unosat_fl20210928tha#1_59_14",
+     "cells": 4489,
+     "features_sha256": "5db33a4b76056c937c35eb89957ec9a98c005e432b1e8648ba4eaf343a3dca60",
+     "flooded": 174
+    },
+    {
+     "box": "unosat_fl20210928tha#1_36_59",
+     "cells": 4489,
+     "features_sha256": "653a29183da53acf974ff753d2120e35385b94be8f7cbe95f98e0cad5828284e",
+     "flooded": 285
+    },
+    {
+     "box": "unosat_fl20210928tha#1_28_52",
+     "cells": 4489,
+     "features_sha256": "305e7bed4e173fcd5166c273f6e68a9d4dd9e92a734f2c08032685c6d36ec150",
+     "flooded": 52
+    }
+   ],
+   "cluster": "unosat_fl20210928tha",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20220526guy#1_61_67",
+     "cells": 4319,
+     "features_sha256": "eb6f53a8af4527a150c9bb810f910fe945b898a215578f73547c0907ce48169a",
+     "flooded": 1523
+    },
+    {
+     "box": "unosat_fl20220526guy#1_33_58",
+     "cells": 4489,
+     "features_sha256": "dd432cde51ee952160f68d64b662828e46fd9e5fd59c7bb5a5ae10d11db2d57e",
+     "flooded": 518
+    },
+    {
+     "box": "unosat_fl20220526guy#1_25_63",
+     "cells": 4489,
+     "features_sha256": "745af353adf835385fc039844d195acfba021b9d9263367593124a3d254ff47b",
+     "flooded": 53
+    },
+    {
+     "box": "unosat_fl20220526guy#1_15_54",
+     "cells": 4489,
+     "features_sha256": "890ba5776b74e86a25dfe0a4cfae3768da7bcd3c105ec5fccabf7b4f0583cc8a",
+     "flooded": 293
+    },
+    {
+     "box": "unosat_fl20220526guy#1_69_78",
+     "cells": 4409,
+     "features_sha256": "e8b19c06c2c3256272cfcfa5f459f7adf5c467d70d6490f5b8ab141cefa8ee4d",
+     "flooded": 661
+    },
+    {
+     "box": "unosat_fl20220526guy#1_25_64",
+     "cells": 4489,
+     "features_sha256": "545f7a5d2a33ae5815a63de3f41e7b9cdfe65e7b3db9e842139d3b71e603e9c8",
+     "flooded": 204
+    },
+    {
+     "box": "unosat_fl20220526guy#1_31_50",
+     "cells": 4489,
+     "features_sha256": "5e665501008d3930db8e6b2d3d32bb07b6b356530a9c6faa98a87565411f3c1d",
+     "flooded": 234
+    },
+    {
+     "box": "unosat_fl20220526guy#1_26_66",
+     "cells": 4489,
+     "features_sha256": "e4928a677005b2fb275d4ea6ed501ea4aa590162fd473f8e55deb7788403cbc7",
+     "flooded": 263
+    },
+    {
+     "box": "unosat_fl20220526guy#1_47_80",
+     "cells": 4467,
+     "features_sha256": "870e2ca6b2af67e06f14f3ccd23fabbeedb307caed28d9a27bbf61e815c9be9c",
+     "flooded": 137
+    },
+    {
+     "box": "unosat_fl20220526guy#1_19_71",
+     "cells": 4482,
+     "features_sha256": "1e15c9f96db0d23c5512caa9e51f6cdf35f02f08138f9c32b1036c5b6da89477",
+     "flooded": 126
+    }
+   ],
+   "cluster": "unosat_fl20220526guy",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20230327som#1_9_21",
+     "cells": 4489,
+     "features_sha256": "b85c8c8f80068b1e9ae77ca191eacd9730235bc4971f8e9f67ef34bfa384e7e7",
+     "flooded": 3312
+    },
+    {
+     "box": "unosat_fl20230327som#1_9_25",
+     "cells": 4489,
+     "features_sha256": "42959b8b10d806ee02cc1f47824d644e47746a0a0209d025f5f7cde0458f9bab",
+     "flooded": 2286
+    },
+    {
+     "box": "unosat_fl20230327som#1_12_24",
+     "cells": 4489,
+     "features_sha256": "1e40e1a6449e5bb2fffcc9baaccdbaddd35201dbc549dd17c0cf6e584994b12a",
+     "flooded": 1743
+    },
+    {
+     "box": "unosat_fl20230327som#1_6_27",
+     "cells": 3517,
+     "features_sha256": "964a3eecb590cfd0893de5779a0a252b4f143a8ad66c6de051a7bf31d9a5f9b6",
+     "flooded": 244
+    },
+    {
+     "box": "unosat_fl20230327som#1_9_24",
+     "cells": 4489,
+     "features_sha256": "b39f33378f5b77df172f63c8c80ed2ff0dc7400a4a3b062fd319ebc0a2a56954",
+     "flooded": 3226
+    },
+    {
+     "box": "unosat_fl20230327som#1_15_23",
+     "cells": 4407,
+     "features_sha256": "975a8d93742f03a9f10164a8eed98cee39905d3a7d5d6d71d97bb509641ac85c",
+     "flooded": 421
+    },
+    {
+     "box": "unosat_fl20230327som#1_14_24",
+     "cells": 4125,
+     "features_sha256": "f1964a2863eedec467aabc6045cf74711e4796dcc140b6977deda6453ce1afd2",
+     "flooded": 1059
+    },
+    {
+     "box": "unosat_fl20230327som#1_10_21",
+     "cells": 4489,
+     "features_sha256": "75d361e4f7f11f999396a2b78f4f4132df995d9cc93082bf4f893c0bd8850e49",
+     "flooded": 1951
+    },
+    {
+     "box": "unosat_fl20230327som#1_12_25",
+     "cells": 4489,
+     "features_sha256": "b294b65ea0152c30ba39ea1de83fe58be96a1ae4676e2476718950d4daa448a3",
+     "flooded": 130
+    },
+    {
+     "box": "unosat_fl20230327som#1_5_24",
+     "cells": 2915,
+     "features_sha256": "c1020bd35bfce6380bd8572eb0a6ae86552b09c7758882c0ac66d39678d2c5a6",
+     "flooded": 616
+    }
+   ],
+   "cluster": "unosat_fl20230327som",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20231105som#1_15_142",
+     "cells": 4125,
+     "features_sha256": "4036ec04451fb59bd294fc7c04ed8a40ed170a3d5a5bf88559daced43e24f151",
+     "flooded": 108
+    },
+    {
+     "box": "unosat_fl20231105som#1_29_80",
+     "cells": 4489,
+     "features_sha256": "5978fc0f9441cb38d49ad38a5ce492c5832fa1bcada62515ba6ed7f714705e90",
+     "flooded": 598
+    },
+    {
+     "box": "unosat_fl20231105som#1_38_37",
+     "cells": 4475,
+     "features_sha256": "95ba7794f031cbebb59769e05f0c888ae8db4fbc587bddd9b490f6195efe4745",
+     "flooded": 52
+    },
+    {
+     "box": "unosat_fl20231105som#1_32_61",
+     "cells": 4489,
+     "features_sha256": "d293ba73c82a125db44953de004f5ce1a1285cbb8bcb4814b98ba3b31e54ae46",
+     "flooded": 275
+    },
+    {
+     "box": "unosat_fl20231105som#1_38_34",
+     "cells": 4311,
+     "features_sha256": "954f7db4df3d641b2b2b21ef3a5e1c57c417be724535868ac76aa8bce45c5966",
+     "flooded": 110
+    },
+    {
+     "box": "unosat_fl20231105som#1_15_145",
+     "cells": 4489,
+     "features_sha256": "34958f2d0edde44fe7a51a6aca77bb61b3fbeaf481dff7400e1509af21486f71",
+     "flooded": 106
+    },
+    {
+     "box": "unosat_fl20231105som#1_14_148",
+     "cells": 4489,
+     "features_sha256": "a5afdbf72087b6d7b16e8c3c42715dcf48b2fee8de95588bac68a24bccaedbdf",
+     "flooded": 534
+    },
+    {
+     "box": "unosat_fl20231105som#1_28_81",
+     "cells": 4487,
+     "features_sha256": "40eb12db020ccbfb1fa1db5261917f32f76a419648e2156ae91519a76fb51bf7",
+     "flooded": 1751
+    },
+    {
+     "box": "unosat_fl20231105som#1_24_99",
+     "cells": 4489,
+     "features_sha256": "5025403fe9bebd4ca3fec36f38b46a57404568a933930a321b1aa401955152ea",
+     "flooded": 67
+    },
+    {
+     "box": "unosat_fl20231105som#1_15_146",
+     "cells": 4489,
+     "features_sha256": "8e29dede96f4a658686fb7c6c04a0e38154e9891824e3e5cabd96dd1603c49d2",
+     "flooded": 618
+    }
+   ],
+   "cluster": "unosat_fl20231105som",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20231229cod#1_0_0",
+     "cells": 4285,
+     "features_sha256": "6f50d99acebea5df10d018c7fe3268131742661f369b0be4caad92a61b12652a",
+     "flooded": 114
+    },
+    {
+     "box": "unosat_fl20231229cod#1_13_7",
+     "cells": 4040,
+     "features_sha256": "53a662d442a39b34ecf98bfdd738612ccbfe349e9e477cb83a27e5b0a7a106c1",
+     "flooded": 347
+    },
+    {
+     "box": "unosat_fl20231229cod#1_1_2",
+     "cells": 3707,
+     "features_sha256": "0a544acc2a10c848033f385c475edaa20f625921036cd7e4a31f8c54a789a53f",
+     "flooded": 369
+    },
+    {
+     "box": "unosat_fl20231229cod#1_14_7",
+     "cells": 1842,
+     "features_sha256": "7988de2e4b5b54411240aeb60e113753c85f8c89e4047a73b17e52f28f39a585",
+     "flooded": 91
+    },
+    {
+     "box": "unosat_fl20231229cod#1_13_6",
+     "cells": 4489,
+     "features_sha256": "3ea0f35db422dcab5e6164ff1ca0aa019a8b564576d447001c526cafc2a387e0",
+     "flooded": 255
+    },
+    {
+     "box": "unosat_fl20231229cod#1_2_3",
+     "cells": 3426,
+     "features_sha256": "6aa261eb5bb80b378fb3daa424e6954fa63bffcd3e57a2c52e78a0e7dd199df4",
+     "flooded": 157
+    },
+    {
+     "box": "unosat_fl20231229cod#1_14_6",
+     "cells": 4440,
+     "features_sha256": "d97fe877e59862c2cd0aedc2ebabf4df8f86da0cfad9ba1eef693bf8c4e5aec7",
+     "flooded": 323
+    },
+    {
+     "box": "unosat_fl20231229cod#1_3_4",
+     "cells": 4379,
+     "features_sha256": "d7cb3af2265247ed95c08ddbae62a9e5db29cf8d4d3464fa5fcc2e754ed47294",
+     "flooded": 203
+    },
+    {
+     "box": "unosat_fl20231229cod#1_6_4",
+     "cells": 4489,
+     "features_sha256": "ddb8b7705ea35db87a913c12be0719612b94bd08936c145d85803afdfdf6076b",
+     "flooded": 50
+    },
+    {
+     "box": "unosat_fl20231229cod#1_14_5",
+     "cells": 4489,
+     "features_sha256": "d715799084d147c3b03981d31da8d8e4222608bb92086b681eeb32916eb573df",
+     "flooded": 382
+    }
+   ],
+   "cluster": "unosat_fl20231229cod",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20240425ssd#1_22_19",
+     "cells": 4447,
+     "features_sha256": "587b5f3ef1c0a7cfb5cd76aa26caa0d098aafcdabd375116c79f9116228f44ad",
+     "flooded": 58
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_13_13",
+     "cells": 4489,
+     "features_sha256": "7de0eeb7466eb401d6dab433264d704a8241524c301a7e524465235b1f091b80",
+     "flooded": 966
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_10_11",
+     "cells": 4489,
+     "features_sha256": "51809f3a80bd907eaf548a7582929c4403b2df54a20e7127b7804819ae1cb2d7",
+     "flooded": 474
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_16_6",
+     "cells": 3293,
+     "features_sha256": "54045ffff68fae347b24aa9d5ee341976eab2c65042608cba80dc6a2e83bdf83",
+     "flooded": 51
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_12_12",
+     "cells": 4489,
+     "features_sha256": "cb933e88517112a09b2a15b046c4b2c9085e317487e7f34542b0a3c98fe9f646",
+     "flooded": 335
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_19_15",
+     "cells": 3766,
+     "features_sha256": "9845da7e5b1a8791589d2a6a7243c37e86901398d42ab61e1d0bbeb33d2b43aa",
+     "flooded": 173
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_13_12",
+     "cells": 4489,
+     "features_sha256": "41f6a96c70ad5d80bab0a07f6331a43c0541cb270922761d573eb692b45e1ccc",
+     "flooded": 824
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_22_18",
+     "cells": 4489,
+     "features_sha256": "5761948a441f54500a8952b661320bf6b2705967566a5f417c9c61bf20c49ea3",
+     "flooded": 69
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_14_13",
+     "cells": 4489,
+     "features_sha256": "7680a3d929ea62726129460a3893bb3d3430e1a844632bf204817ffcd8da0ce1",
+     "flooded": 941
+    },
+    {
+     "box": "unosat_fl20240425ssd#1_0_11",
+     "cells": 4489,
+     "features_sha256": "6476529c0bad3b7d283d1b13e6548f2fe85709a3f1c082087430502f8ab001a6",
+     "flooded": 68
+    }
+   ],
+   "cluster": "unosat_fl20240425ssd",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20240826sdn#1_14_7",
+     "cells": 4489,
+     "features_sha256": "fab75ff77ebd6e7f6ef51cf7575d9c186ff230327579e0ad00b9674fcdc90c1c",
+     "flooded": 267
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_14_11",
+     "cells": 4489,
+     "features_sha256": "1d835f86458797f49b54afa74a5f33ed83cf2f311be6085abad893378321a838",
+     "flooded": 825
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_18_11",
+     "cells": 4489,
+     "features_sha256": "b7e26bc4ca48adf235a352737ac4a9a3c052875ed6ef1fecd5b2a0a3ff300162",
+     "flooded": 164
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_8_15",
+     "cells": 4489,
+     "features_sha256": "40373cb11bf19398b5f853cd168ab5fc8aacc33298fc992ff0f00f129e884ba5",
+     "flooded": 123
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_3_5",
+     "cells": 4099,
+     "features_sha256": "b7f8e586793fef6f6bbb87d4422038c075889a0ac836604c7f2e93018b1fd786",
+     "flooded": 83
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_16_11",
+     "cells": 3783,
+     "features_sha256": "8566698bf1a9fa69dfc5eb0a52e608b6a3b7c00d3ea960a12f74e3e263cdda33",
+     "flooded": 178
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_20_7",
+     "cells": 4489,
+     "features_sha256": "59fa023d27422caa7e95a1282375008779b2ee1b491eeae5998da779e726a70e",
+     "flooded": 139
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_19_8",
+     "cells": 4489,
+     "features_sha256": "b47ec8ccf4a8f91a19d56211b24fcbc44ff3290f60030f10de35ee18333f6d2c",
+     "flooded": 211
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_20_8",
+     "cells": 4489,
+     "features_sha256": "732b8b9fc53ed9b43bbd005535cae4dfb746f0b4c7baa260a50ec069d970c663",
+     "flooded": 475
+    },
+    {
+     "box": "unosat_fl20240826sdn#1_16_7",
+     "cells": 4489,
+     "features_sha256": "ff439c54a2976f03938298400c792e2eabe5bb362062474e7bec9c604b3f0515",
+     "flooded": 214
+    }
+   ],
+   "cluster": "unosat_fl20240826sdn",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_fl20250728nga#1_23_18",
+     "cells": 3729,
+     "features_sha256": "e903642930efd0cf1d5b99982310d181865655276471c8f469216002fa66f098",
+     "flooded": 1061
+    },
+    {
+     "box": "unosat_fl20250728nga#1_30_118",
+     "cells": 4489,
+     "features_sha256": "ed7a3747291641d7b75ca8831277fff4c4f6a8cb6c96a66e7651fc972fd0d871",
+     "flooded": 219
+    },
+    {
+     "box": "unosat_fl20250728nga#1_107_32",
+     "cells": 4489,
+     "features_sha256": "65426337bda6dfc9581a2343b8a12888f90f06ca44a35dec7d1749e6f79072dc",
+     "flooded": 438
+    },
+    {
+     "box": "unosat_fl20250728nga#1_103_3",
+     "cells": 4489,
+     "features_sha256": "a6bd1da401f26c3923b98377e90b548854e590b9462af5eb4de54cf99ac0d145",
+     "flooded": 125
+    },
+    {
+     "box": "unosat_fl20250728nga#1_30_148",
+     "cells": 4489,
+     "features_sha256": "839bc6d2cbc08f3ebd9287d940f24c0007d3df08af8f3eab685af6cceb36c144",
+     "flooded": 370
+    },
+    {
+     "box": "unosat_fl20250728nga#1_29_21",
+     "cells": 4489,
+     "features_sha256": "2269330edfdd59dd3be6ccfd6203aaa62c75a843ba126edff30cd732d1aefd42",
+     "flooded": 188
+    },
+    {
+     "box": "unosat_fl20250728nga#1_107_20",
+     "cells": 4489,
+     "features_sha256": "aab564ce4f776fb3a9ef31bc53bcc8cf8d8a3de49ca2941540a7ed0ce547ecdb",
+     "flooded": 1067
+    },
+    {
+     "box": "unosat_fl20250728nga#1_8_116",
+     "cells": 4489,
+     "features_sha256": "e22944785181f3429a4286df3744dc25c3da51adc973aa6773f7dcb9ddc1a247",
+     "flooded": 1059
+    },
+    {
+     "box": "unosat_fl20250728nga#1_34_114",
+     "cells": 4489,
+     "features_sha256": "574f864d9e1ea204d168505cb603f347e76a1b2c5e50a631533221e4ea170506",
+     "flooded": 770
+    },
+    {
+     "box": "unosat_fl20250728nga#1_4_3",
+     "cells": 4489,
+     "features_sha256": "abbf42225ca0aa92619ca19511aee5eeefc39c90955e7fec9970a53c86f13616",
+     "flooded": 230
+    }
+   ],
+   "cluster": "unosat_fl20250728nga",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_tc20220124moz#1_21_52",
+     "cells": 4489,
+     "features_sha256": "e2e881e8d9d9fb95ce51162ea6114bc7e27ad840dd1577bdd4b927a57dcbafef",
+     "flooded": 76
+    },
+    {
+     "box": "unosat_tc20220124moz#1_20_51",
+     "cells": 4489,
+     "features_sha256": "6d72d9902216552c02dc076f622b48080c53eabf44ce2a4fe1009a6dd8fbfd49",
+     "flooded": 650
+    },
+    {
+     "box": "unosat_tc20220124moz#1_107_75",
+     "cells": 4335,
+     "features_sha256": "1f277c1f5d74ca9dcd3deb06cdcf972d7a20a67ef6e852c4d259801dd2eeea27",
+     "flooded": 2009
+    },
+    {
+     "box": "unosat_tc20220124moz#1_44_67",
+     "cells": 3830,
+     "features_sha256": "489004e5ad9e24cf5aeedd422b5a2f7011ab3f366d6578fb005b604f9e03fad9",
+     "flooded": 1825
+    },
+    {
+     "box": "unosat_tc20220124moz#1_116_59",
+     "cells": 4489,
+     "features_sha256": "a36c54df9f55ad1bfef91d931ecf9c8755d88983968e598cb45b5c2f844d1e70",
+     "flooded": 417
+    },
+    {
+     "box": "unosat_tc20220124moz#1_88_39",
+     "cells": 4350,
+     "features_sha256": "bdad41f19f33003eaed36bb3b0c41a54f963f1ea5ddb8e7003ab937b0e13fcc5",
+     "flooded": 516
+    },
+    {
+     "box": "unosat_tc20220124moz#1_117_63",
+     "cells": 4489,
+     "features_sha256": "7d959e97cf4aaf2b1ee0b8bc0a12bb2a2dfd1acbf673c399b59251f8c231a0ee",
+     "flooded": 120
+    },
+    {
+     "box": "unosat_tc20220124moz#1_50_71",
+     "cells": 4489,
+     "features_sha256": "e262b6d904e97643c566943c6657c95217344ad1514e705cd8921891c728ead7",
+     "flooded": 217
+    },
+    {
+     "box": "unosat_tc20220124moz#1_109_66",
+     "cells": 4489,
+     "features_sha256": "320778fa5d9859169526263204dc6deff3756823bd05550053bd361cdc3aee47",
+     "flooded": 1335
+    },
+    {
+     "box": "unosat_tc20220124moz#1_105_72",
+     "cells": 4489,
+     "features_sha256": "ed4acf6f1ba793fd7f1730be9614445b9e0244a3463e51b557eb35731251bec5",
+     "flooded": 89
+    }
+   ],
+   "cluster": "unosat_tc20220124moz",
+   "type": "fluvial"
+  },
+  {
+   "boxes": [
+    {
+     "box": "unosat_tc20240328mdg#1_0_23",
+     "cells": 3035,
+     "features_sha256": "8e42fe591310222dc0f8a944eac2880dae98fa6b11d7ce9b2cad9e732fd15005",
+     "flooded": 83
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_3_23",
+     "cells": 3656,
+     "features_sha256": "21c0ea0c95f253588b73e7a7bd12f621262e00f3c0ee8995a7371ded641a2d76",
+     "flooded": 364
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_9_13",
+     "cells": 4489,
+     "features_sha256": "b0d6683bc20f90dbcc66ba69790431cdb95d1f58a403e4f8b448ed909f34566d",
+     "flooded": 179
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_1_22",
+     "cells": 4489,
+     "features_sha256": "f24461fd4447175237b90dcd6cf54de980716d95ac3ce6318664c6db94099926",
+     "flooded": 117
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_2_22",
+     "cells": 4489,
+     "features_sha256": "bd00b4a31527a7aa1a89750836cc80c740574f811d159f62bb8914cf5af8ab49",
+     "flooded": 173
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_10_12",
+     "cells": 4248,
+     "features_sha256": "cfc82721a13af5965bebcfa68dfdb00958feaa8ae52d45e1826dadb2b9bf1740",
+     "flooded": 144
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_8_11",
+     "cells": 4489,
+     "features_sha256": "3e3657d4a6f4cabdae6f6eeebfae765ba63e33bfd2352fbcd3cf64ee4605a6f8",
+     "flooded": 2149
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_8_13",
+     "cells": 4489,
+     "features_sha256": "1ddde0d89f6812845232cc4f263d973788beccbf6525b9d4baafa9c845911544",
+     "flooded": 874
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_9_16",
+     "cells": 4471,
+     "features_sha256": "d795460bfec08035c85eabba8b8d281eb62b4cef2839d460fefd7a9533707687",
+     "flooded": 397
+    },
+    {
+     "box": "unosat_tc20240328mdg#1_3_22",
+     "cells": 4303,
+     "features_sha256": "0c191f8b007ddd653114d6bd5619e480f9363bebfaba12c290c4101b1c98c771",
+     "flooded": 303
+    }
+   ],
+   "cluster": "unosat_tc20240328mdg",
+   "type": "fluvial"
+  }
+ ],
+ "training_skipped": {
+  "ems_emsr086#4_6_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr637#12_2_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr637#17_16_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "gfd_4221#3_3_5": "fewer than 50 flooded or 50 dry cells with every input"
+ },
+ "walk_vs_lightgbm_max_abs_diff": 0.0
+}

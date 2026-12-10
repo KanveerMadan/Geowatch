@@ -374,6 +374,7 @@ button.flrow-main { cursor: pointer; border-radius: var(--r-control); }
 .flrow-main { grid-template-areas: 'name val' 'blurb meter' 'scope scope'; }
 .flrow-scope-note { grid-area: scope; font-size: var(--t-caption-size); line-height: var(--t-caption-lh); color: var(--c-trust-validated); text-wrap: pretty; }
 .fldetail { grid-column: 1 / -1; margin: 0 var(--s-3) var(--s-2); text-wrap: pretty; }
+.flnotes { margin: var(--s-2) var(--s-3); padding-left: 1.1em; text-wrap: pretty; }
 .fllegend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
 .fllegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 .flrow-failed .flrow-val { color: var(--c-text2); }

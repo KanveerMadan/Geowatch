@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowSquareOut, Printer } from '@phosphor-icons/react'
 import { color } from '../design/tokens.js'
 import { TRUST, fmtPct1, fractionRows, groundSummary, trustOf } from '../lib/contract.js'
-import { floodRows, floodSummary } from '../lib/flood.js'
+import { contextNotes, floodRows, floodSummary } from '../lib/flood.js'
 import { changeRows, changeSummary } from '../lib/change.js'
 import { historyStates, historyText, num, periodText, stateName, summaryOf } from '../lib/changeHistory.js'
 import { DynamicWorldCredit } from '../components/ChangeHistory.jsx'
@@ -156,15 +156,16 @@ export default function ReportPage({ resultId, name }) {
                 <th scope="row">{x.name}</th>
                 <td><Badge of={x.trust.key} /></td>
                 <td className="rmuted">
-                  {x.record?.scale_label ? `Shown as a ${x.record.scale_label}. ` : ''}
-                  {x.available ? x.text : x.reason} {x.method} {x.recordText} {x.also ? `${x.also}. ` : ''}
-                  {x.record && <a href={x.record.url}>{x.record.record_30m ? '250 m test record' : 'Test record'}</a>}
+                  {x.scale ? `${x.scale} ` : ''}
+                  {x.available ? x.text : x.reason} {x.method} {x.strength} {x.recordText} {x.also ? `${x.also}. ` : ''}
+                  {x.record && <a href={x.record.url}>{x.link}</a>}
                   {x.record?.record_30m && <>{' · '}<a href={x.record.record_30m.url}>30 m test record ({x.record.record_30m.outcome})</a></>}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        {contextNotes(o.susceptibility).map((n) => <p key={n.key} className="rcap"><strong>{n.name}:</strong> {n.text}</p>)}
         <p className="rcap">An unavailable type, or ground outside the top 25 %, does not mean the place is safe.</p>
       </section>
 

@@ -1,7 +1,7 @@
 export const scenes = [
   {hash:'earth',name:'Earth',eyebrow:'Earth observation',title:'GeoWatch',line:'See what the ground is made of, where water goes, and how places change.'},
   {hash:'land',name:'Land',eyebrow:'Surface composition',title:'Land classification',line:'Every patch of ground, sorted into what it really is.'},
-  {hash:'water',name:'Water',eyebrow:'Ocean dynamics',title:'Floods',line:'Nine kinds of flood, one water system.'},
+  {hash:'water',name:'Water',eyebrow:'Ocean dynamics',title:'Floods',line:'Eight kinds of flood, one water system.'},
   {hash:'change',name:'Change',eyebrow:'The Dubai coast',title:'Change detection',line:'Watch Palm Jumeirah emerge from the Gulf.'},
   {hash:'start',name:'Explorer',title:'',line:''},
 ]
@@ -15,7 +15,6 @@ export const floods=[
   ['Waterlogging','Shallow pools spread and linger.'],['Flash flood','A narrow torrent accelerates.'],
   ['Coastal surge','A long wave front pushes ahead.'],['Glacial lake outburst','A sudden release sends a pulse downstream.'],
   ['Dam / embankment breach','Stored water fans through a gap.'],['Snowmelt / ice jam','Ice fragments thaw into dark water.'],
-  ['Compound','Two flows meet and amplify.'],
 ]
 export const transitions=[['Water → land','#f1c582'],['Coastal development','#b2dcd5']]
 export const credits=[

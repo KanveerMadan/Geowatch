@@ -213,7 +213,9 @@ const gone = (reason, extra = {}) => out(null, 'unavailable', 'unavailable', { r
 const hz = {
   fluvial: gone('validation in progress'), coastal: gone('mean AUC 0.62, bar 0.70'),
   waterlogging: out({ kind: 'ranking', cells: 10, cell_m: 30, top10_cells: 1 }, 'available', 'validated_baseline', { record: { outcome: 'validated_baseline' } }),
-  tsunami: gone('out of scope', { offered: false }),
+  tsunami: out(null, 'not_applicable', 'unavailable', { reason: 'untested context, not a score', offered: false,
+    context: 'Low coastal ground in a region with recorded tsunamis. Tsunami flooding is not assessed here.' }),
+  embankment_dam_breach: out(null, 'not_applicable', 'unavailable', { offered: false, context: null }),
 }
 test('a flood type is its record: unavailable keeps its reason and never a number', () => {
   const rows = F.floodRows(hz)
@@ -222,6 +224,22 @@ test('a flood type is its record: unavailable keeps its reason and never a numbe
   assert.equal(rows[0].reason, 'validation in progress')
   assert.equal(rows[1].reason, 'mean AUC 0.62, bar 0.70')
   assert.equal(rows[2].available, true)
+})
+test('context notes are never rows and appear only when they fired', () => {
+  const notes = F.contextNotes(hz)
+  assert.deepEqual(notes.map((n) => [n.key, n.name]), [['tsunami', 'Tsunami']])
+  assert.match(notes[0].text, /not assessed here\.$/)
+  assert.doesNotMatch(JSON.stringify(notes), /safe/i)
+})
+test('strength and scale labels read from the record', () => {
+  const rec = { outcome: 'validated', strength: 'validated, few events (n = 3)', ships: 'baseline', n_events: 3,
+    ship_note: 'the trained model beat elevation on 1 of 3 test events; no evidence it beats elevation',
+    means: { candidate: 0.797, baseline: 0.783 } }
+  assert.equal(F.strengthText(rec), 'Validated, few events (n = 3); the trained model beat elevation on 1 of 3 test events; no evidence it beats elevation.')
+  assert.match(F.recordText(rec), /mean AUC 0\.78,/)
+  assert.equal(F.scaleText({ scale_label: 'validated on 30 m cells in 8 km areas; not tested in 2 km areas' }),
+    'Validated on 30 m cells in 8 km areas; not tested in 2 km areas.')
+  assert.match(F.scaleText({ scale_label: 'neighbourhood-scale ranking (proven at 250 m, not at 30 m)' }), /^Shown as a neighbourhood/)
 })
 test('a score without a passing record is not shown', () => {
   for (const k of ['failed', 'placeholder', 'unvalidated', 'unavailable', 'great']) {

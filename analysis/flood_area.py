@@ -24,6 +24,7 @@ import numpy as np
 
 from analysis import contract as C
 from analysis import flood_records as R
+from analysis.flood_context import SOURCES as X_SOURCES
 from validation import grid as G
 from validation import protocol as P
 
@@ -58,6 +59,46 @@ METHOD = {
     "debris_flow_glof": "If this lake failed, water would run here (LAHARZ section from its volume, down the steepest "
                         "path). Small patches cut off from the path are artefacts of the tested method: 12 % and 7 % "
                         "of the cells in its two test events, and none of them flooded.",
+}
+
+
+# FLOOD_30M_B_PLAN.md: the texts of whichever part B method a passed record ships.
+METHOD.update({
+    "fluvial_30mb_model": "Low ground, corrected by a model trained at 30 m on other river floods (height above "
+                          "drainage, distance to channels, upstream area, slope, relief, past water, built-up share, sink "
+                          "depth, flow accumulation, upstream area of the nearest channel), ranks higher. 30 m cells, "
+                          "scored in the 2 km box centred on the area as in its test.",
+    "fluvial_30mb_baseline": "Lower ground ranks higher (FABDEM elevation, 30 m cells), scored in the 2 km box centred "
+                             "on the area as in its test. No rain, river or drainage data is used, and it doesn't say "
+                             "whether this kind of flood can happen here.",
+    "flash_flood_30mb_model": "Low ground, corrected by a model trained at 30 m on other flash floods (height above "
+                              "drainage, distance to channels, upstream area, slope, relief, past water, built-up share, "
+                              "sink depth, flow accumulation, stream power, upstream slope, the highest 3-hour rain on "
+                              "record), ranks higher. 30 m "
+                              "cells, scored in the 2 km box centred on the area as in its test.",
+    "flash_flood_30mb_baseline": "Lower ground ranks higher (FABDEM elevation, 30 m cells), scored in the 2 km box "
+                                 "centred on the area as in its test. No rain, river or drainage data is used, and it "
+                                 "doesn't say whether this kind of flood can happen here.",
+    "coastal_30mb_model": "Ground that connects to the sea below the area's highest sea level of 2005–2024 (GTSM), "
+                          "corrected by a model trained at 30 m on other coastal floods (distance to the coast, height "
+                          "below that sea level, connection to the sea, height above drainage, slope, relief, past water, "
+                          "built-up share, sink depth, flow accumulation), ranks "
+                          "higher. 30 m cells, scored in the 2 km box centred on the area as in its test.",
+    "coastal_30mb_baseline": "Ground that connects to the sea below the area's highest sea level of 2005–2024 (GTSM) "
+                             "ranks first, the lowest highest; other ground ranks below it. 30 m cells, scored in the "
+                             "2 km box centred on the area as in its test.",
+})
+_TERRAIN = ["FABDEM v1-2 elevation", "MERIT Hydro", "JRC Global Surface Water 1.4"]
+SOURCES_30MB = {
+    "fluvial": ["frozen part B river model (validation/v30mb/models/fluvial.npz)", *_TERRAIN, "GHSL built-up"],
+    "flash_flood": ["frozen part B flash flood model (validation/v30mb/models/flash_flood.npz)", *_TERRAIN,
+                    "GHSL built-up", "IMERG V07"],
+    "coastal": ["frozen part B coastal model (validation/v30mb/models/coastal.npz)", *_TERRAIN, "GHSL built-up",
+                "GTSM v3 ERA5 reanalysis, daily maximum total water level 2005–2024 (Copernicus CDS)",
+                "Natural Earth coastline"],
+    "fluvial_baseline": _TERRAIN, "flash_flood_baseline": _TERRAIN,
+    "coastal_baseline": [*_TERRAIN, "GTSM v3 ERA5 reanalysis, daily maximum total water level 2005–2024 (Copernicus CDS)",
+                         "Natural Earth coastline"],
 }
 
 
@@ -388,17 +429,62 @@ def rain_30m(bbox) -> dict:
                     "JRC Global Surface Water", "SoilGrids clay", "GHSL built-up"])
 
 
+COASTLINE_ZIP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "flood",
+                             "ne_10m_coastline.zip")
+
+
+@functools.lru_cache(maxsize=1)
+def _coastline():
+    """The Natural Earth 10 m coastline that part B was tested with (same file), from the app's data folder."""
+    import pyogrio
+    return pyogrio.read_dataframe(f"/vsizip/{COASTLINE_ZIP}")
+
+
+def sea_near(bbox) -> bool:
+    """Whether part B's coastal window (the 2 km box plus its 3 km margin) holds sea: the same sea mask it uses."""
+    from validation.v21 import features as F21
+    from validation.v30mb import features as FB
+    from validation.v30mb import protocol as PB
+    w, s, e, n = bbox
+    win, _, _ = F21.fine_grid(G.box_grid((w + e) / 2, (s + n) / 2, PB.BOX_SIDE_M, PB.CELL_M))
+    return bool(FB.sea_mask(win).any())
+
+
+def part_b(module, bbox, ship) -> dict:
+    """A type that passed under FLOOD_30M_B_PLAN.md (results_30m_b/<type>.json), on the 2 km box centred on the area
+    as in its test: the frozen model, or its baseline when that is what the record ships."""
+    from validation.v30mb import area as VB
+    from validation.v30mb import typing3
+    typing3.coastline = _coastline     # the research cache path does not exist on the server; same file, app copy
+    try:
+        g, sc, ok, base = VB.area_score(module, bbox)
+    except VB.Missing as ex:
+        if module == "coastal" and not sea_near(bbox):
+            raise NotApplicable("there is no sea within the 8 km window the test used") from ex
+        raise Missing(str(ex)) from ex
+    return ranking(sc if ship == "model" else base, g, bbox, ok, 30.0, METHOD[f"{module}_30mb_{ship}"],
+                   SOURCES_30MB[module] if ship == "model" else SOURCES_30MB[f"{module}_baseline"])
+
+
 CANDIDATE = {"coastal": coastal, "waterlogging": waterlogging, "debris_flow_glof": glof, "fluvial": river_v2,
              "snowmelt_ice_jam": snowmelt_v21, "pluvial": rain_30m}
 
 
-def compute(module, outcome, bbox, shared=None) -> dict:
-    """The shipped method of a passed type."""
-    if outcome == R.BASELINE:
+def compute(module, rec, bbox, shared=None) -> dict:
+    """The shipped method of a passed type: the model, or the baseline when the record ships the baseline."""
+    if R.is_v30mb(rec):
+        return part_b(module, bbox, R.ships(rec))
+    if R.ships(rec) == "baseline":
         return by_elevation(bbox, CELL[module], shared)
     if module not in CANDIDATE:
         raise Missing("the method that passed is not in the app")
     return CANDIDATE[module](bbox)
+
+
+def context(bbox, terrain_250) -> dict:
+    """M7 and M11 notes (analysis/flood_context.py): {module: text or None}."""
+    from analysis import flood_context as X
+    return {"embankment_dam_breach": X.dam(bbox), "tsunami": X.tsunami(bbox, terrain_250)}
 
 
 def outputs(bbox, mv, stage, root=None) -> dict:
@@ -413,12 +499,12 @@ def outputs(bbox, mv, stage, root=None) -> dict:
     for fid, t in C.FLOOD_TAXONOMY.items():
         m = t["module"]
         rec = R.load(R.record_name(m), root)
-        if m in R.NOT_OFFERED or rec is None or rec["outcome"] not in (R.VALIDATED, R.BASELINE):
+        if m in R.CONTEXT or rec is None or rec["outcome"] not in (R.VALIDATED, R.BASELINE):
             continue
 
         def work(m=m, rec=rec):
             try:
-                return compute(m, rec["outcome"], bbox, shared)
+                return compute(m, rec, bbox, shared)
             except (Missing, NotApplicable) as ex:
                 return {"absent": "not_applicable" if isinstance(ex, NotApplicable) else "unavailable", "reason": str(ex)}
         o = stage(f"flood:{m}", work)
@@ -436,4 +522,11 @@ def outputs(bbox, mv, stage, root=None) -> dict:
         out[m] = C.output(v["value"], validation_status=rec["outcome"],
                           coverage=C.coverage(min(1.0, v["observed"]), "share of the area's cells that could be ranked"),
                           data_sources=v["sources"], model_version=mv, spatial=True, reason=rec["reason"], **extra, **base)
+    o = stage("flood:context", lambda: context(bbox, lambda b: shared(b, 250.0)))
+    for m in R.CONTEXT:
+        if o["status"] == "ok":
+            out[m]["context"] = o["value"][m]
+            out[m]["data_sources"] = X_SOURCES[m]
+        elif o["status"] != "pending":
+            out[m]["reason"] = f"{R.CONTEXT_REASON}; it could not be checked here"
     return out

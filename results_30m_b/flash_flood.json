@@ -1,0 +1,2654 @@
+{
+ "baseline": "elevation",
+ "boxes": [
+  {
+   "baseline_auc": 0.8265890613451589,
+   "box": "ems_emsr079#1_5_16",
+   "cluster": "ems_emsr079",
+   "dry": 4323,
+   "features_sha256": "62fc8709127d6a1ef38035d3b37dc918c48fe2fc4b26bf738f9539cdc534a718",
+   "flooded": 164,
+   "lonlat_bounds": [
+    21.24520747880136,
+    44.036720898465305,
+    21.269999697300676,
+    44.05460324603304
+   ],
+   "method_auc": 0.702683603865879,
+   "relief_m": 10.019996643066406
+  },
+  {
+   "baseline_auc": 0.906902259219618,
+   "box": "ems_emsr079#1_6_16",
+   "cluster": "ems_emsr079",
+   "dry": 4283,
+   "features_sha256": "628117c0f0a41db7c6f9c8de7df0bf699577237ff5b057b6d2395a0856ebf2ce",
+   "flooded": 202,
+   "lonlat_bounds": [
+    21.270293150359315,
+    44.03665888312741,
+    21.295092817033492,
+    44.054546621017856
+   ],
+   "method_auc": 0.8702780738031777,
+   "relief_m": 15.779998779296875
+  },
+  {
+   "baseline_auc": 0.9852046518652772,
+   "box": "ems_emsr079#1_6_17",
+   "cluster": "ems_emsr079",
+   "dry": 4414,
+   "features_sha256": "32291ad5e5b993e1155e21e6e960969f7767c2eed19f852231cda0f8cc72f737",
+   "flooded": 75,
+   "lonlat_bounds": [
+    21.270375450992752,
+    44.0547555520905,
+    21.295182724450907,
+    44.07264327155872
+   ],
+   "method_auc": 0.9591874339223683,
+   "relief_m": 96.22000122070312
+  },
+  {
+   "baseline_auc": 0.8350152839622655,
+   "box": "ems_emsr079#1_7_14",
+   "cluster": "ems_emsr079",
+   "dry": 4307,
+   "features_sha256": "75c3ca51ec2d56a4c20ed2fe7573225073e2a193ae392c474534656f610dde84",
+   "flooded": 157,
+   "lonlat_bounds": [
+    21.29519911992809,
+    44.00039793402634,
+    21.319991021581366,
+    44.018291088934426
+   ],
+   "method_auc": 0.8287057508218735,
+   "relief_m": 7.739997863769531
+  },
+  {
+   "baseline_auc": 0.9601129442012795,
+   "box": "ems_emsr079#1_7_16",
+   "cluster": "ems_emsr079",
+   "dry": 4415,
+   "features_sha256": "60ff338deddd9f98c834afbe3423714b2d91a43866af87f567c5d51cb33fa0b1",
+   "flooded": 74,
+   "lonlat_bounds": [
+    21.295378744974663,
+    44.03659136030418,
+    21.320185852696735,
+    44.054484485063206
+   ],
+   "method_auc": 0.9480364849560773,
+   "relief_m": 47.80999755859375
+  },
+  {
+   "baseline_auc": 0.8728161837402084,
+   "box": "ems_emsr079#1_8_14",
+   "cluster": "ems_emsr079",
+   "dry": 4383,
+   "features_sha256": "980cfac063082c54429d7abf821ac49e7a1874c492742f131b203ef1b71e5b77",
+   "flooded": 75,
+   "lonlat_bounds": [
+    21.320269376127925,
+    44.00032499541267,
+    21.345068697836783,
+    44.018223526973735
+   ],
+   "method_auc": 0.8361259411362081,
+   "relief_m": 19.87000274658203
+  },
+  {
+   "baseline_auc": 0.8096955128205128,
+   "box": "ems_emsr079#1_8_5",
+   "cluster": "ems_emsr079",
+   "dry": 4320,
+   "features_sha256": "a1170701aaccacc55a6a7aaa53c3dac16ac9c48056f7766fe726c2846b68db02",
+   "flooded": 169,
+   "lonlat_bounds": [
+    21.31939691258505,
+    43.837452131298804,
+    21.34412809645262,
+    43.85535076940202
+   ],
+   "method_auc": 0.7315999616480385,
+   "relief_m": 104.0
+  },
+  {
+   "baseline_auc": 0.9564457161023685,
+   "box": "ems_emsr079#1_8_7",
+   "cluster": "ems_emsr079",
+   "dry": 4427,
+   "features_sha256": "56667420f4c9993b1b5543270306b3a6291e72384d7d8720e6db9be6fdb428e6",
+   "flooded": 54,
+   "lonlat_bounds": [
+    21.319590160039485,
+    43.873646505271445,
+    21.344336436064392,
+    43.89154511951887
+   ],
+   "method_auc": 0.8964435408980247,
+   "relief_m": 52.88999938964844
+  },
+  {
+   "baseline_auc": 0.8129981676591846,
+   "box": "ems_emsr079#1_9_7",
+   "cluster": "ems_emsr079",
+   "dry": 4366,
+   "features_sha256": "e1fd7effb16d2a6e1f10baa5f154a3f953c1529b0724474f3926f73962a19675",
+   "flooded": 120,
+   "lonlat_bounds": [
+    21.34460715976541,
+    43.87356841019666,
+    21.36936080051678,
+    43.89147237406641
+   ],
+   "method_auc": 0.8086377691250572,
+   "relief_m": 8.239997863769531
+  },
+  {
+   "baseline_auc": 0.8806420942610712,
+   "box": "ems_emsr079#1_9_8",
+   "cluster": "ems_emsr079",
+   "dry": 4379,
+   "features_sha256": "3f1b6a2cba37630155d695aa7710a8dc67f85fc964bf993dbf18f35bbec4269a",
+   "flooded": 104,
+   "lonlat_bounds": [
+    21.344711492699073,
+    43.89166546152431,
+    21.369472696993686,
+    43.90956941686599
+   ],
+   "method_auc": 0.811409787974072,
+   "relief_m": 15.410003662109375
+  },
+  {
+   "baseline_auc": 0.9932093094472516,
+   "box": "ems_emsr087#1_14_7",
+   "cluster": "ems_emsr087",
+   "dry": 4354,
+   "features_sha256": "71908216bfd9d748147eab3a6e87264ed7026168f483ecd82aeb17dedb07519e",
+   "flooded": 135,
+   "lonlat_bounds": [
+    18.32821011742699,
+    44.62454475685311,
+    18.35396031713761,
+    44.642931456240944
+   ],
+   "method_auc": 0.9543927252930469,
+   "relief_m": 277.2099914550781
+  },
+  {
+   "baseline_auc": 0.988195350635542,
+   "box": "ems_emsr087#1_15_8",
+   "cluster": "ems_emsr087",
+   "dry": 4356,
+   "features_sha256": "39ce127cc7091aa8472ddce005125a1df94819e9b106cd6042986a2a33d5c7b5",
+   "flooded": 133,
+   "lonlat_bounds": [
+    18.352705651191396,
+    44.64321000575378,
+    18.378457374718778,
+    44.661591838699195
+   ],
+   "method_auc": 0.9722412090833144,
+   "relief_m": 152.52000427246094
+  },
+  {
+   "baseline_auc": 0.5551381733021077,
+   "box": "ems_emsr087#1_17_21",
+   "cluster": "ems_emsr087",
+   "dry": 3050,
+   "features_sha256": "2f72a2ec7223cf9fc3e162a3e5547a03141555341b61ebecdf644416ee5c1049",
+   "flooded": 70,
+   "lonlat_bounds": [
+    18.392799261192398,
+    44.8793604308039,
+    18.4186479234915,
+    44.897735664825746
+   ],
+   "method_auc": 0.5352857142857143,
+   "relief_m": 54.28999328613281
+  },
+  {
+   "baseline_auc": 0.6984610417349666,
+   "box": "ems_emsr087#1_17_32",
+   "cluster": "ems_emsr087",
+   "dry": 2314,
+   "features_sha256": "6a31210ad2b8a7bff2fc22502e8ea246e2cb8f6ebc14ba5b7c8e51090bcee44a",
+   "flooded": 2175,
+   "lonlat_bounds": [
+    18.383761389181277,
+    45.078186820844735,
+    18.40970497684308,
+    45.09656524440683
+   ],
+   "method_auc": 0.6868061474880537,
+   "relief_m": 9.680000305175781
+  },
+  {
+   "baseline_auc": 0.7471387875159188,
+   "box": "ems_emsr087#1_6_32",
+   "cluster": "ems_emsr087",
+   "dry": 3408,
+   "features_sha256": "e9e3d3eef211b7f539ac9545e5e22c304d063362703df82aff1c6e89dd482582",
+   "flooded": 741,
+   "lonlat_bounds": [
+    18.103104791713488,
+    45.071411732889835,
+    18.129126471221316,
+    45.08984766826448
+   ],
+   "method_auc": 0.670392519308383,
+   "relief_m": 38.849998474121094
+  },
+  {
+   "baseline_auc": 0.7725790535623718,
+   "box": "ems_emsr087#4_4_3",
+   "cluster": "ems_emsr087",
+   "dry": 449,
+   "features_sha256": "dc1a40ba92037ed831c0f220ab647bf3d726b2dbf4deb9b0c2ab7edfdcedb2ee",
+   "flooded": 4040,
+   "lonlat_bounds": [
+    18.720292894382677,
+    44.96549218610103,
+    18.746086164446925,
+    44.98380039125795
+   ],
+   "method_auc": 0.7407395973450351,
+   "relief_m": 7.8000030517578125
+  },
+  {
+   "baseline_auc": 0.7539939375465691,
+   "box": "ems_emsr087#4_6_2",
+   "cluster": "ems_emsr087",
+   "dry": 1995,
+   "features_sha256": "b551288719bac495825b92388bd9de9a40af43b1c876ec44760aabe5c96ef8eb",
+   "flooded": 2072,
+   "lonlat_bounds": [
+    18.771944914580562,
+    44.948417465887914,
+    18.797715233581943,
+    44.96671486415301
+   ],
+   "method_auc": 0.679998500111282,
+   "relief_m": 22.480003356933594
+  },
+  {
+   "baseline_auc": 0.8852952151324665,
+   "box": "ems_emsr087#5_3_5",
+   "cluster": "ems_emsr087",
+   "dry": 4410,
+   "features_sha256": "bfc925a8b467dc82367503ebaf9280b39fbdae44af786b449a3445896dbcaddb",
+   "flooded": 79,
+   "lonlat_bounds": [
+    19.213647182027035,
+    44.7612594086957,
+    19.239202861866545,
+    44.779463909805635
+   ],
+   "method_auc": 0.8778854157696834,
+   "relief_m": 5.3600006103515625
+  },
+  {
+   "baseline_auc": 0.4091886016682405,
+   "box": "ems_emsr087#5_7_3",
+   "cluster": "ems_emsr087",
+   "dry": 4236,
+   "features_sha256": "46e642b31909d1ca436a22ba56eeadf20f94dafd00aae970c621abe66846b69e",
+   "flooded": 96,
+   "lonlat_bounds": [
+    19.316274038413674,
+    44.72662881798583,
+    19.341783966585858,
+    44.74481169770049
+   ],
+   "method_auc": 0.45355042099464904,
+   "relief_m": 11.099998474121094
+  },
+  {
+   "baseline_auc": 0.9316949300145672,
+   "box": "ems_emsr087#7_12_8",
+   "cluster": "ems_emsr087",
+   "dry": 4432,
+   "features_sha256": "8e94b6830acbeaefeac055cdbcf6b99539e0f8597762ba6b09d66ed7cc4d4fcf",
+   "flooded": 57,
+   "lonlat_bounds": [
+    19.45904410398305,
+    44.93656782988042,
+    19.48460631267226,
+    44.95472126179363
+   ],
+   "method_auc": 0.8714987491291405,
+   "relief_m": 24.599998474121094
+  },
+  {
+   "baseline_auc": 0.38449910475799115,
+   "box": "ems_emsr174#1_7_4",
+   "cluster": "ems_emsr174",
+   "dry": 4396,
+   "features_sha256": "0e803479c6db902d1192cf84484ae960a789f17d0c93f10128cb8dcd697f894e",
+   "flooded": 93,
+   "lonlat_bounds": [
+    21.489569433500026,
+    42.01561930918436,
+    21.513625850209067,
+    42.033556262689885
+   ],
+   "method_auc": 0.6340539297699767,
+   "relief_m": 63.17999267578125
+  },
+  {
+   "baseline_auc": 0.8783954886820193,
+   "box": "ems_emsr174#1_8_3",
+   "cluster": "ems_emsr174",
+   "dry": 4102,
+   "features_sha256": "8f8fbe6ab9701a14102ddb9630d9e016fa4c9d2641772d5f4426bd7133865202",
+   "flooded": 387,
+   "lonlat_bounds": [
+    21.513699000015198,
+    41.99740556739482,
+    21.537755153302907,
+    42.01534749942155
+   ],
+   "method_auc": 0.8311093599013275,
+   "relief_m": 12.860000610351562
+  },
+  {
+   "baseline_auc": 0.7921908145317307,
+   "box": "ems_emsr174#1_9_3",
+   "cluster": "ems_emsr174",
+   "dry": 3571,
+   "features_sha256": "140cfc3b6f34a73164bef4bc8343bae7165613d1e462df498358e78aa8d46a9e",
+   "flooded": 918,
+   "lonlat_bounds": [
+    21.53796720771428,
+    41.99728934862089,
+    21.562030000595716,
+    42.015236265012945
+   ],
+   "method_auc": 0.788171051114369,
+   "relief_m": 12.649993896484375
+  },
+  {
+   "baseline_auc": 0.969632810757963,
+   "box": "ems_emsr174#1_9_4",
+   "cluster": "ems_emsr174",
+   "dry": 4152,
+   "features_sha256": "e4f35ec771f942b51a6c07495d42b431e9bdd60ee65755d3010d620721e80c4c",
+   "flooded": 337,
+   "lonlat_bounds": [
+    21.538119743179315,
+    42.015391858197205,
+    21.562189457597984,
+    42.03333879000879
+   ],
+   "method_auc": 0.9644249241007873,
+   "relief_m": 125.31999206542969
+  },
+  {
+   "baseline_auc": 0.2947612847389915,
+   "box": "ems_emsr185#12_2_1",
+   "cluster": "ems_emsr185",
+   "dry": 4243,
+   "features_sha256": "b7d25de976272969a28cbc54d845ce7c79f8cac4ea61bfeb4951611211c13019",
+   "flooded": 61,
+   "lonlat_bounds": [
+    -73.74463792969995,
+    18.200242546963455,
+    -73.72578765978487,
+    18.218257720460077
+   ],
+   "method_auc": 0.4237838213759983,
+   "relief_m": 53.68000030517578
+  },
+  {
+   "baseline_auc": 0.9031596093655953,
+   "box": "ems_emsr185#34_2_1",
+   "cluster": "ems_emsr185",
+   "dry": 2769,
+   "features_sha256": "e323a34b742b739520559d3d5a1d5ef78eca04fd94111602e01fa537f8f37582",
+   "flooded": 96,
+   "lonlat_bounds": [
+    -73.61947625827626,
+    18.054425923930037,
+    -73.60063088140237,
+    18.07245162250559
+   ],
+   "method_auc": 0.842356220657277,
+   "relief_m": 26.6200008392334
+  },
+  {
+   "baseline_auc": 0.8794710791459097,
+   "box": "ems_emsr205#1_1_5",
+   "cluster": "ems_emsr205",
+   "dry": 3586,
+   "features_sha256": "eb432a7b0c1ecba3470630b39a5ec781d50797cc3f6a5a4b263b0acd3a261764",
+   "flooded": 383,
+   "lonlat_bounds": [
+    79.98571948835739,
+    6.473726224193131,
+    80.00365968843381,
+    6.49167031762295
+   ],
+   "method_auc": 0.9143652643948981,
+   "relief_m": 31.28000020980835
+  },
+  {
+   "baseline_auc": 0.5722997589339204,
+   "box": "ems_emsr205#1_4_1",
+   "cluster": "ems_emsr205",
+   "dry": 4307,
+   "features_sha256": "962c3be64050bb2bfeda9e5b2061acb4ed94f1ebd15a5b2e1774c420391426cc",
+   "flooded": 81,
+   "lonlat_bounds": [
+    80.04038571003298,
+    6.401111211756542,
+    80.05832134920914,
+    6.419053346381902
+   ],
+   "method_auc": 0.48383481384023136,
+   "relief_m": 20.510000228881836
+  },
+  {
+   "baseline_auc": 0.8870459003443746,
+   "box": "ems_emsr205#1_5_4",
+   "cluster": "ems_emsr205",
+   "dry": 3936,
+   "features_sha256": "1ef80f27e91e734206e151bebff8bf6aeee2a386e5b004566d0bb14e7d14ea66",
+   "flooded": 229,
+   "lonlat_bounds": [
+    80.05845914987741,
+    6.4556858619630795,
+    80.07639644267923,
+    6.473627697010024
+   ],
+   "method_auc": 0.870758001384599,
+   "relief_m": 53.739999294281006
+  },
+  {
+   "baseline_auc": 0.91485318217568,
+   "box": "ems_emsr205#1_6_3",
+   "cluster": "ems_emsr205",
+   "dry": 4342,
+   "features_sha256": "6158e5688f270c4dae4a2270448628a572378e023666d093936c6af061bd1c19",
+   "flooded": 147,
+   "lonlat_bounds": [
+    80.07666821016088,
+    6.437538708218444,
+    80.09460422614222,
+    6.455479917595886
+   ],
+   "method_auc": 0.8574334846789936,
+   "relief_m": 116.66999816894531
+  },
+  {
+   "baseline_auc": 0.7699946436086773,
+   "box": "ems_emsr205#3_4_2",
+   "cluster": "ems_emsr205",
+   "dry": 4430,
+   "features_sha256": "8cd0b423427d049a8f0e076d6466c9a9fe8929b98a3c10e2a7463461d140140f",
+   "flooded": 59,
+   "lonlat_bounds": [
+    80.38706353878426,
+    6.799735529369855,
+    80.40500422894971,
+    6.8176680637455584
+   ],
+   "method_auc": 0.7321383479358764,
+   "relief_m": 728.0800170898438
+  },
+  {
+   "baseline_auc": 0.9210082644628099,
+   "box": "ems_emsr205#4_2_4",
+   "cluster": "ems_emsr205",
+   "dry": 4114,
+   "features_sha256": "a54b6af626baed33f1151e66b552df325123c63212c763eec59508b26a89e12d",
+   "flooded": 375,
+   "lonlat_bounds": [
+    80.25333743615252,
+    6.7277475681677235,
+    80.27127964390529,
+    6.745684330892337
+   ],
+   "method_auc": 0.8946955112623561,
+   "relief_m": 142.8000030517578
+  },
+  {
+   "baseline_auc": 0.8712362802120915,
+   "box": "ems_emsr205#4_4_3",
+   "cluster": "ems_emsr205",
+   "dry": 4188,
+   "features_sha256": "b717a3d1cf42b7dbca9bfc09b53d49fe305edccc537845ca1465eecfc87e364a",
+   "flooded": 301,
+   "lonlat_bounds": [
+    80.289737807102,
+    6.709620536049101,
+    80.30767808954502,
+    6.727556052260675
+   ],
+   "method_auc": 0.912577701834382,
+   "relief_m": 141.47999572753906
+  },
+  {
+   "baseline_auc": 0.9904050185061827,
+   "box": "ems_emsr205#5_2_0",
+   "cluster": "ems_emsr205",
+   "dry": 4277,
+   "features_sha256": "bb5d9d13b49b946280c80506df39c3c76796379a9d8f7f4f1cf8c7dbd34d4ecf",
+   "flooded": 212,
+   "lonlat_bounds": [
+    80.35066031709248,
+    6.655160515271377,
+    80.36859641944002,
+    6.673093878650108
+   ],
+   "method_auc": 0.9823231766226548,
+   "relief_m": 158.44000244140625
+  },
+  {
+   "baseline_auc": 0.9242251981006306,
+   "box": "ems_emsr205#5_3_2",
+   "cluster": "ems_emsr205",
+   "dry": 4335,
+   "features_sha256": "301b052f23c79ab715bf3609541cb4c322567e5c75826c2f956d914fa1f934cb",
+   "flooded": 154,
+   "lonlat_bounds": [
+    80.36879823523442,
+    6.6915471095448,
+    80.38673519081685,
+    6.709479974077428
+   ],
+   "method_auc": 0.9293683248700549,
+   "relief_m": 155.10000610351562
+  },
+  {
+   "baseline_auc": 0.8915292279148533,
+   "box": "ems_emsr205#5_3_4",
+   "cluster": "ems_emsr205",
+   "dry": 4341,
+   "features_sha256": "7ee76f1fdba3782be142909d752bd8bcb3e66d7b05a660fed20508bf927f3281",
+   "flooded": 148,
+   "lonlat_bounds": [
+    80.36875128863223,
+    6.727910103839326,
+    80.3866897006379,
+    6.745843065950968
+   ],
+   "method_auc": 0.876457660148054,
+   "relief_m": 74.63000297546387
+  },
+  {
+   "baseline_auc": 0.9849695953625824,
+   "box": "ems_emsr231#3_10_4",
+   "cluster": "ems_emsr231",
+   "dry": 4240,
+   "features_sha256": "01b198e9da2d24297f0c91788b098a4f0c6f086bb5b56b264ef6e0a8967c3295",
+   "flooded": 249,
+   "lonlat_bounds": [
+    -7.508744029510803,
+    54.80664860319994,
+    -7.477280747652577,
+    54.82481855983923
+   ],
+   "method_auc": 0.9836601121467,
+   "relief_m": 88.83000183105469
+  },
+  {
+   "baseline_auc": 0.9209207576213901,
+   "box": "ems_emsr231#3_10_8",
+   "cluster": "ems_emsr231",
+   "dry": 4269,
+   "features_sha256": "a6f5e4067872db9909e2c9da61eda37928498d54be54578d874829116b3b5edc",
+   "flooded": 56,
+   "lonlat_bounds": [
+    -7.506077793186538,
+    54.87887575609363,
+    -7.474556514459465,
+    54.897046497267525
+   ],
+   "method_auc": 0.9230164307465784,
+   "relief_m": 184.42000490427017
+  },
+  {
+   "baseline_auc": 0.7603088918878392,
+   "box": "ems_emsr231#3_12_17",
+   "cluster": "ems_emsr231",
+   "dry": 2736,
+   "features_sha256": "7a91824b72c339990bc0fbf4b935edd28c2a6981af1249017eccd33c3df4edfb",
+   "flooded": 78,
+   "lonlat_bounds": [
+    -7.4371493801632,
+    55.04057611645993,
+    -7.405470321463367,
+    55.05876411160817
+   ],
+   "method_auc": 0.8310208614484931,
+   "relief_m": 60.939998149871826
+  },
+  {
+   "baseline_auc": 0.9648585083163995,
+   "box": "ems_emsr231#3_7_3",
+   "cluster": "ems_emsr231",
+   "dry": 4429,
+   "features_sha256": "4ea16a54ab6aee0486eb4ae13ec1eda3c48fc4f2542b8cf466a85be35829f19a",
+   "flooded": 60,
+   "lonlat_bounds": [
+    -7.603153821705604,
+    54.789730957207794,
+    -7.571744000657575,
+    54.80787767566584
+   ],
+   "method_auc": 0.9491533077444119,
+   "relief_m": 70.55999755859375
+  },
+  {
+   "baseline_auc": 0.9825579727296854,
+   "box": "ems_emsr231#3_8_2",
+   "cluster": "ems_emsr231",
+   "dry": 4426,
+   "features_sha256": "8ee422e6b0f6f4156524da8f4233ce797d9b20f9399401c82ca73f231e727612",
+   "flooded": 63,
+   "lonlat_bounds": [
+    -7.572540894722818,
+    54.77130173030023,
+    -7.541132469929468,
+    54.78945595006111
+   ],
+   "method_auc": 0.9711445355367633,
+   "relief_m": 128.19000244140625
+  },
+  {
+   "baseline_auc": 0.9104046787683165,
+   "box": "ems_emsr231#3_8_3",
+   "cluster": "ems_emsr231",
+   "dry": 4101,
+   "features_sha256": "ea306526defa04eb3f82053de003b53c50f6a186914c5d2e72c65103a8afb16c",
+   "flooded": 388,
+   "lonlat_bounds": [
+    -7.571904744984461,
+    54.7893592378501,
+    -7.5404819067154945,
+    54.80751364285135
+   ],
+   "method_auc": 0.912450634368786,
+   "relief_m": 95.0
+  },
+  {
+   "baseline_auc": 0.9269843886919538,
+   "box": "ems_emsr231#3_9_3",
+   "cluster": "ems_emsr231",
+   "dry": 4338,
+   "features_sha256": "1c3afe652e4cae3838c53d92ae2919cd40ef64b4699af3fffc0551df3b347be8",
+   "flooded": 151,
+   "lonlat_bounds": [
+    -7.54065637709176,
+    54.78897947384717,
+    -7.509220537932357,
+    54.807141559725544
+   ],
+   "method_auc": 0.9507883512101588,
+   "relief_m": 95.06999969482422
+  },
+  {
+   "baseline_auc": 0.9767877660447557,
+   "box": "ems_emsr231#3_9_4",
+   "cluster": "ems_emsr231",
+   "dry": 4116,
+   "features_sha256": "b42cd08ebb7a5f582569ba73f0e502a1edb20073cb076ca749fbc77a7d52f476",
+   "flooded": 373,
+   "lonlat_bounds": [
+    -7.540005595260685,
+    54.80703666944001,
+    -7.508555312105681,
+    54.82519894583061
+   ],
+   "method_auc": 0.9654340479968319,
+   "relief_m": 210.4499969482422
+  },
+  {
+   "baseline_auc": 0.7303976244288551,
+   "box": "ems_emsr231#3_9_7",
+   "cluster": "ems_emsr231",
+   "dry": 4396,
+   "features_sha256": "2ce4159ae95f1a2abd6ca987e59991a738af210607d8ebfa03271bae7a4769d0",
+   "flooded": 93,
+   "lonlat_bounds": [
+    -7.538048892923494,
+    54.86120789911394,
+    -7.506555179419896,
+    54.87937074839631
+   ],
+   "method_auc": 0.826210533525101,
+   "relief_m": 49.49999940395355
+  },
+  {
+   "baseline_auc": 0.7589479547846458,
+   "box": "ems_emsr243#1_13_5",
+   "cluster": "ems_emsr243",
+   "dry": 3849,
+   "features_sha256": "83c6bacd2ae2c41badb3a569d9def7d571875c7086664c6895285c5e5deed24f",
+   "flooded": 590,
+   "lonlat_bounds": [
+    -66.60278365404687,
+    17.975063944187074,
+    -66.58385595442765,
+    17.99317664061243
+   ],
+   "method_auc": 0.7539378487038236,
+   "relief_m": 13.359999656677246
+  },
+  {
+   "baseline_auc": 0.20592018894905878,
+   "box": "ems_emsr243#1_17_6",
+   "cluster": "ems_emsr243",
+   "dry": 4248,
+   "features_sha256": "af973a65bbb36215f95194c2ce6230d013d73c21bf2204109c3bd68a01fe7355",
+   "flooded": 241,
+   "lonlat_bounds": [
+    -66.5266629572016,
+    17.99225421223867,
+    -66.5077265928056,
+    18.01037341294445
+   ],
+   "method_auc": 0.47214359112611454,
+   "relief_m": 10.260000228881836
+  },
+  {
+   "baseline_auc": 0.5471747729530296,
+   "box": "ems_emsr243#2_0_5",
+   "cluster": "ems_emsr243",
+   "dry": 3915,
+   "features_sha256": "998b0f1900ff39a9c41ba734daf121eb2699c650f16a7230611d8f8a75ae8ad6",
+   "flooded": 288,
+   "lonlat_bounds": [
+    -66.44472212772574,
+    17.977068081108055,
+    -66.42578052038009,
+    17.99519387741243
+   ],
+   "method_auc": 0.6387128387966511,
+   "relief_m": 16.830000281333923
+  },
+  {
+   "baseline_auc": 0.7079959628949218,
+   "box": "ems_emsr243#2_2_4",
+   "cluster": "ems_emsr243",
+   "dry": 4347,
+   "features_sha256": "a90b55f81f1bc145e6febdc54b0791909408b2e46bf70bfa00d85eafe7af4fa1",
+   "flooded": 142,
+   "lonlat_bounds": [
+    -66.40705675951041,
+    17.958411997756027,
+    -66.38811416897055,
+    17.976540673191955
+   ],
+   "method_auc": 0.777675716132544,
+   "relief_m": 13.550000190734863
+  },
+  {
+   "box": "ems_emsr243#2_3_6",
+   "cluster": "ems_emsr243",
+   "lonlat_bounds": [
+    -66.38755994203217,
+    17.99445274313142,
+    -66.36861132427549,
+    18.012583439008775
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 3577,
+    "hand_min": 3577
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "35 flooded and 877 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.9694809922953179,
+   "box": "ems_emsr243#3_0_4",
+   "cluster": "ems_emsr243",
+   "dry": 3937,
+   "features_sha256": "3ca45f2f62159afea13ce948f52a9a9842d67bffa4de303eca617a7bcd33f4e6",
+   "flooded": 150,
+   "lonlat_bounds": [
+    -66.16492063761116,
+    17.951911231835123,
+    -66.14595826320361,
+    17.970059515761914
+   ],
+   "method_auc": 0.910512234357802,
+   "relief_m": 59.05999803543091
+  },
+  {
+   "baseline_auc": 0.6080351238151224,
+   "box": "ems_emsr243#3_2_4",
+   "cluster": "ems_emsr243",
+   "dry": 4390,
+   "features_sha256": "75c691c7fc557cb2a28f5e8437024d0e939b0e325d74f132d1d859fdaa41e3c2",
+   "flooded": 93,
+   "lonlat_bounds": [
+    -66.12700452179621,
+    17.951349958721394,
+    -66.10803902606742,
+    17.969501288145757
+   ],
+   "method_auc": 0.6825140225830946,
+   "relief_m": 37.529998779296875
+  },
+  {
+   "baseline_auc": 0.9416612597648647,
+   "box": "ems_emsr243#5_3_6",
+   "cluster": "ems_emsr243",
+   "dry": 3635,
+   "features_sha256": "aed31a5f7201f975631b77121205c475c5fca523530bdcbd30339acc2f1b4644",
+   "flooded": 212,
+   "lonlat_bounds": [
+    -65.97166416217853,
+    18.41796754809089,
+    -65.95262743438859,
+    18.436137760656244
+   ],
+   "method_auc": 0.9513229607329163,
+   "relief_m": 14.699999809265137
+  },
+  {
+   "baseline_auc": 0.44884860238155494,
+   "box": "ems_emsr243#5_8_5",
+   "cluster": "ems_emsr243",
+   "dry": 3892,
+   "features_sha256": "df0c1bb5f09e9847eac478c8cdee8f02d010c5e60edbae0d286a4fb06fe61849",
+   "flooded": 597,
+   "lonlat_bounds": [
+    -65.87696862285645,
+    18.39827887870233,
+    -65.85792629015293,
+    18.416456545617717
+   ],
+   "method_auc": 0.45762772409495234,
+   "relief_m": 36.63999938964844
+  },
+  {
+   "baseline_auc": 0.8421175025512252,
+   "box": "ems_emsr243#5_9_4",
+   "cluster": "ems_emsr243",
+   "dry": 4153,
+   "features_sha256": "c664a90f4cafdc11f8c2f52f1885f56a1779117500a55e03d7ec01c415774dca",
+   "flooded": 336,
+   "lonlat_bounds": [
+    -65.85829616956244,
+    18.379824531098482,
+    -65.83925458994739,
+    18.39800345000706
+   ],
+   "method_auc": 0.7853473679382661,
+   "relief_m": 19.850000381469727
+  },
+  {
+   "baseline_auc": 0.9068597184489997,
+   "box": "ems_emsr257#1_0_2",
+   "cluster": "ems_emsr257",
+   "dry": 4049,
+   "features_sha256": "c4fee5dbed7d481fd68398d0625a5943385ca6235392bb2b38f3b10875c8f00e",
+   "flooded": 336,
+   "lonlat_bounds": [
+    23.469964478788278,
+    38.06192532425323,
+    23.493119695670536,
+    38.080230323701024
+   ],
+   "method_auc": 0.9730194992296746,
+   "relief_m": 212.43000030517578
+  },
+  {
+   "baseline_auc": 0.5847185492210412,
+   "box": "ems_emsr257#1_1_2",
+   "cluster": "ems_emsr257",
+   "dry": 2809,
+   "features_sha256": "b9066e638e1887f0eaa915a07d16c9565533f3ade20931ef355028de906ceae0",
+   "flooded": 1680,
+   "lonlat_bounds": [
+    23.49285592721842,
+    38.06143738773395,
+    23.516016147748626,
+    38.079746465370434
+   ],
+   "method_auc": 0.719155266236078,
+   "relief_m": 93.79000091552734
+  },
+  {
+   "baseline_auc": 0.2083613685812383,
+   "box": "ems_emsr257#1_2_1",
+   "cluster": "ems_emsr257",
+   "dry": 4298,
+   "features_sha256": "dc523718c77495619bf316d09bcf817026bdfa49e29e8d38a9fe327857d4b2d7",
+   "flooded": 148,
+   "lonlat_bounds": [
+    23.515127061572112,
+    38.04284704589063,
+    23.53828618763376,
+    38.06115994846889
+   ],
+   "method_auc": 0.21050960220341328,
+   "relief_m": 45.84000015258789
+  },
+  {
+   "baseline_auc": 0.608790304314766,
+   "box": "ems_emsr257#1_2_2",
+   "cluster": "ems_emsr257",
+   "dry": 4376,
+   "features_sha256": "7d1002c18b58c25b2a0347e161f8fa8746ac53c2b952a3cefb59c7aab1552d38",
+   "flooded": 113,
+   "lonlat_bounds": [
+    23.515746825113126,
+    38.060944998805546,
+    23.53891204380984,
+    38.07925815147339
+   ],
+   "method_auc": 0.6050520942874246,
+   "relief_m": 54.510000228881836
+  },
+  {
+   "baseline_auc": 0.7740315464157985,
+   "box": "ems_emsr257#2_0_2",
+   "cluster": "ems_emsr257",
+   "dry": 3488,
+   "features_sha256": "36be5936347285576b544ace7d0c1fff3ce875717dc9d41473bf09f64a069310",
+   "flooded": 59,
+   "lonlat_bounds": [
+    23.392224242109208,
+    38.02286313694591,
+    23.41534909159788,
+    38.04115397102895
+   ],
+   "method_auc": 0.7993896750116622,
+   "relief_m": 163.69000244140625
+  },
+  {
+   "baseline_auc": 0.6382047114472957,
+   "box": "ems_emsr257#2_1_2",
+   "cluster": "ems_emsr257",
+   "dry": 3588,
+   "features_sha256": "a6992c60a3ce41793cb19da07cf77c316ee879a1627588a9dfb47996ea271151",
+   "flooded": 107,
+   "lonlat_bounds": [
+    23.4151048579985,
+    38.02239075188792,
+    23.438234719400217,
+    38.04068566864367
+   ],
+   "method_auc": 0.81246939434668,
+   "relief_m": 237.35000610351562
+  },
+  {
+   "baseline_auc": 0.7605122025020608,
+   "box": "ems_emsr257#3_0_2",
+   "cluster": "ems_emsr257",
+   "dry": 4167,
+   "features_sha256": "8f9a0d5856effed61382eb5d88e65adf1eea896c775cb9c8b64dc4e58203b825",
+   "flooded": 322,
+   "lonlat_bounds": [
+    23.349454254903005,
+    38.0133272238375,
+    23.372566318422557,
+    38.03161034507797
+   ],
+   "method_auc": 0.844864336318933,
+   "relief_m": 91.0999984741211
+  },
+  {
+   "baseline_auc": 0.9946350531346286,
+   "box": "ems_emsr319#2_10_9",
+   "cluster": "ems_emsr319",
+   "dry": 4104,
+   "features_sha256": "de0c52e4a92d19b33246dc228e4a69ba96270837213475c4c1925b34a38d79e7",
+   "flooded": 310,
+   "lonlat_bounds": [
+    10.623590235084093,
+    36.72519728220908,
+    10.646135838769057,
+    36.74334394579753
+   ],
+   "method_auc": 0.993180531975099,
+   "relief_m": 58.150001525878906
+  },
+  {
+   "baseline_auc": 0.9439216523103372,
+   "box": "ems_emsr319#2_2_8",
+   "cluster": "ems_emsr319",
+   "dry": 3484,
+   "features_sha256": "71fe65e02b3832b7dfe36f82f1d3afdb4ba42ca11de1b22ba0846684f9a473da",
+   "flooded": 191,
+   "lonlat_bounds": [
+    10.443235755360503,
+    36.70943681448149,
+    10.465736777516643,
+    36.72755134809335
+   ],
+   "method_auc": 0.8522918532588768,
+   "relief_m": 3.5999999940395355
+  },
+  {
+   "baseline_auc": 0.9162098584399444,
+   "box": "ems_emsr319#3_10_5",
+   "cluster": "ems_emsr319",
+   "dry": 2451,
+   "features_sha256": "2d9b559e59a7254d6f51cbeb2e462df78e418184871ad19bd4b4bc84c4d4d438",
+   "flooded": 303,
+   "lonlat_bounds": [
+    10.911992903324242,
+    36.6523043734059,
+    10.934579681963118,
+    36.670501567479306
+   ],
+   "method_auc": 0.9435503525872783,
+   "relief_m": 20.079999685287476
+  },
+  {
+   "baseline_auc": 0.773833342288408,
+   "box": "ems_emsr319#3_3_7",
+   "cluster": "ems_emsr319",
+   "dry": 4148,
+   "features_sha256": "0ac93fb776c687850d2c3fd93f92848f77de40212ebabe935b318f402cff3392",
+   "flooded": 341,
+   "lonlat_bounds": [
+    10.75547491690222,
+    36.69097860532497,
+    10.778039186978672,
+    36.7091484520095
+   ],
+   "method_auc": 0.8440431314105374,
+   "relief_m": 105.7300033569336
+  },
+  {
+   "baseline_auc": 0.9904542321045349,
+   "box": "ems_emsr319#3_3_8",
+   "cluster": "ems_emsr319",
+   "dry": 3569,
+   "features_sha256": "84ad4209f41795b51341ad3dca5a6a1e4a8b4202e6b2b07aa13ac5db557eb26e",
+   "flooded": 719,
+   "lonlat_bounds": [
+    10.755886934815223,
+    36.70908977904241,
+    10.778456765021845,
+    36.727259783023975
+   ],
+   "method_auc": 0.9759061474737453,
+   "relief_m": 61.399993896484375
+  },
+  {
+   "baseline_auc": 0.9314911088496405,
+   "box": "ems_emsr319#3_9_9",
+   "cluster": "ems_emsr319",
+   "dry": 3247,
+   "features_sha256": "81562efdaeefd117543228b8fcb33e94c780f5859d54b86babea032151340db1",
+   "flooded": 184,
+   "lonlat_bounds": [
+    10.891290567432735,
+    36.72510666018485,
+    10.91389489238465,
+    36.74330060377688
+   ],
+   "method_auc": 0.9508702012560089,
+   "relief_m": 32.790000915527344
+  },
+  {
+   "baseline_auc": 0.5917001882365076,
+   "box": "ems_emsr319#5_1_2",
+   "cluster": "ems_emsr319",
+   "dry": 4309,
+   "features_sha256": "d81c720254de5ddba77cd073768a5b7f00e6b8a535fcadd855442696c4d802f1",
+   "flooded": 180,
+   "lonlat_bounds": [
+    10.69577807168607,
+    36.455369906648606,
+    10.718258638707892,
+    36.47352816524154
+   ],
+   "method_auc": 0.8925588561408937,
+   "relief_m": 45.38999938964844
+  },
+  {
+   "baseline_auc": 0.45127278204548876,
+   "box": "ems_emsr319#5_5_5",
+   "cluster": "ems_emsr319",
+   "dry": 4426,
+   "features_sha256": "c68fcb37ad65a62b3c825233443cdc0cdc0ffaf727eabc98fa1813dbd036a0be",
+   "flooded": 63,
+   "lonlat_bounds": [
+    10.786709137592025,
+    36.50837973370725,
+    10.809225323446157,
+    36.526554210298336
+   ],
+   "method_auc": 0.5191939405676415,
+   "relief_m": 56.8700008392334
+  },
+  {
+   "baseline_auc": 0.648779920394742,
+   "box": "ems_emsr319#5_6_5",
+   "cluster": "ems_emsr319",
+   "dry": 4372,
+   "features_sha256": "d749e608d44b8f1b2a0f2178391198f21b1107cf60d3b1b3930757ef866e195e",
+   "flooded": 117,
+   "lonlat_bounds": [
+    10.809144763948078,
+    36.50803734070898,
+    10.831665724540994,
+    36.526215752010216
+   ],
+   "method_auc": 0.8438294195384772,
+   "relief_m": 35.59000086784363
+  },
+  {
+   "baseline_auc": 0.8274849938489229,
+   "box": "ems_emsr319#5_7_7",
+   "cluster": "ems_emsr319",
+   "dry": 3907,
+   "features_sha256": "148bee1f0cd01f9f6c5064f71c956a51d36beeb173074dd67540e450096a84a0",
+   "flooded": 527,
+   "lonlat_bounds": [
+    10.832434426056025,
+    36.54391260669967,
+    10.854971212550309,
+    36.5620952815378
+   ],
+   "method_auc": 0.9080252492849646,
+   "relief_m": 17.639999389648438
+  },
+  {
+   "baseline_auc": 0.8954196706595225,
+   "box": "ems_emsr438#1_10_27",
+   "cluster": "ems_emsr438",
+   "dry": 4145,
+   "features_sha256": "903273b01ed5328bb05551b4fec1cc09aec451616a59bf80308d9e854fefd20a",
+   "flooded": 344,
+   "lonlat_bounds": [
+    32.233008427883306,
+    1.6352042898907502,
+    32.250814656878376,
+    1.653123044490935
+   ],
+   "method_auc": 0.7811456784582153,
+   "relief_m": 5.4600830078125
+  },
+  {
+   "baseline_auc": 0.7600649704144642,
+   "box": "ems_emsr438#1_13_27",
+   "cluster": "ems_emsr438",
+   "dry": 2956,
+   "features_sha256": "800223ef7239b5b8e525bc07488615cb34a918f22a0be4c86954a96818071ef3",
+   "flooded": 609,
+   "lonlat_bounds": [
+    32.287216375516465,
+    1.6352243925699619,
+    32.305022337887586,
+    1.653142878679578
+   ],
+   "method_auc": 0.4727453110869657,
+   "relief_m": 5.3299560546875
+  },
+  {
+   "baseline_auc": 0.6950911841366525,
+   "box": "ems_emsr438#1_13_28",
+   "cluster": "ems_emsr438",
+   "dry": 2677,
+   "features_sha256": "3fea1c2224f0dc5092ce22bda48980b2b5d5e9648746e093ccfcbac1724b0097",
+   "flooded": 1511,
+   "lonlat_bounds": [
+    32.28720985452881,
+    1.6534079261143357,
+    32.30501604832032,
+    1.6713264787747595
+   ],
+   "method_auc": 0.5966477434685794,
+   "relief_m": 13.0999755859375
+  },
+  {
+   "box": "ems_emsr438#1_22_21",
+   "cluster": "ems_emsr438",
+   "lonlat_bounds": [
+    32.44987292271758,
+    1.526171159278224,
+    32.46767673389541,
+    1.5440884396534564
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 4032,
+    "hand_min": 4032
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "16 flooded and 93 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.5390030051120513,
+   "box": "ems_emsr438#1_39_8",
+   "cluster": "ems_emsr438",
+   "dry": 4051,
+   "features_sha256": "9b7fd8c555f0e92060ba78b2e2c0e2829db242de8138bea665cffd2910449531",
+   "flooded": 426,
+   "lonlat_bounds": [
+    32.75707789547847,
+    1.2898254124441557,
+    32.77487769597485,
+    1.307740508911138
+   ],
+   "method_auc": 0.4294001481115774,
+   "relief_m": 2.580078125
+  },
+  {
+   "box": "ems_emsr438#1_46_8",
+   "cluster": "ems_emsr438",
+   "lonlat_bounds": [
+    32.883553503723135,
+    1.2898343984873182,
+    32.901352531676594,
+    1.3077487173454725
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 365,
+    "hand_min": 365
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "34 flooded and 2881 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.3091879837095996,
+   "box": "ems_emsr438#2_18_16",
+   "cluster": "ems_emsr438",
+   "dry": 4233,
+   "features_sha256": "5546ebebbeeeb572596ea8cc95b8810f6fa8490b21e265727c53497d4d98e3f8",
+   "flooded": 234,
+   "lonlat_bounds": [
+    32.64582884660472,
+    0.2760117386235272,
+    32.663623033538194,
+    0.29392562452034626
+   ],
+   "method_auc": 0.3016954696614512,
+   "relief_m": 22.0899658203125
+  },
+  {
+   "baseline_auc": 0.9559813861985472,
+   "box": "ems_emsr438#2_41_31",
+   "cluster": "ems_emsr438",
+   "dry": 4130,
+   "features_sha256": "9aaa9931fb8a4bf5a617cd3cf87c53779972ac3541143b5c00444f9da4f56c07",
+   "flooded": 64,
+   "lonlat_bounds": [
+    33.06129132478973,
+    0.5487928819702039,
+    33.079086121294246,
+    0.566706745910551
+   ],
+   "method_auc": 0.9525196731234867,
+   "relief_m": 58.6600341796875
+  },
+  {
+   "baseline_auc": 0.8528467544477254,
+   "box": "ems_emsr438#2_41_32",
+   "cluster": "ems_emsr438",
+   "dry": 3608,
+   "features_sha256": "b556747c64637aa5b373a5510f17d329f55bc477c7bbd59657b1b403b784071f",
+   "flooded": 211,
+   "lonlat_bounds": [
+    33.061291512942965,
+    0.566977947745181,
+    33.07908637187032,
+    0.5848918175211923
+   ],
+   "method_auc": 0.8663317955885289,
+   "relief_m": 41.8399658203125
+  },
+  {
+   "baseline_auc": 0.3086937754364947,
+   "box": "ems_emsr438#4_4_1",
+   "cluster": "ems_emsr438",
+   "dry": 4220,
+   "features_sha256": "83ec26b253dd310627d4158530b05c1763688483bedcae8ea601d4e6d986dfc1",
+   "flooded": 269,
+   "lonlat_bounds": [
+    34.75749532203143,
+    -0.1540761043576797,
+    34.77528201588635,
+    -0.13616959570866022
+   ],
+   "method_auc": 0.33482399267076585,
+   "relief_m": 1.6099853515625
+  },
+  {
+   "baseline_auc": 0.8758860342555995,
+   "box": "ems_emsr478#1_0_0",
+   "cluster": "ems_emsr478",
+   "dry": 3036,
+   "features_sha256": "ddf123bf49903ff3a396c08d75474f9c443e19af68d78ed5bec80601b6f5ca5a",
+   "flooded": 50,
+   "lonlat_bounds": [
+    124.2718235320199,
+    13.58986123045537,
+    124.29021873797736,
+    13.607854576451574
+   ],
+   "method_auc": 0.8051910408432148,
+   "relief_m": 353.3699951171875
+  },
+  {
+   "baseline_auc": 0.8561344055533161,
+   "box": "ems_emsr478#2_0_0",
+   "cluster": "ems_emsr478",
+   "dry": 3605,
+   "features_sha256": "d91080f1012720e1b889bf761239ae8cad9f74ebb20978f1b381b93a9c0f5abc",
+   "flooded": 203,
+   "lonlat_bounds": [
+    124.20353067902789,
+    13.56539193626741,
+    124.22191918689566,
+    13.583380610750105
+   ],
+   "method_auc": 0.7462309463457295,
+   "relief_m": 40.33000183105469
+  },
+  {
+   "baseline_auc": 0.7410284775264395,
+   "box": "ems_emsr478#3_1_0",
+   "cluster": "ems_emsr478",
+   "dry": 2553,
+   "features_sha256": "cf665f6a44a9300c89134c994e31b6e6282a2741e4587f913c4ede24ddfdd9c2",
+   "flooded": 256,
+   "lonlat_bounds": [
+    123.67536908459975,
+    13.445853608701327,
+    123.69371122247034,
+    13.463806036702817
+   ],
+   "method_auc": 0.5222761824324325,
+   "relief_m": 22.649999618530273
+  },
+  {
+   "baseline_auc": 0.8757933198580858,
+   "box": "ems_emsr567#10_2_15",
+   "cluster": "ems_emsr567",
+   "dry": 3682,
+   "features_sha256": "7fa369eb37da98e9ce18ab57237fe966541fe886e7855200afbee22852180e86",
+   "flooded": 807,
+   "lonlat_bounds": [
+    151.6084490847415,
+    -32.68451907119219,
+    151.62983626350766,
+    -32.66643062197464
+   ],
+   "method_auc": 0.914204674335846,
+   "relief_m": 19.18000030517578
+  },
+  {
+   "baseline_auc": 0.994304328489555,
+   "box": "ems_emsr567#10_8_17",
+   "cluster": "ems_emsr567",
+   "dry": 4343,
+   "features_sha256": "bd68f7acb98f989e32be8177d378d61b6361027a30edb4aad1256b4500876815",
+   "flooded": 146,
+   "lonlat_bounds": [
+    151.73756932971247,
+    -32.649602926388326,
+    151.75892338422273,
+    -32.63153537165593
+   ],
+   "method_auc": 0.964028084872839,
+   "relief_m": 75.6299963593483
+  },
+  {
+   "baseline_auc": 0.9017622702200193,
+   "box": "ems_emsr567#13_13_26",
+   "cluster": "ems_emsr567",
+   "dry": 3749,
+   "features_sha256": "f38e6d2ad01fc6298843bde7e87721a5eabebfad4972fdccc7c8e7d4a9ff8a5d",
+   "flooded": 237,
+   "lonlat_bounds": [
+    150.87191386870433,
+    -33.45410111486741,
+    150.8936361704746,
+    -33.43589064344911
+   ],
+   "method_auc": 0.8894591300296113,
+   "relief_m": 115.27999877929688
+  },
+  {
+   "baseline_auc": 0.9739478957915831,
+   "box": "ems_emsr567#13_5_18",
+   "cluster": "ems_emsr567",
+   "dry": 3493,
+   "features_sha256": "55f1e1493acf40492f2ac657220ee8ba7c89acb25d8da5f75b65c7c196e4441f",
+   "flooded": 74,
+   "lonlat_bounds": [
+    150.6951792157206,
+    -33.5959614757878,
+    150.71697246006397,
+    -33.57772174086166
+   ],
+   "method_auc": 0.9749537685409428,
+   "relief_m": 88.52999877929688
+  },
+  {
+   "baseline_auc": 0.9279397835593801,
+   "box": "ems_emsr567#13_7_18",
+   "cluster": "ems_emsr567",
+   "dry": 715,
+   "features_sha256": "d7b1585c18ae73ffecf90634af9bc246a0ae037e514c638f11f9083bf1a15890",
+   "flooded": 1735,
+   "lonlat_bounds": [
+    150.73847172653495,
+    -33.59675330173819,
+    150.76025691030026,
+    -33.57852048269776
+   ],
+   "method_auc": 0.9547558493379819,
+   "relief_m": 16.30000066757202
+  },
+  {
+   "baseline_auc": 0.9735724445982954,
+   "box": "ems_emsr567#14_8_6",
+   "cluster": "ems_emsr567",
+   "dry": 2578,
+   "features_sha256": "1cb4eddc273fcfd590884752da7c0a4d7e9f8a2c7d3b6df25394e43c4d91e2e7",
+   "flooded": 883,
+   "lonlat_bounds": [
+    150.6106108401797,
+    -34.834980258679956,
+    150.6327577275599,
+    -34.81671749911161
+   ],
+   "method_auc": 0.8914653303894703,
+   "relief_m": 9.209999918937683
+  },
+  {
+   "baseline_auc": 0.9088535684987695,
+   "box": "ems_emsr567#5_0_1",
+   "cluster": "ems_emsr567",
+   "dry": 3180,
+   "features_sha256": "6fc18592e2715d0c4c11e035064861eb09cd13ba8bd26faf543edc1c774fbdc5",
+   "flooded": 230,
+   "lonlat_bounds": [
+    152.56051754205745,
+    -27.393757987389648,
+    152.5806112449961,
+    -27.37582122935998
+   ],
+   "method_auc": 0.9564191960623462,
+   "relief_m": 106.28999328613281
+  },
+  {
+   "baseline_auc": 0.9627761102407215,
+   "box": "ems_emsr567#7_1_0",
+   "cluster": "ems_emsr567",
+   "dry": 1467,
+   "features_sha256": "abddc4293344b053b607203dbf162d4f0d6ac11b94a69d72389319ede91ebdcd",
+   "flooded": 2001,
+   "lonlat_bounds": [
+    153.24518337137317,
+    -28.853532827201672,
+    153.26552507861138,
+    -28.835622748511703
+   ],
+   "method_auc": 0.9590971385472907,
+   "relief_m": 71.2699966430664
+  },
+  {
+   "baseline_auc": 0.2860112594723397,
+   "box": "ems_emsr567#8_3_4",
+   "cluster": "ems_emsr567",
+   "dry": 740,
+   "features_sha256": "520c3454634ffea2c9cf3ab0059d8c1fa494923c0f3297aaebe67cb084e722f5",
+   "flooded": 2518,
+   "lonlat_bounds": [
+    152.9494397255281,
+    -29.642427188271974,
+    152.96990135962358,
+    -29.624551252316756
+   ],
+   "method_auc": 0.29896421441298326,
+   "relief_m": 16.18000030517578
+  },
+  {
+   "baseline_auc": 0.8778938817708526,
+   "box": "ems_emsr567#9_2_3",
+   "cluster": "ems_emsr567",
+   "dry": 3975,
+   "features_sha256": "6664efbd48a2eb2dd49e184bb93da97dd6a4b905d35bf36b0d81fe9d035c49f7",
+   "flooded": 511,
+   "lonlat_bounds": [
+    153.53382031820487,
+    -28.848297711963674,
+    153.55420960354868,
+    -28.83034482624444
+   ],
+   "method_auc": 0.8669071619343007,
+   "relief_m": 39.32999861240387
+  },
+  {
+   "baseline_auc": 0.9401590198123044,
+   "box": "ems_emsr634#1_5_3",
+   "cluster": "ems_emsr634",
+   "dry": 4384,
+   "features_sha256": "a2c647177e93dc1fe5ad5fadd23cee8b66883167248849e295331ce2ab3db2d2",
+   "flooded": 105,
+   "lonlat_bounds": [
+    12.625310441513967,
+    43.44386482600353,
+    12.650455858640946,
+    43.46218368283036
+   ],
+   "method_auc": 0.9622881908237748,
+   "relief_m": 401.8799743652344
+  },
+  {
+   "baseline_auc": 0.5603845936953702,
+   "box": "ems_emsr634#3_4_1",
+   "cluster": "ems_emsr634",
+   "dry": 3855,
+   "features_sha256": "4e575527779713d80eb22c78cc75e3b4f50b45acacf7dce82f1e3cc786844076",
+   "flooded": 115,
+   "lonlat_bounds": [
+    13.008274135551087,
+    43.50545704721382,
+    13.033339446812919,
+    43.52369881781723
+   ],
+   "method_auc": 0.5996593920938363,
+   "relief_m": 168.46998596191406
+  },
+  {
+   "baseline_auc": 0.74562110380326,
+   "box": "ems_emsr634#4_1_0",
+   "cluster": "ems_emsr634",
+   "dry": 3497,
+   "features_sha256": "4fe169c2f4afcbec9126f5b759142d50459abc92891f01b7ef4fb69a6cf7d2fa",
+   "flooded": 500,
+   "lonlat_bounds": [
+    13.014433199006415,
+    43.53126917946082,
+    13.039507753030657,
+    43.549509814391214
+   ],
+   "method_auc": 0.8207617958249929,
+   "relief_m": 106.93000793457031
+  },
+  {
+   "baseline_auc": 0.8815631239172487,
+   "box": "ems_emsr634#4_3_2",
+   "cluster": "ems_emsr634",
+   "dry": 2485,
+   "features_sha256": "35611179a0a76ce1eae263cdf941eb8fd186fed4848686f86925664a0b76a8a5",
+   "flooded": 518,
+   "lonlat_bounds": [
+    13.063010546556566,
+    43.56829818850128,
+    13.088087238238755,
+    43.5865290934781
+   ],
+   "method_auc": 0.8595775424749268,
+   "relief_m": 90.47999572753906
+  },
+  {
+   "baseline_auc": 0.9843532232192163,
+   "box": "ems_emsr634#5_1_1",
+   "cluster": "ems_emsr634",
+   "dry": 3761,
+   "features_sha256": "d86b2c516859684611a1bae6002c5858911ba50c561243167e46a23b10cdf078",
+   "flooded": 728,
+   "lonlat_bounds": [
+    13.110712809859981,
+    43.59390776151894,
+    13.135787001202743,
+    43.612129040749736
+   ],
+   "method_auc": 0.9650505038699668,
+   "relief_m": 121.79000473022461
+  },
+  {
+   "baseline_auc": 0.9995821092664708,
+   "box": "ems_emsr634#5_2_2",
+   "cluster": "ems_emsr634",
+   "dry": 4284,
+   "features_sha256": "2cb74da94d143d10611cba0fc0703de44d3e1139970d8a0d925ece13c657ad43",
+   "flooded": 205,
+   "lonlat_bounds": [
+    13.135048841689546,
+    43.61240508366183,
+    13.160124058219347,
+    43.63062146554769
+   ],
+   "method_auc": 0.949697114618205,
+   "relief_m": 143.54000091552734
+  },
+  {
+   "baseline_auc": 0.9263292496383451,
+   "box": "ems_emsr634#6_1_1",
+   "cluster": "ems_emsr634",
+   "dry": 2597,
+   "features_sha256": "00c206606f40a5d3ec5ccd5db59575c3e551d6d6cc33b2829ea7766a72d1b2fc",
+   "flooded": 1892,
+   "lonlat_bounds": [
+    13.189030510058403,
+    43.68967803776615,
+    13.214123429092599,
+    43.70788367056819
+   ],
+   "method_auc": 0.8850095165913507,
+   "relief_m": 102.15999794006348
+  },
+  {
+   "baseline_auc": 0.9531124584033902,
+   "box": "ems_emsr634#7_4_2",
+   "cluster": "ems_emsr634",
+   "dry": 2503,
+   "features_sha256": "7ec0ed6da5c1ef30138546abbab7bf386792d0915159a2050c0ac96333d086b9",
+   "flooded": 1986,
+   "lonlat_bounds": [
+    13.148986126856691,
+    43.65922645198295,
+    13.174077362822,
+    43.67744017032109
+   ],
+   "method_auc": 0.8964668379817331,
+   "relief_m": 69.28000259399414
+  },
+  {
+   "baseline_auc": 0.9996077984419206,
+   "box": "ems_emsr634#7_4_3",
+   "cluster": "ems_emsr634",
+   "dry": 4387,
+   "features_sha256": "f43873018c8e2d4ad9572662db280f0c244cd17e12e09b3db918fccd651912b7",
+   "flooded": 102,
+   "lonlat_bounds": [
+    13.14842963908413,
+    43.67731510304606,
+    13.173528749521378,
+    43.69552900730065
+   ],
+   "method_auc": 0.9918185190647948,
+   "relief_m": 135.64999961853027
+  },
+  {
+   "baseline_auc": 0.7998737637239052,
+   "box": "ems_emsr634#8_3_1",
+   "cluster": "ems_emsr634",
+   "dry": 3942,
+   "features_sha256": "b9bbbb79c4a8fc807c77b7b8bb4b56f3c71dedccd1bc34c1f940309e66fc7198",
+   "flooded": 547,
+   "lonlat_bounds": [
+    13.12273753091898,
+    43.7235050527911,
+    13.147863641043786,
+    43.741724404624755
+   ],
+   "method_auc": 0.7870859640286902,
+   "relief_m": 141.8300018310547
+  },
+  {
+   "baseline_auc": 0.600862095662811,
+   "box": "unosat_fl20210630npl#1_13_4",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 4180,
+   "features_sha256": "a44affeb4c8ccfb7b89255827ff51e4a614d63adabd6148884653e41d215079f",
+   "flooded": 309,
+   "lonlat_bounds": [
+    86.79912729610423,
+    26.242911294824314,
+    86.81898351625654,
+    26.260816048630033
+   ],
+   "method_auc": 0.6435131849924901,
+   "relief_m": 4.979999542236328
+  },
+  {
+   "baseline_auc": 0.7719663485149361,
+   "box": "unosat_fl20210630npl#1_1_15",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 699,
+   "features_sha256": "5a06957d951cde82fe3e3d4fdd137dfc3df824092bf4d57cd198123ac4403239",
+   "flooded": 469,
+   "lonlat_bounds": [
+    86.55682272271815,
+    26.44200550795255,
+    86.57675012228762,
+    26.45994320807419
+   ],
+   "method_auc": 0.7735693085766752,
+   "relief_m": 8.529998779296875
+  },
+  {
+   "baseline_auc": 0.6474123295955467,
+   "box": "unosat_fl20210630npl#1_21_24",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 4159,
+   "features_sha256": "10ac518fde9699c50d42cc643577f140d869bf209256c5a9d5c02bd19138b0b0",
+   "flooded": 330,
+   "lonlat_bounds": [
+    86.9600343794802,
+    26.60602501755978,
+    86.97992837619181,
+    26.623906802338784
+   ],
+   "method_auc": 0.6563892106931299,
+   "relief_m": 6.9199981689453125
+  },
+  {
+   "baseline_auc": 0.514936993998928,
+   "box": "unosat_fl20210630npl#1_3_3",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 4358,
+   "features_sha256": "eafcc50986e056aaaa288379caac790bac5a27b01522e5c05f2eb9bf7945b0ac",
+   "flooded": 131,
+   "lonlat_bounds": [
+    86.5979024734949,
+    26.22434005458911,
+    86.61778593804276,
+    26.242272269149396
+   ],
+   "method_auc": 0.5826846476953852,
+   "relief_m": 3.4300003051757812
+  },
+  {
+   "baseline_auc": 0.5208715069742573,
+   "box": "unosat_fl20210630npl#1_49_18",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 1551,
+   "features_sha256": "64b59c158522c03bc26b7e44e7b85a37607c5ee42eb320ba00d4027e936e858d",
+   "flooded": 1025,
+   "lonlat_bounds": [
+    87.52483098970544,
+    26.496099467759613,
+    87.54478326472136,
+    26.514051023739786
+   ],
+   "method_auc": 0.6401657467251655,
+   "relief_m": 9.69000244140625
+  },
+  {
+   "baseline_auc": 0.4700104707274879,
+   "box": "unosat_fl20210630npl#1_54_28",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 4184,
+   "features_sha256": "d73eeb43a1d455e48ff44d6524a94b157bba21ca869efbb6552eb76973357f31",
+   "flooded": 168,
+   "lonlat_bounds": [
+    87.62666241482802,
+    26.677152757921554,
+    87.64666216286007,
+    26.695118274588737
+   ],
+   "method_auc": 0.5420650095602294,
+   "relief_m": 12.990005493164062
+  },
+  {
+   "baseline_auc": 0.5383375481033534,
+   "box": "unosat_fl20210630npl#1_54_6",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 1819,
+   "features_sha256": "8ab8dd19a4aba38bb87c3f1460ff670c023601723bd8e2e5d16ced85cb17cb1c",
+   "flooded": 375,
+   "lonlat_bounds": [
+    87.6245026889102,
+    26.277904301130473,
+    87.64443178354712,
+    26.295869288006664
+   ],
+   "method_auc": 0.7298735568993953,
+   "relief_m": 4.219997406005859
+  },
+  {
+   "baseline_auc": 0.41858921139743055,
+   "box": "unosat_fl20210630npl#1_55_20",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 2574,
+   "features_sha256": "44c438ae213075a39a879be001aa47f01c99c68701ba97911e3268784b05d5e9",
+   "flooded": 1314,
+   "lonlat_bounds": [
+    87.64604673448976,
+    26.531881311865114,
+    87.66602365290697,
+    26.54984937748837
+   ],
+   "method_auc": 0.48950472409376516,
+   "relief_m": 6.910003662109375
+  },
+  {
+   "baseline_auc": 0.6864087612048051,
+   "box": "unosat_fl20210630npl#1_63_22",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 3590,
+   "features_sha256": "be37ecd3cd67f2b9621d49827647d7a26dd7834db3c4749a531911ed2730a9ff",
+   "flooded": 899,
+   "lonlat_bounds": [
+    87.80769644869397,
+    26.56732968192142,
+    87.82770401307441,
+    26.58531968593733
+   ],
+   "method_auc": 0.7002830442986792,
+   "relief_m": 8.930000305175781
+  },
+  {
+   "baseline_auc": 0.58798364917304,
+   "box": "unosat_fl20210630npl#1_63_9",
+   "cluster": "unosat_fl20210630npl",
+   "dry": 2794,
+   "features_sha256": "93b176e581c31c6a3ad34c4d084d94b5392149bb0158b0a459d5d1c9ba77cd3f",
+   "flooded": 95,
+   "lonlat_bounds": [
+    87.80605245576083,
+    26.331418837404097,
+    87.8260179921463,
+    26.349408271979524
+   ],
+   "method_auc": 0.6407150661191274,
+   "relief_m": 6.3899993896484375
+  },
+  {
+   "baseline_auc": 0.46118814573137573,
+   "box": "unosat_fl20250812cpv#10_6_5",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 1839,
+   "features_sha256": "0cfbd46ea69c24718bb0b77cd090ea515511f820d18aa0758fdaa54746bdc7e7",
+   "flooded": 92,
+   "lonlat_bounds": [
+    -24.97661338108914,
+    16.853181413300995,
+    -24.957845954932647,
+    16.87125279498049
+   ],
+   "method_auc": 0.6538525190911885,
+   "relief_m": 146.41999435424805
+  },
+  {
+   "baseline_auc": 0.8949291795973582,
+   "box": "unosat_fl20250812cpv#10_7_3",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 4189,
+   "features_sha256": "54f861d6a88bd4a82cbba075d3dca0557c2afc622ea468acf78bbab5da7d8825",
+   "flooded": 300,
+   "lonlat_bounds": [
+    -24.958146049577817,
+    16.816676908517504,
+    -24.93938110487591,
+    16.834749429209797
+   ],
+   "method_auc": 0.9158200047744092,
+   "relief_m": 431.0000228881836
+  },
+  {
+   "baseline_auc": 0.9621138419847309,
+   "box": "unosat_fl20250812cpv#10_8_3",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 4101,
+   "features_sha256": "d0c9c8e70f60966fb979ab0f03a4617275b6c96e8c12d068db237ecf62c742f3",
+   "flooded": 388,
+   "lonlat_bounds": [
+    -24.939293138712344,
+    16.81648704738286,
+    -24.92052666685411,
+    16.834561057141844
+   ],
+   "method_auc": 0.9595019570283335,
+   "relief_m": 541.9500198364258
+  },
+  {
+   "box": "unosat_fl20250812cpv#10_8_5",
+   "cluster": "unosat_fl20250812cpv",
+   "lonlat_bounds": [
+    -24.938900139538827,
+    16.852802554053937,
+    -24.920129648448377,
+    16.870876923520203
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 941,
+    "hand_min": 941
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "43 flooded and 3505 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_fl20250812cpv#10_8_8",
+   "cluster": "unosat_fl20250812cpv",
+   "lonlat_bounds": [
+    -24.93830881521807,
+    16.907275556315557,
+    -24.919532278053413,
+    16.92535046539096
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 2717,
+    "hand_min": 2717
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 271 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.963536467890908,
+   "box": "unosat_fl20250812cpv#10_9_4",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 3761,
+   "features_sha256": "15838b4023ad5beb71452f0abb384936a015dd761204f93c492d896e9062586a",
+   "flooded": 549,
+   "lonlat_bounds": [
+    -24.92024229959842,
+    16.834453011500333,
+    -24.901472292329654,
+    16.852528690039257
+   ],
+   "method_auc": 0.9758241641155585,
+   "relief_m": 478.77001953125
+  },
+  {
+   "baseline_auc": 0.8960985485923723,
+   "box": "unosat_fl20250812cpv#1_13_16",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 2539,
+   "features_sha256": "2209f3e578cb4e6306a388ebafa93bbdeb65faf8120d0dd9ab571bc201b64445",
+   "flooded": 121,
+   "lonlat_bounds": [
+    -25.17780744487029,
+    17.13705307030785,
+    -25.159025651980492,
+    17.155110570556047
+   ],
+   "method_auc": 0.9474072241625681,
+   "relief_m": 476.9599914550781
+  },
+  {
+   "baseline_auc": 0.9461944904700945,
+   "box": "unosat_fl20250812cpv#1_16_17",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 3989,
+   "features_sha256": "13293f811c0e422c2157357b7d9125bf657ac612d50927519fb0aeedbc4d9a4f",
+   "flooded": 169,
+   "lonlat_bounds": [
+    -25.120963259064915,
+    17.15468842841961,
+    -25.102174671783438,
+    17.17275072357993
+   ],
+   "method_auc": 0.9693699092623057,
+   "relief_m": 618.7200012207031
+  },
+  {
+   "baseline_auc": 0.5333479596314172,
+   "box": "unosat_fl20250812cpv#1_16_9",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 4171,
+   "features_sha256": "928e3bc77b047180b76657b077b259b62ba84cfae69532370e0edae702dbeedb",
+   "flooded": 318,
+   "lonlat_bounds": [
+    -25.12241836542337,
+    17.00941375678083,
+    -25.10364593960605,
+    17.02747476229156
+   ],
+   "method_auc": 0.7370199143833809,
+   "relief_m": 137.22999572753906
+  },
+  {
+   "baseline_auc": 0.8357767758502285,
+   "box": "unosat_fl20250812cpv#1_19_10",
+   "cluster": "unosat_fl20250812cpv",
+   "dry": 4382,
+   "features_sha256": "b265959751018f27a6463c8746cc07158a72080fc72797bed8e26ab6d50a0ff2",
+   "flooded": 107,
+   "lonlat_bounds": [
+    -25.06561060855575,
+    17.0270371330107,
+    -25.04683146304378,
+    17.045102880636843
+   ],
+   "method_auc": 0.8190238742178069,
+   "relief_m": 139.88000106811523
+  },
+  {
+   "baseline_auc": 0.25113500494684526,
+   "box": "unosat_tc20240502bgd#1_16_32",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 3422,
+   "features_sha256": "b038ab8f7d4957a469b5eddd2aa4c980e02f3c299a8329b990c53b3474d5fd55",
+   "flooded": 306,
+   "lonlat_bounds": [
+    91.25381122191979,
+    24.554944278673947,
+    91.27360155436973,
+    24.573043879200387
+   ],
+   "method_auc": 0.3666347700194436,
+   "relief_m": 7.840000152587891
+  },
+  {
+   "baseline_auc": 0.9273927051429935,
+   "box": "unosat_tc20240502bgd#1_21_18",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 4055,
+   "features_sha256": "e102efb797733a0a216d5b9b7eb70efdacb15729eca6aeb51b6e6ffeba30fd78",
+   "flooded": 310,
+   "lonlat_bounds": [
+    91.35632054183615,
+    24.30201187449296,
+    91.37605572473167,
+    24.32009768401453
+   ],
+   "method_auc": 0.8740018296806014,
+   "relief_m": 7.5
+  },
+  {
+   "baseline_auc": 0.7824935633056332,
+   "box": "unosat_tc20240502bgd#1_32_33",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 3096,
+   "features_sha256": "1c4f2967524ac7d1bb856912acb0fe5fa992bb9be9df8935921a2f2326ba8a6e",
+   "flooded": 1389,
+   "lonlat_bounds": [
+    91.57109817937491,
+    24.576435714541006,
+    91.59085004457714,
+    24.594497004235215
+   ],
+   "method_auc": 0.8216661271749423,
+   "relief_m": 6.010000228881836
+  },
+  {
+   "baseline_auc": 0.6186368563180158,
+   "box": "unosat_tc20240502bgd#1_37_41",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 2331,
+   "features_sha256": "52fc5338eefd34c20e58a8cf29d60aba1d3b096cce8ad25cb9dfcf2d3bce8a51",
+   "flooded": 1035,
+   "lonlat_bounds": [
+    91.6688001015818,
+    24.722531733941047,
+    91.68856293310495,
+    24.740581676926414
+   ],
+   "method_auc": 0.6383039354053847,
+   "relief_m": 5.230000019073486
+  },
+  {
+   "baseline_auc": 0.6207283147795967,
+   "box": "unosat_tc20240502bgd#1_40_46",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 2348,
+   "features_sha256": "b3a7517cf4edf072d91f61f52f24ad590a458001a4e1b5f9940912091928da01",
+   "flooded": 1805,
+   "lonlat_bounds": [
+    91.72749116954083,
+    24.813791781082166,
+    91.74726113894951,
+    24.831834826945098
+   ],
+   "method_auc": 0.6442014657373282,
+   "relief_m": 3.3299999237060547
+  },
+  {
+   "baseline_auc": 0.8136483019634738,
+   "box": "unosat_tc20240502bgd#1_46_18",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 2475,
+   "features_sha256": "8fa35719bbf3d468abb60124908b42b84788dbee2236e2ef7616fb5d02b2d9fc",
+   "flooded": 1193,
+   "lonlat_bounds": [
+    91.85145909803995,
+    24.306562479550752,
+    91.8711297031512,
+    24.324588458646193
+   ],
+   "method_auc": 0.792777396767338,
+   "relief_m": 4.049999237060547
+  },
+  {
+   "baseline_auc": 0.8618286528765439,
+   "box": "unosat_tc20240502bgd#1_53_25",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 4373,
+   "features_sha256": "5338a714eb0a2aaa4424425e953b58887a34e1b0ccecf98b2e28758c09539565",
+   "flooded": 103,
+   "lonlat_bounds": [
+    91.98910749039752,
+    24.434605835033373,
+    92.00878016972356,
+    24.452615264225905
+   ],
+   "method_auc": 0.9055568259775898,
+   "relief_m": 6.6399993896484375
+  },
+  {
+   "baseline_auc": 0.3495540339129999,
+   "box": "unosat_tc20240502bgd#1_58_53",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 4067,
+   "features_sha256": "45d62ebe3553769028c1a7a1d0b3807719840b22885eeba4b2b7ad132959bfbe",
+   "flooded": 422,
+   "lonlat_bounds": [
+    92.0845444944534,
+    24.943461784608978,
+    92.10428677080185,
+    24.961460443676046
+   ],
+   "method_auc": 0.346347669428075,
+   "relief_m": 4.799999713897705
+  },
+  {
+   "baseline_auc": 0.8766825030082985,
+   "box": "unosat_tc20240502bgd#1_61_54",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 2893,
+   "features_sha256": "d230118ae7de8047a6fda2b8657e0fdb9130b566f5462bb61c6e78d6c96ebf66",
+   "flooded": 1596,
+   "lonlat_bounds": [
+    92.14414955943312,
+    24.961967274829227,
+    92.16388657747426,
+    24.979958405645807
+   ],
+   "method_auc": 0.8705100766087358,
+   "relief_m": 2.979999542236328
+  },
+  {
+   "baseline_auc": 0.7472083851845057,
+   "box": "unosat_tc20240502bgd#1_68_55",
+   "cluster": "unosat_tc20240502bgd",
+   "dry": 1986,
+   "features_sha256": "f5698b0964ca705826ce4193062a4faaffa1863342c1e949f58d338c1069ef42",
+   "flooded": 2503,
+   "lonlat_bounds": [
+    92.28344039648024,
+    24.980854078830422,
+    92.30316101625513,
+    24.998827472356716
+   ],
+   "method_auc": 0.8353932984346277,
+   "relief_m": 6.340001106262207
+  }
+ ],
+ "commit": "011d87b75015c0f43f1792d66421c57bdc414a91",
+ "events": [
+  {
+   "baseline_auc": 0.8846421875176945,
+   "boxes": 10,
+   "dates": [
+    "2014-04-25"
+   ],
+   "event": "ems_emsr079",
+   "method_auc": 0.8393108348150775,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR079/"
+   ]
+  },
+  {
+   "baseline_auc": 0.7734894400560002,
+   "boxes": 10,
+   "dates": [
+    "2014-05-16"
+   ],
+   "event": "ems_emsr087",
+   "method_auc": 0.7442790998808302,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR087/"
+   ]
+  },
+  {
+   "baseline_auc": 0.7561795546824259,
+   "boxes": 4,
+   "dates": [
+    "2016-08-08"
+   ],
+   "event": "ems_emsr174",
+   "method_auc": 0.8044398162216151,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR174/"
+   ]
+  },
+  {
+   "baseline_auc": 0.5989604470522933,
+   "boxes": 2,
+   "dates": [
+    "2016-10-03"
+   ],
+   "event": "ems_emsr185",
+   "method_auc": 0.6330700210166377,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR185/"
+   ]
+  },
+  {
+   "baseline_auc": 0.862206855340513,
+   "boxes": 10,
+   "dates": [
+    "2017-05-31"
+   ],
+   "event": "ems_emsr205",
+   "method_auc": 0.8453952286972101,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR205/"
+   ]
+  },
+  {
+   "baseline_auc": 0.9064655759835308,
+   "boxes": 9,
+   "dates": [
+    "2017-09-04"
+   ],
+   "event": "ems_emsr231",
+   "method_auc": 0.9236532016359804,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR231/"
+   ]
+  },
+  {
+   "baseline_auc": 0.6700202622655268,
+   "boxes": 9,
+   "dates": [
+    "2017-09-19"
+   ],
+   "event": "ems_emsr243",
+   "method_auc": 0.7144215893851293,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR243/"
+   ]
+  },
+  {
+   "baseline_auc": 0.6402112001330286,
+   "boxes": 7,
+   "dates": [
+    "2017-11-19"
+   ],
+   "event": "ems_emsr257",
+   "method_auc": 0.7092085525191237,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR257/"
+   ]
+  },
+  {
+   "baseline_auc": 0.8069783131653155,
+   "boxes": 10,
+   "dates": [
+    "2018-09-29"
+   ],
+   "event": "ems_emsr319",
+   "method_auc": 0.8723449683493524,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR319/"
+   ]
+  },
+  {
+   "baseline_auc": 0.6645360912643822,
+   "boxes": 8,
+   "dates": [
+    "2020-05-15"
+   ],
+   "event": "ems_emsr438",
+   "method_auc": 0.5919137265211962,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR438/"
+   ]
+  },
+  {
+   "baseline_auc": 0.824349639111785,
+   "boxes": 3,
+   "dates": [
+    "2020-11-05"
+   ],
+   "event": "ems_emsr478",
+   "method_auc": 0.6912327232071256,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR478/"
+   ]
+  },
+  {
+   "baseline_auc": 0.8682854862499603,
+   "boxes": 10,
+   "dates": [
+    "2022-02-26"
+   ],
+   "event": "ems_emsr567",
+   "method_auc": 0.8670254548463612,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR567/"
+   ]
+  },
+  {
+   "baseline_auc": 0.8790586443921431,
+   "boxes": 10,
+   "dates": [
+    "2022-09-16"
+   ],
+   "event": "ems_emsr634",
+   "method_auc": 0.8717415377372273,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR634/"
+   ]
+  },
+  {
+   "baseline_auc": 0.5757378915352597,
+   "boxes": 10,
+   "dates": [
+    "2021-06-30",
+    "2021-07-08"
+   ],
+   "event": "unosat_fl20210630npl",
+   "method_auc": 0.6398763499654042,
+   "sources": [
+    "UNOSAT"
+   ],
+   "urls": [
+    "https://data.humdata.org/dataset/water-extent-over-kaski-and-syangja-districts-gandaki-province-nepal-as-of-4-july-2021"
+   ]
+  },
+  {
+   "baseline_auc": 0.8116481762185607,
+   "boxes": 8,
+   "dates": [
+    "2025-08-12",
+    "2025-09-02"
+   ],
+   "event": "unosat_fl20250812cpv",
+   "method_auc": 0.8722274458794439,
+   "sources": [
+    "UNOSAT"
+   ],
+   "urls": [
+    "https://data.humdata.org/dataset/flood-impact-assessment-in-sao-vicente-island-cabo-verde-13-to-16-august-2025"
+   ]
+  },
+  {
+   "baseline_auc": 0.6849308321438906,
+   "boxes": 10,
+   "dates": [
+    "2024-05-02",
+    "2024-07-31"
+   ],
+   "event": "unosat_tc20240502bgd",
+   "method_auc": 0.7095393395234066,
+   "sources": [
+    "UNOSAT"
+   ],
+   "urls": [
+    "https://data.humdata.org/dataset/flood-impact-analysis-in-chhatak-upazila-sunamganj-district-sylhet-division-bangladesh-as-"
+   ]
+  }
+ ],
+ "gain_bootstrap": {
+  "ci95": [
+   -0.020374529936125412,
+   0.03247815745379088
+  ],
+  "decides_nothing": true,
+  "mean_gain": 0.007623705818050698,
+  "resamples": 10000,
+  "seed": 20261206
+ },
+ "label_sha256": {
+  "ems_emsr079#1_5_16": "fce68f36e78b90f057207b676e55a68af1643667fc74571c606ff55b1d4bdab5",
+  "ems_emsr079#1_6_16": "a1d4a70655697e1f6c49e5ffc2ba290e433c5f6ed14879e9afaa791bbb398721",
+  "ems_emsr079#1_6_17": "9ac39ae331170d032b567918b0ec6977abaaaf4b51aabff630fafa3abec4e7e0",
+  "ems_emsr079#1_7_14": "16bf028c572357362c5ccddaac14e3e6a1550d892ee435284ffcf9ff31c53f65",
+  "ems_emsr079#1_7_16": "7e607b48294534a432c4d624b28aa7810116b94922a60451597e4e06ea7f21ab",
+  "ems_emsr079#1_8_14": "305f8d6a9e7c968ed7e50630993ea5fc7cc763f3126a62b98fed7986f505ea3f",
+  "ems_emsr079#1_8_5": "180272433298802201a9e2685645b58afa342340435aa658de3fb508e856cf1c",
+  "ems_emsr079#1_8_7": "74cbf1ecc144c35fb72e433e454d922bcbbf6332fbdc44683d46b94b0905d790",
+  "ems_emsr079#1_9_7": "8378180e98bab9cf886b65bb287639d0060da8eba9e931e91e19027e58252329",
+  "ems_emsr079#1_9_8": "f0148b49ea35a9ac16b857661f59bf01b8e789bcbca3ef1de6c52e3df6a1abc4",
+  "ems_emsr087#1_14_7": "f5c32bda7276eaff53646562a38d16db492f5f2e5d087aae38b2b20bf88c1388",
+  "ems_emsr087#1_15_8": "fb84f1fc9e3948a945a846920b9c6345da313f1d0fedaddb3d2f8df3bc28fbd5",
+  "ems_emsr087#1_17_21": "daee7edcb3ebdfaff874e244b8d34ba2838d66bf8a6fd7821e6e420cf959e02f",
+  "ems_emsr087#1_17_32": "9a6a7693b357cbe74e68f108d4bedc54cc0654ade338bbf2975a0d9440b9a307",
+  "ems_emsr087#1_6_32": "a71335240fa21f2b96c0e96ca11efc82f554d2a4721ede4bc1fcd20710f94824",
+  "ems_emsr087#4_4_3": "1a249c7a234b838a99432a95a5b9b5a44ebc0ed957239eb35d78bce086a4343a",
+  "ems_emsr087#4_6_2": "ee19e17caa2b5be1212a83391a6f874d55e5c00d1053b374056d9194aa5b0373",
+  "ems_emsr087#5_3_5": "c88917dc05208452421ac633349bb634f9f286e32c9930d843ad8abd826d5abe",
+  "ems_emsr087#5_7_3": "7e8059ddf1b02edd4d607c8bbc22e84f56b14051ecb367a10e9d82c224ae1f21",
+  "ems_emsr087#7_12_8": "184243d87cb33cf884b321d886f6707a8b3dbb514a08258e761d152846ca8bd0",
+  "ems_emsr174#1_7_4": "ca0d4f449be797dd7925e4ef912cb94ae7c30897722125c8073355c8b25ad3cc",
+  "ems_emsr174#1_8_3": "30f3a1d53ce4922a5a9b7da62198730391d7970241c15ee6a37dc025b99dceb9",
+  "ems_emsr174#1_9_3": "45065ef33a71611b4d1c4a44524487d6c735aa7f348eb632494034c2fae69f1f",
+  "ems_emsr174#1_9_4": "6508a73b3930074a1560a646f941419f82c117b72e4d6b0ee52beea941293b1d",
+  "ems_emsr185#12_2_1": "4816a08f30ced980e6314fad34bf8b70fc9e6f3177ea2c2a31351aa07bc94961",
+  "ems_emsr185#34_2_1": "4c08f9e179932a12e91ccbc72743e7ea366caee840bf273c893527191fe41875",
+  "ems_emsr205#1_1_5": "a39892fd5b31e6fbfba0e8653afcfd091e8660f6e3e50ea8072820fc27f1a1f7",
+  "ems_emsr205#1_4_1": "26b424cd4c96b0cc77a0cd3143549fe1819d352d5226946235048faf7bf5cff7",
+  "ems_emsr205#1_5_4": "c68b049978c789b9b96ccc9acaf6deb2fb129b41e73780c2f9fe60e760d3b0b7",
+  "ems_emsr205#1_6_3": "e0e536706a4ddbc9168eb217dd31d19b3ac91ca91031bf1427a53a5378b122a1",
+  "ems_emsr205#3_4_2": "1852108df28e59a51d97b4a473d39d9366722ec69f136be9752a815f53957c8f",
+  "ems_emsr205#4_2_4": "d07197cc209641219590c58fc3130189accf576aa09ce7bba0651592b6ed4c09",
+  "ems_emsr205#4_4_3": "8903fa9cf4e6ed9dc8d89616519b2d2b0c7f8e9a36edf3a958f99acdb09bd646",
+  "ems_emsr205#5_2_0": "4a789174509722167fa04e5f03c1a4f80d3461c198e91308c7da17b66c0b3d69",
+  "ems_emsr205#5_3_2": "876442389d52e10bee79542d1e049289030c5c9930b162f7828b9335694bfa23",
+  "ems_emsr205#5_3_4": "c0fa54f2593c3eca6dd1fa3296c894e263b76a461f216f54da91d07cb6ade8c8",
+  "ems_emsr231#3_10_4": "e7c7137fd587e5b88b1a29cb940dffe974131303ff7afab2b00de41fd3f0de02",
+  "ems_emsr231#3_10_8": "a9da36555d8a35608a76a1805cf7c4c597c3e7eb83223820e5f4dd57de097f86",
+  "ems_emsr231#3_12_17": "fa28da979ddbe629d1e1a1d1c5a140b334609a5160dc3053eb9a0a5871a32987",
+  "ems_emsr231#3_7_3": "82197245948bf90582f4e19e114833cbf362c3ca5ff978b1a1700ce7fd94846b",
+  "ems_emsr231#3_8_2": "2f9d246a8e7edb6583d0f1d5e22dae228af6d47005add4e43dd11f8e8b252a02",
+  "ems_emsr231#3_8_3": "386e38c6dfb8cf4c3b2017fa6fe10de3a950b827f585b3900243314b9659d24a",
+  "ems_emsr231#3_9_3": "7a6bcf1a1e94d4070d49e529985c2e22ffc621ae5718adade401e8d9883962ef",
+  "ems_emsr231#3_9_4": "138ff1764a349622b0fc5cd0385ff165bb391af677ff1e2b452159f2083a2158",
+  "ems_emsr231#3_9_7": "fa6d3927f99a17e577408bc127869df613b30b0d898cdd831e66ad6313233f91",
+  "ems_emsr243#1_13_5": "69395351a19320a2215f43a20e1745e941abfd9e9259c7d37dc01cbcb4ae0f95",
+  "ems_emsr243#1_17_6": "eb435ef45a5b0a585ee1e36904ff9d77c48ccaf108e379f8e234149d1da59357",
+  "ems_emsr243#2_0_5": "a3b78a850a5d6bf2dade8507577145b76260e46043c69fb1d2e774f1f41b4fd5",
+  "ems_emsr243#2_2_4": "e3e4a06be5975033ad4e7fced5496ceada98fd9581ce523e9e2d41f939e17651",
+  "ems_emsr243#3_0_4": "cb756ea436c4ec6d25cc30d0318a7ec1d75d1df7c0f9b422222f178d204be024",
+  "ems_emsr243#3_2_4": "bbe6adf35f926b9bba82c485bf352993f442bd4c4182cb9fe2cc7950015b5793",
+  "ems_emsr243#5_3_6": "8c23202bb7efa5b511f5b351256073defd0c33085ddf9b0e4b12d0e99a6345ec",
+  "ems_emsr243#5_8_5": "4de1bf651b26fd71592b280a682abec6b257ae194a3596a7f3b1b90aae5be033",
+  "ems_emsr243#5_9_4": "951c775fda5c8bb1c3167462388d27916b734cb9824614c8e36302667fe29594",
+  "ems_emsr257#1_0_2": "bb4989ac93291dcb75bce91786f0fddfff17e707f5dde17fbffe0c9c87e54d7a",
+  "ems_emsr257#1_1_2": "a12fd06eb636e4961e92339d4ca9ff8b432225147c819f8c4abfbca049c3ac9f",
+  "ems_emsr257#1_2_1": "3e8a23323ed29ca34b7e45ebe762b35437fdf1179dc6454c6284927b4fadc89e",
+  "ems_emsr257#1_2_2": "4cb23c3f0944d8ad7944469bb7e4f82b91d8b8fd9bde36cba19e8a1524475b4e",
+  "ems_emsr257#2_0_2": "95186faf7db4112f6ee910f8186fbe5b0d5e193e9cb9f4d3de687d2a59b82bc3",
+  "ems_emsr257#2_1_2": "9bf7dcd678730edb96aadb830039d1baa3845f8a504f53a7580055cfb8842493",
+  "ems_emsr257#3_0_2": "990013d6413779f1082fc102f31671b22d2e6788f656e8f24abf0f3c84cc4120",
+  "ems_emsr319#2_10_9": "692fc50a5aa81f9c361fee074f2d868bd2790fbdaf6eccd12c7b47ceaeef5c72",
+  "ems_emsr319#2_2_8": "b30ba62e11182b78c3bd77a4bec940537302edc4e768db8c32203a5c7d3281d0",
+  "ems_emsr319#3_10_5": "ff3e7691312e8c7d3d2dff100e3991253790f5c963eb8b36e1fc407f02c2e4ab",
+  "ems_emsr319#3_3_7": "3ce68ee63a9d72e7853acc4b93264300e1b9d6bb31069bb6806e5bf22475510b",
+  "ems_emsr319#3_3_8": "a56683792ae48a66fcc569c4263bf0c449db133a053317c0b9354c6fb683e791",
+  "ems_emsr319#3_9_9": "95da873d4a81272d273aa2782446a2bf58d745e0aeefb2b1c9ac829da413f1dd",
+  "ems_emsr319#5_1_2": "2d5ac351e0bdf031ab16a9239930cbe2cfab6f0e70853b07a57473421d81c6a3",
+  "ems_emsr319#5_5_5": "51a9c386f7d00f137eb3d196a23f6e687366c94122580712bc82335885b7d211",
+  "ems_emsr319#5_6_5": "877eb0fa13f5d93fa9dabef02a98c14e39b84ddb6800e38b4c9baedcb781e54a",
+  "ems_emsr319#5_7_7": "2cf861479dc2a0611a687eb2f744e13efb4abcfcbf72775176cd9d3674ebe080",
+  "ems_emsr438#1_10_27": "d9ce75df0bd40120caa4e87809aab4090a33f4acf893f9f6389c5ba05b9fc225",
+  "ems_emsr438#1_13_27": "21ff1a8e1617051d80edfc7f7e498706888ada15edc9f0028d7933d8c172455c",
+  "ems_emsr438#1_13_28": "7635f7686954396ab95f55cba72da9febf29f9e5200a614b1a7404b317af9126",
+  "ems_emsr438#1_39_8": "ca5991becf7d7e06bb6dc226d5147d55794f4cf783a48d08f195193e4cecf1cc",
+  "ems_emsr438#2_18_16": "0ae4102fde294ea22fe03fd3208bf58861ecff196606ceed5de6ff9cbc58b111",
+  "ems_emsr438#2_41_31": "d1e8a7ecd0cff5c5eea6a2bbfb65b7daefc03b54bfa142cc8433b5d7684d2d64",
+  "ems_emsr438#2_41_32": "fffa1c17cac20d427a1c60fd7daeeb0fc0794e848e80988b4aca07c44b3670bc",
+  "ems_emsr438#4_4_1": "e7ce9185412a4ca0bd4320660941589fb362bee860072cf1401fec74211a8075",
+  "ems_emsr478#1_0_0": "97f9206682e4e49f47fc122c6f7e4520a3c3051e11111120443476dc16806fa1",
+  "ems_emsr478#2_0_0": "994ac48f88afe2da52cbb611307fa9db2f9336d2faac1aa80058d75caaac66be",
+  "ems_emsr478#3_1_0": "f066e62f4407afa327be8b18dd7a10b7f2cea017e5f5a583dc781d8f44a05774",
+  "ems_emsr567#10_2_15": "5ff9436dc8a9240c45223a3f055c68ab5ae07fc007e08f39579869e65abce687",
+  "ems_emsr567#10_8_17": "42548ebdac4176558611bf3e9ffcbb6e0286f3026d167b5d25429f19371ff586",
+  "ems_emsr567#13_13_26": "2b8cb940dd882a001b7a1fb475ee1c2436454fb87fcac24fcbc850ce69250159",
+  "ems_emsr567#13_5_18": "8b1225d35c6a7d3f132ba9cb0d11ec6ce2ac50dea1cb5e1da3b88c1edc4f5d14",
+  "ems_emsr567#13_7_18": "e477a6d2f7f8d49d8299b411ea3500dd88ee774e2cc7617a43c3b064b0cb1305",
+  "ems_emsr567#14_8_6": "3291f0597b064a6fc34ea1717340b565b5975f85cb8b8bd04edefa4ae6a26cbb",
+  "ems_emsr567#5_0_1": "4a612e64bd29dae5b7703ad576e2daa7bd3a6e453c0d41ce75085db1e8a34d2e",
+  "ems_emsr567#7_1_0": "e1fd1084a63d969aefa919a87e86d1d52525f80b3f45bd9b03aab67f95dc1dec",
+  "ems_emsr567#8_3_4": "5a4bcaf85799b6c41e4bb2c55c2acce55327e7447021924a31f91f238c50f814",
+  "ems_emsr567#9_2_3": "9dc231ebea6ca335a1e8d5fc7a15500a1e29fc571db5aa38961624c2688afc2f",
+  "ems_emsr634#1_5_3": "e9f20635cf96d9439edef23e268134d8efb5669f1bc3fc64fb759fa4d3f0116a",
+  "ems_emsr634#3_4_1": "2d7cbcd23bc9e4ce7f7ea6c4299d5046681c8dbced76c6ec81f59488f705658c",
+  "ems_emsr634#4_1_0": "6fc74f0ae94632110e58abafbbc6c0512bd19f02bce25dd1b6dfbc2b1a40f5ba",
+  "ems_emsr634#4_3_2": "983f6db70a17ac48e77855ecf2adfaf6a9bb713aad3da2166a104c2f5a55f86c",
+  "ems_emsr634#5_1_1": "f61771b2620f3391dc74be9acc46eed2aa1bafb2ac1a68e741cb380e92d62fa3",
+  "ems_emsr634#5_2_2": "6fd8783aab186a56501ab89126f19c15e1e0921562abf1e591952a9a45e08714",
+  "ems_emsr634#6_1_1": "a268c8c5e82ac2cc7327e21b8c8df51f2a32c3bea8138478ab34d2cf8ac623b1",
+  "ems_emsr634#7_4_2": "246f38f9e940f6bb1c381251a29030a228a3c8207101fdc00f594a59f3bfbe1f",
+  "ems_emsr634#7_4_3": "b245c3a4fe40de25370b41d46fe2256097f2ccdaddc82048622f356a130aacc4",
+  "ems_emsr634#8_3_1": "e7bac95e13554a144e08d90702a6c5c4d1131a44c9b18a51e6ac82f8dd4f8f9f",
+  "unosat_fl20210630npl#1_13_4": "f8711829d5e1bf5150c5a6f334d3fe6d9cdaffbd5111a68b8580ef0eca51f28f",
+  "unosat_fl20210630npl#1_1_15": "a09aa397ceb36589f8a6b317f6230b4d130adba8fd073651082d58d0ed92f3b4",
+  "unosat_fl20210630npl#1_21_24": "7e53e0fd198f7f4c13da9d88a98ce7d4dc574d3dace4048cf3c1f401fdfcc68e",
+  "unosat_fl20210630npl#1_3_3": "f86665dae2a112d68c8c3c3026e4e3419b8c8e1660a8a49385b5db1621b0a7b0",
+  "unosat_fl20210630npl#1_49_18": "1e2810910ac77abacd3b39d07fd3e277bb0074f800cf8ba256b1b46c125b19a3",
+  "unosat_fl20210630npl#1_54_28": "eddbfe1e5408a7583c36ec4d924d0e4f8e42b34613d9409e78e0eb8d2198375f",
+  "unosat_fl20210630npl#1_54_6": "dcbcd769dbf46b3e004d1b78e9879aa89b23f7629e0c7f6341b4307d9dcf8605",
+  "unosat_fl20210630npl#1_55_20": "3c46408305bb25ad3009a2a5a0c43ffb66077da8d9b61f32dab68bbc25d6c0fd",
+  "unosat_fl20210630npl#1_63_22": "a66b722ec90830a93fcad6dde1677baa086df3bd894b115cb55c6a237f55f1dc",
+  "unosat_fl20210630npl#1_63_9": "02d3b0fedd1001471152fcc687c98013e301b87c2f29de6de123716e8ceb3489",
+  "unosat_fl20250812cpv#10_6_5": "ff9d0f239815b74fd57decf6240de39de11f322f077a45084012cb91c7954b0f",
+  "unosat_fl20250812cpv#10_7_3": "8f5a4f7bad1fbfd1b3761dab6aac4c5b8c73537986700992db95f5c922e494bb",
+  "unosat_fl20250812cpv#10_8_3": "2794920f0516199534059e94204c954fcf1695835aefac2c3df1551904854cc6",
+  "unosat_fl20250812cpv#10_9_4": "6f8c34f11760c59ccdb3c262b1b1b1fae37d0fb5fb3209d947ef8b8f9626068b",
+  "unosat_fl20250812cpv#1_13_16": "72aba55166082c43bf863eb3a737e270c2cab0712959aa70ef5400d89b8cdb84",
+  "unosat_fl20250812cpv#1_16_17": "66d0746edbd2aa99035ed04d4cc4532381c03761664a27281123a8c6766343c7",
+  "unosat_fl20250812cpv#1_16_9": "636b6aa6caded10deb92e4a1f86998d3d54d3edbdb62eeaa32edb01993738e24",
+  "unosat_fl20250812cpv#1_19_10": "13caacf31ab38d344b919a47cd4444f80ead87539f66ab77bd6b16b66b12e5af",
+  "unosat_tc20240502bgd#1_16_32": "46ba3b1a5b08325d0dc9536ad6755d8ed692df59ab279a3e0c1550db4d03666e",
+  "unosat_tc20240502bgd#1_21_18": "89a45259490dee1e5a521fc8b4b1a785e5e6a2a7215c552f9e392a6c523efaa1",
+  "unosat_tc20240502bgd#1_32_33": "366f387ba51cebe567c11f95f27c4e820e8467b58a40b7036475069e98776b7f",
+  "unosat_tc20240502bgd#1_37_41": "294ae317993f4638bb288c68dc7e0998c29904ea982894d9cdab570e0035e667",
+  "unosat_tc20240502bgd#1_40_46": "013db333c9a606b294b5a1d4c4a4d1e1a7c70b5bc45a86765e5c658ca1cf0040",
+  "unosat_tc20240502bgd#1_46_18": "4c3445af82891a0f804cc9740fe5156e085058af93b9de9085939e919279b7ff",
+  "unosat_tc20240502bgd#1_53_25": "40dd8ba5591a40adb072f1a3056cc99d6df29af904456bfa8d391e2d48e59220",
+  "unosat_tc20240502bgd#1_58_53": "58dc69aa3517468f8d779d0244683c59deab8c35b5b194db624bc78182ab9651",
+  "unosat_tc20240502bgd#1_61_54": "35de6f5ec8be56d68135c28f4218f4c7fb45038b61cfd0e564fbb669821f768c",
+  "unosat_tc20240502bgd#1_68_55": "f79bcf18044087093d97e898fdafb4970c0906776c49acc181049548307b7884"
+ },
+ "lambda": 1.0,
+ "lock_commit": "6b9fffd4e6f2a70ce2ed7d565787ad0fd54a445d",
+ "lock_tag": "flood-30m-b-lock",
+ "manifest_sha256": "f85d4a643a4c6dc14117795c976b53d4c797faa8203be7ad696c389e5b286ce5",
+ "means": {
+  "baseline": 0.7629812873195194,
+  "method": 0.77060499313757
+ },
+ "method": "z(-baseline) + 1.0 x z(f), baseline = elevation; f a LightGBM correction trained at 30 m on automatic and EMS/UNOSAT labels (hand_min, hand_mean, chan_dist_m, log_upa, slope_mean, relief_m, past_water, built, sink_depth_m, log_flowacc, stream_power, upstream_slope_mean, imerg_max3h_mm)",
+ "model_sha256": "db959a4b7fa5d0f6864c95340a89bce1b3dfbaec183058e98adec440d138c661",
+ "n_events": 16,
+ "n_training_clusters": 17,
+ "n_training_rows": 553636,
+ "outcome": "validated",
+ "plan_name": "M4 Flash",
+ "pooled_comparison": {
+  "decides_nothing": true,
+  "events": [
+   {
+    "auc": 0.8846421875176945,
+    "event": "ems_emsr079"
+   },
+   {
+    "auc": 0.7734894400560002,
+    "event": "ems_emsr087"
+   },
+   {
+    "auc": 0.7561795546824259,
+    "event": "ems_emsr174"
+   },
+   {
+    "auc": 0.5989604470522933,
+    "event": "ems_emsr185"
+   },
+   {
+    "auc": 0.862206855340513,
+    "event": "ems_emsr205"
+   },
+   {
+    "auc": 0.9064655759835308,
+    "event": "ems_emsr231"
+   },
+   {
+    "auc": 0.6700202622655268,
+    "event": "ems_emsr243"
+   },
+   {
+    "auc": 0.6402112001330286,
+    "event": "ems_emsr257"
+   },
+   {
+    "auc": 0.8069783131653155,
+    "event": "ems_emsr319"
+   },
+   {
+    "auc": 0.6645360912643822,
+    "event": "ems_emsr438"
+   },
+   {
+    "auc": 0.824349639111785,
+    "event": "ems_emsr478"
+   },
+   {
+    "auc": 0.8682854862499603,
+    "event": "ems_emsr567"
+   },
+   {
+    "auc": 0.8790586443921431,
+    "event": "ems_emsr634"
+   },
+   {
+    "auc": 0.5757378915352597,
+    "event": "unosat_fl20210630npl"
+   },
+   {
+    "auc": 0.8116481762185607,
+    "event": "unosat_fl20250812cpv"
+   },
+   {
+    "auc": 0.6849308321438906,
+    "event": "unosat_tc20240502bgd"
+   }
+  ],
+  "mean_auc": 0.7629812873195194,
+  "n_events": 16
+ },
+ "protocol": "FLOOD_30M_B_PLAN.md + amendments 1, 2 and 3",
+ "reason": "the method's mean AUC 0.771 over 16 test events reaches 0.70 and beats the baseline (0.763)",
+ "result_sha256": "40d174c325b35880dcd172c0c2399dec4932bd936fc3738d78d1d682eb93058c",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": true,
+ "shipping_rule": "the model ships only if it beats its baseline on the mean and on a strict majority of test events (amendment 2 \u00a75)",
+ "ships": "model",
+ "strength": "validated",
+ "training": "own training rows",
+ "type": "flash_flood",
+ "unavailable_events": {
+  "unosat_fl20230912lby": "unavailable: no box of the event could be scored (no box was drawn: none counts away from the training boxes)"
+ },
+ "wins": 9,
+ "written_utc": "2026-12-10T05:41:57+00:00"
+}

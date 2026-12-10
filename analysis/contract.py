@@ -53,9 +53,9 @@ PRESENT = ("available",)
 ABSENT = ("not_computed", "insufficient_observation", "insufficient_evidence", "timeout",
           "failed", "unavailable", "not_applicable")
 
-# The eleven flood types (docs/flood_taxonomy.md). Every type has an output
-# under outputs.susceptibility.<module>, so none can go missing silently. What
-# each one shows is decided by its record alone (analysis/flood_records.py).
+# The flood types. Every type has an output under outputs.susceptibility.<module>,
+# so none can go missing silently. What each one shows is decided by its record
+# alone (analysis/flood_records.py); M7 and M11 are context notes, never scores.
 FLOOD_TAXONOMY = {
     "M1": {"module": "fluvial", "name": "river"},
     "M2": {"module": "pluvial", "name": "rain / pluvial"},
@@ -65,8 +65,6 @@ FLOOD_TAXONOMY = {
     "M6": {"module": "debris_flow_glof", "name": "glacial lake outburst"},
     "M7": {"module": "embankment_dam_breach", "name": "dam / embankment breach"},
     "M8": {"module": "snowmelt_ice_jam", "name": "snowmelt / ice jam"},
-    "M9": {"module": "compound", "name": "compound"},
-    "M10": {"module": "groundwater", "name": "groundwater"},
     "M11": {"module": "tsunami", "name": "tsunami"},
 }
 

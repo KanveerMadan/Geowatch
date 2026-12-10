@@ -1,0 +1,1147 @@
+{
+ "baseline": "sea-connection score",
+ "cv": [
+  {
+   "auc": {
+    "0.0": 0.7410633827815959,
+    "0.25": 0.7251869046042586,
+    "0.5": 0.7251826798620572,
+    "1.0": 0.7250736627872579,
+    "2.0": 0.720335606223498
+   },
+   "boxes": 3,
+   "cluster": "ems_emsr061",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.6449526643898252,
+    "0.25": 0.6229301047940436,
+    "0.5": 0.6235963543427108,
+    "1.0": 0.6213924752099209,
+    "2.0": 0.6158729858711909
+   },
+   "boxes": 4,
+   "cluster": "ems_emsr104",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.5489124668435014,
+    "0.25": 0.3613501326259947,
+    "0.5": 0.3611273209549072,
+    "1.0": 0.36072944297082227,
+    "2.0": 0.36037931034482756
+   },
+   "boxes": 1,
+   "cluster": "ems_emsr143",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.7724032121284299,
+    "0.25": 0.7385527549508961,
+    "0.5": 0.7393027111143584,
+    "1.0": 0.7390694909767089,
+    "2.0": 0.7387189261162198
+   },
+   "boxes": 4,
+   "cluster": "ems_emsr144",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.9552870337527212,
+    "0.25": 0.9307792754258212,
+    "0.5": 0.9307792754258212,
+    "1.0": 0.9286127861122123,
+    "2.0": 0.8740436844923877
+   },
+   "boxes": 1,
+   "cluster": "ems_emsr229",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.914744816745547,
+    "0.25": 0.7375927636674809,
+    "0.5": 0.7321516972608446,
+    "1.0": 0.7234513370099033,
+    "2.0": 0.7139867387397647
+   },
+   "boxes": 3,
+   "cluster": "ems_emsr274",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.873825194073798,
+    "0.25": 0.8091030827267334,
+    "0.5": 0.8020077108406843,
+    "1.0": 0.7957416321562404,
+    "2.0": 0.7903990390348754
+   },
+   "boxes": 5,
+   "cluster": "ems_emsr333",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.6576659532343953,
+    "0.25": 0.6298679001179702,
+    "0.5": 0.6269698236909708,
+    "1.0": 0.6252345239969072,
+    "2.0": 0.6246033025691317
+   },
+   "boxes": 3,
+   "cluster": "ems_emsr339",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.9775363510773155,
+    "0.25": 0.8966590629757332,
+    "0.5": 0.8966585806100575,
+    "1.0": 0.8966583394272197,
+    "2.0": 0.8965785079079028
+   },
+   "boxes": 1,
+   "cluster": "ems_emsr350",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.9677612370960293,
+    "0.25": 0.9472561748684266,
+    "0.5": 0.9151708248446198,
+    "1.0": 0.8805712523339823,
+    "2.0": 0.8564264099080874
+   },
+   "boxes": 1,
+   "cluster": "ems_emsr405",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.8541415052804006,
+    "0.25": 0.7882556556857789,
+    "0.5": 0.7838322122224137,
+    "1.0": 0.7773768450501071,
+    "2.0": 0.765651058750001
+   },
+   "boxes": 5,
+   "cluster": "ems_emsr422",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.8998781815459207,
+    "0.25": 0.8909947427849884,
+    "0.5": 0.8909947427849884,
+    "1.0": 0.8909947427849884,
+    "2.0": 0.891120203651316
+   },
+   "boxes": 1,
+   "cluster": "ems_emsr464",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.7430946278456861,
+    "0.25": 0.7032712787764314,
+    "0.5": 0.7061310591888433,
+    "1.0": 0.7103872507602406,
+    "2.0": 0.7121969771359892
+   },
+   "boxes": 6,
+   "cluster": "ems_emsr489",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.8130297531377939,
+    "0.25": 0.7624308179445466,
+    "0.5": 0.7626005569073379,
+    "1.0": 0.7635245526291642,
+    "2.0": 0.7628238814192471
+   },
+   "boxes": 7,
+   "cluster": "ems_emsr568",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.6683782455618559,
+    "0.25": 0.6858379690775395,
+    "0.5": 0.6907053421765011,
+    "1.0": 0.6968154243058434,
+    "2.0": 0.6982845737489496
+   },
+   "boxes": 7,
+   "cluster": "ems_emsr642",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.30777919681308435,
+    "0.25": 0.38488670133573843,
+    "0.5": 0.38808040935147564,
+    "1.0": 0.39462374202760414,
+    "2.0": 0.4015199955067053
+   },
+   "boxes": 3,
+   "cluster": "ems_emsr652",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.7778339708855608,
+    "0.25": 0.759191113681059,
+    "0.5": 0.7589544095225206,
+    "1.0": 0.7582511659837793,
+    "2.0": 0.7482753840924129
+   },
+   "boxes": 7,
+   "cluster": "ibtracs_2017249n22263_0",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.715811815569399,
+    "0.25": 0.5782357767833772,
+    "0.5": 0.5699428222406152,
+    "1.0": 0.562572468881562,
+    "2.0": 0.5598889346362299
+   },
+   "boxes": 2,
+   "cluster": "ibtracs_2019192n29274_0",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.8875259360160583,
+    "0.25": 0.8640618674140021,
+    "0.5": 0.8542520492676585,
+    "1.0": 0.8253428701177122,
+    "2.0": 0.7860889597208786
+   },
+   "boxes": 4,
+   "cluster": "ibtracs_2021182n09317_2",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.7874286000768681,
+    "0.25": 0.7246901853422744,
+    "0.5": 0.7246700186488004,
+    "1.0": 0.7212734874753863,
+    "2.0": 0.700386723435988
+   },
+   "boxes": 6,
+   "cluster": "ibtracs_2021239n17281_0",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.9040874295365313,
+    "0.25": 0.5507474062863285,
+    "0.5": 0.5506980544405694,
+    "1.0": 0.550654186133228,
+    "2.0": 0.550637735517975
+   },
+   "boxes": 1,
+   "cluster": "ibtracs_2021248n11131_0",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.7215132903787622,
+    "0.25": 0.6146753078201602,
+    "0.5": 0.6146711212147854,
+    "1.0": 0.6146711212147854,
+    "2.0": 0.6146711212147854
+   },
+   "boxes": 1,
+   "cluster": "ibtracs_2022247n26147_0",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.35802244770895386,
+    "0.25": 0.35963450956635873,
+    "0.5": 0.36293940464771907,
+    "1.0": 0.36537937301226714,
+    "2.0": 0.36832079694415
+   },
+   "boxes": 1,
+   "cluster": "ibtracs_2023337s08165_0",
+   "type": "coastal"
+  },
+  {
+   "auc": {
+    "0.0": 0.7396619170442497,
+    "0.25": 0.7094425719082821,
+    "0.5": 0.709441749691322,
+    "1.0": 0.709104706453509,
+    "2.0": 0.7043397394643921
+   },
+   "boxes": 6,
+   "cluster": "ibtracs_2024201n12133_1",
+   "type": "coastal"
+  }
+ ],
+ "features": [
+  "hand_min",
+  "hand_mean",
+  "chan_dist_m",
+  "log_upa",
+  "slope_mean",
+  "relief_m",
+  "past_water",
+  "built",
+  "sink_depth_m",
+  "log_flowacc",
+  "coast_dist_m",
+  "gtsm_max_minus_elev_m",
+  "sea_connected"
+ ],
+ "importance_gain": {
+  "built": 22679.73319196701,
+  "chan_dist_m": 44752.69012451172,
+  "coast_dist_m": 35842.912816524506,
+  "gtsm_max_minus_elev_m": 97902.07824850082,
+  "hand_mean": 23480.02102446556,
+  "hand_min": 148448.17234110832,
+  "log_flowacc": 19040.02315235138,
+  "log_upa": 304489.24721956253,
+  "past_water": 29540.767090320587,
+  "relief_m": 66753.69454622269,
+  "sea_connected": 0.0,
+  "sink_depth_m": 48259.093460559845,
+  "slope_mean": 33200.99526643753
+ },
+ "lambda": 0.0,
+ "lambda_cv_mean_auc": {
+  "0.0": 0.7596808012301786,
+  "0.25": 0.6989847525485092,
+  "0.5": 0.6967025388021909,
+  "1.0": 0.6932294533254729,
+  "2.0": 0.6856479415186211
+ },
+ "lambda_rule": "best mean per-event score (the mean of the event's per-box AUCs) in leave-one-cluster-out cross-validation on the training clusters only; ties go to the smaller lambda",
+ "lightgbm_version": "4.7.0",
+ "model_sha256": "853e210189111ce468c3187779adceb50812a277866bafc47ec3470d5b6f0fe6",
+ "monotone": {
+  "chan_dist_m": -1,
+  "coast_dist_m": -1,
+  "gtsm_max_minus_elev_m": 1,
+  "hand_mean": -1,
+  "hand_min": -1,
+  "past_water": 1,
+  "sea_connected": 1
+ },
+ "n_rows": 328671,
+ "name": "coastal",
+ "params": {
+  "deterministic": true,
+  "feature_fraction": 0.8,
+  "force_row_wise": true,
+  "learning_rate": 0.05,
+  "min_data_in_leaf": 200,
+  "num_iterations": 300,
+  "num_leaves": 31,
+  "num_threads": 4,
+  "objective": "binary",
+  "seed": 20261204,
+  "verbose": -1
+ },
+ "plan_name": "M5 Coastal",
+ "product_check": {
+  "area": "2 km x 2 km at the centre of training box ems_emsr061#1_15_4",
+  "box_cells": 4489,
+  "centre": [
+   9.715886275139948,
+   40.698668784030545
+  ],
+  "full_job_note": "the flood stage is one stage of the hosted analysis job (900 s cap); the last measured hosted full job used 627 s (FLOOD_V21_PLAN.md decisions log), so a stage of 28.0 s keeps it under 900 s if it replaces a stage of similar length; the step-7 live smoke test measures the full job on the hosted server",
+  "limits": {
+   "job_timeout_s": 900,
+   "peak_mb": 400.0,
+   "seconds": 240
+  },
+  "non_hosted_modules": [],
+  "ok": true,
+  "peak_mb": 220.2,
+  "reason": "within the limits",
+  "runtime": "local, hosted pins (Python 3.12, numpy 2.4.6, scipy 1.18.0, earthengine-api 1.7.31), 1 thread",
+  "scored_cells": 3707,
+  "seconds": 28.0
+ },
+ "stop": null,
+ "training": "own training rows",
+ "training_clusters": [
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr061#1_16_1",
+     "cells": 2929,
+     "features_sha256": "7590b27e29a9abe480f090e852309ddbf91b136bc9f6edc061b1662ff24f8999",
+     "flooded": 122
+    },
+    {
+     "box": "ems_emsr061#1_15_4",
+     "cells": 3706,
+     "features_sha256": "366495d28d5495cd04fbc450508bdb881ab74a1ef4b9903931c107e3b09b34b5",
+     "flooded": 95
+    },
+    {
+     "box": "ems_emsr061#1_9_15",
+     "cells": 3166,
+     "features_sha256": "2aabe8fbe95d20f9da7404420074a398cafa30342b3fe150074f5bf80355e34f",
+     "flooded": 67
+    }
+   ],
+   "cluster": "ems_emsr061",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr104#2_16_7",
+     "cells": 4489,
+     "features_sha256": "f990881e7225891d3320ab5900fb3567daf9a1f265b60df669264c87af842215",
+     "flooded": 67
+    },
+    {
+     "box": "ems_emsr104#2_9_3",
+     "cells": 3816,
+     "features_sha256": "94b5912d134d63ffef775a2654f106912374cc013539c06346c5111406e2e8fe",
+     "flooded": 423
+    },
+    {
+     "box": "ems_emsr104#2_6_3",
+     "cells": 3677,
+     "features_sha256": "b71a06459b98485d19edc4b842718c99b5f309ce665c7a585b5c6c7d43cf7f2d",
+     "flooded": 523
+    },
+    {
+     "box": "ems_emsr104#2_14_5",
+     "cells": 3378,
+     "features_sha256": "4dc1672027968d26dc23daf1d2b8420366595141ae2fec7a67b0c0a0d2cdd227",
+     "flooded": 219
+    }
+   ],
+   "cluster": "ems_emsr104",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr143#1_7_5",
+     "cells": 3677,
+     "features_sha256": "dc1b43854ed2aaeb4a1c4284dff6e558e7ace8ebddd9bdfc5501deac6c63db89",
+     "flooded": 52
+    }
+   ],
+   "cluster": "ems_emsr143",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr144#1_8_9",
+     "cells": 4489,
+     "features_sha256": "ba2bb32347d6e3e41dba7051c6ee94b74c44f9c469b756848d275297cb104081",
+     "flooded": 1117
+    },
+    {
+     "box": "ems_emsr144#1_3_10",
+     "cells": 4356,
+     "features_sha256": "26045aa0641e556f941d41749f04487670e9a9d9199c15b8d5dd6e55fe462b1c",
+     "flooded": 199
+    },
+    {
+     "box": "ems_emsr144#13_2_1",
+     "cells": 4489,
+     "features_sha256": "c510ab8cece95fe9025a7f53ee69a63f7d2a35f0ab468b0d07162c0725e2ba22",
+     "flooded": 1806
+    },
+    {
+     "box": "ems_emsr144#1_7_9",
+     "cells": 4489,
+     "features_sha256": "324c5a3212d6b073839646cfc5f7a135394a2515f7e02c9453e016831d9059d6",
+     "flooded": 331
+    }
+   ],
+   "cluster": "ems_emsr144",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr229#1_50_48",
+     "cells": 4489,
+     "features_sha256": "3976ec593ee0ccc20303babc0c13d0d7251784c3c32781b218656af352c6268b",
+     "flooded": 132
+    }
+   ],
+   "cluster": "ems_emsr229",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr274#21_7_3",
+     "cells": 4489,
+     "features_sha256": "0062101817dbc821cb4150473814f62bda223bc7a2ef8ce4989daf860e67cb27",
+     "flooded": 91
+    },
+    {
+     "box": "ems_emsr274#11_5_2",
+     "cells": 3968,
+     "features_sha256": "fdb5ce8f2f414996be9a6d33b71b95f838466d8c66fe8befaefed363e0975ae7",
+     "flooded": 346
+    },
+    {
+     "box": "ems_emsr274#9_2_0",
+     "cells": 4290,
+     "features_sha256": "7675dc0f50877464839411e068666e19dcdd1b3361fa979ed0e5cad04bcd1d83",
+     "flooded": 229
+    }
+   ],
+   "cluster": "ems_emsr274",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr333#2_1_1",
+     "cells": 4489,
+     "features_sha256": "906d546d4230464865811be90db1a67751810f52406a1851a05bc571fe4f2b4f",
+     "flooded": 64
+    },
+    {
+     "box": "ems_emsr333#2_1_2",
+     "cells": 4489,
+     "features_sha256": "940543fd3088b4a08659275a205894e17e149c25beaf89255464bde087772dad",
+     "flooded": 102
+    },
+    {
+     "box": "ems_emsr333#2_4_0",
+     "cells": 4091,
+     "features_sha256": "404fdeb6a3f6e8ea1523e6ee3470ceea658ba5c176d01320ed233a1bdaffd43e",
+     "flooded": 421
+    },
+    {
+     "box": "ems_emsr333#4_1_2",
+     "cells": 4428,
+     "features_sha256": "b9b88a305bdf95ac67455fea8d62d213ba6281f2b22d89e09c32a277a4debfee",
+     "flooded": 278
+    },
+    {
+     "box": "ems_emsr333#12_3_0",
+     "cells": 3697,
+     "features_sha256": "07bc8be371af12b6833c4dd60ddf971bd91186af2770b1d9c42f8f096b9afe3d",
+     "flooded": 198
+    }
+   ],
+   "cluster": "ems_emsr333",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr339#5_2_2",
+     "cells": 4424,
+     "features_sha256": "756dd9784173e6091bd2dd74417a3469cb020ebf5db20c190664885b20bee1b3",
+     "flooded": 840
+    },
+    {
+     "box": "ems_emsr339#5_2_3",
+     "cells": 4489,
+     "features_sha256": "0c1367bd5eb726f32b9f98f3a902e690341c4644c5f398442c923e0d9dff13a0",
+     "flooded": 334
+    },
+    {
+     "box": "ems_emsr339#5_1_3",
+     "cells": 4489,
+     "features_sha256": "5c1897f3d69dea5f088d5d00b736d6da0e552ba64f0e8937873598ca1e86a993",
+     "flooded": 119
+    }
+   ],
+   "cluster": "ems_emsr339",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr350#2_27_20",
+     "cells": 4342,
+     "features_sha256": "6a5b16ceb27ff2f1baa56c45eba2f8b941980a7dae0112e8e6a8a925654fdc6b",
+     "flooded": 1418
+    }
+   ],
+   "cluster": "ems_emsr350",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr405#3_13_4",
+     "cells": 4488,
+     "features_sha256": "751575503b3f6fd79f756a09630feeaca4e31a8f080ecb8160c4f1984d98e22b",
+     "flooded": 2186
+    }
+   ],
+   "cluster": "ems_emsr405",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr422#7_5_6",
+     "cells": 4489,
+     "features_sha256": "348533c158931dc070e96b4e163bf61a4b5ee46f9b4f3a42bdcc8b63f273b0bb",
+     "flooded": 529
+    },
+    {
+     "box": "ems_emsr422#7_9_7",
+     "cells": 3720,
+     "features_sha256": "1bea9b9d1c153cdd497f9a9106fb6bb434a02a57bb05943b9e8167c10d585aee",
+     "flooded": 419
+    },
+    {
+     "box": "ems_emsr422#7_2_4",
+     "cells": 4376,
+     "features_sha256": "957fbeabd9f47213634b66b7c490c1da175d95201d22ee5a3a7bdab133ed8cab",
+     "flooded": 171
+    },
+    {
+     "box": "ems_emsr422#7_6_13",
+     "cells": 3069,
+     "features_sha256": "91d3a14f516d50a42bbc734dfc6edf0b350f241716d82dd4b9ce6a7447f710e1",
+     "flooded": 139
+    },
+    {
+     "box": "ems_emsr422#7_2_5",
+     "cells": 4489,
+     "features_sha256": "78dcfe650ad2e721d0b0b4b391b5c93f7960c0357f950b4f7d90a1d201e5ad47",
+     "flooded": 270
+    }
+   ],
+   "cluster": "ems_emsr422",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr464#5_14_3",
+     "cells": 3650,
+     "features_sha256": "73845d5f185fa6c3eefdb98ff069fa5c3bc02562548dbbdf7e7fb5c52e9cf4f1",
+     "flooded": 69
+    }
+   ],
+   "cluster": "ems_emsr464",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr489#4_2_2",
+     "cells": 3657,
+     "features_sha256": "de61fc2df15a75ee0904aa2a5dd8d8c77680862b7d85652516b8c5fbe0557656",
+     "flooded": 50
+    },
+    {
+     "box": "ems_emsr489#2_1_3",
+     "cells": 3064,
+     "features_sha256": "9e4c17f51b628c8004d6c0f2f744407b0e8264378f2a4cd74b557495aca8705e",
+     "flooded": 140
+    },
+    {
+     "box": "ems_emsr489#3_2_0",
+     "cells": 3461,
+     "features_sha256": "0c72f4182914891992bb8f1c96312386ef6f4235425d3fbe984073d4c2ac8a36",
+     "flooded": 78
+    },
+    {
+     "box": "ems_emsr489#4_1_2",
+     "cells": 3474,
+     "features_sha256": "ab5f17eb6b17fa3f992d9ad53554117ac09089deb3839df5ae8d7220858210a6",
+     "flooded": 87
+    },
+    {
+     "box": "ems_emsr489#2_3_2",
+     "cells": 4096,
+     "features_sha256": "6df64392532e2c60644e982ebf0a0807647f4a0279ec34736b02d20ac71e7156",
+     "flooded": 164
+    },
+    {
+     "box": "ems_emsr489#2_1_4",
+     "cells": 4489,
+     "features_sha256": "d3cca3c3f77e436579936842afaacbaaf2e8758492fd806de497654bd9470d85",
+     "flooded": 261
+    }
+   ],
+   "cluster": "ems_emsr489",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr568#1_37_28",
+     "cells": 3803,
+     "features_sha256": "84077f4c649a322730d2321dba0e2fb1eca336c70ffa66fdd443218755512314",
+     "flooded": 197
+    },
+    {
+     "box": "ems_emsr568#1_39_12",
+     "cells": 4343,
+     "features_sha256": "8620c533b191fdf189c9e1f9109512d24eb40bfa8dad1c44c7a7387b0a2fa496",
+     "flooded": 178
+    },
+    {
+     "box": "ems_emsr568#1_39_11",
+     "cells": 4485,
+     "features_sha256": "ee47f0b52d4cb47e1754f6ab5fdfc43620fc421bbe6003b9761f9351c67f3faf",
+     "flooded": 215
+    },
+    {
+     "box": "ems_emsr568#1_31_1",
+     "cells": 4489,
+     "features_sha256": "4a0edc09ecc145b8b1e199c452023ad68799985d6fd5170214c4536c8346c4d0",
+     "flooded": 76
+    },
+    {
+     "box": "ems_emsr568#1_42_57",
+     "cells": 4306,
+     "features_sha256": "cdd7e4cdc71de18587f59ec68613398dcbdacbabe58a46a224911fb1a52cc232",
+     "flooded": 297
+    },
+    {
+     "box": "ems_emsr568#1_40_29",
+     "cells": 4489,
+     "features_sha256": "16531d6356a69b683e29f5cf431296408bd2bccaee111932f7b525f8ea36dbab",
+     "flooded": 401
+    },
+    {
+     "box": "ems_emsr568#1_35_24",
+     "cells": 4484,
+     "features_sha256": "2ede5026e47adde63fc57021eda7a8417abd4955ab8160d9e0f92b90bbf673e1",
+     "flooded": 205
+    }
+   ],
+   "cluster": "ems_emsr568",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr642#3_4_16",
+     "cells": 4134,
+     "features_sha256": "5f72af480cd76403258a4e020aed2acf3e1d782539c31f14959da2e849d969ed",
+     "flooded": 195
+    },
+    {
+     "box": "ems_emsr642#3_6_6",
+     "cells": 4457,
+     "features_sha256": "f965b437c3d74332c222974b157a25529c6284b6462d9911f9b3f0fc2ed06cee",
+     "flooded": 95
+    },
+    {
+     "box": "ems_emsr642#3_5_16",
+     "cells": 4489,
+     "features_sha256": "9eb5e585de201fda8050daed2b426d8ae5e671c7b7eb2557e878ab657033281e",
+     "flooded": 311
+    },
+    {
+     "box": "ems_emsr642#3_6_10",
+     "cells": 4193,
+     "features_sha256": "9b5147072688573258ef9a418b95e473e57f4a66a5886356b2de9b2ed207b5a9",
+     "flooded": 147
+    },
+    {
+     "box": "ems_emsr642#3_7_4",
+     "cells": 4449,
+     "features_sha256": "ae682ae652111e3fea311232ef64ff0faf7b735f7f72497c58344d833285fe99",
+     "flooded": 87
+    },
+    {
+     "box": "ems_emsr642#3_5_11",
+     "cells": 4033,
+     "features_sha256": "11cac45555e3cf0c219d7437298dca87691da66e452eca685e4af2345e635b68",
+     "flooded": 172
+    },
+    {
+     "box": "ems_emsr642#3_4_15",
+     "cells": 4489,
+     "features_sha256": "11d4dae69ea196b1ddf1ca467eacb327bbbe20936edb880203b6635cb6db573e",
+     "flooded": 572
+    }
+   ],
+   "cluster": "ems_emsr642",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ems_emsr652#2_1_3",
+     "cells": 4489,
+     "features_sha256": "32f32131371ea71d2c06c8611d97e5a12d0e9c0d0743b9a92ffa682cc52883a0",
+     "flooded": 535
+    },
+    {
+     "box": "ems_emsr652#2_2_5",
+     "cells": 4259,
+     "features_sha256": "68d431a6abb3e8da17b49306050ded9e9e0a78d66a74cce06ba2beea5133e40b",
+     "flooded": 72
+    },
+    {
+     "box": "ems_emsr652#2_3_5",
+     "cells": 4084,
+     "features_sha256": "e237f42b064c8cbbbc7923c7b75040d34285e2b1e0982eb3b98234af7e1ea8cd",
+     "flooded": 294
+    }
+   ],
+   "cluster": "ems_emsr652",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2017249n22263_0#1_2_5",
+     "cells": 4107,
+     "features_sha256": "f208620504a288706ffb5eebbddfc0eaac67551c09cc1e82c142b199439fa348",
+     "flooded": 118
+    },
+    {
+     "box": "ibtracs_2017249n22263_0#1_6_1",
+     "cells": 3495,
+     "features_sha256": "163faad3116d26d5c2d5d207e98ae96e79514d5df39d66c74e1bdd333c86c613",
+     "flooded": 77
+    },
+    {
+     "box": "ibtracs_2017249n22263_0#1_4_0",
+     "cells": 4339,
+     "features_sha256": "0972bc2c20ca8aed8902aed1fdc4a3865cebf9b37b8bb02415057df9a6e4a67c",
+     "flooded": 52
+    },
+    {
+     "box": "ibtracs_2017249n22263_0#1_3_4",
+     "cells": 3870,
+     "features_sha256": "4b255bfddebfa118571e5359158844b8e98efc8d7ad7008d58df8108b06a42a2",
+     "flooded": 81
+    },
+    {
+     "box": "ibtracs_2017249n22263_0#1_3_2",
+     "cells": 4217,
+     "features_sha256": "742722e8189aeb41be5d9ee4def0d18abe8de34d0c811ddb3213706baf796d82",
+     "flooded": 68
+    },
+    {
+     "box": "ibtracs_2017249n22263_0#1_6_0",
+     "cells": 4488,
+     "features_sha256": "077bb9d758ea7eaf783a149e59355dcc8a9504691ed2bdeb359142bae831306f",
+     "flooded": 260
+    },
+    {
+     "box": "ibtracs_2017249n22263_0#1_7_0",
+     "cells": 3382,
+     "features_sha256": "f63cf776e56b744427a55e4262c490f48f56d7d0b22d2b3aac3bd950a2b82b31",
+     "flooded": 865
+    }
+   ],
+   "cluster": "ibtracs_2017249n22263_0",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2019192n29274_0#1_6_8",
+     "cells": 4064,
+     "features_sha256": "6abdf5ebdf7935661dd529a68d9d675e5a09e48f6afab29b8335fe4cb3236f51",
+     "flooded": 151
+    },
+    {
+     "box": "ibtracs_2019192n29274_0#1_4_9",
+     "cells": 4084,
+     "features_sha256": "0b5f22817b631b1f110fa22216c7abe4e889f62dadcf9729b260bde0205d27d3",
+     "flooded": 65
+    }
+   ],
+   "cluster": "ibtracs_2019192n29274_0",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2021182n09317_2#1_1_9",
+     "cells": 4489,
+     "features_sha256": "0b3c14d8dbff92533f1aba636fc3bfcdf763f68665ac406f991b72af947d0fc7",
+     "flooded": 82
+    },
+    {
+     "box": "ibtracs_2021182n09317_2#1_0_9",
+     "cells": 3117,
+     "features_sha256": "f9095d2f8d1f23cd2050457cb00dda108b16e10dc3591583a9d1c9682d9bdb75",
+     "flooded": 58
+    },
+    {
+     "box": "ibtracs_2021182n09317_2#1_5_0",
+     "cells": 3668,
+     "features_sha256": "0d70c6ae167e4e349d0ef37ce1ed9306da530e16e4b0e5606fcac4a8e1bf3ef8",
+     "flooded": 53
+    },
+    {
+     "box": "ibtracs_2021182n09317_2#1_1_7",
+     "cells": 1625,
+     "features_sha256": "5dc4d8df9337ac1f7686b3e77b7a930201cf3cc6ef9a83825f3cd76803a75fef",
+     "flooded": 75
+    }
+   ],
+   "cluster": "ibtracs_2021182n09317_2",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2021239n17281_0#1_1_2",
+     "cells": 4115,
+     "features_sha256": "bd16e1d8deeb4435a60a1251c7ffd67d17e967b291877bc3060a1145016fb3e5",
+     "flooded": 54
+    },
+    {
+     "box": "ibtracs_2021239n17281_0#1_6_3",
+     "cells": 3642,
+     "features_sha256": "ed61dca88eb34cd7e1545f53e7c1692ba66321594576feb683f80c14f5174efe",
+     "flooded": 285
+    },
+    {
+     "box": "ibtracs_2021239n17281_0#1_3_2",
+     "cells": 3843,
+     "features_sha256": "b6c7ea032ad92658b703ad0d88604232f2c6297602c26ea432842b408b20198e",
+     "flooded": 102
+    },
+    {
+     "box": "ibtracs_2021239n17281_0#1_4_3",
+     "cells": 4447,
+     "features_sha256": "f392f1b9f7d531c81dd01c647a2dabe876b515d85c6ea233c30887db04d4a118",
+     "flooded": 351
+    },
+    {
+     "box": "ibtracs_2021239n17281_0#1_5_3",
+     "cells": 4459,
+     "features_sha256": "705887c6047829cce5ad0411450f4560c47775e857e61c6171e4189935ffa9ab",
+     "flooded": 58
+    },
+    {
+     "box": "ibtracs_2021239n17281_0#1_5_2",
+     "cells": 3327,
+     "features_sha256": "d98ccdbe1f4871379f39b94a93561ddc2ad547b06bf116fbe9e4554c054e6f25",
+     "flooded": 782
+    }
+   ],
+   "cluster": "ibtracs_2021239n17281_0",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2021248n11131_0#1_5_9",
+     "cells": 3559,
+     "features_sha256": "4135cd8f49a8360681a29a1e751e7855da82483beb3c2cd988f4c57bcf1c7761",
+     "flooded": 52
+    }
+   ],
+   "cluster": "ibtracs_2021248n11131_0",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2022247n26147_0#1_5_9",
+     "cells": 2422,
+     "features_sha256": "94a1932035d3a77a750d992f0c215bf6b72b978c5e2c1c6498b18accd6d641bb",
+     "flooded": 103
+    }
+   ],
+   "cluster": "ibtracs_2022247n26147_0",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2023337s08165_0#1_1_6",
+     "cells": 4256,
+     "features_sha256": "fed49fde4ff380f0cdb1cd5c97b8126fb9367ce5251720611de2bdfc5b916d03",
+     "flooded": 71
+    }
+   ],
+   "cluster": "ibtracs_2023337s08165_0",
+   "type": "coastal"
+  },
+  {
+   "boxes": [
+    {
+     "box": "ibtracs_2024201n12133_1#1_5_3",
+     "cells": 3309,
+     "features_sha256": "fd0f6bb52ba0b797a8c964b220a69dd300f9394256e84999b21e48ec7523ace8",
+     "flooded": 85
+    },
+    {
+     "box": "ibtracs_2024201n12133_1#1_3_1",
+     "cells": 3713,
+     "features_sha256": "e95631b17dd9b43300b7c07f8b435a2b8e4b8689514b04bcb83a70f838deaf5d",
+     "flooded": 167
+    },
+    {
+     "box": "ibtracs_2024201n12133_1#1_2_2",
+     "cells": 3475,
+     "features_sha256": "a65d700b89cf5c06690672416403155a6710de4ae97063efcd44d91f0c81d09c",
+     "flooded": 51
+    },
+    {
+     "box": "ibtracs_2024201n12133_1#1_2_9",
+     "cells": 2814,
+     "features_sha256": "d08b2bb0811e3f7b23ae1d0cca79c50d11b71fa2f56f0f34302d8f1052551601",
+     "flooded": 884
+    },
+    {
+     "box": "ibtracs_2024201n12133_1#1_3_2",
+     "cells": 2959,
+     "features_sha256": "2d9be011e6764cb70fbaf48752e94c1e63a6ae30cbc3bef0cfc13b845012f232",
+     "flooded": 109
+    },
+    {
+     "box": "ibtracs_2024201n12133_1#1_1_9",
+     "cells": 2554,
+     "features_sha256": "2643225cb860d1b1bf06d91b63e3a7a6e9d651342e4490fe0a96eba1b8a58d97",
+     "flooded": 82
+    }
+   ],
+   "cluster": "ibtracs_2024201n12133_1",
+   "type": "coastal"
+  }
+ ],
+ "training_skipped": {
+  "ems_emsr061#1_10_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr061#1_10_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr061#1_11_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr061#1_13_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr061#1_14_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr061#1_7_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr061#1_9_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr066#1_0_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr104#1_10_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr104#1_6_4": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr104#1_7_10": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr104#1_9_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr104#2_6_11": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr104#2_8_11": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#1_1_15": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_11_21": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_12_14": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_13_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_14_4": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_16_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_16_8": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_17_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr143#3_26_19": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr144#14_2_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr144#1_15_25": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr144#1_8_11": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr144#1_8_12": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr144#1_9_11": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr144#1_9_13": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#1_16_41": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#1_49_111": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#2_21_20": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#2_36_39": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#2_41_23": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#2_68_53": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#2_69_77": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#4_27_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr229#7_1_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr274#11_0_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr274#11_0_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr274#13_4_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr274#5_3_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr274#5_7_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr274#5_7_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr274#9_0_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr333#5_0_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr333#5_1_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr333#5_5_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr333#6_2_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr333#6_3_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr339#1_3_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr339#1_4_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr339#3_0_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr339#3_1_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr339#4_1_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr339#4_2_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr339#4_2_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#2_17_11": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#2_17_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#2_18_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#2_18_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#2_19_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#2_19_7": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#4_11_13": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#4_14_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr350#4_6_10": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr355#2_1_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#1_1_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#2_1_4": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#3_10_4": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#3_2_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#3_5_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#3_5_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#3_6_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#3_8_7": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr405#3_9_8": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr422#1_18_16": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr422#1_21_16": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr422#1_26_29": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr422#1_27_28": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr422#7_4_8": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#4_3_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#4_4_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#4_5_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#4_7_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#4_7_4": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#5_10_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#5_5_4": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#5_7_4": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr464#5_8_2": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr489#7_0_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr489#7_1_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr489#7_2_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr489#7_3_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr568#1_1_21": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr568#1_25_41": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr568#1_27_40": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr642#2_4_10": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr642#2_5_10": "fewer than 50 flooded or 50 dry cells with every input",
+  "ems_emsr642#2_9_18": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_0_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_0_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_0_8": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_1_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_1_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_2_5": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_4_7": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2019192n29274_0#1_4_8": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2021182n09317_2#1_3_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2021182n09317_2#1_3_9": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2021182n09317_2#1_5_3": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2021239n17281_0#1_1_8": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2021239n17281_0#1_3_8": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2021239n17281_0#1_4_6": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2021239n17281_0#1_4_7": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2022247n26147_0#1_5_0": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2022247n26147_0#1_5_1": "fewer than 50 flooded or 50 dry cells with every input",
+  "ibtracs_2022247n26147_0#1_6_1": "fewer than 50 flooded or 50 dry cells with every input"
+ },
+ "walk_vs_lightgbm_max_abs_diff": 0.0
+}

@@ -16,12 +16,11 @@ def _copy_records(tmp_path):
 def test_app_reads_v3_records_for_the_v3_types(tmp_path):
     from analysis import flood_records as R
     root = _copy_records(tmp_path)
-    assert R.status_of("compound", root)[0] == "unavailable"
-    assert R.load("compound", root)["protocol"] == "FLOOD_V3_PLAN.md"
     assert R.load("ice_jam", root)["outcome"] == "validated_baseline"
     assert R.summary(R.load("embankment_dam_breach", root))["url"].endswith("flood-v3-results/results_v3/embankment_dam_breach.json")
     a = R.also("snowmelt_ice_jam", root)
-    assert a.startswith("Ice jam: validated_baseline") and "plain elevation" in a and "results_v3/ice_jam.json" in a
+    assert a.startswith("Ice jam: validated_baseline") and "results_v3/ice_jam.json" in a
+    assert "Ice jam: plain elevation passed at 250 m (4 floods); it is not mapped separately." in a
     # v1 / v2 types are untouched; the v1 records themselves still load without the overlay
     assert R.load("snowmelt", root).get("protocol") != "FLOOD_V3_PLAN.md"
     assert R.load("ice_jam", root, v2=False)["outcome"] == "unavailable"

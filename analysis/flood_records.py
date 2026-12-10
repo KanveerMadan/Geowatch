@@ -5,8 +5,7 @@ A flood type shows a score only when `results/<type>.json` holds a signed
 record whose outcome is `validated` or `validated_baseline`. Everything else
 -- no record yet, a record that failed its bar, a record that does not match
 its own hash -- is `unavailable` with a reason and no value, tier or map.
-Missing evidence is never a score. FLOOD_RESULTS.md is generated from the same records (python -m
-analysis.flood_results).
+Missing evidence is never a score.
 """
 from __future__ import annotations
 
@@ -19,9 +18,9 @@ from analysis import contract as C
 RESULTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 VALIDATED, BASELINE, UNAVAILABLE = C.FLOOD_STATUSES
 IN_PROGRESS = "validation in progress"
-# Types the plan does not test: always unavailable, whatever the records say.
-NOT_OFFERED = {"groundwater": "not measurable: no water-table observation to test against",
-               "tsunami": "out of scope"}
+# Untested context, never a score: a warning where the area meets a fixed condition (analysis/flood_context.py).
+CONTEXT = ("embankment_dam_breach", "tsunami")
+CONTEXT_REASON = "untested context, not a score"
 # The plan scores M8's snowmelt part and records its ice-jam part separately.
 RECORD_NAME = {"snowmelt_ice_jam": "snowmelt"}
 ALSO = {"snowmelt_ice_jam": ("ice_jam", "Ice jam")}
@@ -33,10 +32,10 @@ V2_PROTOCOL = "FLOOD_V2_PLAN.md"
 V2_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v2-results/results_v2/{}.json"
 # FLOOD_V3_PLAN.md: the three types v1 recorded as unavailable get their final record for this release from
 # results_v3/<type>.json, whatever its outcome. The v1 and v2 records are never changed.
-V3_TYPES = ("ice_jam", "compound", "embankment_dam_breach")
+V3_TYPES = ("ice_jam", "embankment_dam_breach")
 V3_PROTOCOL = "FLOOD_V3_PLAN.md"
 V3_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v3-results/results_v3/{}.json"
-V3_METHOD = {"ice_jam": "It ships plain elevation, the same ranking as this map."}
+V3_METHOD = {"ice_jam": "Ice jam: plain elevation passed at 250 m (4 floods); it is not mapped separately."}
 # FLOOD_V21_PLAN.md: M8 snowmelt's v2.1 record (results_v21/snowmelt.json), when `validated`, takes the place of its v1
 # and v2 records; otherwise they stand. The v1, v2 and v3 records are never changed.
 V21_TYPES = ("snowmelt",)
@@ -48,7 +47,7 @@ V21_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v21-result
 #   with links to both records;
 # - otherwise (failed at both scales, or an earlier pass that was not at 250 m): the 30 m record, `unavailable`.
 # Glacial lake (debris_flow_glof) has no 30 m record and keeps its v1 scenario result. Earlier records never change.
-V30M_TYPES = ("fluvial", "waterlogging", "coastal", "flash_flood", "pluvial", "snowmelt", "ice_jam", "compound",
+V30M_TYPES = ("fluvial", "waterlogging", "coastal", "flash_flood", "pluvial", "snowmelt", "ice_jam",
               "embankment_dam_breach")
 V30M_PROTOCOL = "FLOOD_30M_PLAN.md"
 V30M_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-30m-results/results_30m/{}.json"
@@ -56,6 +55,18 @@ V30M_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-30m-resul
 # 8 km boxes, so they have no 250 m pass to fall back on.
 PROVEN_250M = ("fluvial", "flash_flood", "coastal", "snowmelt", "ice_jam")
 NEIGHBOURHOOD = "neighbourhood-scale ranking (proven at 250 m, not at 30 m)"
+# Owner decision (9 Dec 2026): M3 keeps its first record (results/waterlogging.json), tested on 30 m cells in 8 km
+# boxes, while its 30 m record is unavailable.
+FALLBACK = {**{t: NEIGHBOURHOOD for t in PROVEN_250M},
+            "waterlogging": "validated on 30 m cells in 8 km areas; not tested in 2 km areas"}
+# FLOOD_30M_B_PLAN.md (part B): a type whose part B record passed moves to 30 m. It ships the model only when the
+# record says so (it beat the baseline on the mean and on a strict majority of events), else the baseline. A failed
+# part B record leaves the type where it was, labelled.
+V30MB_TYPES = ("fluvial", "coastal", "flash_flood")
+V30MB_PROTOCOL = "FLOOD_30M_B_PLAN.md + amendments 1, 2 and 3"
+V30MB_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/master/results_30m_b/{}.json"
+# Owner decision: M2 ships plain elevation at 30 m. Its record is unchanged.
+SHIPS = {"pluvial": "baseline"}
 
 
 def record_name(module: str) -> str:
@@ -99,6 +110,16 @@ def load_30m(flood_type: str, root: str | None = None) -> dict | None:
     return r if r is not None and r.get("protocol") == V30M_PROTOCOL else None
 
 
+def v30mb_dir(root: str | None = None) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(root or RESULTS_DIR)), "results_30m_b")
+
+
+def load_30mb(flood_type: str, root: str | None = None) -> dict | None:
+    """The type's part B record, or None."""
+    r = _read(os.path.join(v30mb_dir(root), f"{flood_type}.json"), flood_type)
+    return r if r is not None and r.get("protocol") == V30MB_PROTOCOL else None
+
+
 def v3_dir(root: str | None = None) -> str:
     return os.path.join(os.path.dirname(os.path.abspath(root or RESULTS_DIR)), "results_v3")
 
@@ -107,14 +128,18 @@ def load(flood_type: str, root: str | None = None, v2: bool = True) -> dict | No
     """The type's record, or None. A record that is unreadable, is for another
     type, has an unknown outcome or fails its own hash counts as no record.
     With v2 (the app): a `validated` v2.1 or v2 record of the type takes the v1 record's place (v2.1 first), a v3
-    record of a v3 type takes it whatever its outcome, and then the 30 m record decides (FLOOD_30M_PLAN.md §6)."""
+    record of a v3 type takes it whatever its outcome, then the 30 m record decides (FLOOD_30M_PLAN.md §6), and a
+    passed part B record comes first of all."""
     earlier = _earlier(flood_type, root, v2)
     if not v2 or flood_type not in V30M_TYPES:
         return earlier
+    rb = load_30mb(flood_type, root)
+    if rb is not None and rb["outcome"] in (VALIDATED, BASELINE):
+        return rb
     r30 = load_30m(flood_type, root)
     if r30 is None or r30["outcome"] in (VALIDATED, BASELINE):
         return r30 or earlier
-    if flood_type in PROVEN_250M and earlier is not None and earlier["outcome"] in (VALIDATED, BASELINE):
+    if flood_type in FALLBACK and earlier is not None and earlier["outcome"] in (VALIDATED, BASELINE):
         return earlier
     return r30
 
@@ -137,14 +162,15 @@ def _earlier(flood_type: str, root: str | None, v2: bool) -> dict | None:
 
 
 def neighbourhood(rec: dict | None, root: str | None = None) -> dict | None:
-    """For a record shown at 250 m only (§6), its 30 m record in brief; else None."""
-    if not rec or is_v30m(rec) or rec.get("type") not in PROVEN_250M:
+    """For an earlier record shown because its 30 m record failed (§6), the latest 30 m record in brief; else None."""
+    if not rec or is_v30m(rec) or is_v30mb(rec) or rec.get("type") not in FALLBACK:
         return None
-    r30 = load_30m(rec["type"], root)
+    r30 = load_30mb(rec["type"], root) or load_30m(rec["type"], root)
     if r30 is None or r30["outcome"] in (VALIDATED, BASELINE):
         return None
-    return {"label": NEIGHBOURHOOD, "outcome": r30["outcome"], "reason": r30.get("reason"),
-            "result_sha256": r30["result_sha256"], "url": V30M_RECORD_URL.format(r30["type"])}
+    url = V30MB_RECORD_URL if is_v30mb(r30) else V30M_RECORD_URL
+    return {"label": FALLBACK[rec["type"]], "outcome": r30["outcome"], "reason": r30.get("reason"),
+            "result_sha256": r30["result_sha256"], "url": url.format(r30["type"])}
 
 
 def is_v2(rec: dict | None) -> bool:
@@ -159,6 +185,44 @@ def is_v30m(rec: dict | None) -> bool:
     return bool(rec) and rec.get("protocol") == V30M_PROTOCOL
 
 
+def is_v30mb(rec: dict | None) -> bool:
+    return bool(rec) and rec.get("protocol") == V30MB_PROTOCOL
+
+
+def ships(rec: dict) -> str:
+    """What a passed record ships: "model" or "baseline"."""
+    if rec["outcome"] == BASELINE:
+        return "baseline"
+    return SHIPS.get(rec["type"]) or rec.get("ships") or "model"
+
+
+def strength(rec: dict) -> str | None:
+    """How much a passed record rests on: by its number of test events (one per cluster)."""
+    if rec["outcome"] not in (VALIDATED, BASELINE):
+        return None
+    n = rec.get("n_events") or 0
+    return "validated" if n >= 5 else f"validated, few events (n = {n})"
+
+
+def wins(rec: dict) -> int | None:
+    """Test events where the trained method beat its baseline."""
+    ev = [e for e in rec.get("events") or [] if isinstance(e, dict)]
+    pairs = [(e.get("method_auc", e.get("candidate_auc")), e.get("baseline_auc", e.get("elevation_auc"))) for e in ev]
+    if not pairs or any(a is None or b is None for a, b in pairs):
+        return None
+    return sum(a > b for a, b in pairs)
+
+
+def ship_note(rec: dict) -> str | None:
+    """Why a validated method ships its baseline instead (owner decision for M2; the part B rule otherwise)."""
+    if rec["outcome"] != VALIDATED or ships(rec) != "baseline":
+        return None
+    w = wins(rec)
+    return (f"the trained model beat elevation on {w} of {rec['n_events']} test events; no evidence it beats elevation"
+            if rec["type"] == "pluvial" else f"the model beat the baseline on {w} of {rec['n_events']} test events, "
+            "not a strict majority, so the baseline ships")
+
+
 def is_v3(rec: dict | None) -> bool:
     return bool(rec) and rec.get("protocol") == V3_PROTOCOL
 
@@ -168,19 +232,25 @@ def version(root: str | None = None) -> str:
     names = {record_name(t["module"]) for t in C.FLOOD_TAXONOMY.values()} | {n for n, _ in ALSO.values()}
     v = {n: (load(n, root) or {}).get("result_sha256") for n in sorted(names)}
     v30 = {n: (load_30m(n, root) or {}).get("result_sha256") for n in V30M_TYPES}
-    return C.sha256_json(v if not any(v30.values()) else {"records": v, "records_30m": v30})
+    vb = {n: (load_30mb(n, root) or {}).get("result_sha256") for n in V30MB_TYPES}
+    key = v if not any(v30.values()) else {"records": v, "records_30m": v30}
+    return C.sha256_json(key if not any(vb.values()) else {"before": key, "records_30m_b": vb})
 
 
 def summary(rec: dict, root: str | None = None) -> dict:
     """What an output carries of its record."""
     m = rec.get("means")
-    if (is_v2(rec) or is_v21(rec) or is_v3(rec) or is_v30m(rec)) and m:     # the app reads candidate / baseline
-        m = {"candidate": m["method"], "baseline": m["elevation"]}
-    url = (V30M_RECORD_URL if is_v30m(rec) else V3_RECORD_URL if is_v3(rec) else V21_RECORD_URL if is_v21(rec)
-           else V2_RECORD_URL if is_v2(rec) else RECORD_URL)
+    if (is_v2(rec) or is_v21(rec) or is_v3(rec) or is_v30m(rec) or is_v30mb(rec)) and m:   # the app reads these
+        m = {"candidate": m["method"], "baseline": m.get("elevation", m.get("baseline"))}
+    url = (V30MB_RECORD_URL if is_v30mb(rec) else V30M_RECORD_URL if is_v30m(rec) else V3_RECORD_URL if is_v3(rec)
+           else V21_RECORD_URL if is_v21(rec) else V2_RECORD_URL if is_v2(rec) else RECORD_URL)
     out = {"type": rec["type"], "outcome": rec["outcome"], "reason": rec.get("reason"),
            "n_events": rec.get("n_events"), "means": m, "result_sha256": rec["result_sha256"],
-           "url": url.format(rec["type"])}
+           "url": url.format(rec["type"]), "strength": strength(rec)}
+    if rec["outcome"] in (VALIDATED, BASELINE) and rec["type"] != "debris_flow_glof":     # a scenario ships no choice
+        out["ships"] = ships(rec)
+        if ship_note(rec):
+            out["ship_note"] = ship_note(rec)
     nb = neighbourhood(rec, root)
     if nb:
         out["scale_label"] = nb["label"]
@@ -207,8 +277,8 @@ def also(module: str, root: str | None = None) -> str | None:
 
 def status_of(flood_type: str, root: str | None = None) -> tuple:
     """(status, reason) for one type, from its record alone."""
-    if flood_type in NOT_OFFERED:
-        return UNAVAILABLE, NOT_OFFERED[flood_type]
+    if flood_type in CONTEXT:
+        return UNAVAILABLE, CONTEXT_REASON
     rec = load(record_name(flood_type), root)
     if rec is None:
         return UNAVAILABLE, IN_PROGRESS
@@ -225,17 +295,24 @@ def outputs(mv: dict, root: str | None = None) -> dict:
     for fid, t in C.FLOOD_TAXONOMY.items():
         m = t["module"]
         status, reason = status_of(m, root)
-        rec = None if m in NOT_OFFERED else load(record_name(m), root)
+        if m in CONTEXT:
+            out[m] = C.absent("not_applicable", reason=CONTEXT_REASON, validation_status=UNAVAILABLE,
+                              data_sources=["none: no score is computed for this type"], model_version=mv,
+                              flood_type=fid, tier=None, spatial=False, offered=False, context=None)
+            continue
+        rec = load(record_name(m), root)
         out[m] = C.absent(
             "unavailable", reason=reason if status == UNAVAILABLE else NOT_COMPUTED, validation_status=UNAVAILABLE,
             data_sources=["none: no score is computed for this type"], model_version=mv,
-            flood_type=fid, tier=None, spatial=False, offered=m not in NOT_OFFERED,
+            flood_type=fid, tier=None, spatial=False, offered=True,
             record=summary(rec, root) if rec else None, also=also(m, root))
     return out
 
 
 def current(module: str, o: dict, root: str | None = None) -> bool:
-    """Was this stored output computed under the type's present record?"""
+    """Was this stored output computed under the type's present record? A context note has no record: it stands."""
+    if module in CONTEXT:
+        return isinstance(o, dict) and "context" in o
     rec = load(record_name(module), root)
     r = o.get("record") if isinstance(o, dict) else None
     want30 = (summary(rec, root).get("record_30m") or {}).get("result_sha256") if rec is not None else None

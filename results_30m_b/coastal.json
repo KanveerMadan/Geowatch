@@ -1,0 +1,3058 @@
+{
+ "baseline": "sea-connection score",
+ "boxes": [
+  {
+   "box": "ems_emsr058#1_16_78",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    122.46928818333771,
+    11.230005872911711,
+    122.48745897278417,
+    11.24794374794542
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr058#1_23_88",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    122.59793319896042,
+    11.411983662282163,
+    122.61610825300774,
+    11.429914186259355
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr058#1_24_70",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    122.61679257519565,
+    11.084808950257099,
+    122.63494531204655,
+    11.102738086417114
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr058#1_24_81",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    122.61652931928384,
+    11.284764977959766,
+    122.63469493729009,
+    11.302694290255186
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 571,
+    "hand_min": 571
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr058#1_25_59",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    122.63544364968394,
+    10.884872662870825,
+    122.6535826824251,
+    10.902800569854813
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.9156558965642877,
+   "box": "ems_emsr058#1_35_66",
+   "cluster": "ems_emsr058",
+   "dry": 3876,
+   "features_sha256": "bad634be33b67892b661514e3ddda3e193c7541082d94ee28f013df8470887ba",
+   "flooded": 541,
+   "lonlat_bounds": [
+    122.81929633512793,
+    11.012284931153115,
+    122.83743252424667,
+    11.030202212441798
+   ],
+   "method_auc": 0.9156558965642877,
+   "relief_m": 54.18000030517578
+  },
+  {
+   "baseline_auc": 0.8531949632064969,
+   "box": "ems_emsr058#1_38_33",
+   "cluster": "ems_emsr058",
+   "dry": 4166,
+   "features_sha256": "bd659a77298782a83cbb07d548310963ed3d5013f83bd4f96d8baf995ab12c0e",
+   "flooded": 323,
+   "lonlat_bounds": [
+    122.87474653661342,
+    10.412414137416008,
+    122.89284336239744,
+    10.430328465631112
+   ],
+   "method_auc": 0.8531949632064969,
+   "relief_m": 8.640000343322754
+  },
+  {
+   "box": "ems_emsr058#1_39_23",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    122.89317279945958,
+    10.230628725585182,
+    122.91125809325577,
+    10.24854212921646
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr058#1_64_59",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    123.3527532065134,
+    10.884865073592838,
+    123.3708926048238,
+    10.90279334234302
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4420
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr058#1_81_32",
+   "cluster": "ems_emsr058",
+   "lonlat_bounds": [
+    123.66434297600881,
+    10.393533573492165,
+    123.68246924537108,
+    10.41147814808115
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 2458,
+    "hand_min": 2458
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "28 flooded and 1999 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.989328982368789,
+   "box": "ems_emsr059#2_0_1",
+   "cluster": "ems_emsr059",
+   "dry": 4189,
+   "features_sha256": "c45d09a9fedcc2d6db3d5c3ee92f74a711a5839cc555c089319e8f7e4a8971ce",
+   "flooded": 112,
+   "lonlat_bounds": [
+    49.807406685814996,
+    7.972857658883671,
+    49.82542103150676,
+    7.990815396873897
+   ],
+   "method_auc": 0.989328982368789,
+   "relief_m": 141.94000625610352
+  },
+  {
+   "baseline_auc": 0.9683411418629928,
+   "box": "ems_emsr059#2_1_0",
+   "cluster": "ems_emsr059",
+   "dry": 4279,
+   "features_sha256": "a86dbcd53acfbf72226afa03520a73d803fc34cf06ef4b43f5a95b2bef0df21a",
+   "flooded": 126,
+   "lonlat_bounds": [
+    49.825693964120426,
+    7.95473199130085,
+    49.84370672465033,
+    7.972688955180504
+   ],
+   "method_auc": 0.9683411418629928,
+   "relief_m": 146.6300048828125
+  },
+  {
+   "baseline_auc": 0.9894857917741213,
+   "box": "ems_emsr059#2_1_1",
+   "cluster": "ems_emsr059",
+   "dry": 4347,
+   "features_sha256": "44319bde132c7a49f26f0cf87866bdbc7f50e94878b4300bb3a31a71d3568473",
+   "flooded": 95,
+   "lonlat_bounds": [
+    49.82564205956782,
+    7.9729097435172775,
+    49.84365573196912,
+    7.990866808028728
+   ],
+   "method_auc": 0.9894857917741213,
+   "relief_m": 165.3300075531006
+  },
+  {
+   "box": "ems_emsr155#2_0_0",
+   "cluster": "ems_emsr155",
+   "lonlat_bounds": [
+    177.4260585066405,
+    -17.77567297380251,
+    177.44478035654362,
+    -17.757735057775626
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 3172,
+    "hand_min": 3172
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "1 flooded and 796 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.9457527333894029,
+   "box": "ems_emsr155#2_0_1",
+   "cluster": "ems_emsr155",
+   "dry": 1160,
+   "features_sha256": "17cfdb493027469c3aa7d1f19614bb8da7e5d5d354ab40aa9ab67f3e4bdf6d1d",
+   "flooded": 123,
+   "lonlat_bounds": [
+    177.42601552933226,
+    -17.75750537838252,
+    177.4447354426327,
+    -17.739567474307275
+   ],
+   "method_auc": 0.9457527333894029,
+   "relief_m": 11.529999852180481
+  },
+  {
+   "baseline_auc": 0.7888515908216376,
+   "box": "ems_emsr155#2_0_2",
+   "cluster": "ems_emsr155",
+   "dry": 1812,
+   "features_sha256": "844ba2b3186375c11c6d3ef6d5f937a1878f74422387b7c5ac7efb4823b44cd0",
+   "flooded": 109,
+   "lonlat_bounds": [
+    177.42597260325823,
+    -17.73933774923698,
+    177.4446905822264,
+    -17.721399857134077
+   ],
+   "method_auc": 0.7888515908216376,
+   "relief_m": 8.6899995803833
+  },
+  {
+   "baseline_auc": 0.4780140547566821,
+   "box": "ems_emsr155#2_1_0",
+   "cluster": "ems_emsr155",
+   "dry": 3730,
+   "features_sha256": "4e30f517f1604ba0edddd96866fb50a3f8214b5e76ea0debc65a1c3469a1da31",
+   "flooded": 66,
+   "lonlat_bounds": [
+    177.445019106232,
+    -17.77563080745671,
+    177.4637427895139,
+    -17.757691130448116
+   ],
+   "method_auc": 0.4780140547566821,
+   "relief_m": 37.27000045776367
+  },
+  {
+   "baseline_auc": 0.7752770772114117,
+   "box": "ems_emsr155#2_1_1",
+   "cluster": "ems_emsr155",
+   "dry": 3929,
+   "features_sha256": "ec60a32213995bb744c4f992ecf01e917a624e90a2d49f053f29a54f346e4328",
+   "flooded": 495,
+   "lonlat_bounds": [
+    177.44497421648362,
+    -17.757463257918918,
+    177.46369596094073,
+    -17.73952359482022
+   ],
+   "method_auc": 0.7752770772114117,
+   "relief_m": 18.62000036239624
+  },
+  {
+   "baseline_auc": 0.5354656151139027,
+   "box": "ems_emsr155#2_1_2",
+   "cluster": "ems_emsr155",
+   "dry": 2723,
+   "features_sha256": "ac53a19e4da5a4a371871b25b00c3a3102717c64e301f1423ad736c98cc303c2",
+   "flooded": 446,
+   "lonlat_bounds": [
+    177.44492938024925,
+    -17.739295674646645,
+    177.46364918815297,
+    -17.721356025478165
+   ],
+   "method_auc": 0.5354656151139027,
+   "relief_m": 11.339999675750732
+  },
+  {
+   "box": "ems_emsr155#2_2_0",
+   "cluster": "ems_emsr155",
+   "lonlat_bounds": [
+    177.46397965228445,
+    -17.77558680559812,
+    177.48270516667262,
+    -17.75764536959807
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4463,
+    "hand_mean": 357,
+    "hand_min": 357
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr155#2_2_1",
+   "cluster": "ems_emsr155",
+   "lonlat_bounds": [
+    177.463932850121,
+    -17.757419303939773,
+    177.48265642346325,
+    -17.739477883807456
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr155#2_2_2",
+   "cluster": "ems_emsr155",
+   "lonlat_bounds": [
+    177.4638861037513,
+    -17.73925176853761,
+    177.4826077383202,
+    -17.721310364292993
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3141
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr155#7_1_2",
+   "cluster": "ems_emsr155",
+   "lonlat_bounds": [
+    177.67537786459317,
+    -17.52552478268108,
+    177.69409693639545,
+    -17.507564304531954
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4267,
+    "hand_mean": 1070,
+    "hand_min": 1070
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#15_14_23",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -80.86720528992385,
+    32.80937911599839,
+    -80.84602436128941,
+    32.82726415333078
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 74,
+    "hand_min": 74
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#19_10_7",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -79.35573376013006,
+    33.19653846806964,
+    -79.33416165427386,
+    33.21467324202402
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#19_1_35",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -79.54127412576979,
+    33.70644490444014,
+    -79.5196072763607,
+    33.72455151603265
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#20_1_9",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -79.94527824512862,
+    33.92852473501393,
+    -79.92363451707122,
+    33.946564679203945
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4486,
+    "hand_mean": 1182,
+    "hand_min": 1182
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#23_18_9",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -78.62121287015972,
+    34.642143255014744,
+    -78.59911247233997,
+    34.6604065733633
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4480
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#23_34_8",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -78.27125856225855,
+    34.616630124297366,
+    -78.24909627834094,
+    34.634950263790486
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#4_1_18",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -80.73523654067375,
+    27.374377398305487,
+    -80.71516762805152,
+    27.392292265226715
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#6_18_14",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -80.72894992243214,
+    28.20783648878677,
+    -80.7087250139551,
+    28.22575122568888
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4425,
+    "hand_mean": 40,
+    "hand_min": 40
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#7_29_5",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -80.72652792088368,
+    28.516981210644328,
+    -80.70624341892423,
+    28.53489591252053
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4444,
+    "hand_mean": 3337,
+    "hand_min": 3337
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr186#7_3_16",
+   "cluster": "ems_emsr186",
+   "lonlat_bounds": [
+    -81.26115144212768,
+    28.716622143985703,
+    -81.2408337138643,
+    28.734531745610337
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3592
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.7582977768650984,
+   "box": "ems_emsr197#19_13_3",
+   "cluster": "ems_emsr197",
+   "dry": 4174,
+   "features_sha256": "4be79867601360a5213461c223f94cc0804daaa1c639f2b491bf03c04000d6e1",
+   "flooded": 315,
+   "lonlat_bounds": [
+    50.29837547599158,
+    -14.98790498072298,
+    50.316847164041434,
+    -14.969948717376285
+   ],
+   "method_auc": 0.7582977768650984,
+   "relief_m": 44.09999895095825
+  },
+  {
+   "box": "ems_emsr197#19_6_9",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    50.16793994237542,
+    -14.878448348838084,
+    50.18641206984272,
+    -14.860482398064196
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 48,
+    "hand_min": 48
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr197#19_8_5",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    50.205040969230446,
+    -14.951263138960828,
+    50.22351672670813,
+    -14.933299811613344
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4430
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr197#1_10_9",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    49.71104077026647,
+    -15.368152870651883,
+    49.7295937483537,
+    -15.350150408982254
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 92,
+    "hand_min": 92
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.8316967719368278,
+   "box": "ems_emsr197#1_13_5",
+   "cluster": "ems_emsr197",
+   "dry": 2435,
+   "features_sha256": "3512a2d546a5b119b3392cebeaf32ee9f2183443532c0ce708854babbd787f52",
+   "flooded": 2037,
+   "lonlat_bounds": [
+    49.766785219324746,
+    -15.441138589073267,
+    49.78534078998374,
+    -15.423140005040683
+   ],
+   "method_auc": 0.8316967719368278,
+   "relief_m": 8.100000381469727
+  },
+  {
+   "box": "ems_emsr197#1_14_9",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    49.78593804366155,
+    -15.368567428065269,
+    49.80448520137183,
+    -15.350570650528391
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr197#1_16_10",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    49.82348938467439,
+    -15.350596712577948,
+    49.84203189212865,
+    -15.332602878893358
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr197#1_8_8",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    49.67347804414699,
+    -15.386103654363874,
+    49.692035665045076,
+    -15.368098257338412
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr197#24_6_3",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    46.64313766466749,
+    -23.092966977223455,
+    46.662988817123065,
+    -23.074601102121235
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr197#2_0_2",
+   "cluster": "ems_emsr197",
+   "lonlat_bounds": [
+    47.58831555078137,
+    -23.30428182570983,
+    47.60809855460368,
+    -23.286008228157606
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3236
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr200#12_12_4",
+   "cluster": "ems_emsr200",
+   "lonlat_bounds": [
+    153.19222260159023,
+    -29.024924039254653,
+    153.21350028834826,
+    -29.00622106114086
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr200#12_28_12",
+   "cluster": "ems_emsr200",
+   "lonlat_bounds": [
+    153.5113148275745,
+    -28.86513507354996,
+    153.53259619383752,
+    -28.846399698197207
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4481
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr200#3_14_11",
+   "cluster": "ems_emsr200",
+   "lonlat_bounds": [
+    149.05766281692462,
+    -21.180062430295255,
+    149.0769721408097,
+    -21.161950833550375
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4485
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr200#3_14_13",
+   "cluster": "ems_emsr200",
+   "lonlat_bounds": [
+    149.0571614245422,
+    -21.14376335537316,
+    149.07646558238918,
+    -21.125652113378724
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4315
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr200#3_5_10",
+   "cluster": "ems_emsr200",
+   "lonlat_bounds": [
+    148.8837447540767,
+    -21.20024484747557,
+    148.90303801717047,
+    -21.18215081507834
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3877
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.7742509683299157,
+   "box": "ems_emsr200#4_12_14",
+   "cluster": "ems_emsr200",
+   "dry": 4389,
+   "features_sha256": "c6bf22b6ecb73066171a8ee4a9e90036932635f087aab960190aca1d937f4d01",
+   "flooded": 88,
+   "lonlat_bounds": [
+    148.700222349811,
+    -20.724215026584588,
+    148.71943019880217,
+    -20.706143026198884
+   ],
+   "method_auc": 0.7742509683299157,
+   "relief_m": 74.47000122070312
+  },
+  {
+   "baseline_auc": 0.39232645516245646,
+   "box": "ems_emsr200#4_17_6",
+   "cluster": "ems_emsr200",
+   "dry": 4406,
+   "features_sha256": "89b9e4f9f5d466d9698b1147692d44e78f8cf7de61f65ccfb438ac6a7b079fa9",
+   "flooded": 83,
+   "lonlat_bounds": [
+    148.79840932611427,
+    -20.868459242557645,
+    148.81764737339486,
+    -20.850376321411062
+   ],
+   "method_auc": 0.39232645516245646,
+   "relief_m": 20.869999647140503
+  },
+  {
+   "box": "ems_emsr200#4_19_1",
+   "cluster": "ems_emsr200",
+   "lonlat_bounds": [
+    148.8381369247656,
+    -20.95881099958203,
+    148.85739167692049,
+    -20.940723401549622
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.8907424682144831,
+   "box": "ems_emsr200#6_14_12",
+   "cluster": "ems_emsr200",
+   "dry": 1206,
+   "features_sha256": "2736ab02cf391c5fa619f94ae5ccbbb873cd670d036ab484a82f2a91cd681adf",
+   "flooded": 1920,
+   "lonlat_bounds": [
+    147.60730433781742,
+    -19.789497103257784,
+    147.6262743458964,
+    -19.77153987742899
+   ],
+   "method_auc": 0.8907424682144831,
+   "relief_m": 13.8100004196167
+  },
+  {
+   "box": "ems_emsr200#6_22_8",
+   "cluster": "ems_emsr200",
+   "lonlat_bounds": [
+    147.76113913643565,
+    -19.861559646128097,
+    147.78013455801897,
+    -19.843586606923555
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 3483,
+    "hand_min": 3483
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "8 flooded and 700 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr233#10_6_6",
+   "cluster": "ems_emsr233",
+   "lonlat_bounds": [
+    -69.93964756647672,
+    19.278405957906024,
+    -69.92070405252969,
+    19.296393597229976
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.2466282249316397,
+   "box": "ems_emsr233#10_7_15",
+   "cluster": "ems_emsr233",
+   "dry": 4302,
+   "features_sha256": "97ccdeaef2905bebd17a2ef8d7b0be81bbd130576ad03d9635232e35819f78e3",
+   "flooded": 93,
+   "lonlat_bounds": [
+    -69.92143731543311,
+    19.44196739744016,
+    -69.90247596987098,
+    19.459953693674215
+   ],
+   "method_auc": 0.2466282249316397,
+   "relief_m": 11.119999885559082
+  },
+  {
+   "box": "ems_emsr233#6_11_2",
+   "cluster": "ems_emsr233",
+   "lonlat_bounds": [
+    -71.73010275660776,
+    19.64423416929324,
+    -71.7109353432469,
+    19.662392875196158
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3714
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.9544761046288414,
+   "box": "ems_emsr233#6_16_11",
+   "cluster": "ems_emsr233",
+   "dry": 4204,
+   "features_sha256": "76275bca7ca0b3cd11536150b317c8b04da5f8fb1a73e4f5a1d139fe207fefb7",
+   "flooded": 285,
+   "lonlat_bounds": [
+    -71.6370177014428,
+    19.80896775862745,
+    -71.6178371589633,
+    19.82711994746105
+   ],
+   "method_auc": 0.9544761046288414,
+   "relief_m": 24.559999465942383
+  },
+  {
+   "baseline_auc": 0.9129430174042936,
+   "box": "ems_emsr233#6_4_1",
+   "cluster": "ems_emsr233",
+   "dry": 4383,
+   "features_sha256": "d263d03c352a37ee238f945ae33fbd2914977e0aed398a95b1469555a1064616",
+   "flooded": 106,
+   "lonlat_bounds": [
+    -71.86384057372683,
+    19.62400683277197,
+    -71.84466322029269,
+    19.64217727168506
+   ],
+   "method_auc": 0.9129430174042936,
+   "relief_m": 16.759999752044678
+  },
+  {
+   "baseline_auc": 0.9475129736324419,
+   "box": "ems_emsr233#6_5_0",
+   "cluster": "ems_emsr233",
+   "dry": 3359,
+   "features_sha256": "23a6fdc90de2b71da677f107ddd69f44509f976129fdb4c283b045cb47f1d0b9",
+   "flooded": 51,
+   "lonlat_bounds": [
+    -71.84437268633485,
+    19.606168551059387,
+    -71.82519955590152,
+    19.624337029559058
+   ],
+   "method_auc": 0.9475129736324419,
+   "relief_m": 17.06999969482422
+  },
+  {
+   "box": "ems_emsr233#7_16_1",
+   "cluster": "ems_emsr233",
+   "lonlat_bounds": [
+    -71.24306271831477,
+    19.6419984998021,
+    -71.2239425698021,
+    19.66011268616937
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr233#9_10_8",
+   "cluster": "ems_emsr233",
+   "lonlat_bounds": [
+    -70.31950538887178,
+    19.200644993940397,
+    -70.30053256153795,
+    19.21866910726493
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr233#9_5_5",
+   "cluster": "ems_emsr233",
+   "lonlat_bounds": [
+    -70.41462481105013,
+    19.14545279107995,
+    -70.39564918445451,
+    19.163485677461328
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr233#9_7_4",
+   "cluster": "ems_emsr233",
+   "lonlat_bounds": [
+    -70.37625325695473,
+    19.12758273605426,
+    -70.35728363435986,
+    19.145611892355685
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr249#3_5_6",
+   "cluster": "ems_emsr249",
+   "lonlat_bounds": [
+    -9.012770723031604,
+    53.30475225583839,
+    -8.98304508144713,
+    53.32255158847324
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4286,
+    "hand_mean": 47,
+    "hand_min": 47
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.9389200593526847,
+   "box": "ems_emsr249#3_6_1",
+   "cluster": "ems_emsr249",
+   "dry": 2893,
+   "features_sha256": "af20719ba96ec71f8fc4b18e4a4346249e092451e8159dee4ad431e9fcfdce5a",
+   "flooded": 164,
+   "lonlat_bounds": [
+    -8.98263855305754,
+    53.21440437599493,
+    -8.95296833061258,
+    53.23221078301017
+   ],
+   "method_auc": 0.9389200593526847,
+   "relief_m": 21.1200008392334
+  },
+  {
+   "baseline_auc": 0.9066184727681078,
+   "box": "ems_emsr249#3_7_2",
+   "cluster": "ems_emsr249",
+   "dry": 3562,
+   "features_sha256": "bebebd440f5ffc7e7c6aa3f45956ce95185ebb83b9268e7fafe067d8e5e04344",
+   "flooded": 72,
+   "lonlat_bounds": [
+    -8.952518592634807,
+    53.23245675798854,
+    -8.922823393128414,
+    53.25027060404921
+   ],
+   "method_auc": 0.9066184727681078,
+   "relief_m": 18.890000343322754
+  },
+  {
+   "baseline_auc": 0.7392603586889301,
+   "box": "ems_emsr249#3_7_3",
+   "cluster": "ems_emsr249",
+   "dry": 3675,
+   "features_sha256": "19d7af7c4629123fdbd9401e20bcbad2424309c875818dfc1bbd40459bf60dab",
+   "flooded": 55,
+   "lonlat_bounds": [
+    -8.952498591489755,
+    53.25052475905327,
+    -8.922790862109816,
+    53.2683385609762
+   ],
+   "method_auc": 0.7392603586889301,
+   "relief_m": 19.170000076293945
+  },
+  {
+   "box": "ems_emsr249#3_7_6",
+   "cluster": "ems_emsr249",
+   "lonlat_bounds": [
+    -8.952438458485467,
+    53.304728431643674,
+    -8.922693058238673,
+    53.32254210126677
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4288
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr322#17_11_15",
+   "cluster": "ems_emsr322",
+   "lonlat_bounds": [
+    -85.13615017280087,
+    30.573580991166335,
+    -85.1151666420977,
+    30.591735860949324
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 4489,
+    "hand_min": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr322#17_12_15",
+   "cluster": "ems_emsr322",
+   "lonlat_bounds": [
+    -85.11519949033809,
+    30.57327592176355,
+    -85.09421243725623,
+    30.591433896507088
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr322#17_15_19",
+   "cluster": "ems_emsr322",
+   "lonlat_bounds": [
+    -85.0508973114089,
+    30.644848623100145,
+    -85.02988304015955,
+    30.663016576037368
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr322#17_16_19",
+   "cluster": "ems_emsr322",
+   "lonlat_bounds": [
+    -85.02993232897362,
+    30.644529163352836,
+    -85.00891453733897,
+    30.662700220197678
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr322#17_23_0",
+   "cluster": "ems_emsr322",
+   "lonlat_bounds": [
+    -84.89062594856163,
+    30.297813066315662,
+    -84.86966277416293,
+    30.31600221419129
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3994
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr322#17_3_24",
+   "cluster": "ems_emsr322",
+   "lonlat_bounds": [
+    -85.30091428906763,
+    30.739065360065872,
+    -85.27992182314316,
+    30.757196576774522
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr322#17_8_20",
+   "cluster": "ems_emsr322",
+   "lonlat_bounds": [
+    -85.19732474724051,
+    30.665118681727854,
+    -85.17633106834525,
+    30.68326498900508
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_108_67",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    86.63179085305343,
+    20.309315979896457,
+    86.65079843220263,
+    20.32724651901409
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4446,
+    "hand_mean": 16,
+    "hand_min": 16
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.5892506073703279,
+   "box": "ems_emsr357#1_119_87",
+   "cluster": "ems_emsr357",
+   "dry": 4014,
+   "features_sha256": "5ccce62169855fe7dea9abe5ede1a072f338ae3725ff6674cf279f2280d2a2ee",
+   "flooded": 129,
+   "lonlat_bounds": [
+    86.84322676905006,
+    20.672886597480705,
+    86.86225546994903,
+    20.69079402633549
+   ],
+   "method_auc": 0.5892506073703279,
+   "relief_m": 7.269999980926514
+  },
+  {
+   "box": "ems_emsr357#1_36_38",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    85.25156117092659,
+    19.77441253251538,
+    85.27064915663931,
+    19.79248110124587
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3783
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_44_43",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    85.40410968387653,
+    19.866631776860597,
+    85.4231939097848,
+    19.884686181176487
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 1298,
+    "hand_min": 1298
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_57_46",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    85.65318205777487,
+    19.923168544712627,
+    85.67224762733294,
+    19.94119878154297
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_59_40",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    85.6924822079511,
+    19.814499799160455,
+    85.71152990179685,
+    19.83252563443728
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 3,
+    "hand_min": 3
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_69_53",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    85.88272814275071,
+    20.051886961650805,
+    85.90178575572965,
+    20.069894773028107
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_73_47",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    85.96032523108761,
+    19.943391498297622,
+    85.9793608734531,
+    19.96139110232325
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_74_55",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    85.97859401339727,
+    20.08878936553729,
+    85.99764600999359,
+    20.10678758251285
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 101,
+    "hand_min": 101
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr357#1_84_53",
+   "cluster": "ems_emsr357",
+   "lonlat_bounds": [
+    86.17104133670502,
+    20.05347336531945,
+    86.19006807894063,
+    20.07145182425082
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3883,
+    "hand_mean": 2006,
+    "hand_min": 2006
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.9767147916099156,
+   "box": "ems_emsr385#12_0_1",
+   "cluster": "ems_emsr385",
+   "dry": 3671,
+   "features_sha256": "6918aff3c9331bd47e38801673b07602f72930b73d07465564266ede207a7e82",
+   "flooded": 75,
+   "lonlat_bounds": [
+    -78.34519236999762,
+    26.62854147986975,
+    -78.32490601979943,
+    26.64677227413144
+   ],
+   "method_auc": 0.9767147916099156,
+   "relief_m": 4.920000076293945
+  },
+  {
+   "baseline_auc": 0.8481452942779953,
+   "box": "ems_emsr385#12_1_0",
+   "cluster": "ems_emsr385",
+   "dry": 2582,
+   "features_sha256": "5317df268cf5c648826a0dba51abb3afdc970470ef7292fd827e82e62d4f7cd6",
+   "flooded": 287,
+   "lonlat_bounds": [
+    -78.32544339665418,
+    26.610032167660062,
+    -78.30515783418507,
+    26.628265238451288
+   ],
+   "method_auc": 0.8481452942779953,
+   "relief_m": 6.210000038146973
+  },
+  {
+   "baseline_auc": 0.5061774549357612,
+   "box": "ems_emsr385#12_5_1",
+   "cluster": "ems_emsr385",
+   "dry": 2788,
+   "features_sha256": "b8a72a9a9229140d9548828eefed9f9e892be9013e95dbb76c9246c717f1ce48",
+   "flooded": 532,
+   "lonlat_bounds": [
+    -78.24434054843155,
+    26.62660786778799,
+    -78.22404055090236,
+    26.644851237629666
+   ],
+   "method_auc": 0.5061774549357612,
+   "relief_m": 13.4399995803833
+  },
+  {
+   "baseline_auc": 0.9845506876873586,
+   "box": "ems_emsr385#12_5_2",
+   "cluster": "ems_emsr385",
+   "dry": 2449,
+   "features_sha256": "2e1df1585ad9de8eb6ff546a1dd29298b6ce00c8f56fc6ae5a5c0f5d0e63ad9c",
+   "flooded": 246,
+   "lonlat_bounds": [
+    -78.2439052446228,
+    26.644734894360045,
+    -78.22360170947398,
+    26.66297851617322
+   ],
+   "method_auc": 0.9845506876873586,
+   "relief_m": 3.6100000143051147
+  },
+  {
+   "baseline_auc": 0.9024693049603507,
+   "box": "ems_emsr385#12_6_1",
+   "cluster": "ems_emsr385",
+   "dry": 2276,
+   "features_sha256": "c5ce8e84c53c604eb80bc510a9c7106becd4cc0afe7cc31b05dfd862a3e15a32",
+   "flooded": 869,
+   "lonlat_bounds": [
+    -78.2241714076995,
+    26.626212581066213,
+    -78.20386869039969,
+    26.644458458741322
+   ],
+   "method_auc": 0.9024693049603507,
+   "relief_m": 7.159999847412109
+  },
+  {
+   "box": "ems_emsr385#15_2_0",
+   "cluster": "ems_emsr385",
+   "lonlat_bounds": [
+    -77.89884127378764,
+    26.60012854499469,
+    -77.8784988706652,
+    26.61841430170358
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 3231,
+    "hand_min": 3231
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr385#6_2_2",
+   "cluster": "ems_emsr385",
+   "lonlat_bounds": [
+    -77.10587153149051,
+    26.54177270321269,
+    -77.08543456348161,
+    26.5601529208067
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 3135,
+    "hand_min": 3135
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.8901425743566614,
+   "box": "ems_emsr385#6_3_0",
+   "cluster": "ems_emsr385",
+   "dry": 2385,
+   "features_sha256": "b721ba8e01a19d134a0e0f19ddf4cb55c55b6f62bfb34fe1158dc7e3578dcfe8",
+   "flooded": 502,
+   "lonlat_bounds": [
+    -77.08697050134742,
+    26.50500620108502,
+    -77.06653835191914,
+    26.523388036568623
+   ],
+   "method_auc": 0.8901425743566614,
+   "relief_m": 25.269999623298645
+  },
+  {
+   "box": "ems_emsr385#6_4_1",
+   "cluster": "ems_emsr385",
+   "lonlat_bounds": [
+    -77.06622872700936,
+    26.522554621639266,
+    -77.0457903866706,
+    26.54093918596455
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 1478,
+    "hand_min": 1478
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 1460 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.49860547667342797,
+   "box": "ems_emsr385#9_4_1",
+   "cluster": "ems_emsr385",
+   "dry": 1972,
+   "features_sha256": "443d95457981fa95d21840e7fbd76ddc8db2fac28879510fdae9d5544710e6db",
+   "flooded": 90,
+   "lonlat_bounds": [
+    -77.30815228809016,
+    26.6725608740011,
+    -77.28771609019533,
+    26.690919163431598
+   ],
+   "method_auc": 0.49860547667342797,
+   "relief_m": 11.729999542236328
+  },
+  {
+   "box": "ems_emsr450#4_1_2",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.64511378082511,
+    18.652200054814763,
+    105.66395587274505,
+    18.670159559096096
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4465,
+    "hand_mean": 52,
+    "hand_min": 52
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_2_0",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.66402954883272,
+    18.615801442499485,
+    105.68286940485112,
+    18.633762710941415
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3281
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_3_1",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.6831548874202,
+    18.633896479396046,
+    105.70199873201717,
+    18.65185961426181
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4094
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_4_2",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.70228427505349,
+    18.651989402409665,
+    105.72113211274575,
+    18.66995440560481
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3237,
+    "hand_mean": 1587,
+    "hand_min": 1587
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_4_4",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.70243386296828,
+    18.688319290680816,
+    105.72128587256411,
+    18.706284372539074
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_4_5",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.70250878612511,
+    18.706484181679418,
+    105.72136288518956,
+    18.724449302848658
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_5_1",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.72126424698145,
+    18.63375040103773,
+    105.74011191055297,
+    18.651717191834138
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_5_3",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.72141771631773,
+    18.670080205454386,
+    105.7402695516218,
+    18.68804707888334
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3771
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_5_4",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.7214945836251,
+    18.688245054546094,
+    105.74034850831208,
+    18.706211969271276
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3921
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr450#4_5_5",
+   "cluster": "ems_emsr450",
+   "lonlat_bounds": [
+    105.7215715394165,
+    18.706409868187414,
+    105.74042755583245,
+    18.724376824195513
+   ],
+   "missing_inputs_cells": {
+    "baseline": 2778
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr477#1_100_28",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -83.44549319454104,
+    14.060924566554828,
+    -83.42691125403452,
+    14.079063335033055
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.7144548474781033,
+   "box": "ems_emsr477#1_105_31",
+   "cluster": "ems_emsr477",
+   "dry": 4214,
+   "features_sha256": "a7df0bfbdbaddeb837901f86d57fce98506152b9c4a5e3046b76644c46f53ca2",
+   "flooded": 275,
+   "lonlat_bounds": [
+    -83.35172514825145,
+    14.113941556830989,
+    -83.33313248317154,
+    14.132086523983928
+   ],
+   "method_auc": 0.7144548474781033,
+   "relief_m": 13.639999866485596
+  },
+  {
+   "baseline_auc": 0.877928246381089,
+   "box": "ems_emsr477#1_106_30",
+   "cluster": "ems_emsr477",
+   "dry": 3274,
+   "features_sha256": "ba947f348b78477186de16364e51bc7f21735849af6d59e25efba9747d88a870",
+   "flooded": 89,
+   "lonlat_bounds": [
+    -83.3334315977059,
+    14.095520966700267,
+    -83.31483974342918,
+    14.113666627814792
+   ],
+   "method_auc": 0.877928246381089,
+   "relief_m": 13.1899995803833
+  },
+  {
+   "box": "ems_emsr477#1_43_17",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -84.50737948649771,
+    13.874565956891548,
+    -84.48887939599757,
+    13.892639640217242
+   ],
+   "missing_inputs_cells": {
+    "baseline": 2764
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr477#1_54_19",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -84.30254188453392,
+    13.908688504588511,
+    -84.28402587097605,
+    13.926775043810943
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr477#5_0_8",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -84.25459041773941,
+    13.499293438109941,
+    -84.23610961710384,
+    13.517377482366545
+   ],
+   "missing_inputs_cells": {
+    "baseline": 2763
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr477#5_18_4",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -83.92163878929865,
+    13.422795482537802,
+    -83.90314579179979,
+    13.440897322514957
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4355,
+    "hand_mean": 1975,
+    "hand_min": 1975
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr477#5_29_2",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -83.71820872423179,
+    13.383916225449266,
+    -83.69970796671578,
+    13.402028628640132
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4403
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr477#5_34_1",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -83.62579753973284,
+    13.36454508521523,
+    -83.60729352271298,
+    13.382662155066505
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr477#5_8_5",
+   "cluster": "ems_emsr477",
+   "lonlat_bounds": [
+    -84.10684140422258,
+    13.443158319026479,
+    -84.08835713461157,
+    13.46125005979789
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4453
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr483#2_4_14",
+   "cluster": "ems_emsr483",
+   "lonlat_bounds": [
+    17.026040167672097,
+    39.14520450117485,
+    17.049455919776054,
+    39.16343578749461
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.6478581650127854,
+   "box": "ems_emsr483#2_6_11",
+   "cluster": "ems_emsr483",
+   "dry": 4372,
+   "features_sha256": "968a2d02b1864c82fd42285f9d1b86190215cf8a72351fa332d8cd6fd94a0220",
+   "flooded": 117,
+   "lonlat_bounds": [
+    17.07093938891375,
+    39.09007663131534,
+    17.094346950367154,
+    39.10831592452155
+   ],
+   "method_auc": 0.6478581650127854,
+   "relief_m": 101.07999801635742
+  },
+  {
+   "baseline_auc": 0.5564399261281799,
+   "box": "ems_emsr483#2_6_12",
+   "cluster": "ems_emsr483",
+   "dry": 4438,
+   "features_sha256": "5ab30b4a5c99457759e30bc766aa47508e19c2ed20add314515a0b3be29d76f3",
+   "flooded": 51,
+   "lonlat_bounds": [
+    17.071469219892553,
+    39.108177025010924,
+    17.094883099786976,
+    39.12641651899897
+   ],
+   "method_auc": 0.5564399261281799,
+   "relief_m": 76.45000267028809
+  },
+  {
+   "baseline_auc": 0.6954749190123322,
+   "box": "ems_emsr483#2_6_13",
+   "cluster": "ems_emsr483",
+   "dry": 4338,
+   "features_sha256": "b6026c0994cee5f568b6a9aa7d0a4ba1ad006005323a57dadd39fa532e05f669",
+   "flooded": 151,
+   "lonlat_bounds": [
+    17.07199952802483,
+    39.12627735617165,
+    17.095419732083492,
+    39.144517051059935
+   ],
+   "method_auc": 0.6954749190123322,
+   "relief_m": 67.81999826431274
+  },
+  {
+   "baseline_auc": 0.5754427478093689,
+   "box": "ems_emsr483#2_6_14",
+   "cluster": "ems_emsr483",
+   "dry": 4403,
+   "features_sha256": "a4c52cf872b92aa2c82b01d1b95e50cef48ca620bfd72d13c7ee7bffaf3a32b3",
+   "flooded": 86,
+   "lonlat_bounds": [
+    17.07253031378141,
+    39.14437762478325,
+    17.095956847733394,
+    39.1626175206903
+   ],
+   "method_auc": 0.5754427478093689,
+   "relief_m": 67.67000198364258
+  },
+  {
+   "baseline_auc": 0.266756666137258,
+   "box": "ems_emsr483#2_6_3",
+   "cluster": "ems_emsr483",
+   "dry": 4359,
+   "features_sha256": "081c96cc82cba4b4b3d9bd4e1892ace37f669755a72ba81220cf94ce1f2aa666",
+   "flooded": 130,
+   "lonlat_bounds": [
+    17.066717862334183,
+    38.9452712322149,
+    17.09007508159519,
+    38.963508923407495
+   ],
+   "method_auc": 0.266756666137258,
+   "relief_m": 120.70999908447266
+  },
+  {
+   "baseline_auc": 0.5596723819236408,
+   "box": "ems_emsr483#2_7_12",
+   "cluster": "ems_emsr483",
+   "dry": 2705,
+   "features_sha256": "73824cc1f26a1a9213fdc8ee292ddc620bbcf9d8729f4118dfcd4f5e98b2c4f5",
+   "flooded": 58,
+   "lonlat_bounds": [
+    17.09470169893474,
+    39.1077571777262,
+    17.1181209515689,
+    39.12600096612505
+   ],
+   "method_auc": 0.5596723819236408,
+   "relief_m": 10.579999923706055
+  },
+  {
+   "baseline_auc": 0.7173494267421084,
+   "box": "ems_emsr483#2_7_8",
+   "cluster": "ems_emsr483",
+   "dry": 4416,
+   "features_sha256": "5cb809613338a12499e5366937f7abb95c17109f10840dad66c5c86c582cc3b1",
+   "flooded": 73,
+   "lonlat_bounds": [
+    17.092561538124567,
+    39.035356303732456,
+    17.115955532160985,
+    39.053599278576115
+   ],
+   "method_auc": 0.7173494267421084,
+   "relief_m": 95.87999725341797
+  },
+  {
+   "baseline_auc": 0.5823078518248765,
+   "box": "ems_emsr483#2_9_3",
+   "cluster": "ems_emsr483",
+   "dry": 4119,
+   "features_sha256": "277b4ba8ca01313dacf640c633c5b104df14780299080614302fc990e7db256b",
+   "flooded": 96,
+   "lonlat_bounds": [
+    17.136254275940423,
+    38.94400514665493,
+    17.15962746766786,
+    38.9622556364277
+   ],
+   "method_auc": 0.5823078518248765,
+   "relief_m": 42.189998626708984
+  },
+  {
+   "box": "ems_emsr483#3_13_12",
+   "cluster": "ems_emsr483",
+   "lonlat_bounds": [
+    17.118589713792247,
+    39.37985819859323,
+    17.14210850080747,
+    39.39810799493713
+   ],
+   "missing_inputs_cells": {
+    "hand_mean": 3018,
+    "hand_min": 3018
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "17 flooded and 1269 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.8391232764378165,
+   "box": "ems_emsr486#2_18_12",
+   "cluster": "ems_emsr486",
+   "dry": 4381,
+   "features_sha256": "195fbe1d1adced6e5bf44aeb8ce2379aaee6af619dceb0b242a740b366c7f87e",
+   "flooded": 108,
+   "lonlat_bounds": [
+    9.698898325866242,
+    40.600330528470515,
+    9.72249080324954,
+    40.61831068901948
+   ],
+   "method_auc": 0.8391232764378165,
+   "relief_m": 254.17000198364258
+  },
+  {
+   "baseline_auc": 0.7950311077706793,
+   "box": "ems_emsr486#2_19_11",
+   "cluster": "ems_emsr486",
+   "dry": 4435,
+   "features_sha256": "f82e2b4dee7bd8939ae91c357fa6df2e9521459973a8deb6702e63a17667f37b",
+   "flooded": 54,
+   "lonlat_bounds": [
+    9.72245837704992,
+    40.58207322292451,
+    9.746050505576969,
+    40.60005806629671
+   ],
+   "method_auc": 0.7950311077706793,
+   "relief_m": 50.809999376535416
+  },
+  {
+   "box": "ems_emsr486#2_6_5",
+   "cluster": "ems_emsr486",
+   "lonlat_bounds": [
+    9.413047965517197,
+    40.475009023166514,
+    9.436521493118464,
+    40.49293230409491
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.977397027983661,
+   "box": "ems_emsr548#1_10_1",
+   "cluster": "ems_emsr548",
+   "dry": 3742,
+   "features_sha256": "bfaf7421fae15211437f7db8a9bf4141236c8d02be770d6b6180cb9d9c560b51",
+   "flooded": 747,
+   "lonlat_bounds": [
+    15.048784425149597,
+    37.329119758633865,
+    15.071151121719707,
+    37.346978628149245
+   ],
+   "method_auc": 0.977397027983661,
+   "relief_m": 17.02999973297119
+  },
+  {
+   "baseline_auc": 0.8247113636258178,
+   "box": "ems_emsr548#1_10_2",
+   "cluster": "ems_emsr548",
+   "dry": 3666,
+   "features_sha256": "d1e04d078c5f8ff8cf939a7ed27d3bd52a6994ec0f214b76d076a51f626bc6b4",
+   "flooded": 823,
+   "lonlat_bounds": [
+    15.048796144751735,
+    37.347237711917394,
+    15.071168225546906,
+    37.36509653401608
+   ],
+   "method_auc": 0.8247113636258178,
+   "relief_m": 64.7599983215332
+  },
+  {
+   "box": "ems_emsr548#1_1_4",
+   "cluster": "ems_emsr548",
+   "lonlat_bounds": [
+    14.844439082933931,
+    37.38339261199102,
+    14.86684186351772,
+    37.40126724794072
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 1084,
+    "hand_min": 1084
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr548#1_2_3",
+   "cluster": "ems_emsr548",
+   "lonlat_bounds": [
+    14.867181218031622,
+    37.36530248395202,
+    14.889573236451788,
+    37.38317288077365
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4481
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr548#1_4_2",
+   "cluster": "ems_emsr548",
+   "lonlat_bounds": [
+    14.912611720514647,
+    37.34722684739088,
+    14.93498763099607,
+    37.36508872883019
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4477
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr548#1_8_5",
+   "cluster": "ems_emsr548",
+   "lonlat_bounds": [
+    15.003410682916048,
+    37.401609865628316,
+    15.025788184415509,
+    37.41945995822254
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4481
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr548#1_9_3",
+   "cluster": "ems_emsr548",
+   "lonlat_bounds": [
+    15.026108461287574,
+    37.36536708941709,
+    15.048480562703311,
+    37.38322157747478
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "ems_emsr548#2_10_5",
+   "cluster": "ems_emsr548",
+   "lonlat_bounds": [
+    15.207074699659522,
+    37.03431587738429,
+    15.229391423222802,
+    37.0522051413392
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.5156218489605405,
+   "box": "ems_emsr548#2_11_3",
+   "cluster": "ems_emsr548",
+   "dry": 4331,
+   "features_sha256": "8dd79a6c90f32a7cf8d6d3ead4a937c6af39d71b0d9a0a59c54fa22fe55afcf3",
+   "flooded": 158,
+   "lonlat_bounds": [
+    15.229566012960813,
+    36.99803248660803,
+    15.251877305853684,
+    37.01592601439518
+   ],
+   "method_auc": 0.5156218489605405,
+   "relief_m": 10.420000553131104
+  },
+  {
+   "baseline_auc": 0.8315996440770401,
+   "box": "ems_emsr548#2_8_11",
+   "cluster": "ems_emsr548",
+   "dry": 4410,
+   "features_sha256": "79e8f2f3048c5ac39db8e4bf150360f62f8289e41075f46ac6a62e74cd1d7472",
+   "flooded": 79,
+   "lonlat_bounds": [
+    15.162105245367929,
+    37.14310645895429,
+    15.184443520092815,
+    37.1609870868383
+   ],
+   "method_auc": 0.8315996440770401,
+   "relief_m": 110.5099925994873
+  },
+  {
+   "box": "ems_emsr556#1_10_10",
+   "cluster": "ems_emsr556",
+   "lonlat_bounds": [
+    125.1204237884289,
+    10.338803385319412,
+    125.13861793373826,
+    10.356818344575524
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.523974899188981,
+   "box": "ems_emsr556#1_10_6",
+   "cluster": "ems_emsr556",
+   "dry": 3153,
+   "features_sha256": "3d59dafec57266162d67238f329ecba90fb23f1e2108088b930f2b676560d9dd",
+   "flooded": 70,
+   "lonlat_bounds": [
+    125.11993793497614,
+    10.266137297276488,
+    125.13812704957671,
+    10.28415148546193
+   ],
+   "method_auc": 0.523974899188981,
+   "relief_m": 89.44999694824219
+  },
+  {
+   "box": "ems_emsr556#1_10_9",
+   "cluster": "ems_emsr556",
+   "lonlat_bounds": [
+    125.12030198637082,
+    10.320636896027432,
+    125.13849487102841,
+    10.338651662535273
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 103,
+    "hand_min": 103
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.9424619110728678,
+   "box": "ems_emsr556#1_12_13",
+   "cluster": "ems_emsr556",
+   "dry": 3401,
+   "features_sha256": "4b82c72895ece964fafabbf4ade63dd4a7ab9eae7907dbf3c3c29e57b2625c57",
+   "flooded": 1088,
+   "lonlat_bounds": [
+    125.15749015335454,
+    10.393055824905362,
+    125.1756897289742,
+    10.411072996764151
+   ],
+   "method_auc": 0.9424619110728678,
+   "relief_m": 245.98999762535095
+  },
+  {
+   "baseline_auc": 0.8792576376473045,
+   "box": "ems_emsr556#1_13_11",
+   "cluster": "ems_emsr556",
+   "dry": 4033,
+   "features_sha256": "5aebd1a55d881c39e61a5dd2de9d3709aafc91d8e54aa725d970b5ac6d5c7a0d",
+   "flooded": 456,
+   "lonlat_bounds": [
+    125.17558853654783,
+    10.356599263097321,
+    125.1937863850287,
+    10.374616852969224
+   ],
+   "method_auc": 0.8792576376473045,
+   "relief_m": 213.5800018310547
+  },
+  {
+   "baseline_auc": 0.8999230995413183,
+   "box": "ems_emsr556#1_13_13",
+   "cluster": "ems_emsr556",
+   "dry": 2581,
+   "features_sha256": "8612715016ee7bde00515d08ed2686c2a7052e8787d7594a311b202b2e47d2ac",
+   "flooded": 1908,
+   "lonlat_bounds": [
+    125.1758396108834,
+    10.39293080431989,
+    125.19404000174667,
+    10.410948790538558
+   ],
+   "method_auc": 0.8999230995413183,
+   "relief_m": 8.65999984741211
+  },
+  {
+   "baseline_auc": 0.9620662502964661,
+   "box": "ems_emsr556#1_14_11",
+   "cluster": "ems_emsr556",
+   "dry": 3614,
+   "features_sha256": "3dfe37e1f09662db1452e5d856d5f533b718c781e6ab450745be93ba154ebbb2",
+   "flooded": 875,
+   "lonlat_bounds": [
+    125.19393564890062,
+    10.356473644601408,
+    125.21213430692185,
+    10.374492043290862
+   ],
+   "method_auc": 0.9620662502964661,
+   "relief_m": 205.4199981689453
+  },
+  {
+   "baseline_auc": 0.6106096732754074,
+   "box": "ems_emsr556#1_14_12",
+   "cluster": "ems_emsr556",
+   "dry": 3508,
+   "features_sha256": "714ae37c50b83ce4582b484c4fdfaf4e2b5a193472477420829c6d7ac8aecbdb",
+   "flooded": 774,
+   "lonlat_bounds": [
+    125.19406212576604,
+    10.374639201187572,
+    125.21226205584287,
+    10.392657799874861
+   ],
+   "method_auc": 0.6106096732754074,
+   "relief_m": 100.3499984741211
+  },
+  {
+   "baseline_auc": 0.9053727970394637,
+   "box": "ems_emsr556#1_16_10",
+   "cluster": "ems_emsr556",
+   "dry": 3564,
+   "features_sha256": "18df1716e5832775069d758df74d4ddaef3c45c3d2f88e6b4675a88e1c399ba6",
+   "flooded": 925,
+   "lonlat_bounds": [
+    125.23050082007373,
+    10.338054152103805,
+    125.2486998174342,
+    10.356073959066705
+   ],
+   "method_auc": 0.9053727970394637,
+   "relief_m": 64.61000156402588
+  },
+  {
+   "baseline_auc": 0.9111551180939275,
+   "box": "ems_emsr556#1_9_7",
+   "cluster": "ems_emsr556",
+   "dry": 4061,
+   "features_sha256": "17c770276ba628bf441de494f0b31da3ed44fee28f9015b9634558ea5d11d6de",
+   "flooded": 428,
+   "lonlat_bounds": [
+    125.10171523586143,
+    10.284424423051608,
+    125.11990479512072,
+    10.302437994866285
+   ],
+   "method_auc": 0.9111551180939275,
+   "relief_m": 420.9100036621094
+  },
+  {
+   "box": "unosat_tc20141204phl#1_13_15",
+   "cluster": "unosat_tc20141204phl",
+   "lonlat_bounds": [
+    124.93216733023972,
+    11.185662677826016,
+    124.95041273127546,
+    11.203677005903744
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20141204phl#1_13_2",
+   "cluster": "unosat_tc20141204phl",
+   "lonlat_bounds": [
+    124.93061944076375,
+    10.949481487472966,
+    124.94884765842058,
+    10.967493566765967
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 43,
+    "hand_min": 43
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20141204phl#1_13_9",
+   "cluster": "unosat_tc20141204phl",
+   "lonlat_bounds": [
+    124.93144855795296,
+    11.076656459618144,
+    124.9496859860572,
+    11.094669750058749
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.8252531430513081,
+   "box": "unosat_tc20141204phl#1_14_21",
+   "cluster": "unosat_tc20141204phl",
+   "dry": 3270,
+   "features_sha256": "9dae807917eaa83212e826f158a430e5864641b3eaa4db0c5dff2423156fddac",
+   "flooded": 135,
+   "lonlat_bounds": [
+    124.95130069391712,
+    11.294546274692275,
+    124.96955507349739,
+    11.312562568730023
+   ],
+   "method_auc": 0.8252531430513081,
+   "relief_m": 68.25
+  },
+  {
+   "baseline_auc": 0.9474665379147555,
+   "box": "unosat_tc20141204phl#1_14_25",
+   "cluster": "unosat_tc20141204phl",
+   "dry": 4386,
+   "features_sha256": "3fed65ef4c40cdb137db4424802a998b7119080dd684da1e1081ceaa71aade4e",
+   "flooded": 51,
+   "lonlat_bounds": [
+    124.951793681804,
+    11.367215252991903,
+    124.97005347279949,
+    11.38523224558151
+   ],
+   "method_auc": 0.9474665379147555,
+   "relief_m": 47.150001525878906
+  },
+  {
+   "baseline_auc": 0.8835775302768166,
+   "box": "unosat_tc20141204phl#1_15_14",
+   "cluster": "unosat_tc20141204phl",
+   "dry": 4335,
+   "features_sha256": "b62d3e7de30264912a618674d5178669504a499f6a4e4691cc556296cc9e040b",
+   "flooded": 128,
+   "lonlat_bounds": [
+    124.968844905492,
+    11.167253151894139,
+    124.98709081066421,
+    11.185269137046484
+   ],
+   "method_auc": 0.8835775302768166,
+   "relief_m": 183.8800048828125
+  },
+  {
+   "box": "unosat_tc20141204phl#1_6_21",
+   "cluster": "unosat_tc20141204phl",
+   "lonlat_bounds": [
+    124.80403816845542,
+    11.295488552285391,
+    124.82228502593757,
+    11.313497362605542
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20141204phl#1_7_21",
+   "cluster": "unosat_tc20141204phl",
+   "lonlat_bounds": [
+    124.8224466860474,
+    11.29537476489852,
+    124.84069449083891,
+    11.313384517381513
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20141204phl#1_8_19",
+   "cluster": "unosat_tc20141204phl",
+   "lonlat_bounds": [
+    124.84062363676271,
+    11.258922851117578,
+    124.85886971593149,
+    11.27693321648765
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20141204phl#1_9_1",
+   "cluster": "unosat_tc20141204phl",
+   "lonlat_bounds": [
+    124.85696234092899,
+    10.931773576798147,
+    124.87518564875418,
+    10.9497818952405
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20240702jam#1_18_37",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.77825651303004,
+    18.36966966429896,
+    -77.75924912610579,
+    18.387817023058783
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20240702jam#1_19_38",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.75953909326516,
+    18.3880919729691,
+    -77.74053104477095,
+    18.406238000415325
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20240702jam#1_20_39",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.74081770022839,
+    18.406512930109436,
+    -77.72180899438573,
+    18.42465762032932
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20240702jam#1_41_13",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.3352202124668,
+    17.93989885916337,
+    -77.31630375034207,
+    17.958004449062532
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "baseline_auc": 0.7197588340641986,
+   "box": "unosat_tc20240702jam#1_42_5",
+   "cluster": "unosat_tc20240702jam",
+   "dry": 1755,
+   "features_sha256": "e5895c43206b4958db520c1b09c06bfd2045b8860c52dc726b054812388952d3",
+   "flooded": 1454,
+   "lonlat_bounds": [
+    -77.31437019901325,
+    17.794901909365407,
+    -77.29547270395712,
+    17.813004294376057
+   ],
+   "method_auc": 0.7197588340641986,
+   "relief_m": 9.710000038146973
+  },
+  {
+   "baseline_auc": 0.8191804373697604,
+   "box": "unosat_tc20240702jam#1_43_4",
+   "cluster": "unosat_tc20240702jam",
+   "dry": 1817,
+   "features_sha256": "5d046fc772503ec4c6c2da3730b8327bd33fb47123b105aa94e60a59b2ba7b11",
+   "flooded": 702,
+   "lonlat_bounds": [
+    -77.29518640682718,
+    17.776971778988845,
+    -77.27629267933574,
+    17.795072395128535
+   ],
+   "method_auc": 0.8191804373697604,
+   "relief_m": 8.920000076293945
+  },
+  {
+   "box": "unosat_tc20240702jam#1_45_10",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.25866095961247,
+    17.88633514980927,
+    -77.23975752258417,
+    17.90443381099281
+   ],
+   "missing_inputs_cells": {
+    "baseline": 3846
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20240702jam#1_45_7",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.25797242074762,
+    17.83187392054378,
+    -77.23907546346753,
+    17.849971990074632
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 57,
+    "hand_min": 57
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20240702jam#1_45_8",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.2582016616447,
+    17.85002770021504,
+    -77.23930254681771,
+    17.86812596695058
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  },
+  {
+   "box": "unosat_tc20240702jam#1_46_6",
+   "cluster": "unosat_tc20240702jam",
+   "lonlat_bounds": [
+    -77.23878917455937,
+    17.813938123547725,
+    -77.21989599456235,
+    17.83203441987218
+   ],
+   "missing_inputs_cells": {
+    "baseline": 4489,
+    "hand_mean": 135,
+    "hand_min": 135
+   },
+   "rule": ">= 50 flooded and 50 dry cells with every input (part A, pre-registered)",
+   "unavailable": "0 flooded and 0 dry cells with every input, 50 of each are needed"
+  }
+ ],
+ "commit": "675ad5b5ef227ca6456663d64272727db198502a",
+ "events": [
+  {
+   "baseline_auc": 0.8844254298853923,
+   "boxes": 2,
+   "dates": [
+    "2013-11-08"
+   ],
+   "event": "ems_emsr058",
+   "method_auc": 0.8844254298853923,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR058/"
+   ]
+  },
+  {
+   "baseline_auc": 0.982385305335301,
+   "boxes": 3,
+   "dates": [
+    "2013-11-12"
+   ],
+   "event": "ems_emsr059",
+   "method_auc": 0.982385305335301,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR059/"
+   ]
+  },
+  {
+   "baseline_auc": 0.7046722142586075,
+   "boxes": 5,
+   "dates": [
+    "2016-02-19"
+   ],
+   "event": "ems_emsr155",
+   "method_auc": 0.7046722142586075,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR155/"
+   ]
+  },
+  {
+   "baseline_auc": 0.794997274400963,
+   "boxes": 2,
+   "dates": [
+    "2017-03-07"
+   ],
+   "event": "ems_emsr197",
+   "method_auc": 0.794997274400963,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR197/"
+   ]
+  },
+  {
+   "baseline_auc": 0.6857732972356184,
+   "boxes": 3,
+   "dates": [
+    "2017-03-28"
+   ],
+   "event": "ems_emsr200",
+   "method_auc": 0.6857732972356184,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR200/"
+   ]
+  },
+  {
+   "baseline_auc": 0.7653900801493041,
+   "boxes": 4,
+   "dates": [
+    "2017-09-06"
+   ],
+   "event": "ems_emsr233",
+   "method_auc": 0.7653900801493041,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR233/"
+   ]
+  },
+  {
+   "baseline_auc": 0.8615996302699077,
+   "boxes": 3,
+   "dates": [
+    "2017-10-15"
+   ],
+   "event": "ems_emsr249",
+   "method_auc": 0.8615996302699077,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR249/"
+   ]
+  },
+  {
+   "baseline_auc": 0.5892506073703279,
+   "boxes": 1,
+   "dates": [
+    "2019-05-02"
+   ],
+   "event": "ems_emsr357",
+   "method_auc": 0.5892506073703279,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR357/"
+   ]
+  },
+  {
+   "baseline_auc": 0.8009722263573531,
+   "boxes": 7,
+   "dates": [
+    "2019-09-01"
+   ],
+   "event": "ems_emsr385",
+   "method_auc": 0.8009722263573531,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR385/"
+   ]
+  },
+  {
+   "baseline_auc": 0.7961915469295962,
+   "boxes": 2,
+   "dates": [
+    "2020-11-03"
+   ],
+   "event": "ems_emsr477",
+   "method_auc": 0.7961915469295962,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR477/"
+   ]
+  },
+  {
+   "baseline_auc": 0.5751627605738188,
+   "boxes": 8,
+   "dates": [
+    "2020-11-22"
+   ],
+   "event": "ems_emsr483",
+   "method_auc": 0.5751627605738188,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR483/"
+   ]
+  },
+  {
+   "baseline_auc": 0.8170771921042479,
+   "boxes": 2,
+   "dates": [
+    "2020-11-28"
+   ],
+   "event": "ems_emsr486",
+   "method_auc": 0.8170771921042479,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR486/"
+   ]
+  },
+  {
+   "baseline_auc": 0.7873324711617649,
+   "boxes": 4,
+   "dates": [
+    "2021-10-27"
+   ],
+   "event": "ems_emsr548",
+   "method_auc": 0.7873324711617649,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR548/"
+   ]
+  },
+  {
+   "baseline_auc": 0.829352673269467,
+   "boxes": 8,
+   "dates": [
+    "2021-12-23"
+   ],
+   "event": "ems_emsr556",
+   "method_auc": 0.829352673269467,
+   "sources": [
+    "Copernicus EMS"
+   ],
+   "urls": [
+    "https://mapping.emergency.copernicus.eu/activations/EMSR556/"
+   ]
+  },
+  {
+   "baseline_auc": 0.8854324037476268,
+   "boxes": 3,
+   "dates": [
+    "2014-12-04",
+    "2014-12-18"
+   ],
+   "event": "unosat_tc20141204phl",
+   "method_auc": 0.8854324037476268,
+   "sources": [
+    "UNOSAT"
+   ],
+   "urls": [
+    "https://data.humdata.org/dataset/geodata-of-damaged-structures-in-san-julian-area-eastern-samar-philippines-december-17-2014"
+   ]
+  },
+  {
+   "baseline_auc": 0.7694696357169795,
+   "boxes": 2,
+   "dates": [
+    "2024-07-02",
+    "2024-07-09"
+   ],
+   "event": "unosat_tc20240702jam",
+   "method_auc": 0.7694696357169795,
+   "sources": [
+    "UNOSAT"
+   ],
+   "urls": [
+    "https://data.humdata.org/dataset/satellite-detected-water-extent-in-saint-elizabeth-parish-jamaica-as-of-07-july-2024"
+   ]
+  }
+ ],
+ "gain_bootstrap": {
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "decides_nothing": true,
+  "mean_gain": 0.0,
+  "resamples": 10000,
+  "seed": 20261206
+ },
+ "label_sha256": {
+  "ems_emsr058#1_35_66": "499fb0a172225b895749107086f3ce79faa72e4050969c04add172eab9d26a83",
+  "ems_emsr058#1_38_33": "35a6c8d10e9e1dfc2f732c71d25b1fa6f3d19112303c82bbc5c5553b6fa04b6c",
+  "ems_emsr059#2_0_1": "96cf14603c3dcda5a5cd0093006e50bef72eb5a4da1fcfe04387be9e2a7e07e8",
+  "ems_emsr059#2_1_0": "e98e1aa2cae030e2c79bc2e14530d559be0684cdd2fe64fb3e0632251de480b4",
+  "ems_emsr059#2_1_1": "c2106cd41236b80c443237435b35234ac2a128d6525474789378eff5d9a0e928",
+  "ems_emsr155#2_0_1": "40fe0146e2e38e0831cad036c067dfed258c4a6e5aebff67766377c005858a72",
+  "ems_emsr155#2_0_2": "6c3b8463e7186997c1d7cd8d54f4a87328f8e130d3e557f92bfbf2bc01b1c087",
+  "ems_emsr155#2_1_0": "6e88a30c141d7a2f13b799336c614974879209eca98cc74a4592dff9a58a9922",
+  "ems_emsr155#2_1_1": "995eefbae26446510d25f05428226740a3170dfec520917f31f0bf1692d2820a",
+  "ems_emsr155#2_1_2": "1b581d6b878c44c8878de6d42a2b16521ae1a67dae46eefc512d4ed354a39745",
+  "ems_emsr197#19_13_3": "e138e2f790732faebb5f84433ffcc63ff4e639ccbcf81a90fbed5316b6d0bffa",
+  "ems_emsr197#1_13_5": "6d78096a3e0d55e9897cfa712a2e0a8418e9b8ffe4dfaa91a6eaea9596a6d5ac",
+  "ems_emsr200#4_12_14": "a01f60a50bea4b51a835fc44cfce352507f1a26707bd419fc052db22f098dc5a",
+  "ems_emsr200#4_17_6": "94be51da6c466b7fc690251ed8842bf713950d021f383b35b0d07d40863428b3",
+  "ems_emsr200#6_14_12": "57f4838eb1f4226e8ed464a41b197d2f3a2198eb9c6fde119c785e79657478cd",
+  "ems_emsr233#10_7_15": "7b633b787100058d7885ef798231e6cccfda6cf1f896ecef9e54371f2778d86c",
+  "ems_emsr233#6_16_11": "30b3c82615b3cf4f309cd9925b51c0a125e169d9b6876c7cb5740444e970dd31",
+  "ems_emsr233#6_4_1": "b29771311424083d1634c2e3517fa74488058b04556c7bb1e139fe69a3d594e3",
+  "ems_emsr233#6_5_0": "4a2a918432299989d1cba65990016111a8bd1eb57781e7db485207e6fc627efa",
+  "ems_emsr249#3_6_1": "c73f5aad7db8087b17d98735d3e5138edeb841cd0ea0f9788c92c08c4c780ba2",
+  "ems_emsr249#3_7_2": "26929c7ce71e218e914b271544dc1ef86529086e8164dfd7cd9e0f0a24ff8587",
+  "ems_emsr249#3_7_3": "1e4bb2405870110bbedfb4d92244865327a3081b2e0ef31a20af49196f4afaeb",
+  "ems_emsr357#1_119_87": "971bd14f32720e789617faeb9899af44cd869d17b72e6108c00c0f68c7454199",
+  "ems_emsr385#12_0_1": "3bff5e1097fb06520d427de6a51c30b5e8b294ae37d61b57d8651b8e3d552a29",
+  "ems_emsr385#12_1_0": "7582dec5b93907298b4f8881e208ac27b1b2604ff8eae9536afc5470be89c9aa",
+  "ems_emsr385#12_5_1": "44c9331d1d7a5068a955857812aae0ea0d31786c138732f63bab955aa04eb036",
+  "ems_emsr385#12_5_2": "e10f855bc706d28ad4f4decb6fb640a3fa27f8de3236afb173e6470eafaf10b3",
+  "ems_emsr385#12_6_1": "07cc4a5be4112d8f1444749e4bfd751b6314a93be580a84d904255dff1fcc9e9",
+  "ems_emsr385#6_3_0": "fdbb02465708107fb771f88987bdbf2be9620544d31647826ad99833d0154a4d",
+  "ems_emsr385#9_4_1": "220afc0a821e5e84f15050e8f7177deb43dcf696250be3fdfdbf02ea026e270d",
+  "ems_emsr477#1_105_31": "4c662737b7c19edaef74700b5e60d2f0840e5b92f11a91e8c62da25c7379f40f",
+  "ems_emsr477#1_106_30": "9bd57e2f17d24b535c36029dc5af6d8b168096462e7771427cef8550ade2624b",
+  "ems_emsr483#2_6_11": "9fc523a2351a17419621eb65fe6a4f5e1383973d223c845661efbcb41aca26bc",
+  "ems_emsr483#2_6_12": "0f3136db8362057154e1677ecea3733806575072883357344be06f80c71bbf05",
+  "ems_emsr483#2_6_13": "eb999ff33f14832532aa28ef15a58ffd6b326621a4e7668c6ad74325fa7aab48",
+  "ems_emsr483#2_6_14": "a5de8c733c240234da77db82e0dad0760f8e6f3a0998d711329043b63f81b1df",
+  "ems_emsr483#2_6_3": "078519a4d7d8be5af0261e22c926dd012423c29cb49761367510edeea43a8f45",
+  "ems_emsr483#2_7_12": "9deeea2d87be462d9d3721be70fdda1489f97580e03d1b447a34e255142cdb93",
+  "ems_emsr483#2_7_8": "47e67799619624b3487a04aa5fe92dda8c127699916c6ce89740f41d950e9d14",
+  "ems_emsr483#2_9_3": "029e078307ff7a6505b1e1989aa9fac53e2cef24c4a7e48cfdfb32f82c0960dc",
+  "ems_emsr486#2_18_12": "c898da61695e99ec55fb5c901c9aed4a924b2aa3ffdc9cd70595adc0237dff1f",
+  "ems_emsr486#2_19_11": "a97366efe177b9ffe188e86072ca90bd019953f8bfde1efc22d31b3e54ac38fb",
+  "ems_emsr548#1_10_1": "88807cbfc08387c2d975cf42be76af29481a107fb93ae688a668b36b4a0cb254",
+  "ems_emsr548#1_10_2": "477cf160baed8bd0e8cb51a3f422486dde06b586544abaf02373ebd2b5f288c5",
+  "ems_emsr548#2_11_3": "10d3bb12cf8e1f5a3048f0109871c931d0200bb5fd4e8181d5e43de2bc12ec00",
+  "ems_emsr548#2_8_11": "5cb5d9d3c64c352556b68ba0a3fba96a3f6d34a5a6be44be4c9c542c94bb61f4",
+  "ems_emsr556#1_10_6": "e52fcbf8d39cc56824bb38aa5b14040e0a173ccf441d370e42bf0126c155f127",
+  "ems_emsr556#1_12_13": "34749dcc9bcd1591a939763bd4dfe61548ab50f3908e534d3bbe402bd2762e3b",
+  "ems_emsr556#1_13_11": "319bb51ebca5395197bd8296ad71c645b1ac4e245317aad88a4f3af493dc6b70",
+  "ems_emsr556#1_13_13": "29057a84b787d720b9b38b7c5dc1faced7490e48dbbb2ed16cdbc6e36f9fcc9c",
+  "ems_emsr556#1_14_11": "06eae760bd18513baaa881cd8be25fa6d084a0dd305fb6ed4e8932faac8e5b3e",
+  "ems_emsr556#1_14_12": "3e60fcbe42bb69ce14a0aa035c6e619df50b8fa1c9592aa69fb6c1271b31ecb9",
+  "ems_emsr556#1_16_10": "9194a573d65b18a569b3877215942fe4c28b3e4ef819990a5fccf8c2c67de212",
+  "ems_emsr556#1_9_7": "ad086fc753baae0b2370c98391255b80bda0d7ffa62ea422880e16ea0a585f3a",
+  "unosat_tc20141204phl#1_14_21": "5852f97cc20d48d456e965a9594798f1d37777561a623cfb0763e3c02cd36bfe",
+  "unosat_tc20141204phl#1_14_25": "7626c6d536b6d0db1662077a8269fd9eae6ebbfc6f7830a927976cca9d4c6f89",
+  "unosat_tc20141204phl#1_15_14": "42c70f638b437aed7ba829f583041d5b0bedeff2d4187480938d5e9c6cddab8b",
+  "unosat_tc20240702jam#1_42_5": "3c85f0acf6c794f4ca5f73bb6434f720ebe03de8c2f519670453733fafab842d",
+  "unosat_tc20240702jam#1_43_4": "0242eee1e67adf2897302992dd5f130d9763b1b74dd7e60b453474d5c36d2ce4"
+ },
+ "lambda": 0.0,
+ "lock_commit": "6b9fffd4e6f2a70ce2ed7d565787ad0fd54a445d",
+ "lock_tag": "flood-30m-b-lock",
+ "manifest_sha256": "9249ca787a5835b04001451339e6a537f2a6683ab2393e78a43fb852152b7b6e",
+ "means": {
+  "baseline": 0.7830927967978922,
+  "method": 0.7830927967978922
+ },
+ "method": "z(-baseline) + 0.0 x z(f), baseline = the sea-connection score; f a LightGBM correction trained at 30 m on automatic labels (hand_min, hand_mean, chan_dist_m, log_upa, slope_mean, relief_m, past_water, built, sink_depth_m, log_flowacc, coast_dist_m, gtsm_max_minus_elev_m, sea_connected)",
+ "model_sha256": "853e210189111ce468c3187779adceb50812a277866bafc47ec3470d5b6f0fe6",
+ "n_events": 16,
+ "n_training_clusters": 24,
+ "n_training_rows": 328671,
+ "outcome": "validated_baseline",
+ "plan_name": "M5 Coastal",
+ "pooled_comparison": {
+  "decides_nothing": true,
+  "events": [
+   {
+    "auc": 0.8844254298853923,
+    "event": "ems_emsr058"
+   },
+   {
+    "auc": 0.982385305335301,
+    "event": "ems_emsr059"
+   },
+   {
+    "auc": 0.7046722142586075,
+    "event": "ems_emsr155"
+   },
+   {
+    "auc": 0.794997274400963,
+    "event": "ems_emsr197"
+   },
+   {
+    "auc": 0.6857732972356184,
+    "event": "ems_emsr200"
+   },
+   {
+    "auc": 0.7653900801493041,
+    "event": "ems_emsr233"
+   },
+   {
+    "auc": 0.8615996302699077,
+    "event": "ems_emsr249"
+   },
+   {
+    "auc": 0.5892506073703279,
+    "event": "ems_emsr357"
+   },
+   {
+    "auc": 0.8009722263573531,
+    "event": "ems_emsr385"
+   },
+   {
+    "auc": 0.7961915469295962,
+    "event": "ems_emsr477"
+   },
+   {
+    "auc": 0.5751627605738188,
+    "event": "ems_emsr483"
+   },
+   {
+    "auc": 0.8170771921042479,
+    "event": "ems_emsr486"
+   },
+   {
+    "auc": 0.7873324711617649,
+    "event": "ems_emsr548"
+   },
+   {
+    "auc": 0.829352673269467,
+    "event": "ems_emsr556"
+   },
+   {
+    "auc": 0.8854324037476268,
+    "event": "unosat_tc20141204phl"
+   },
+   {
+    "auc": 0.7694696357169795,
+    "event": "unosat_tc20240702jam"
+   }
+  ],
+  "mean_auc": 0.7830927967978922,
+  "n_events": 16
+ },
+ "protocol": "FLOOD_30M_B_PLAN.md + amendments 1, 2 and 3",
+ "reason": "the baseline's mean AUC 0.783 over 16 test events reaches 0.70 and the method (0.783) does not beat it",
+ "result_sha256": "63f551878bf52c92bb7d11f0a747cefc6f8277c0b1bcfaa5c6f3a19c935603dd",
+ "scale": "30 m cells, 2 km boxes",
+ "scored": true,
+ "shipping_rule": "the model ships only if it beats its baseline on the mean and on a strict majority of test events (amendment 2 \u00a75)",
+ "ships": "baseline",
+ "strength": "validated",
+ "training": "own training rows",
+ "type": "coastal",
+ "unavailable_events": {
+  "ems_emsr186": "unavailable: no box of the event could be scored",
+  "ems_emsr322": "unavailable: no box of the event could be scored",
+  "ems_emsr450": "unavailable: no box of the event could be scored"
+ },
+ "wins": 0,
+ "written_utc": "2026-12-10T05:25:29+00:00"
+}

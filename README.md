@@ -55,13 +55,18 @@ terms again before any commercial use.
 | sat-io shoreline (`projects/sat-io/open-datasets/shoreline`) | distance to coast | per the source dataset | Sayre et al., global shoreline; licence to confirm |
 | GTSM v3 sea-level series (ERA5; Copernicus CDS `sis-water-level-change-timeseries-cmip6`) | coastal floods: `data/flood/gtsm_max_2005_2024.npz` | Copernicus products licence (free, attribution) | "Contains modified Copernicus Climate Change Service information"; Muis et al. |
 | Glacial Lake Outburst Flood Database v4.2 ([Zenodo 23370149](https://zenodo.org/records/23370149)) | lake scenario: `data/flood/glof_lakes_v42.json` | CC BY 4.0 | Lützow, Veh et al.; changed to one entry per position |
-| HydroSHEDS 15" (`WWF/HydroSHEDS`) | waterlogging inputs | HydroSHEDS licence (free, attribution) | Lehner et al. 2008 |
+| HydroSHEDS 15" (`WWF/HydroSHEDS`) | waterlogging inputs; tracing dams upstream (context note) | HydroSHEDS licence (free, attribution) | Lehner et al. 2008 |
+| GOODD global dam points ([figshare 9747686](https://doi.org/10.6084/m9.figshare.9747686)) | dam context note: `data/flood/goodd_dams.npz` | CC0 1.0 | Mulligan, van Soesbergen and Sáenz 2020 |
+| NOAA NCEI Global Historical Tsunami Database, run-ups ([doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7)) | tsunami context note: `data/flood/tsunami_runups.npz` | unrestricted access (NOAA) | NOAA National Centers for Environmental Information |
+| Natural Earth 10 m coastline | 30 m coastal flood (distance to the coast): `data/flood/ne_10m_coastline.zip` | public domain | Natural Earth |
 | ERA5-Land (`ECMWF/ERA5_LAND`) | waterlogging inputs | Copernicus products licence (free, attribution) | as GTSM |
 | ESA WorldCover 2020 / 2021 | waterlogging inputs | CC BY 4.0 | © ESA WorldCover project |
 | SoilGrids clay | waterlogging inputs | CC BY 4.0 | ISRIC |
-| OpenStreetMap (Overpass) | roads, waterways, canals | ODbL 1.0 | © OpenStreetMap contributors |
+| OpenStreetMap (Overpass) | roads, waterways, canals; dams (context note) | ODbL 1.0 | © OpenStreetMap contributors |
 | Esri World Imagery and reference labels | base map | Esri terms of use | shown on the map |
 | DataMeet Mumbai BMC wards | Mumbai ward boundaries | to confirm | cite the DataMeet repository |
+
+GRanD (Global Reservoir and Dam database) is not used: its terms allow non-commercial use only and forbid redistribution without written permission, so the dam note uses GOODD and OpenStreetMap.
 
 Landing page imagery:
 

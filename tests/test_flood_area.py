@@ -12,7 +12,6 @@ import pytest
 from analysis import contract as C
 from analysis import flood_area as A
 from analysis import flood_records as R
-from analysis import flood_results
 from susceptibility import waterlogging_r3 as W
 from tests import analysis_synth as S
 
@@ -60,6 +59,18 @@ def land(monkeypatch):
         sc = -terrain(g)["elevation_m"]
         return g, sc, np.ones(sc.shape, bool)
     monkeypatch.setattr(V30, "area_score", v30)
+    from validation.v30mb import area as VB
+
+    def v30mb(ty, bbox, year=None, root=None):            # the part B methods without Earth Engine
+        if ty == "coastal":
+            raise VB.Missing("no cell of the box has every input")
+        g, sc, ok = v30(ty, bbox)
+        return g, sc, ok, sc
+    monkeypatch.setattr(VB, "area_score", v30mb)
+    monkeypatch.setattr(A, "sea_near", lambda bbox: False)
+    from analysis import flood_context as X
+    monkeypatch.setattr(X, "dam", lambda bbox: None)
+    monkeypatch.setattr(X, "tsunami", lambda bbox, terrain: X.TSUNAMI_TEXT)
 
 
 def _earlier(t):
@@ -79,28 +90,30 @@ def test_every_signed_record_is_readable_by_the_app():
         rec = json.load(open(os.path.join(R.RESULTS_DIR, f)))
         assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
         assert R.load(f[:-5], v2=False) == rec
-    for d in (R.v2_dir(), R.v21_dir(), R.v3_dir(), R.v30m_dir()):
+    for d in (R.v2_dir(), R.v21_dir(), R.v3_dir(), R.v30m_dir(), R.v30mb_dir()):
         for f in sorted(os.listdir(d)):
             rec = json.load(open(os.path.join(d, f)))
             assert R.record_sha256(rec) == E.content_sha(rec) == rec["result_sha256"], f
-    for f in sorted(os.listdir(R.v30m_dir())):                 # FLOOD_30M_PLAN.md §6 decides what the app reads
-        t, r30, before = f[:-5], R.load_30m(f[:-5]), _earlier(f[:-5])
-        if r30["outcome"] in ("validated", "validated_baseline"):
+    for t in R.V30M_TYPES:                                     # FLOOD_30M_PLAN.md §6 decides what the app reads
+        r30, before, rb = R.load_30m(t), _earlier(t), R.load_30mb(t)
+        if rb is not None and rb["outcome"] in ("validated", "validated_baseline"):
+            assert R.load(t) == rb
+        elif r30["outcome"] in ("validated", "validated_baseline"):
             assert R.load(t) == r30
-        elif t in R.PROVEN_250M and before and before["outcome"] in ("validated", "validated_baseline"):
-            assert R.load(t) == before and R.summary(before)["scale_label"] == R.NEIGHBOURHOOD
+        elif t in R.FALLBACK and before and before["outcome"] in ("validated", "validated_baseline"):
+            assert R.load(t) == before and R.summary(before)["scale_label"] == R.FALLBACK[t]
         else:
             assert R.load(t) == r30
 
 
 def test_a_validated_v2_record_replaces_v1_and_links_itself():
-    rec = R.load("fluvial")
+    assert R.is_v30mb(R.load("fluvial"))                       # part B passed, so it comes first
+    rec = _earlier("fluvial")
     assert rec["protocol"] == "FLOOD_V2_PLAN.md" and rec["outcome"] == "validated"
     sm = R.summary(rec)
     assert "results_v2/fluvial.json" in sm["url"] and set(sm["means"]) == {"candidate", "baseline"}
     assert R.load("fluvial", v2=False)["outcome"] == "validated_baseline"            # v1 is unchanged
-    assert sm["scale_label"] == R.NEIGHBOURHOOD and sm["record_30m"]["url"].endswith("results_30m/fluvial.json")
-    assert R.load("flash_flood")["outcome"] == "validated_baseline" and not R.is_v2(R.load("flash_flood"))
+    assert _earlier("flash_flood")["outcome"] == "validated_baseline" and not R.is_v2(_earlier("flash_flood"))
     rain = R.load("pluvial")                                                         # passed at 30 m
     assert R.is_v30m(rain) and rain["outcome"] == "validated" and "scale_label" not in R.summary(rain)
     assert R.summary(rain)["url"].endswith("flood-30m-results/results_30m/pluvial.json")
@@ -146,7 +159,7 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
     out = A.outputs(BBOX, MV, stage)
     assert set(out) == {t["module"] for t in C.FLOOD_TAXONOMY.values()}
     for m, o in out.items():
-        rec = None if m in R.NOT_OFFERED else R.load(R.record_name(m))
+        rec = None if m in R.CONTEXT else R.load(R.record_name(m))
         passed = rec is not None and rec["outcome"] != "unavailable"
         if o["value"] is not None:
             assert passed and o["validation_status"] == rec["outcome"]
@@ -154,12 +167,29 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
         else:
             assert o["validation_status"] == "unavailable" and o["reason"]
     assert {m for m, o in out.items() if o["value"]} == {"fluvial", "pluvial", "flash_flood", "snowmelt_ice_jam"}
-    assert "unavailable at 30 m" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
-    assert out["pluvial"]["method"] == A.METHOD["pluvial_30m"] and out["pluvial"]["validation_status"] == "validated"
-    for m in ("fluvial", "flash_flood", "coastal", "snowmelt_ice_jam"):                # 250 m only, labelled (§6)
-        assert out[m]["record"]["scale_label"] == R.NEIGHBOURHOOD and out[m]["record"]["record_30m"]["url"]
+    assert "look-up failed" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
+    assert out["waterlogging"]["record"]["scale_label"] == R.FALLBACK["waterlogging"]
+    assert out["waterlogging"]["record"]["record_30m"]["url"].endswith("results_30m/waterlogging.json")
+    # M2: validated at 30 m, ships plain elevation at 30 m (owner decision); the record is unchanged
+    assert out["pluvial"]["method"] == A.METHOD["elevation"].format(cell=30.0)
+    assert out["pluvial"]["validation_status"] == "validated" and out["pluvial"]["value"]["cell_m"] == 30.0
+    assert out["pluvial"]["record"]["strength"] == "validated, few events (n = 3)"
+    assert out["pluvial"]["record"]["ship_note"] == ("the trained model beat elevation on 1 of 3 test events; no "
+                                                     "evidence it beats elevation")
+    assert out["debris_flow_glof"]["record"]["strength"] == "validated, few events (n = 2)"
+    assert "ships" not in out["debris_flow_glof"]["record"]
+    for m in ("fluvial", "flash_flood", "coastal"):                                    # part B passed: 30 m
+        assert out[m]["record"]["strength"] == "validated" and "scale_label" not in out[m]["record"]
+        assert out[m]["record"]["url"].endswith(f"results_30m_b/{m}.json")
+    assert out["fluvial"]["method"] == A.METHOD["fluvial_30mb_baseline"] and out["fluvial"]["value"]["cell_m"] == 30.0
+    assert "20 of 41" in out["fluvial"]["record"]["ship_note"]
+    assert out["flash_flood"]["method"] == A.METHOD["flash_flood_30mb_model"]
+    assert "no sea within the 8 km window" in out["coastal"]["reason"]
+    assert out["snowmelt_ice_jam"]["record"]["scale_label"] == R.NEIGHBOURHOOD           # 250 m only, labelled (§6)
+    assert out["snowmelt_ice_jam"]["record"]["record_30m"]["url"]
     assert out["coastal"]["status"] == "not_applicable" and out["debris_flow_glof"]["status"] == "not_applicable"
-    assert "unavailable at 30 m" in out["embankment_dam_breach"]["reason"]                   # its 30 m record
+    assert out["embankment_dam_breach"]["context"] is None and out["tsunami"]["context"].endswith("not assessed here.")
+    assert out["tsunami"]["value"] is None and out["tsunami"]["offered"] is False
     assert "Ice jam: validated_baseline" in out["snowmelt_ice_jam"]["also"]                # its v3 record
     assert out["snowmelt_ice_jam"]["validation_status"] == "validated"                     # its v2.1 record
     assert out["snowmelt_ice_jam"]["method"] == A.METHOD["snowmelt_v21"]
@@ -221,7 +251,7 @@ def test_the_pipeline_serves_the_areas_floods(land):
     r, _ = S.run(deps=d)
     o = r["outputs"]["susceptibility"]
     assert o["fluvial"]["validation_status"] == "validated" and o["fluvial"]["spatial"] is True
-    assert o["fluvial"]["method"] == A.METHOD["fluvial_v2"] and "results_v2" in o["fluvial"]["record"]["url"]
+    assert o["fluvial"]["method"] == A.METHOD["fluvial_30mb_baseline"] and "results_30m_b" in o["fluvial"]["record"]["url"]
     assert o["embankment_dam_breach"]["value"] is None
 
 
@@ -315,7 +345,7 @@ const rec = {type: 'fluvial', outcome: 'validated_baseline', n_events: 20, means
 const ok = {value: {kind: 'ranking', cells: 64, cell_m: 250}, status: 'available', validation_status: 'validated_baseline',
   record: rec, map: {png: 'x'}, data_sources: ['s'], method: 'm'}
 const out = floodRows({fluvial: ok, coastal: {...ok, validation_status: 'unvalidated'}, pluvial: {...ok, record: null},
-  compound: {value: null, status: 'unavailable', validation_status: 'unavailable', reason: 'why', data_sources: ['none: x']},
+  debris_flow_glof: {value: null, status: 'unavailable', validation_status: 'unavailable', reason: 'why', data_sources: ['none: x']},
   tsunami: {offered: false}})
 console.log(JSON.stringify([out.map((r) => [r.key, r.available, r.mapped, r.reason]), out[0].recordText, floodSummary({fluvial: ok})]))
 """
@@ -323,7 +353,7 @@ console.log(JSON.stringify([out.map((r) => [r.key, r.available, r.mapped, r.reas
     assert p.returncode == 0, p.stderr
     rows, text, summary = json.loads(p.stdout)
     assert [r[:3] for r in rows] == [["fluvial", True, True], ["coastal", False, False], ["pluvial", False, False],
-                                     ["compound", False, False]]
+                                     ["debris_flow_glof", False, False]]
     assert rows[3][3] == "why" and "0.82" in text and "not a forecast" in summary
 
 
@@ -349,17 +379,21 @@ def test_no_reads_start_without_a_passed_record(tmp_path, monkeypatch):
     assert tuple(BBOX) not in A._STARTED
 
 
-def test_waterlogging_is_never_computed_now_it_is_unavailable_at_30m(land):
+def test_waterlogging_ships_its_first_record_while_its_30m_record_is_unavailable(land, monkeypatch):
+    rec = R.load("waterlogging")
+    assert rec == R.load("waterlogging", v2=False) and rec["outcome"] == "validated"
+    assert R.load_30m("waterlogging")["outcome"] == "unavailable" and R.ships(rec) == "model"
+    sm = R.summary(rec)
+    assert sm["scale_label"] == "validated on 30 m cells in 8 km areas; not tested in 2 km areas"
+    assert sm["url"].endswith("flood-final-results/results/waterlogging.json") and sm["record_30m"]["url"]
+    called = []
+    monkeypatch.setitem(A.CANDIDATE, "waterlogging", lambda bbox: called.append(bbox) or A.by_elevation(bbox, 30.0))
     out = A.outputs(BBOX, MV, stage)
-    assert out["waterlogging"]["validation_status"] == "unavailable" and out["waterlogging"]["value"] is None
-    assert R.is_v30m(R.load("waterlogging")) and "unavailable at 30 m" in out["waterlogging"]["reason"]
+    assert called and out["waterlogging"]["validation_status"] == "validated"
 
 
 def test_the_late_type_is_pending_until_change_is_over(land, monkeypatch):
-    # Waterlogging is the late type (analysis/run.py). It is unavailable at 30 m, so it is never computed in the app;
-    # to keep this path tested, the test reads its earlier (passed) record.
-    orig = R.load
-    monkeypatch.setattr(R, "load", lambda t, root=None, v2=True: orig(t, root, v2 and t != "waterlogging"))
+    # Waterlogging is the late type (analysis/run.py).
     seen = []
     d = {**S.deps(), "flood_area": lambda bbox, mv, st: A.outputs(bbox, mv, st)}
     r, _ = S.run(deps=d, progress=lambda e: seen.append(e))
@@ -367,3 +401,87 @@ def test_the_late_type_is_pending_until_change_is_over(land, monkeypatch):
     assert groups[0] == "still being computed" and "look-up failed" in groups[-1]
     assert "look-up failed" in r["outputs"]["susceptibility"]["waterlogging"]["reason"]
     assert sum(e.get("stage") == "flood:fluvial" and e["status"] == "ok" for e in seen) == 1
+
+
+def _signed(rec):
+    rec = {k: v for k, v in rec.items() if k != "result_sha256"}
+    return dict(rec, result_sha256=R.record_sha256(rec))
+
+
+def _part_b(tmp_path, ty, **kw):
+    import shutil
+    for d in ("results", "results_v2", "results_v21", "results_v3", "results_30m"):
+        shutil.copytree(os.path.join(os.path.dirname(R.RESULTS_DIR), d), tmp_path / d)
+    (tmp_path / "results_30m_b").mkdir()
+    ev = [{"event": f"e{i}", "method_auc": .8 + .01 * (i % 2), "baseline_auc": .805} for i in range(6)]
+    rec = _signed({"type": ty, "protocol": R.V30MB_PROTOCOL, "outcome": "validated", "reason": "r", "n_events": 6,
+                   "means": {"method": .805, "baseline": .79}, "events": ev, "ships": "baseline", **kw})
+    (tmp_path / "results_30m_b" / f"{ty}.json").write_text(json.dumps(rec))
+    return str(tmp_path / "results"), rec
+
+
+def test_a_passed_part_b_record_moves_the_type_to_30m_and_ships_what_it_says(tmp_path, monkeypatch):
+    root, rec = _part_b(tmp_path, "fluvial")
+    assert R.load("fluvial", root) == rec and R.ships(rec) == "baseline"
+    sm = R.summary(rec, root)
+    assert sm["url"].endswith("results_30m_b/fluvial.json") and sm["strength"] == "validated"
+    assert sm["means"] == {"candidate": .805, "baseline": .79} and "scale_label" not in sm
+    assert "3 of 6" in sm["ship_note"]
+    from validation.v30mb import area as VB
+    seen = []
+
+    def area_score(ty, bbox, year=None, root=None, name=None):
+        from validation import grid as G
+        g = G.box_grid(72.81, 19.01, 2000, 30)
+        sc = np.arange(np.prod(g["shape"]), dtype=float).reshape(g["shape"])
+        seen.append(ty)
+        return g, sc, np.ones(sc.shape, bool), -sc
+    monkeypatch.setattr(VB, "area_score", area_score)
+    o = A.compute("fluvial", rec, BBOX)
+    assert seen == ["fluvial"] and o["method"] == A.METHOD["fluvial_30mb_baseline"] and o["value"]["cell_m"] == 30.0
+    assert A.compute("fluvial", dict(rec, ships="model"), BBOX)["method"] == A.METHOD["fluvial_30mb_model"]
+
+
+def test_a_failed_part_b_record_keeps_250m_and_links_itself(tmp_path):
+    root, rec = _part_b(tmp_path, "coastal", outcome="unavailable", ships=None)
+    shown = R.load("coastal", root)
+    assert not R.is_v30mb(shown) and shown["outcome"] == "validated"
+    sm = R.summary(shown, root)
+    assert sm["scale_label"] == R.NEIGHBOURHOOD and sm["record_30m"]["url"].endswith("results_30m_b/coastal.json")
+
+
+def test_the_dam_note_follows_the_river_downstream():
+    from analysis import flood_context as X
+    g = X.window((10.0, 0.0, 10.01, 0.01), 5.0)
+    H, W = g["shape"]
+    d = np.full((H, W), 1.0)                          # everything flows east
+    acc = np.tile(np.arange(W, dtype=float), (H, 1))
+    t = g["transform"]
+    acc[int((0.005 - t[5]) / t[4])] += 1000           # the river runs along the area's row
+    west = (10.0 - 0.02, 0.005)                       # ~2.2 km west of the area, on the same row
+    east = (10.03, 0.005)                             # downstream of the area
+    hit = X.nearest_upstream([(*west, "GOODD"), (*east, "GOODD")], (10.0, 0.0, 10.01, 0.01), (g, d, acc))
+    assert hit is not None and hit[1] == "GOODD" and 1.5 < hit[0] < 3.0
+    assert X.nearest_upstream([(*east, "GOODD")], (10.0, 0.0, 10.01, 0.01), (g, d, acc)) is None
+    assert X.DAM_TEXT.format(km=hit[0], name=hit[1]).startswith("A dam lies about 2 km upstream (GOODD).")
+    assert t[0] == X.HS_PX
+
+
+def test_the_tsunami_note_needs_runups_coast_and_low_ground(monkeypatch):
+    from analysis import flood_context as X
+    import ingestion.coastal as CO
+    monkeypatch.setattr(X, "points", lambda name: (np.array([140.0]), np.array([38.0])))
+    monkeypatch.setattr(CO, "get_coastline_context", lambda *a, **k: {"distance_km": 1.0})
+    bbox = (141.0, 38.25, 141.02, 38.27)              # ~100 km from the run-up
+
+    def terrain(z):
+        def f(b):
+            g = A.grid_for(b, 250.0)
+            return g, {"elevation_m": np.full(g["shape"], z)}, np.ones(g["shape"], bool)
+        return f
+    assert X.tsunami(bbox, terrain(5.0)) == X.TSUNAMI_TEXT
+    assert X.tsunami(bbox, terrain(25.0)) is None
+    monkeypatch.setattr(CO, "get_coastline_context", lambda *a, **k: {"distance_km": None})
+    assert X.tsunami(bbox, terrain(5.0)) is None
+    monkeypatch.setattr(X, "points", lambda name: (np.array([100.0]), np.array([0.0])))
+    assert X.tsunami(bbox, terrain(5.0)) is None

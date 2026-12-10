@@ -16,10 +16,8 @@ const TYPES = {
   flash_flood: { name: 'Flash flood', blurb: 'Fast runoff from steep ground after intense rain.' },
   waterlogging: { name: 'Waterlogging', blurb: 'Flat, low ground where water stands for days after rain.' },
   debris_flow_glof: { name: 'Glacial lake outburst', blurb: 'Water released when a glacial lake fails.' },
-  embankment_dam_breach: { name: 'Dam or embankment breach', blurb: 'Water released when a dam or embankment fails.' },
+  embankment_dam_breach: { name: 'Dam failure' },
   snowmelt_ice_jam: { name: 'Snowmelt', blurb: 'Rivers rising from melting snow.' },
-  compound: { name: 'Compound', blurb: 'Two or more kinds of flooding together.' },
-  groundwater: { name: 'Groundwater' },
   tsunami: { name: 'Tsunami' },
 }
 
@@ -35,8 +33,32 @@ export function recordText(record) {
   if (!m || !n) return record.reason ?? null
   const events = `${n} past ${n === 1 ? 'event' : 'events'}`
   if (typeof m.iou === 'number') return `Tested on ${events}: mean overlap (IoU) ${m.iou.toFixed(2)}, the bar is 0.30.`
-  const s = record.outcome === 'validated_baseline' ? m.baseline : m.candidate
+  const ships = record.ships ?? (record.outcome === 'validated_baseline' ? 'baseline' : 'model')
+  const s = ships === 'baseline' ? m.baseline : m.candidate
   return `Tested on ${events}: mean AUC ${s.toFixed(2)}, the bar is 0.70.`
+}
+
+/** The record's strength label and, when a validated model ships its baseline, why. */
+export function strengthText(record) {
+  if (!record?.strength) return null
+  const label = record.strength.replace(/^./, (c) => c.toUpperCase())
+  return record.ship_note ? `${label}; ${record.ship_note}.` : `${label}.`
+}
+
+/** The shown record's scale against the area, in one sentence, or null. */
+export function scaleText(record) {
+  const l = record?.scale_label
+  if (!l) return null
+  return l.startsWith('neighbourhood') ? `Shown as a ${l}.` : `${l.replace(/^./, (c) => c.toUpperCase())}.`
+}
+
+const linkText = (record) => (!record?.record_30m ? 'Test record'
+  : record.type === 'waterlogging' ? '8 km test record' : '250 m test record')
+
+/** Untested context notes (dam failure, tsunami) that fired for the area: never scores. */
+export function contextNotes(susceptibility) {
+  return Object.entries(susceptibility ?? {}).filter(([, o]) => typeof o?.context === 'string')
+    .map(([key, o]) => ({ key, name: floodName(key), text: o.context, sources: o.data_sources ?? [] }))
 }
 
 /** What the area's own result says, in one line. */
@@ -59,7 +81,8 @@ export function floodRows(susceptibility) {
       value: available ? v : null, map: available ? o.map ?? null : null, mapped: available && !!o.map,
       text: available ? resultText(v) : null, method: available ? o.method ?? null : null,
       lakes: available ? o.lakes ?? [] : [],
-      record: o?.record ?? null, recordText: recordText(o?.record), also: o?.also ?? null,
+      record: o?.record ?? null, recordText: recordText(o?.record), strength: strengthText(o?.record),
+      scale: scaleText(o?.record), link: linkText(o?.record), also: o?.also ?? null,
       reason: available ? null : r.reason ?? o?.reason ?? 'no record',
       sources: (o?.data_sources ?? []).filter((s) => !s.startsWith('none')),
     }

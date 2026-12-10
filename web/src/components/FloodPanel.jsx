@@ -1,4 +1,4 @@
-import { floodRows, floodSummary } from '../lib/flood.js'
+import { contextNotes, floodRows, floodSummary } from '../lib/flood.js'
 import { groupState, outputsOf } from '../lib/stages.js'
 import TrustBadge from './TrustBadge.jsx'
 import { Skeleton } from './bits.jsx'
@@ -13,6 +13,7 @@ export default function FloodPanel({ job, type, onType }) {
   const outputs = outputsOf(job)
   const state = groupState(job, 'susceptibility')
   const rows = floodRows(outputs.susceptibility)
+  const notes = contextNotes(outputs.susceptibility)
   const shown = rows.find((r) => r.key === type && r.mapped)
   return (
     <section aria-busy={state === 'waiting'}>
@@ -60,9 +61,9 @@ export default function FloodPanel({ job, type, onType }) {
                   )}
                   {r.record && (
                     <p className="caption fldetail">
-                      {r.record.scale_label && <strong className="flrow-scale">Shown as a {r.record.scale_label}. </strong>}
-                      {r.recordText} {r.also ? `${r.also}. ` : ''}
-                      <a href={r.record.url} target="_blank" rel="noreferrer">{r.record.record_30m ? '250 m test record' : 'Test record'}</a>
+                      {r.scale && <strong className="flrow-scale">{r.scale} </strong>}
+                      {r.strength} {r.recordText} {r.also ? `${r.also}. ` : ''}
+                      <a href={r.record.url} target="_blank" rel="noreferrer">{r.link}</a>
                       {r.record.record_30m && (
                         <>
                           {' · '}
@@ -75,6 +76,11 @@ export default function FloodPanel({ job, type, onType }) {
               )
             })}
           </ul>
+          {notes.length > 0 && (
+            <ul className="flnotes caption" aria-label="Untested context">
+              {notes.map((n) => <li key={n.key}><strong>{n.name}:</strong> {n.text}</li>)}
+            </ul>
+          )}
           <p className="caption">An unavailable type, or ground outside the top 25 %, does not mean the place is safe.</p>
         </Reveal>
       )}
