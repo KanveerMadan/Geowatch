@@ -16,6 +16,7 @@ level, run on the window and cut to the box).
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import hashlib
 import json
 import os
@@ -126,14 +127,13 @@ def coast_distance(g, H, W):
     return shapely.distance(lines, shapely.points(xs.ravel(), ys.ravel())).reshape(H, W)
 
 
-def compute(ty, b, rec, level=None, imerg=None):
-    """level / imerg: the app's fixed inputs for a place with no event (area.py); None in validation."""
-    from validation.methods import coastal as MC
+@functools.lru_cache(maxsize=1)
+def _box_inputs(key):
+    """The inputs every type reads on one box grid and year, read once: the app scores river, flash and coastal on
+    the same box in one job. Callers must not change the arrays in place."""
     from validation.methods.common import log_area
-    from validation.v30mb import statics
-    g = FA.box_grid(b)
+    g, year = json.loads(key)
     H, W = g["shape"]
-    year = int(rec["date"][0][:4])
     win, k, mg = F21.fine_grid(g)
     assert k == 1
     cell = win["transform"][0]
@@ -142,11 +142,25 @@ def compute(ty, b, rec, level=None, imerg=None):
     fill, order, parent = hydro.flood(dem_w)
     cut = lambda a: np.asarray(a, np.float64)[mg:mg + H, mg:mg + W]      # noqa: E731
     sl_w = F21.slope_deg(dem_w, cell)
-    dem = cut(dem_w)
-    f = {"elevation_m": dem, "hand_min": cut(hand_w), "hand_mean": cut(hand_w), "slope_mean": cut(sl_w),
+    f = {"elevation_m": cut(dem_w), "hand_min": cut(hand_w), "hand_mean": cut(hand_w), "slope_mean": cut(sl_w),
          "relief_m": cut(FA.relief3(dem_w)), "log_upa": log_area(cut(upa_w)), "sink_depth_m": cut(fill - dem_w),
          "log_flowacc": log_area(cut(acc_w))}
     f.update(ee_cell(g, year))
+    return win, mg, cell, dem_w, upa_w, fill, order, parent, sl_w, f
+
+
+def compute(ty, b, rec, level=None, imerg=None):
+    """level / imerg: the app's fixed inputs for a place with no event (area.py); None in validation."""
+    from validation.methods import coastal as MC
+    from validation.methods.common import log_area
+    from validation.v30mb import statics
+    g = FA.box_grid(b)
+    H, W = g["shape"]
+    year = int(rec["date"][0][:4])
+    win, mg, cell, dem_w, upa_w, fill, order, parent, sl_w, shared = _box_inputs(json.dumps([g, year]))
+    cut = lambda a: np.asarray(a, np.float64)[mg:mg + H, mg:mg + W]      # noqa: E731
+    f = dict(shared)
+    dem = f["elevation_m"]
     lon_c, lat_c = FA.G_centre(g)
     if ty == "fluvial":
         from scipy import ndimage as nd

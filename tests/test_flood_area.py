@@ -14,6 +14,7 @@ from analysis import flood_area as A
 from analysis import flood_records as R
 from susceptibility import waterlogging_r3 as W
 from tests import analysis_synth as S
+from validation.v30mb import statics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MV = C.model_version({"p": "1"}, commit={"commit": "c", "diff_sha256": None})
@@ -61,7 +62,7 @@ def land(monkeypatch):
     monkeypatch.setattr(V30, "area_score", v30)
     from validation.v30mb import area as VB
 
-    def v30mb(ty, bbox, year=None, root=None):            # the part B methods without Earth Engine
+    def v30mb(ty, bbox, year=None, root=None, imerg_point=None):     # the part B methods without Earth Engine
         if ty == "coastal":
             raise VB.Missing("no cell of the box has every input")
         g, sc, ok = v30(ty, bbox)
@@ -252,6 +253,28 @@ def test_the_pipeline_serves_the_areas_floods(land):
     assert o["embankment_dam_breach"]["value"] is None
 
 
+def test_an_openstreetmap_outage_skips_only_what_reads_it(land, monkeypatch):
+    """The dam note's look-up and M3's canals fail (Overpass down): the other types and the tsunami note still come
+    through, and only the dam note's stage fails."""
+    from analysis import flood_context as X
+
+    def no_osm(bbox):
+        raise A.Missing("the OpenStreetMap look-up failed (dams)")
+    monkeypatch.setattr(X, "dam", no_osm)
+    st = {}
+
+    def staged(key, fn):
+        st[key] = stage(key, fn)
+        return st[key]
+    o = A.outputs(BBOX, MV, staged)
+    assert st["flood:context:embankment_dam_breach"]["status"] == "failed"
+    assert all(v["status"] == "ok" for k, v in st.items() if k != "flood:context:embankment_dam_breach")
+    assert o["fluvial"]["value"] is not None and o["pluvial"]["value"] is not None
+    assert "look-up failed" in o["waterlogging"]["reason"]
+    assert o["tsunami"]["context"] == X.TSUNAMI_TEXT
+    assert o["embankment_dam_breach"]["reason"].endswith("it could not be checked here")
+
+
 def test_the_model_without_lightgbm_is_the_frozen_model():
     from validation.methods import waterlogging as F
     try:
@@ -362,10 +385,12 @@ def test_reads_started_early_are_used_once_and_their_failure_is_kept(monkeypatch
         calls.append(a)
         raise W.Missing("input not available here: x")
     monkeypatch.setattr(W, "area_score", score)
+    monkeypatch.setattr(statics, "imerg_point", lambda lon, lat: 12.5)
     A.prefetch(BBOX)
     with pytest.raises(A.Missing, match="input not available here: x"):
         A.waterlogging(BBOX)
-    assert len(calls) == 1 and tuple(BBOX) not in A._STARTED
+    assert len(calls) == 1 and ("waterlogging", tuple(BBOX)) not in A._STARTED
+    assert A._take(("imerg", tuple(BBOX)), lambda *a: 1 / 0, 0, 0) == 12.5
     with pytest.raises(A.Missing):
         A.waterlogging(BBOX)
     assert len(calls) == 2
@@ -374,7 +399,7 @@ def test_reads_started_early_are_used_once_and_their_failure_is_kept(monkeypatch
 def test_no_reads_start_without_a_passed_record(tmp_path, monkeypatch):
     monkeypatch.setattr(W, "area_score", lambda *a: 1 / 0)
     A.prefetch(BBOX, str(tmp_path))
-    assert tuple(BBOX) not in A._STARTED
+    assert not any(k[1] == tuple(BBOX) for k in A._STARTED)
 
 
 def test_waterlogging_ships_its_first_record_while_its_30m_record_is_unavailable(land, monkeypatch):
@@ -426,7 +451,7 @@ def test_a_passed_part_b_record_moves_the_type_to_30m_and_ships_what_it_says(tmp
     from validation.v30mb import area as VB
     seen = []
 
-    def area_score(ty, bbox, year=None, root=None, name=None):
+    def area_score(ty, bbox, year=None, root=None, name=None, imerg_point=None):
         from validation import grid as G
         g = G.box_grid(72.81, 19.01, 2000, 30)
         sc = np.arange(np.prod(g["shape"]), dtype=float).reshape(g["shape"])

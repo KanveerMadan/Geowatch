@@ -241,35 +241,52 @@ def coastal(bbox) -> dict:
 _STARTED = {}
 
 
-def prefetch(bbox, root=None):
-    """Start M3's reads in the background. waterlogging() of the same area waits for them."""
-    from susceptibility import waterlogging_r3 as W
-    rec = R.load("waterlogging", root)
-    if rec is None or rec["outcome"] != R.VALIDATED:
-        return
-    w, s, e, n = bbox
+def _start(key, fn, *args):
+    """Run fn(*args) in the background; _take(key, ...) waits for it."""
+    from analysis.stages import EE_REQUEST_DEADLINE_S, _set_ee_deadline
     box, done = {}, threading.Event()
 
     def work():
+        _set_ee_deadline(EE_REQUEST_DEADLINE_S * 1000)
         try:
-            box["value"] = W.area_score((w + e) / 2, (s + n) / 2)
+            box["value"] = fn(*args)
         except BaseException as ex:             # noqa: BLE001  raised again by the stage
             box["error"] = ex
         done.set()
-    _STARTED[tuple(bbox)] = (box, done)
-    threading.Thread(target=work, daemon=True, name="flood:waterlogging:reads").start()
+    _STARTED[key] = (box, done)
+    threading.Thread(target=work, daemon=True, name=f"flood:{key[0]}:reads").start()
+
+
+def _take(key, fn, *args):
+    """What _start(key, fn, *args) computed, once it's done; fn(*args) now when nothing was started."""
+    if key not in _STARTED:
+        return fn(*args)
+    box, done = _STARTED.pop(key)
+    done.wait()
+    if "error" in box:
+        raise box["error"]
+    return box["value"]
+
+
+def prefetch(bbox, root=None):
+    """Start the slow reads of the shipped types in the background: M3's inputs and flash's IMERG record. Their
+    stages for the same area wait for them."""
+    from susceptibility import waterlogging_r3 as W
+    from validation.v30mb import statics
+    w, s, e, n = bbox
+    lon, lat = (w + e) / 2, (s + n) / 2
+    rec = R.load("waterlogging", root)
+    if rec is not None and rec["outcome"] == R.VALIDATED:
+        _start(("waterlogging", tuple(bbox)), W.area_score, lon, lat)
+    rec = R.load("flash_flood", root)
+    if rec is not None and rec["outcome"] in (R.VALIDATED, R.BASELINE) and R.is_v30mb(rec) and R.ships(rec) == "model":
+        _start(("imerg", tuple(bbox)), statics.imerg_point, lon, lat)
 
 
 def _scored(bbox):
     from susceptibility import waterlogging_r3 as W
     w, s, e, n = bbox
-    if tuple(bbox) not in _STARTED:
-        return W.area_score((w + e) / 2, (s + n) / 2)
-    box, done = _STARTED.pop(tuple(bbox))
-    done.wait()
-    if "error" in box:
-        raise box["error"]
-    return box["value"]
+    return _take(("waterlogging", tuple(bbox)), W.area_score, (w + e) / 2, (s + n) / 2)
 
 
 def waterlogging(bbox) -> dict:
@@ -455,8 +472,10 @@ def part_b(module, bbox, ship) -> dict:
     from validation.v30mb import area as VB
     from validation.v30mb import typing3
     typing3.coastline = _coastline     # the research cache path does not exist on the server; same file, app copy
+    from validation.v30mb import statics
     try:
-        g, sc, ok, base = VB.area_score(module, bbox)
+        early = {"imerg_point": lambda lon, lat: _take(("imerg", tuple(bbox)), statics.imerg_point, lon, lat)}
+        g, sc, ok, base = VB.area_score(module, bbox, **(early if module == "flash_flood" else {}))
     except VB.Missing as ex:
         if module == "coastal" and not sea_near(bbox):
             raise NotApplicable("there is no sea within the 8 km window around the area") from ex
@@ -480,10 +499,10 @@ def compute(module, rec, bbox, shared=None) -> dict:
     return CANDIDATE[module](bbox)
 
 
-def context(bbox, terrain_250) -> dict:
-    """M7 and M11 notes (analysis/flood_context.py): {module: text or None}."""
+def context(module, bbox, terrain_250):
+    """The M7 or M11 note (analysis/flood_context.py): text or None."""
     from analysis import flood_context as X
-    return {"embankment_dam_breach": X.dam(bbox), "tsunami": X.tsunami(bbox, terrain_250)}
+    return X.dam(bbox) if module == "embankment_dam_breach" else X.tsunami(bbox, terrain_250)
 
 
 def outputs(bbox, mv, stage, root=None) -> dict:
@@ -521,10 +540,10 @@ def outputs(bbox, mv, stage, root=None) -> dict:
         out[m] = C.output(v["value"], validation_status=rec["outcome"],
                           coverage=C.coverage(min(1.0, v["observed"]), "share of the area's cells that could be ranked"),
                           data_sources=v["sources"], model_version=mv, spatial=True, **extra, **base)
-    o = stage("flood:context", lambda: context(bbox, lambda b: shared(b, 250.0)))
-    for m in R.CONTEXT:
+    for m in R.CONTEXT:        # one stage each: the dam note's OpenStreetMap look-up can fail on its own
+        o = stage(f"flood:context:{m}", lambda m=m: context(m, bbox, lambda b: shared(b, 250.0)))
         if o["status"] == "ok":
-            out[m]["context"] = o["value"][m]
+            out[m]["context"] = o["value"]
             out[m]["data_sources"] = X_SOURCES[m]
         elif o["status"] != "pending":
             out[m]["reason"] = f"{R.CONTEXT_REASON}; it could not be checked here"

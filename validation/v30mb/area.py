@@ -25,9 +25,10 @@ class Missing(RuntimeError):
     """A required input is missing for the area."""
 
 
-def area_score(ty, bbox, year=None, root=None, name=None):
+def area_score(ty, bbox, year=None, root=None, name=None, imerg_point=None):
     """(grid, score, scored mask, baseline score) on the 2 km box at the centre of the area. NaN where an input is
-    missing or the cell is permanent water (JRC occurrence >= 80 %)."""
+    missing or the cell is permanent water (JRC occurrence >= 80 %). imerg_point: statics.imerg_point or a caller's
+    copy of it (the app starts that read early)."""
     w, s, e, n = bbox
     lon, lat = (w + e) / 2, (s + n) / 2
     g = G.box_grid(lon, lat, P.BOX_SIDE_M, P.CELL_M)
@@ -38,7 +39,7 @@ def area_score(ty, bbox, year=None, root=None, name=None):
         if level is None:
             raise Missing("no GTSM sea level near the area")
     if ty == "flash_flood":
-        imerg = statics.imerg_point(lon, lat)
+        imerg = (imerg_point or statics.imerg_point)(lon, lat)
     f = F.compute(ty, g, {"date": [f"{year}-01-01", f"{year}-01-01"]}, level=level, imerg=imerg)
     j = I.jrc(g)
     bn = -np.asarray(f["sea_score"], np.float64) if ty == "coastal" else np.asarray(f["elevation_m"], np.float64)

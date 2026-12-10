@@ -9,7 +9,15 @@ export const STAGE_TEXT = {
   s2_composite: 'Reading satellite imagery',
   observability: 'Checking for cloud and shadow',
   flood: 'Running the flood methods',
+  flood_notes: 'Checking dam and tsunami notes',
   change: 'Measuring change over time',
+}
+
+/** The row a server stage key is shown under. */
+function rowKey(k) {
+  if (k.startsWith('context:')) return 'context'
+  if (k.startsWith('flood:context')) return 'flood_notes'
+  return k.startsWith('flood:') ? 'flood' : k
 }
 
 // Display order; the run's own order agrees.
@@ -22,7 +30,7 @@ export function stageRows(job) {
   const stages = job?.stages ?? {}
   const merged = {}
   for (const [k, v] of Object.entries(stages)) {
-    const key = k.startsWith('context:') ? 'context' : k.startsWith('flood:') ? 'flood' : k
+    const key = rowKey(k)
     const prev = merged[key]
     if (!prev || (RANK[v.status] ?? 2) < (RANK[prev.status] ?? 2)) merged[key] = v
   }
@@ -88,7 +96,7 @@ export function failureText(job) {
 export function gapText(job) {
   const gaps = job?.not_stored_because
   if (!gaps || !Object.keys(gaps).length) return null
-  const names = [...new Set(Object.keys(gaps).map((k) => (k.startsWith('context:') ? 'context' : k)))]
+  const names = [...new Set(Object.keys(gaps).map(rowKey))]
     .map((k) => (STAGE_TEXT[k] ?? k).toLowerCase())
   const timedOut = Object.values(gaps).includes('timeout')
   return `${timedOut ? 'Some steps timed out' : 'Some steps did not finish'} (${names.join(', ')}). The results below are partial; retry to complete them.`
