@@ -86,7 +86,7 @@ export default function ReportPage({ resultId, name }) {
   const cRows = history ? [] : changeRows(o.change)
   const changeKey = cRows.find((c) => c.measured)?.key
   const notes = areaNotes(r)
-  const labelsUsed = [...new Set([...fRows, ...hRows, ...cRows, ...(history ? [{ trust: trustOf(history) }] : [])].map((x) => x.trust.key))].sort((a, b) => Object.keys(TRUST).indexOf(a) - Object.keys(TRUST).indexOf(b))
+  const labelsUsed = [...new Set([...fRows, ...cRows, ...(history ? [{ trust: trustOf(history) }] : [])].map((x) => x.trust.key))].sort((a, b) => Object.keys(TRUST).indexOf(a) - Object.keys(TRUST).indexOf(b))
     .filter((k) => TRUST[k])
   const sources = [...new Set([
     ...sourcesOf(o.fractions), ...sourcesOf(o.susceptibility), ...sourcesOf(o.change), ...sourcesOf(o.observability),
