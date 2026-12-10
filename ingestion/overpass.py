@@ -67,6 +67,7 @@ USER_AGENT = "GeoWatch/1.0 (research; https://github.com/KanveerMadan/Geowatch)"
 DEFAULT_TIMEOUT = 90
 MAX_ROUNDS = 3              # full passes over the endpoint list
 RATE_LIMIT_BASE_WAIT = 20   # seconds; doubles per rate-limited round
+ROUND_BACKOFF = 15          # seconds before another full pass when every endpoint failed; doubles per pass
 
 
 class OverpassError(RuntimeError):
@@ -156,6 +157,9 @@ def run_query(query: str, *, timeout: int = DEFAULT_TIMEOUT,
       transport failure    -> rotate IMMEDIATELY with no backoff. A dead host
                               is not busy, and sleeping on it is the waste C44
                               measured.
+      every endpoint failed -> wait ROUND_BACKOFF (15 s, then 30 s) before the
+                              next full pass: public Overpass outages are often
+                              all servers at once (2026-12-10) and last minutes.
 
     Raises the most informative error seen once every endpoint is exhausted.
     """
@@ -213,6 +217,10 @@ def run_query(query: str, *, timeout: int = DEFAULT_TIMEOUT,
                 rate_limited_rounds += 1
             else:
                 time.sleep(3)
+        if round_no + 1 < max_rounds:
+            wait = ROUND_BACKOFF * (2 ** round_no)
+            log(f"  [overpass] every endpoint failed; next pass in {wait}s")
+            time.sleep(wait)
     raise last or OverpassError("all Overpass endpoints failed")
 
 

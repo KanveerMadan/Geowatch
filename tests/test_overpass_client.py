@@ -143,3 +143,30 @@ def test_error_carries_status_and_endpoint(monkeypatch):
         ov.run_query("q", max_rounds=1, log=lambda *_: None)
     msg = str(ei.value)
     assert "503" in msg and "endpoint=" in msg
+
+
+def test_a_pass_where_every_endpoint_failed_backs_off_then_retries(monkeypatch):
+    slept, calls = [], []
+    n = len(ov.OVERPASS_URLS)
+
+    def fake_post(url, **kw):
+        calls.append(url)
+        if len(calls) <= n:
+            raise requests.exceptions.ConnectionError("outage")
+        return OK
+
+    monkeypatch.setattr(ov.requests, "post", fake_post)
+    monkeypatch.setattr(ov.time, "sleep", lambda s: slept.append(s))
+    assert ov.run_query("q", log=lambda *_: None) == [{"id": 1}]
+    assert calls[:n] == ov.OVERPASS_URLS and calls[n] == ov.OVERPASS_URLS[0]
+    assert slept == [ov.ROUND_BACKOFF]
+
+
+def test_no_backoff_after_the_last_pass(monkeypatch):
+    slept = []
+    monkeypatch.setattr(ov.requests, "post", lambda url, **kw: (_ for _ in ()).throw(
+        requests.exceptions.ConnectionError("outage")))
+    monkeypatch.setattr(ov.time, "sleep", lambda s: slept.append(s))
+    with pytest.raises(ov.OverpassUnreachable):
+        ov.run_query("q", max_rounds=2, log=lambda *_: None)
+    assert slept == [ov.ROUND_BACKOFF]
