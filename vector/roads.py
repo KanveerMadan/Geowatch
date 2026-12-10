@@ -409,8 +409,9 @@ def load_road_layer(name: str, bbox) -> RoadLayer:
     from concurrent.futures import ThreadPoolExecutor
     from vector import sources
     with ThreadPoolExecutor(1) as pool:
-        footprints = pool.submit(load_footprints, name, bbox)
-        highways = sources.fetch_osm_highways(name, bbox)
-        fps, src = footprints.result()
+        # footprints in this thread: its freed download buffers are then reused by the geometry steps below
+        highways = pool.submit(sources.fetch_osm_highways, name, bbox)
+        fps, src = load_footprints(name, bbox)
+        highways = highways.result()
     return build_road_layer(name, bbox, highways=highways,
                             footprints_4326=fps, footprint_source=src)

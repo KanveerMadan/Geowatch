@@ -92,9 +92,9 @@ def _default_deps():
         from analysis.change_history import run_history
         return run_history(layer, epochs)
 
-    def flood_prefetch(bbox):
+    def flood_prefetch(bbox, reads):
         from analysis.flood_area import prefetch
-        prefetch(bbox)
+        prefetch(bbox, reads=reads)
 
     def flood_area(bbox, mv, stage):
         from analysis.flood_area import outputs
@@ -354,14 +354,17 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     ee = stage("ee_init", deps["init_ee"], timeout_key="context")
     if ee["status"] != "ok":
         raise RuntimeError(f"satellite archive {ee['status']}: {ee.get('error')}")
-    if flood_prefetch:          # M3's and flash's reads take minutes and need only the area: they start now
-        flood_prefetch(bbox)
+    if flood_prefetch:          # flash's IMERG record is one request of a minute or two, and needs only the area
+        flood_prefetch(bbox, ("imerg",))
 
     # 1. item 19: the vector layer. Everything downstream reads it.
     lo = stage("road_layer", deps["load_layer"], name, tuple(bbox))
     if lo["status"] != "ok":
         raise RuntimeError(f"road layer {lo['status']}: {lo.get('error')}")
     layer = lo["value"]
+
+    if flood_prefetch:          # M3's reads take minutes; they hold arrays, so they wait for the road layer
+        flood_prefetch(bbox, ("waterlogging",))
 
     # Change, the flood types and the annual comparison need only the area and the layer, and spend their time
     # waiting on Earth Engine, so they run beside the chain below (after the road layer, the memory peak).

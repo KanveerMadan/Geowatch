@@ -268,18 +268,19 @@ def _take(key, fn, *args):
     return box["value"]
 
 
-def prefetch(bbox, root=None):
-    """Start the slow reads of the shipped types in the background: M3's inputs and flash's IMERG record. Their
-    stages for the same area wait for them."""
+def prefetch(bbox, root=None, reads=("imerg", "waterlogging")):
+    """Start the slow reads of the shipped types in the background: flash's IMERG record (one request) and M3's
+    inputs (arrays, so the run starts them after its memory peak). Their stages for the same area wait for them."""
     from susceptibility import waterlogging_r3 as W
     from validation.v30mb import statics
     w, s, e, n = bbox
     lon, lat = (w + e) / 2, (s + n) / 2
     rec = R.load("waterlogging", root)
-    if rec is not None and rec["outcome"] == R.VALIDATED:
+    if "waterlogging" in reads and rec is not None and rec["outcome"] == R.VALIDATED:
         _start(("waterlogging", tuple(bbox)), W.area_score, lon, lat)
     rec = R.load("flash_flood", root)
-    if rec is not None and rec["outcome"] in (R.VALIDATED, R.BASELINE) and R.is_v30mb(rec) and R.ships(rec) == "model":
+    if "imerg" in reads and rec is not None and rec["outcome"] in (R.VALIDATED, R.BASELINE) and R.is_v30mb(rec) \
+            and R.ships(rec) == "model":
         _start(("imerg", tuple(bbox)), statics.imerg_point, lon, lat)
 
 
