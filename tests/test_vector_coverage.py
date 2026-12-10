@@ -234,9 +234,10 @@ def test_open_buildings_download_has_a_deadline(monkeypatch, tmp_path):
     monkeypatch.setattr(ee.Geometry, "Rectangle", MagicMock())
     monkeypatch.setattr("ingestion.gee_client.initialize_gee", lambda: None)
     monkeypatch.setattr(sources, "CACHE_DIR", str(tmp_path))
+    before = ee.data._get_state().deadline_ms
     with pytest.raises(TimeoutError):
         sources.fetch_open_buildings("t", BBOX)
-    assert calls == [sources.OPEN_BUILDINGS_DEADLINE_MS, 0]     # set, then restored
+    assert calls == [sources.OPEN_BUILDINGS_DEADLINE_MS, before]     # set, then the previous one restored
 
 
 def test_reference_member_is_ranked_leave_one_out():
