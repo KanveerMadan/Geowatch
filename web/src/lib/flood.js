@@ -1,9 +1,8 @@
 /*
  * The Flood tab, read from the result contract's `susceptibility` group:
- * one row per flood type, in the contract's order. Each type shows what its
- * signed record says (analysis/flood_records.py). Only `validated` and
- * `validated_baseline` may carry a result; everything else is unavailable,
- * with its reason and never a number.
+ * one row per flood type, in the contract's order. Only a type whose signed
+ * record passed (analysis/flood_records.py) may carry a result; everything
+ * else is unavailable, with its reason and never a number.
  */
 import { readOutput, trustOf } from './contract.js'
 
@@ -24,36 +23,6 @@ const TYPES = {
 export function floodName(key) {
   return TYPES[key]?.name ?? String(key).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())
 }
-
-/** The record's numbers in one line, or null. */
-export function recordText(record) {
-  if (!record) return null
-  const n = record.n_events
-  const m = record.means
-  if (!m || !n) return record.reason ?? null
-  const events = `${n} past ${n === 1 ? 'event' : 'events'}`
-  if (typeof m.iou === 'number') return `Tested on ${events}: mean overlap (IoU) ${m.iou.toFixed(2)}, the bar is 0.30.`
-  const ships = record.ships ?? (record.outcome === 'validated_baseline' ? 'baseline' : 'model')
-  const s = ships === 'baseline' ? m.baseline : m.candidate
-  return `Tested on ${events}: mean AUC ${s.toFixed(2)}, the bar is 0.70.`
-}
-
-/** The record's strength label and, when a validated model ships its baseline, why. */
-export function strengthText(record) {
-  if (!record?.strength) return null
-  const label = record.strength.replace(/^./, (c) => c.toUpperCase())
-  return record.ship_note ? `${label}; ${record.ship_note}.` : `${label}.`
-}
-
-/** The shown record's scale against the area, in one sentence, or null. */
-export function scaleText(record) {
-  const l = record?.scale_label
-  if (!l) return null
-  return l.startsWith('neighbourhood') ? `Shown as a ${l}.` : `${l.replace(/^./, (c) => c.toUpperCase())}.`
-}
-
-const linkText = (record) => (!record?.record_30m ? 'Test record'
-  : record.type === 'waterlogging' ? '8 km test record' : '250 m test record')
 
 /** Untested context notes (dam failure, tsunami) that fired for the area: never scores. */
 export function contextNotes(susceptibility) {
@@ -81,8 +50,6 @@ export function floodRows(susceptibility) {
       value: available ? v : null, map: available ? o.map ?? null : null, mapped: available && !!o.map,
       text: available ? resultText(v) : null, method: available ? o.method ?? null : null,
       lakes: available ? o.lakes ?? [] : [],
-      record: o?.record ?? null, recordText: recordText(o?.record), strength: strengthText(o?.record),
-      scale: scaleText(o?.record), link: linkText(o?.record), also: o?.also ?? null,
       reason: available ? null : r.reason ?? o?.reason ?? 'no record',
       sources: (o?.data_sources ?? []).filter((s) => !s.startsWith('none')),
     }

@@ -1,13 +1,12 @@
 import { contextNotes, floodRows, floodSummary } from '../lib/flood.js'
 import { groupState, outputsOf } from '../lib/stages.js'
-import TrustBadge from './TrustBadge.jsx'
 import { Skeleton } from './bits.jsx'
 import { Reveal } from './PanelBits.jsx'
 
 const rgba = ([r, g, b, a]) => `rgba(${r}, ${g}, ${b}, ${a / 255})`
 
-/** Each flood type: what its signed record says and, where it passed, the
- *  area's ranking or scenario. No record, no result. */
+/** Each flood type: where its record passed, the area's ranking or scenario.
+ *  No record, no result. */
 export default function FloodPanel({ job, type, onType }) {
   if (!job) return null
   const outputs = outputsOf(job)
@@ -50,7 +49,6 @@ export default function FloodPanel({ job, type, onType }) {
                     ? <button type="button" className="flrow-main" aria-pressed={shown?.key === r.key}
                       onClick={() => onType(shown?.key === r.key ? 'none' : r.key)}>{body}</button>
                     : <div className="flrow-main">{body}</div>}
-                  <TrustBadge of={r.trust.key} compact />
                   {shown?.key === r.key && (
                     <div className="caption fldetail">
                       <p>{r.method}</p>
@@ -58,19 +56,6 @@ export default function FloodPanel({ job, type, onType }) {
                         <p>{r.lakes.slice(0, 6).map((k) => `${k.name} (${(k.volume_m3 / 1e6).toFixed(2)} million m³, ${k.volume_rule})`).join('; ')}</p>
                       )}
                     </div>
-                  )}
-                  {r.record && (
-                    <p className="caption fldetail">
-                      {r.scale && <strong className="flrow-scale">{r.scale} </strong>}
-                      {r.strength} {r.recordText} {r.also ? `${r.also}. ` : ''}
-                      <a href={r.record.url} target="_blank" rel="noreferrer">{r.link}</a>
-                      {r.record.record_30m && (
-                        <>
-                          {' · '}
-                          <a href={r.record.record_30m.url} target="_blank" rel="noreferrer">30 m test record ({r.record.record_30m.outcome})</a>
-                        </>
-                      )}
-                    </p>
                   )}
                 </li>
               )

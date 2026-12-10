@@ -18,9 +18,6 @@ def test_app_reads_v3_records_for_the_v3_types(tmp_path):
     root = _copy_records(tmp_path)
     assert R.load("ice_jam", root)["outcome"] == "validated_baseline"
     assert R.summary(R.load("embankment_dam_breach", root))["url"].endswith("flood-v3-results/results_v3/embankment_dam_breach.json")
-    a = R.also("snowmelt_ice_jam", root)
-    assert a.startswith("Ice jam: validated_baseline") and "results_v3/ice_jam.json" in a
-    assert "Ice jam: plain elevation passed at 250 m (4 floods); it is not mapped separately." in a
     # v1 / v2 types are untouched; the v1 records themselves still load without the overlay
     assert R.load("snowmelt", root).get("protocol") != "FLOOD_V3_PLAN.md"
     assert R.load("ice_jam", root, v2=False)["outcome"] == "unavailable"

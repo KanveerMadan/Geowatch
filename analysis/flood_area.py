@@ -47,18 +47,17 @@ METHOD = {
                     "wettest 3 days since {y0} ({date}, {mm:.0f} mm).",
     "fluvial_v2": "Low ground, corrected by a model trained on 48 other river floods (height above drainage, distance to "
                   "channels, upstream area, slope, past water, soil clay, built-up share), ranks higher. 250 m cells, "
-                  "scored in the 20 km box around the area as in its test.",
+                  "scored in the 20 km box around the area.",
     "snowmelt_v21": "Low ground, corrected by a model trained on 22 other snowmelt floods (height above drainage, "
                     "distance to channels, upstream area, slope, relief, past water, soil clay, built-up share, snow "
                     "lost upstream in last year's main 14-day melt), ranks higher. 250 m cells, scored in the 20 km box "
-                    "around the area as in its test.",
+                    "around the area.",
     "pluvial_30m": "Low ground, corrected by a model trained at 30 m on 5 other rain floods in built-up areas (height "
                    "above drainage, distance to channels, upstream area, slope, relief, past water, soil clay, built-up "
                    "share, sink depth, flow accumulation), ranks higher. 30 m cells, scored in the 2 km box centred on the "
-                   "area as in its test.",
+                   "area.",
     "debris_flow_glof": "If this lake failed, water would run here (LAHARZ section from its volume, down the steepest "
-                        "path). Small patches cut off from the path are artefacts of the tested method: 12 % and 7 % "
-                        "of the cells in its two test events, and none of them flooded.",
+                        "path). Small patches cut off from the path are artefacts of the method.",
 }
 
 
@@ -67,26 +66,26 @@ METHOD.update({
     "fluvial_30mb_model": "Low ground, corrected by a model trained at 30 m on other river floods (height above "
                           "drainage, distance to channels, upstream area, slope, relief, past water, built-up share, sink "
                           "depth, flow accumulation, upstream area of the nearest channel), ranks higher. 30 m cells, "
-                          "scored in the 2 km box centred on the area as in its test.",
+                          "scored in the 2 km box centred on the area.",
     "fluvial_30mb_baseline": "Lower ground ranks higher (FABDEM elevation, 30 m cells), scored in the 2 km box centred "
-                             "on the area as in its test. No rain, river or drainage data is used, and it doesn't say "
+                             "on the area. No rain, river or drainage data is used, and it doesn't say "
                              "whether this kind of flood can happen here.",
     "flash_flood_30mb_model": "Low ground, corrected by a model trained at 30 m on other flash floods (height above "
                               "drainage, distance to channels, upstream area, slope, relief, past water, built-up share, "
                               "sink depth, flow accumulation, stream power, upstream slope, the highest 3-hour rain on "
                               "record), ranks higher. 30 m "
-                              "cells, scored in the 2 km box centred on the area as in its test.",
+                              "cells, scored in the 2 km box centred on the area.",
     "flash_flood_30mb_baseline": "Lower ground ranks higher (FABDEM elevation, 30 m cells), scored in the 2 km box "
-                                 "centred on the area as in its test. No rain, river or drainage data is used, and it "
+                                 "centred on the area. No rain, river or drainage data is used, and it "
                                  "doesn't say whether this kind of flood can happen here.",
     "coastal_30mb_model": "Ground that connects to the sea below the area's highest sea level of 2005–2024 (GTSM), "
                           "corrected by a model trained at 30 m on other coastal floods (distance to the coast, height "
                           "below that sea level, connection to the sea, height above drainage, slope, relief, past water, "
                           "built-up share, sink depth, flow accumulation), ranks "
-                          "higher. 30 m cells, scored in the 2 km box centred on the area as in its test.",
+                          "higher. 30 m cells, scored in the 2 km box centred on the area.",
     "coastal_30mb_baseline": "Ground that connects to the sea below the area's highest sea level of 2005–2024 (GTSM) "
                              "ranks first, the lowest highest; other ground ranks below it. 30 m cells, scored in the "
-                             "2 km box centred on the area as in its test.",
+                             "2 km box centred on the area.",
 })
 _TERRAIN = ["FABDEM v1-2 elevation", "MERIT Hydro", "JRC Global Surface Water 1.4"]
 SOURCES_30MB = {
@@ -229,7 +228,7 @@ def coastal(bbox) -> dict:
     if not land.any():
         raise NotApplicable("the area has no land")
     if land.all():
-        raise NotApplicable("there is no sea within the 20 km box the test used")
+        raise NotApplicable("there is no sea within the 20 km box around the area")
     lv = sea_level(lon, lat)
     sc = M.candidate({"elevation_m": t["elevation_m"], "land": land, "water_level_m": lv["level_m"]})
     return ranking(sc, g, bbox, dry_land(g, land), CELL["coastal"],
@@ -281,7 +280,7 @@ def waterlogging(bbox) -> dict:
         raise Missing(str(ex)) from ex
     g = a["grid"]
     if not inside(g, bbox).any():
-        raise Missing("the area is outside the 8 km box the model was tested on")
+        raise Missing("the area is outside the 8 km box the model scores")
     j = a["jrc_pct"]
     keep = np.isfinite(j) & (np.nan_to_num(j, nan=100.0) < P.JRC_PERMANENT_PCT)
     ev = a["event"]
@@ -352,7 +351,7 @@ def glof(bbox) -> dict:
     reach = M6_PATH_CELLS * 30.0 * math.sqrt(2)
     near = sorted(((d, k) for k in lakes() if (d := _gap_m(k, bbox)) <= reach), key=lambda t: t[0])
     if not near:
-        raise NotApplicable("no lake in the GLOF v4.2 database within the path length the test covered "
+        raise NotApplicable("no lake in the GLOF v4.2 database within the path length the method covers "
                             f"({reach / 1000:.0f} km)")
     hit, unknown = [], []
     gb = grid_for(bbox, 30.0)
@@ -378,7 +377,7 @@ def glof(bbox) -> dict:
         if unknown:
             raise Missing("lakes nearby have no published volume or area: " + ", ".join(sorted(set(unknown))[:5]))
         raise NotApplicable("no corridor from a lake in the GLOF v4.2 database reaches the area within the path "
-                            "length the test covered")
+                            "length the method covers")
     a = inside(gb, bbox)
     cls = (total & a).astype(np.uint8)
     return {"value": {"kind": "scenario", "lakes": len(hit), "cells": int(cls.sum()), "cell_m": 30.0},
@@ -460,7 +459,7 @@ def part_b(module, bbox, ship) -> dict:
         g, sc, ok, base = VB.area_score(module, bbox)
     except VB.Missing as ex:
         if module == "coastal" and not sea_near(bbox):
-            raise NotApplicable("there is no sea within the 8 km window the test used") from ex
+            raise NotApplicable("there is no sea within the 8 km window around the area") from ex
         raise Missing(str(ex)) from ex
     return ranking(sc if ship == "model" else base, g, bbox, ok, 30.0, METHOD[f"{module}_30mb_{ship}"],
                    SOURCES_30MB[module] if ship == "model" else SOURCES_30MB[f"{module}_baseline"])
@@ -508,7 +507,7 @@ def outputs(bbox, mv, stage, root=None) -> dict:
             except (Missing, NotApplicable) as ex:
                 return {"absent": "not_applicable" if isinstance(ex, NotApplicable) else "unavailable", "reason": str(ex)}
         o = stage(f"flood:{m}", work)
-        base = dict(flood_type=fid, tier=None, offered=True, record=R.summary(rec, root), also=R.also(m, root))
+        base = dict(flood_type=fid, tier=None, offered=True, record=R.summary(rec, root))
         v = o["value"] if o["status"] == "ok" else None
         if v is None or "absent" in v:
             why = v["reason"] if v else ("an input took too long to read" if o["status"] == "timeout"
@@ -521,7 +520,7 @@ def outputs(bbox, mv, stage, root=None) -> dict:
         extra = {k: v[k] for k in ("method", "map", "event", "lakes", "lakes_without_volume") if k in v}
         out[m] = C.output(v["value"], validation_status=rec["outcome"],
                           coverage=C.coverage(min(1.0, v["observed"]), "share of the area's cells that could be ranked"),
-                          data_sources=v["sources"], model_version=mv, spatial=True, reason=rec["reason"], **extra, **base)
+                          data_sources=v["sources"], model_version=mv, spatial=True, **extra, **base)
     o = stage("flood:context", lambda: context(bbox, lambda b: shared(b, 250.0)))
     for m in R.CONTEXT:
         if o["status"] == "ok":

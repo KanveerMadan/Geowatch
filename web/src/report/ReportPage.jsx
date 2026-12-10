@@ -149,18 +149,12 @@ export default function ReportPage({ resultId, name }) {
         <SectionHead title="Floods" />
         <p className="rlead">{floodSummary(o.susceptibility)}</p>
         <table className="rtable">
-          <thead><tr><th scope="col">Type</th><th scope="col">Status</th><th scope="col">What it says</th></tr></thead>
+          <thead><tr><th scope="col">Type</th><th scope="col">What it says</th></tr></thead>
           <tbody>
             {hRows.map((x) => (
               <tr key={x.key}>
                 <th scope="row">{x.name}</th>
-                <td><Badge of={x.trust.key} /></td>
-                <td className="rmuted">
-                  {x.scale ? `${x.scale} ` : ''}
-                  {x.available ? x.text : x.reason} {x.method} {x.strength} {x.recordText} {x.also ? `${x.also}. ` : ''}
-                  {x.record && <a href={x.record.url}>{x.link}</a>}
-                  {x.record?.record_30m && <>{' · '}<a href={x.record.record_30m.url}>30 m test record ({x.record.record_30m.outcome})</a></>}
-                </td>
+                <td className="rmuted">{x.available ? x.text : x.reason} {x.method}</td>
               </tr>
             ))}
           </tbody>

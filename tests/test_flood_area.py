@@ -101,7 +101,7 @@ def test_every_signed_record_is_readable_by_the_app():
         elif r30["outcome"] in ("validated", "validated_baseline"):
             assert R.load(t) == r30
         elif t in R.FALLBACK and before and before["outcome"] in ("validated", "validated_baseline"):
-            assert R.load(t) == before and R.summary(before)["scale_label"] == R.FALLBACK[t]
+            assert R.load(t) == before and R.summary(before)["record_30m"]["result_sha256"] == r30["result_sha256"]
         else:
             assert R.load(t) == r30
 
@@ -115,7 +115,7 @@ def test_a_validated_v2_record_replaces_v1_and_links_itself():
     assert R.load("fluvial", v2=False)["outcome"] == "validated_baseline"            # v1 is unchanged
     assert _earlier("flash_flood")["outcome"] == "validated_baseline" and not R.is_v2(_earlier("flash_flood"))
     rain = R.load("pluvial")                                                         # passed at 30 m
-    assert R.is_v30m(rain) and rain["outcome"] == "validated" and "scale_label" not in R.summary(rain)
+    assert R.is_v30m(rain) and rain["outcome"] == "validated" and "record_30m" not in R.summary(rain)
     assert R.summary(rain)["url"].endswith("flood-30m-results/results_30m/pluvial.json")
     assert R.load("pluvial", v2=False)["outcome"] == "validated_baseline"            # v1 is unchanged
 
@@ -168,31 +168,28 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
             assert o["validation_status"] == "unavailable" and o["reason"]
     assert {m for m, o in out.items() if o["value"]} == {"fluvial", "pluvial", "flash_flood", "snowmelt_ice_jam"}
     assert "look-up failed" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
-    assert out["waterlogging"]["record"]["scale_label"] == R.FALLBACK["waterlogging"]
     assert out["waterlogging"]["record"]["record_30m"]["url"].endswith("results_30m/waterlogging.json")
     # M2: validated at 30 m, ships plain elevation at 30 m (owner decision); the record is unchanged
     assert out["pluvial"]["method"] == A.METHOD["elevation"].format(cell=30.0)
     assert out["pluvial"]["validation_status"] == "validated" and out["pluvial"]["value"]["cell_m"] == 30.0
-    assert out["pluvial"]["record"]["strength"] == "validated, few events (n = 3)"
-    assert out["pluvial"]["record"]["ship_note"] == ("the trained model beat elevation on 1 of 3 test events; no "
-                                                     "evidence it beats elevation")
-    assert out["debris_flow_glof"]["record"]["strength"] == "validated, few events (n = 2)"
+    for o in out.values():                                    # no testing wording is sent to the app
+        assert "also" not in o and not {"strength", "ship_note", "scale_label"} & set(o.get("record") or {})
     assert "ships" not in out["debris_flow_glof"]["record"]
     for m in ("fluvial", "flash_flood", "coastal"):                                    # part B passed: 30 m
-        assert out[m]["record"]["strength"] == "validated" and "scale_label" not in out[m]["record"]
+        assert "record_30m" not in out[m]["record"]
         assert out[m]["record"]["url"].endswith(f"results_30m_b/{m}.json")
     assert out["fluvial"]["method"] == A.METHOD["fluvial_30mb_baseline"] and out["fluvial"]["value"]["cell_m"] == 30.0
-    assert "20 of 41" in out["fluvial"]["record"]["ship_note"]
+    assert out["fluvial"]["record"]["ships"] == "baseline"
     assert out["flash_flood"]["method"] == A.METHOD["flash_flood_30mb_model"]
     assert "no sea within the 8 km window" in out["coastal"]["reason"]
-    assert out["snowmelt_ice_jam"]["record"]["scale_label"] == R.NEIGHBOURHOOD           # 250 m only, labelled (§6)
     assert out["snowmelt_ice_jam"]["record"]["record_30m"]["url"]
     assert out["coastal"]["status"] == "not_applicable" and out["debris_flow_glof"]["status"] == "not_applicable"
     assert out["embankment_dam_breach"]["context"] is None and out["tsunami"]["context"].endswith("not assessed here.")
     assert out["tsunami"]["value"] is None and out["tsunami"]["offered"] is False
-    assert "Ice jam: validated_baseline" in out["snowmelt_ice_jam"]["also"]                # its v3 record
     assert out["snowmelt_ice_jam"]["validation_status"] == "validated"                     # its v2.1 record
-    assert out["snowmelt_ice_jam"]["method"] == A.METHOD["snowmelt_v21"]
+    # M8: the model beat elevation on 4 of 8 test events, not a strict majority, so elevation ships at 250 m
+    assert out["snowmelt_ice_jam"]["method"] == A.METHOD["elevation"].format(cell=250.0)
+    assert out["snowmelt_ice_jam"]["value"]["cell_m"] == 250.0 and out["snowmelt_ice_jam"]["record"]["ships"] == "baseline"
     assert "results_v21/snowmelt.json" in out["snowmelt_ice_jam"]["record"]["url"]
     C.check_result({"model_version": MV, "outputs": {"susceptibility": out}})
 
@@ -347,14 +344,15 @@ const ok = {value: {kind: 'ranking', cells: 64, cell_m: 250}, status: 'available
 const out = floodRows({fluvial: ok, coastal: {...ok, validation_status: 'unvalidated'}, pluvial: {...ok, record: null},
   debris_flow_glof: {value: null, status: 'unavailable', validation_status: 'unavailable', reason: 'why', data_sources: ['none: x']},
   tsunami: {offered: false}})
-console.log(JSON.stringify([out.map((r) => [r.key, r.available, r.mapped, r.reason]), out[0].recordText, floodSummary({fluvial: ok})]))
+console.log(JSON.stringify([out.map((r) => [r.key, r.available, r.mapped, r.reason]), JSON.stringify(out), floodSummary({fluvial: ok})]))
 """
     p = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, cwd=ROOT)
     assert p.returncode == 0, p.stderr
     rows, text, summary = json.loads(p.stdout)
     assert [r[:3] for r in rows] == [["fluvial", True, True], ["coastal", False, False], ["pluvial", False, False],
                                      ["debris_flow_glof", False, False]]
-    assert rows[3][3] == "why" and "0.82" in text and "not a forecast" in summary
+    assert rows[3][3] == "why" and "not a forecast" in summary
+    assert not any(w in text for w in ("0.82", "AUC", "\"u\""))                   # no record numbers or links
 
 
 def test_reads_started_early_are_used_once_and_their_failure_is_kept(monkeypatch):
@@ -384,7 +382,6 @@ def test_waterlogging_ships_its_first_record_while_its_30m_record_is_unavailable
     assert rec == R.load("waterlogging", v2=False) and rec["outcome"] == "validated"
     assert R.load_30m("waterlogging")["outcome"] == "unavailable" and R.ships(rec) == "model"
     sm = R.summary(rec)
-    assert sm["scale_label"] == "validated on 30 m cells in 8 km areas; not tested in 2 km areas"
     assert sm["url"].endswith("flood-final-results/results/waterlogging.json") and sm["record_30m"]["url"]
     called = []
     monkeypatch.setitem(A.CANDIDATE, "waterlogging", lambda bbox: called.append(bbox) or A.by_elevation(bbox, 30.0))
@@ -424,9 +421,8 @@ def test_a_passed_part_b_record_moves_the_type_to_30m_and_ships_what_it_says(tmp
     root, rec = _part_b(tmp_path, "fluvial")
     assert R.load("fluvial", root) == rec and R.ships(rec) == "baseline"
     sm = R.summary(rec, root)
-    assert sm["url"].endswith("results_30m_b/fluvial.json") and sm["strength"] == "validated"
-    assert sm["means"] == {"candidate": .805, "baseline": .79} and "scale_label" not in sm
-    assert "3 of 6" in sm["ship_note"]
+    assert sm["url"].endswith("results_30m_b/fluvial.json") and sm["ships"] == "baseline"
+    assert sm["means"] == {"candidate": .805, "baseline": .79} and "record_30m" not in sm
     from validation.v30mb import area as VB
     seen = []
 
@@ -447,7 +443,7 @@ def test_a_failed_part_b_record_keeps_250m_and_links_itself(tmp_path):
     shown = R.load("coastal", root)
     assert not R.is_v30mb(shown) and shown["outcome"] == "validated"
     sm = R.summary(shown, root)
-    assert sm["scale_label"] == R.NEIGHBOURHOOD and sm["record_30m"]["url"].endswith("results_30m_b/coastal.json")
+    assert sm["record_30m"]["url"].endswith("results_30m_b/coastal.json")
 
 
 def test_the_dam_note_follows_the_river_downstream():

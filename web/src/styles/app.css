@@ -354,11 +354,10 @@ button.frow-main { cursor: pointer; border-radius: var(--r-control); }
 /* ── flood rows ── */
 .flrows { display: grid; gap: 2px; margin-bottom: var(--s-3); }
 .flrow {
-  display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: var(--s-3);
+  display: grid; grid-template-columns: 1fr; align-items: start;
   margin: 0 calc(-1 * var(--s-2)); padding-right: var(--s-2); border-radius: var(--r-control);
   transition: background var(--d-fast) var(--ease);
 }
-.flrow > .trust-wrap { margin-top: var(--s-2); }
 .flrow:has(button.flrow-main:hover) { background: var(--c-raised); }
 .flrow-main {
   display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'name val' 'blurb meter';

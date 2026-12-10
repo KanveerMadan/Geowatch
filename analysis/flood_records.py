@@ -35,7 +35,6 @@ V2_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v2-results/
 V3_TYPES = ("ice_jam", "embankment_dam_breach")
 V3_PROTOCOL = "FLOOD_V3_PLAN.md"
 V3_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/flood-v3-results/results_v3/{}.json"
-V3_METHOD = {"ice_jam": "Ice jam: plain elevation passed at 250 m (4 floods); it is not mapped separately."}
 # FLOOD_V21_PLAN.md: M8 snowmelt's v2.1 record (results_v21/snowmelt.json), when `validated`, takes the place of its v1
 # and v2 records; otherwise they stand. The v1, v2 and v3 records are never changed.
 V21_TYPES = ("snowmelt",)
@@ -65,8 +64,9 @@ FALLBACK = {**{t: NEIGHBOURHOOD for t in PROVEN_250M},
 V30MB_TYPES = ("fluvial", "coastal", "flash_flood")
 V30MB_PROTOCOL = "FLOOD_30M_B_PLAN.md + amendments 1, 2 and 3"
 V30MB_RECORD_URL = "https://github.com/KanveerMadan/Geowatch/blob/master/results_30m_b/{}.json"
-# Owner decision: M2 ships plain elevation at 30 m. Its record is unchanged.
-SHIPS = {"pluvial": "baseline"}
+# Plain elevation ships where the trained model didn't beat it on a strict majority of test events: M2 (owner
+# decision, 30 m) and M8 snowmelt (4 of 8, 250 m). Their records are unchanged.
+SHIPS = {"pluvial": "baseline", "snowmelt": "baseline"}
 
 
 def record_name(module: str) -> str:
@@ -196,33 +196,6 @@ def ships(rec: dict) -> str:
     return SHIPS.get(rec["type"]) or rec.get("ships") or "model"
 
 
-def strength(rec: dict) -> str | None:
-    """How much a passed record rests on: by its number of test events (one per cluster)."""
-    if rec["outcome"] not in (VALIDATED, BASELINE):
-        return None
-    n = rec.get("n_events") or 0
-    return "validated" if n >= 5 else f"validated, few events (n = {n})"
-
-
-def wins(rec: dict) -> int | None:
-    """Test events where the trained method beat its baseline."""
-    ev = [e for e in rec.get("events") or [] if isinstance(e, dict)]
-    pairs = [(e.get("method_auc", e.get("candidate_auc")), e.get("baseline_auc", e.get("elevation_auc"))) for e in ev]
-    if not pairs or any(a is None or b is None for a, b in pairs):
-        return None
-    return sum(a > b for a, b in pairs)
-
-
-def ship_note(rec: dict) -> str | None:
-    """Why a validated method ships its baseline instead (owner decision for M2; the part B rule otherwise)."""
-    if rec["outcome"] != VALIDATED or ships(rec) != "baseline":
-        return None
-    w = wins(rec)
-    return (f"the trained model beat elevation on {w} of {rec['n_events']} test events; no evidence it beats elevation"
-            if rec["type"] == "pluvial" else f"the model beat the baseline on {w} of {rec['n_events']} test events, "
-            "not a strict majority, so the baseline ships")
-
-
 def is_v3(rec: dict | None) -> bool:
     return bool(rec) and rec.get("protocol") == V3_PROTOCOL
 
@@ -246,33 +219,13 @@ def summary(rec: dict, root: str | None = None) -> dict:
            else V21_RECORD_URL if is_v21(rec) else V2_RECORD_URL if is_v2(rec) else RECORD_URL)
     out = {"type": rec["type"], "outcome": rec["outcome"], "reason": rec.get("reason"),
            "n_events": rec.get("n_events"), "means": m, "result_sha256": rec["result_sha256"],
-           "url": url.format(rec["type"]), "strength": strength(rec)}
+           "url": url.format(rec["type"])}
     if rec["outcome"] in (VALIDATED, BASELINE) and rec["type"] != "debris_flow_glof":     # a scenario ships no choice
         out["ships"] = ships(rec)
-        if ship_note(rec):
-            out["ship_note"] = ship_note(rec)
     nb = neighbourhood(rec, root)
     if nb:
-        out["scale_label"] = nb["label"]
         out["record_30m"] = {k: nb[k] for k in ("outcome", "reason", "result_sha256", "url")}
     return out
-
-
-def also(module: str, root: str | None = None) -> str | None:
-    """The recorded outcome of a type's other part, in one line."""
-    if module not in ALSO:
-        return None
-    n, label = ALSO[module]
-    rec = load(n, root)
-    nb = neighbourhood(rec, root)
-    tail = (f" Shown as a {nb['label']}; 30 m record ({nb['outcome']}: {nb['reason']}): {nb['url']}" if nb else "")
-    if rec and is_v30m(rec):
-        return f"{label}: {rec['outcome']} at 30 m ({rec.get('reason')}). Record: {V30M_RECORD_URL.format(n)}"
-    if rec and is_v3(rec):
-        extra = V3_METHOD.get(n) if rec["outcome"] in (VALIDATED, BASELINE) else None
-        return (f"{label}: {rec['outcome']} ({rec.get('reason')})." + (f" {extra}" if extra else "")
-                + f" Record: {V3_RECORD_URL.format(n)}" + tail)
-    return f"{label}: {rec['outcome']} ({rec.get('reason')})" if rec else f"{label}: unavailable ({IN_PROGRESS})"
 
 
 def status_of(flood_type: str, root: str | None = None) -> tuple:
@@ -305,7 +258,7 @@ def outputs(mv: dict, root: str | None = None) -> dict:
             "unavailable", reason=reason if status == UNAVAILABLE else NOT_COMPUTED, validation_status=UNAVAILABLE,
             data_sources=["none: no score is computed for this type"], model_version=mv,
             flood_type=fid, tier=None, spatial=False, offered=True,
-            record=summary(rec, root) if rec else None, also=also(m, root))
+            record=summary(rec, root) if rec else None)
     return out
 
 
@@ -315,9 +268,11 @@ def current(module: str, o: dict, root: str | None = None) -> bool:
         return isinstance(o, dict) and "context" in o
     rec = load(record_name(module), root)
     r = o.get("record") if isinstance(o, dict) else None
-    want30 = (summary(rec, root).get("record_30m") or {}).get("result_sha256") if rec is not None else None
+    now = summary(rec, root) if rec is not None else {}
+    want30 = (now.get("record_30m") or {}).get("result_sha256")
     return (rec is not None and isinstance(r, dict) and r.get("result_sha256") == rec["result_sha256"]
             and (r.get("record_30m") or {}).get("result_sha256") == want30
+            and r.get("ships", now.get("ships")) == now.get("ships")
             and o.get("validation_status") in (rec["outcome"], UNAVAILABLE)
             and (o.get("value") is None or rec["outcome"] in (VALIDATED, BASELINE)))
 
