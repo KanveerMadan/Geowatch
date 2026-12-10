@@ -405,9 +405,12 @@ def load_footprints(name: str, bbox) -> tuple:
 
 
 def load_road_layer(name: str, bbox) -> RoadLayer:
-    """Fetch (cached) and build the layer for one AOI."""
+    """Fetch (cached) and build the layer for one AOI. The OSM and footprint downloads run side by side."""
+    from concurrent.futures import ThreadPoolExecutor
     from vector import sources
-    highways = sources.fetch_osm_highways(name, bbox)
-    fps, src = load_footprints(name, bbox)
+    with ThreadPoolExecutor(1) as pool:
+        footprints = pool.submit(load_footprints, name, bbox)
+        highways = sources.fetch_osm_highways(name, bbox)
+        fps, src = footprints.result()
     return build_road_layer(name, bbox, highways=highways,
                             footprints_4326=fps, footprint_source=src)

@@ -75,13 +75,12 @@ def test_lifecycle_queued_running_stages_partial_complete(tmp_path):
                          commit=S.COMMIT, runner=_runner([]))
     assert jobs.get(second["job_id"])["status"] == "queued"
 
-    mid = jobs.get(first["job_id"])
+    # Output groups that don't wait on change are served while it runs, in contract shape.
+    mid = _wait(first["job_id"], lambda j: {"fractions", "observability", "susceptibility"} <= set(j["partial"]))
     assert mid["status"] == "running" and mid["result"] is None
     assert mid["stages"]["road_layer"]["status"] == "ok"
     assert mid["stages"]["s2_composite"]["status"] == "ok"
     assert mid["stages"]["change"]["status"] == "running"
-    # Output groups finished before change are already served, in contract shape.
-    assert {"fractions", "observability", "susceptibility"} <= set(mid["partial"])
     assert "change" not in mid["partial"]
     for f in mid["partial"]["fractions"].values():
         C.check_output(f)

@@ -16,6 +16,8 @@ tests on a synthetic layer.
 """
 from __future__ import annotations
 
+import ctypes
+import threading
 import time
 from datetime import date, datetime, timedelta, timezone
 
@@ -254,7 +256,63 @@ def version_for(producer, commit: dict | None = None) -> dict:
                            commit=commit)
 
 
+def _trim_heap():
+    """Hand freed heap back to the OS. glibc keeps it after the big geometry and array steps (the road layer's
+    footprint closing frees ~145 MB in a dense city), and the hosted memory limit counts what it keeps."""
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):        # not glibc (macOS in development)
+        pass
+
+
+def _background(fn, *args):
+    """Start fn(*args) on a daemon thread (it never holds the process open); the returned callable waits for its
+    value and raises its error."""
+    box, done = {}, threading.Event()
+
+    def work():
+        try:
+            box["value"] = fn(*args)
+        except BaseException as ex:            # noqa: BLE001  raised again by the caller
+            box["error"] = ex
+        finally:
+            done.set()
+    threading.Thread(target=work, daemon=True).start()
+
+    def result():
+        done.wait()
+        if "error" in box:
+            raise box["error"]
+        return box["value"]
+    return result
+
+
 # ── the run ─────────────────────────────────────────────────────────────
+
+def _flood_runner(bbox, mv, stage, emit, flood_provider):
+    """Step 4, the flood types: what each signed record says; where it passed, the method that passed, run on the
+    area. M3's reads (started with the road layer) take minutes, so it's collected last; the rest is served first."""
+    def run():
+        if not flood_provider:
+            hz = H.hazard_outputs(mv)
+            emit({"outputs": {"susceptibility": hz}})
+            return hz
+        done, late_ok = {}, False
+
+        def flood_stage(key, fn):
+            late = key == "flood:waterlogging"
+            if late and not late_ok:
+                return {"status": "pending"}
+            if key not in done:
+                done[key] = stage(key, fn, timeout_key=key if late else "flood")
+            return done[key]
+        emit({"outputs": {"susceptibility": flood_provider(bbox, mv, flood_stage)}})
+        late_ok = True
+        hz = flood_provider(bbox, mv, flood_stage)
+        emit({"outputs": {"susceptibility": hz}})
+        return hz
+    return run
+
 
 def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: str | None = None,
                  deps: dict | None = None,
@@ -289,12 +347,15 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
         o = run_stage(key, fn, *a, timeout_s=STAGE_TIMEOUT_S[timeout_key or key],
                       heartbeat=lambda: emit({"stage": key, "status": "running", "heartbeat": True}))
         stages[key] = summary(o)
+        _trim_heap()
         emit(stages[key])
         return o
 
     ee = stage("ee_init", deps["init_ee"], timeout_key="context")
     if ee["status"] != "ok":
         raise RuntimeError(f"satellite archive {ee['status']}: {ee.get('error')}")
+    if flood_prefetch:          # M3's and flash's reads take minutes and need only the area: they start now
+        flood_prefetch(bbox)
 
     # 1. item 19: the vector layer. Everything downstream reads it.
     lo = stage("road_layer", deps["load_layer"], name, tuple(bbox))
@@ -302,8 +363,18 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
         raise RuntimeError(f"road layer {lo['status']}: {lo.get('error')}")
     layer = lo["value"]
 
-    if flood_prefetch:          # M3's reads take minutes: they run beside the stages below
-        flood_prefetch(bbox)
+    # Change, the flood types and the annual comparison need only the area and the layer, and spend their time
+    # waiting on Earth Engine, so they run beside the chain below (after the road layer, the memory peak).
+    epochs = change_epochs(window)
+    change_result = _background(stage, "change", deps["run_change"], layer, epochs)
+    flood_result = _background(_flood_runner(bbox, mv, stage, emit, flood_provider))
+    as_of = datetime.now(timezone.utc).date()      # the run's date (UTC)
+    years = [as_of.year - 5, as_of.year]
+    if annual_provider:
+        from analysis.store import RESULTS_ROOT
+        annual_result = _background(lambda: run_stage("annual_change", annual_provider, bbox, years, as_of,
+                                                      mv["version_id"], results_root or RESULTS_ROOT,
+                                                      timeout_s=STAGE_TIMEOUT_S["context"]))
 
     # 2. item 20: coverage, derived from the layer as built.
     cov = score_layer(layer)
@@ -326,31 +397,13 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
                                  window, mv)
     emit({"outputs": {"observability": obs_out, "estimate_quality": eq_out}})
 
-    # 4. flood types: what each signed record says; where it passed, the
-    # method that passed, run on the area. M3's reads (started above) take
-    # minutes, so it's collected after change; the rest is served now.
-    flood_done, change_over = {}, False
-
-    def flood_stage(key, fn):
-        late = key == "flood:waterlogging"
-        if late and not change_over:
-            return {"status": "pending"}
-        if key not in flood_done:
-            flood_done[key] = stage(key, fn, timeout_key=key if late else "flood")
-        return flood_done[key]
-    hz = flood_provider(bbox, mv, flood_stage) if flood_provider else H.hazard_outputs(mv)
-    emit({"outputs": {"susceptibility": hz}})
-
-    # 5. item 25: change.
-    epochs = change_epochs(window)
-    co = stage("change", deps["run_change"], layer, epochs)
+    # 4. flood types (started above, _flood_runner).
+    # 5. item 25: change (started above).
+    co = change_result()
     change = co["value"] if co["status"] == "ok" else None
     change_outputs = C.relabel(_change_outputs(change, stages["change"], epochs, fset, mv))
     emit({"outputs": {"change": change_outputs}})
-    if flood_provider:
-        change_over = True
-        hz = flood_provider(bbox, mv, flood_stage)
-        emit({"outputs": {"susceptibility": hz}})
+    hz = flood_result()
 
     # 6. item 22: aggregation units and wards.
     from analysis.wards import build_unit_sets, change_cells
@@ -394,11 +447,7 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
                 raise RuntimeError("change source or model configuration changed during the run; retry")
             result["_change_archive"] = change["archive"]
     if annual_provider:
-        from analysis.store import RESULTS_ROOT
-        as_of = date.fromisoformat(result["created_utc"][:10])
-        years = [as_of.year - 5, as_of.year]
-        annual = run_stage("annual_change", annual_provider, bbox, years, as_of, mv["version_id"],
-                           results_root or RESULTS_ROOT, timeout_s=STAGE_TIMEOUT_S["context"])
+        annual = annual_result()
         import resource
         import sys
         rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss

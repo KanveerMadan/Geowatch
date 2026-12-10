@@ -179,12 +179,13 @@ def fetch_open_buildings(name: str, bbox):
     fc = (ee.FeatureCollection(OPEN_BUILDINGS_ASSET)
           .filterBounds(ee.Geometry.Rectangle(list(bbox)))
           .select(["confidence", "area_in_meters"]))
+    before = ee.data._get_state().deadline_ms
     ee.data.setDeadline(OPEN_BUILDINGS_DEADLINE_MS)
     try:
         gdf = ee.data.computeFeatures({"expression": fc,
                                        "fileFormat": "GEOPANDAS_GEODATAFRAME"})
     finally:
-        ee.data.setDeadline(0)   # global state: restore Earth Engine's default
+        ee.data.setDeadline(before)   # global state, shared with reads running beside this one
     gdf = gdf.set_crs("EPSG:4326", allow_override=True)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     gdf.to_file(path, driver="GeoJSON")
