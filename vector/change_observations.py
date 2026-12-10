@@ -8,11 +8,13 @@ The underlying native measurements, QA and effective dates remain distinct.
 
 Public interface: open_history(layer, start, end).tiles(), dates [start, end).
 Each tile holds cells and date records with aligned 1D float arrays. No full
-AOI-by-time cube is allocated. EE requests and cache writes are sequential.
+AOI-by-time cube is allocated. EE requests run on a small thread pool; their
+results are assembled in the same order as a sequential fetch.
 """
 from __future__ import annotations
 
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 import hashlib
@@ -21,6 +23,7 @@ import math
 import os
 from pathlib import Path
 import tempfile
+import threading
 import time
 from zipfile import BadZipFile
 
@@ -33,6 +36,7 @@ CELL_M = int(GRID_CELL_M)
 SAMPLE_M = 20            # common sample grid, aligned to 100 m reporting boundaries
 TILE_CELLS = 48          # 4.8 km wide; ~35 MiB for 1000 dates, 3 signals + coverage
 BATCH_DATES = 16         # < 1 MiB of float32 output for three signals plus coverage
+EE_WORKERS = 8           # concurrent catalog / pixel requests (each is I/O-bound)
 DYNAMIC_WORLD_BANDS = ("water", "trees", "grass", "flooded_vegetation", "crops", "shrub_and_scrub",
                        "built", "bare", "snow_and_ice")
 S2_LEVEL1C = "COPERNICUS/S2_HARMONIZED"
@@ -396,30 +400,55 @@ class ObservationHistory:
         import ee
         self._check()
         init_error = None
+        init_lock = threading.Lock()
         def connect():
             nonlocal init_error
-            if init_error is not None:
-                raise init_error
-            if not ee.data.is_initialized():
-                from ingestion.gee_client import initialize_gee
-                try:
-                    initialize_gee()
-                except Exception as exc:
-                    init_error = exc
-                    raise
+            with init_lock:
+                if init_error is not None:
+                    raise init_error
+                if not ee.data.is_initialized():
+                    from ingestion.gee_client import initialize_gee
+                    try:
+                        initialize_gee()
+                    except Exception as exc:
+                        init_error = exc
+                        raise
             return ee
+
+        def outcome(future):
+            self._check()
+            try:
+                return future.result(), None
+            except Exception as exc:
+                self._check()                 # a worker stopped by the deadline stops the history
+                return None, exc
+
+        with ThreadPoolExecutor(EE_WORKERS, thread_name_prefix="change-ee") as pool:
+            try:
+                yield from self._tiles(pool, connect, outcome)
+            finally:
+                pool.shutdown(wait=True, cancel_futures=True)
+
+    def _tiles(self, pool, connect, outcome):
+        def guarded(fn, *args):
+            self._check()
+            return fn(*args)
+
+        pending = {(source, first): pool.submit(guarded, _cached_catalog, source, self.layer.bbox, first, last,
+                                                self.cache, connect)
+                   for source in self.sources for first, last in _calendar_years(self.start, self.end)}
         catalogs, failures = {}, {}
         for source in self.sources:
             rows, errors = [], []
             for first, last in _calendar_years(self.start, self.end):
-                self._check()
-                try:
-                    images, stale = _cached_catalog(source, self.layer.bbox, first, last, self.cache, connect)
-                    rows.extend(images)
-                    if stale:
-                        errors.append(stale)
-                except Exception as exc:
+                got, exc = outcome(pending[source, first])
+                if exc is not None:
                     errors.append(f"catalog {first}..{last}: {str(exc)[:240]}")
+                    continue
+                images, stale = got
+                rows.extend(images)
+                if stale:
+                    errors.append(stale)
             try:
                 catalogs[source] = _groups(source, rows, self.start, self.end, errors=errors)
             except (KeyError, TypeError, ValueError) as exc:
@@ -428,36 +457,39 @@ class ObservationHistory:
             failures[source] = errors
 
         for tile in _spatial_tiles(self.layer):
+            # Calendar boundaries insulate older cached batches from late
+            # arrivals and moving start/end windows.
+            batches = {}
+            for source, catalog in catalogs.items():
+                months = defaultdict(list)
+                for record in catalog:
+                    months[record["date"][:7]].append(record)
+                batches[source] = [(month[offset:offset + BATCH_DATES],
+                                    pool.submit(guarded, _cached_block, connect, self.layer, tile,
+                                                month[offset:offset + BATCH_DATES], self.cache))
+                                   for month in months.values() for offset in range(0, len(month), BATCH_DATES)]
             observations, diagnostics = [], []
             for source, catalog in catalogs.items():
                 errors = list(failures[source])
                 usable = fetched = 0
-                # Calendar boundaries insulate older cached batches from late
-                # arrivals and moving start/end windows.
-                months = defaultdict(list)
-                for record in catalog:
-                    months[record["date"][:7]].append(record)
-                for month in months.values():
-                    for offset in range(0, len(month), BATCH_DATES):
-                        self._check()
-                        batch = month[offset:offset + BATCH_DATES]
-                        try:
-                            cube = _cached_block(connect, self.layer, tile, batch, self.cache)
-                        except Exception as exc:
-                            errors.append(f"pixels {batch[0]['date']}..{batch[-1]['date']}: {str(exc)[:240]}")
-                            continue
-                        fetched += len(batch)
-                        for record, values in zip(batch, cube):
-                            if np.isfinite(values[0]).any():
-                                usable += 1
-                            observations.append({**record, "coverage": values[-1],
-                                                 "values": dict(zip(SOURCES[source]["signals"], values[:-1]))})
+                for batch, future in batches[source]:
+                    cube, exc = outcome(future)
+                    if exc is not None:
+                        errors.append(f"pixels {batch[0]['date']}..{batch[-1]['date']}: {str(exc)[:240]}")
+                        continue
+                    fetched += len(batch)
+                    for record, values in zip(batch, cube):
+                        if np.isfinite(values[0]).any():
+                            usable += 1
+                        observations.append({**record, "coverage": values[-1],
+                                             "values": dict(zip(SOURCES[source]["signals"], values[:-1]))})
                 if errors:
                     status = "partial" if fetched else "failed"
                 else:
                     status = "available" if catalog else "no_acquisitions"
                 diagnostics.append({"source": source, "status": status, "acquisitions": len(catalog),
                                     "usable_acquisitions": usable, "fetched_acquisitions": fetched, "errors": errors})
+            del batches
             observations.sort(key=lambda o: (o["date"], o["source"], o["track"]))
             yield {"cells": tile["cells"], "observations": observations, "diagnostics": diagnostics}
 
