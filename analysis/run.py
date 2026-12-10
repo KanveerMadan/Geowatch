@@ -407,6 +407,7 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     change_outputs = C.relabel(_change_outputs(change, stages["change"], epochs, fset, mv))
     emit({"outputs": {"change": change_outputs}})
     hz = flood_result()
+    _trim_heap()                # the side stages' threads are done; their freed buffers go back before wrap-up
 
     # 6. item 22: aggregation units and wards.
     from analysis.wards import build_unit_sets, change_cells
