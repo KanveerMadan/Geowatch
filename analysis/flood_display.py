@@ -88,6 +88,11 @@ FACTS_OF = {"fluvial": ("river_km", "river_name", "wet_share"),
             "ice_jam": ("river_km", "river_name", "coldest_month_c"),
             "debris_flow_glof": ("lake_km",)}
 
+# The sources each type's check can't be made without (the OpenStreetMap rivers only add to MERIT's).
+NEEDS = {"fluvial": ("terrain",), "waterlogging": ("terrain", "climate"), "pluvial": ("terrain", "climate"),
+         "flash_flood": ("terrain", "climate"), "coastal": ("coast", "terrain"), "snowmelt_ice_jam": ("climate",),
+         "ice_jam": ("terrain", "climate"), "debris_flow_glof": ("lakes",)}
+
 
 # ── 1. facts about the place ────────────────────────────────────────────
 def _centre(bbox):
@@ -245,6 +250,12 @@ def facts(bbox) -> dict:
                 out.update(j.result())
             except Exception:           # noqa: BLE001  a missing fact is not evidence either way
                 missing.append(k)
+    for k in list(missing):             # once more on its own: a busy moment, not the place, is the usual cause
+        try:
+            out.update(SOURCES[k](bbox))
+            missing.remove(k)
+        except Exception as ex:         # noqa: BLE001
+            print(f"  [flood:relevance] {k} facts unavailable: {type(ex).__name__}: {str(ex)[:200]}", flush=True)
     out["missing"] = missing
     return out
 
@@ -291,7 +302,8 @@ def fits(f: dict) -> dict:
     out["ice_jam"] = (near and cold, (closeness + _unit((g("coldest_month_c") or 0) / R["ice_coldest_full_c"])) / 2)
     lake = g("lake_km")
     out["debris_flow_glof"] = (lake is not None, _unit(1 - lake / g("lake_reach_km")) if lake is not None else 0.0)
-    return {m: {"fits": bool(ok), "strength": round(float(s), 3),
+    gone = set(f.get("missing") or ())
+    return {m: {"fits": bool(ok), "strength": round(float(s), 3), "checked": bool(ok) or not gone & set(NEEDS[m]),
                 "facts": {k: f[k] for k in FACTS_OF[m] if f.get(k) is not None}} for m, (ok, s) in out.items()}
 
 

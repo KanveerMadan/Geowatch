@@ -77,11 +77,11 @@ export function floodOptions(susceptibility) {
   return out
 }
 
-/** Whether the place was checked: false when the check itself couldn't run (retry), null before any result. */
+/** Whether every type could be checked: false when a source of some check failed (retry), null before any result. */
 export function placeChecked(susceptibility) {
   const offered = Object.values(susceptibility ?? {}).filter((o) => o?.offered && o.record)
   if (!offered.length) return null
-  return offered.some((o) => o.place != null)
+  return offered.every((o) => o.place != null)
 }
 
 /** The headline (the chosen option, else the strongest) and up to two others, of the first three options. */

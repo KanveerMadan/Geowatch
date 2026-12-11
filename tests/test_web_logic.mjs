@@ -243,6 +243,7 @@ test('no type that fits: nothing stands out, no map; a place that was never chec
   assert.equal(F.floodSummary(none), 'No flood type stands out for this area.')
   assert.equal(F.placeChecked(none), true)
   assert.equal(F.placeChecked({ fluvial: gone('the place could not be checked', { offered: true, record: {}, place: null }) }), false)
+  assert.equal(F.placeChecked({ ...none, fluvial: gone('the place could not be checked', { offered: true, record: {}, place: null }) }), false)
 })
 test('a score without a passing record is not shown', () => {
   for (const k of ['failed', 'placeholder', 'unvalidated', 'unavailable', 'great']) {

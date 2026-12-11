@@ -529,7 +529,7 @@ def outputs(bbox, mv, stage, root=None, roads=None) -> dict:
         if m in R.CONTEXT or rec is None or rec["outcome"] not in (R.VALIDATED, R.BASELINE):
             continue
         base = dict(flood_type=first["flood_type"], tier=None, offered=True, record=R.summary(rec, root))
-        fit = place[m] if place else None
+        fit = place[m] if place and place[m]["checked"] else None
         if fit is None or not fit["fits"]:
             out[m] = C.absent("not_applicable" if fit else "unavailable",
                               reason="it doesn't fit this place" if fit else "the place could not be checked",

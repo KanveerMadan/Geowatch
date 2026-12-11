@@ -321,6 +321,11 @@ def test_one_failed_source_never_fails_the_panel(land, monkeypatch):
     out = A.outputs(BBOX, MV, stage)
     assert all(o["value"] is None for o in out.values())
     assert all(o.get("place") is None or not o["place"]["fits"] for o in out.values())
+    monkeypatch.setattr(D, "SOURCES", {"terrain": down, "climate": lambda bbox: {"heavy_rain_days": 3.0, "snow_months": 0,
+                                                                                "coldest_month_c": 15.0}})
+    out = A.outputs(BBOX, MV, stage)                   # a check whose source failed says so; it never says "no"
+    assert out["fluvial"]["status"] == "unavailable" and out["fluvial"]["reason"] == "the place could not be checked"
+    assert out["snowmelt_ice_jam"]["reason"] == "it doesn't fit this place"
 
 
 def test_the_panel_ranks_merges_and_says_where(land):
