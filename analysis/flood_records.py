@@ -241,12 +241,21 @@ def status_of(flood_type: str, root: str | None = None) -> tuple:
 NOT_COMPUTED = "not computed in this run"
 
 
+def types() -> list:
+    """(flood type, module) of every type the app shows: the taxonomy's, and M8's ice jam on its own record."""
+    out = []
+    for fid, t in C.FLOOD_TAXONOMY.items():
+        out.append((fid, t["module"]))
+        if t["module"] in ALSO:
+            out.append((fid, ALSO[t["module"]][0]))
+    return out
+
+
 def outputs(mv: dict, root: str | None = None) -> dict:
     """Every flood type with no value: what its record says, before (or without) a computation for the area
     (analysis/flood_area.py)."""
     out = {}
-    for fid, t in C.FLOOD_TAXONOMY.items():
-        m = t["module"]
+    for fid, m in types():
         status, reason = status_of(m, root)
         if m in CONTEXT:
             out[m] = C.absent("not_applicable", reason=CONTEXT_REASON, validation_status=UNAVAILABLE,

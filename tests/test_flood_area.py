@@ -11,9 +11,11 @@ import pytest
 
 from analysis import contract as C
 from analysis import flood_area as A
+from analysis import flood_display as D
 from analysis import flood_records as R
 from susceptibility import waterlogging_r3 as W
 from tests import analysis_synth as S
+from validation import grid as G
 from validation.v30mb import statics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,6 +74,26 @@ def land(monkeypatch):
     from analysis import flood_context as X
     monkeypatch.setattr(X, "dam", lambda bbox: None)
     monkeypatch.setattr(X, "tsunami", lambda bbox, terrain: X.TSUNAMI_TEXT)
+    monkeypatch.setattr(D, "SOURCES", {"all": lambda bbox: dict(PLACE)})
+    monkeypatch.setattr(D, "window", lambda bbox: window(bbox, terrain))
+
+
+# Facts every type but coastal and glacial lake fits (contradictory on purpose: one place can't be both).
+PLACE = {"river_km": 0.0, "osm_river_km": 0.1, "river_name": "Mithi", "wet_share": 0.3, "slope_deg": 1.0,
+         "lowest_m": 3.0, "built_share": 0.6, "relief_m": 500.0, "stream_upa_km2": 50.0, "heavy_rain_days": 4.0,
+         "snow_months": 3.0, "coldest_month_c": -6.0, "coast_km": 40.0, "lake_km": None, "lake_reach_km": 22.7}
+
+
+def window(bbox, terrain):
+    """Part B's 8 km window with the fixture's terrain, and a river running east just south of the area's centre."""
+    from validation.v21 import features as F21
+    from validation.v30mb import protocol as PB
+    w, s, e, n = bbox
+    win, _, _ = F21.fine_grid(G.box_grid((w + e) / 2, (s + n) / 2, PB.BOX_SIDE_M, PB.CELL_M))
+    z = terrain(win)["elevation_m"]
+    upa = np.zeros(z.shape)
+    upa[z.shape[0] // 2 + 10] = 1000.0
+    return {"grid": win, "dem": z, "upa": upa, "fill": z, "slope": np.zeros(z.shape), "jrc": np.zeros(z.shape)}
 
 
 def _earlier(t):
@@ -158,7 +180,7 @@ def test_an_edited_v2_record_falls_back_to_v1(tmp_path):
 
 def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
     out = A.outputs(BBOX, MV, stage)
-    assert set(out) == {t["module"] for t in C.FLOOD_TAXONOMY.values()}
+    assert set(out) == {t["module"] for t in C.FLOOD_TAXONOMY.values()} | {"ice_jam"}
     for m, o in out.items():
         rec = None if m in R.CONTEXT else R.load(R.record_name(m))
         passed = rec is not None and rec["outcome"] != "unavailable"
@@ -167,7 +189,7 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
             assert o["record"]["result_sha256"] == rec["result_sha256"] and o["method"] and o["map"]["png"]
         else:
             assert o["validation_status"] == "unavailable" and o["reason"]
-    assert {m for m, o in out.items() if o["value"]} == {"fluvial", "pluvial", "flash_flood", "snowmelt_ice_jam"}
+    assert {m for m, o in out.items() if o["value"]} == {"fluvial", "pluvial", "flash_flood", "snowmelt_ice_jam", "ice_jam"}
     assert "look-up failed" in out["waterlogging"]["reason"] and "map" not in out["waterlogging"]
     assert out["waterlogging"]["record"]["record_30m"]["url"].endswith("results_30m/waterlogging.json")
     # M2: validated at 30 m, ships plain elevation at 30 m (owner decision); the record is unchanged
@@ -182,7 +204,7 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
     assert out["fluvial"]["method"] == A.METHOD["fluvial_30mb_baseline"] and out["fluvial"]["value"]["cell_m"] == 30.0
     assert out["fluvial"]["record"]["ships"] == "baseline"
     assert out["flash_flood"]["method"] == A.METHOD["flash_flood_30mb_model"]
-    assert "no sea within the 8 km window" in out["coastal"]["reason"]
+    assert out["coastal"]["reason"] == "it doesn't fit this place" and out["coastal"]["place"]["fits"] is False
     assert out["snowmelt_ice_jam"]["record"]["record_30m"]["url"]
     assert out["coastal"]["status"] == "not_applicable" and out["debris_flow_glof"]["status"] == "not_applicable"
     assert out["embankment_dam_breach"]["context"] is None and out["tsunami"]["context"].endswith("not assessed here.")
@@ -195,30 +217,128 @@ def test_only_passed_types_have_a_value_and_each_carries_its_record(land):
     C.check_result({"model_version": MV, "outputs": {"susceptibility": out}})
 
 
-def test_baseline_types_rank_lower_ground_first(land):
-    o = A.by_elevation(BBOX, 250.0)
-    v = o["value"]
-    assert 0 < v["top10_cells"] <= 0.10 * v["cells"] and v["top25_cells"] <= 0.25 * v["cells"]
-    from PIL import Image
-    im = np.array(Image.open(io.BytesIO(base64.b64decode(o["map"]["png"].split(",")[1]))))
-    assert tuple(im[-3, 250]) == A.COLOURS[A.TOP10] and tuple(im[3, 250]) == A.COLOURS[A.REST]     # south is lowest
+def _monotone(cls, score, ok):
+    """Every cell at a higher level has a strictly higher score than every cell at a lower one."""
+    for lo, hi in ((D.NONE, D.CAN), (D.CAN, D.FIRST)):
+        a, b = score[ok & (cls == lo)], score[ok & (cls >= hi)]
+        if a.size and b.size:
+            assert a.max() < b.min()
 
 
-def test_missing_elevation_is_no_data_and_too_few_cells_is_no_ranking():
-    s = np.arange(100.0).reshape(10, 10)
-    s[0, :5] = np.nan
-    c = A.rank(s, np.ones((10, 10), bool))
-    assert (c[0, :5] == 0).all() and (c == A.TOP10).sum() == 9 and c[9, 9] == A.TOP10
-    with pytest.raises(A.Missing):
-        A.rank(np.full((10, 10), np.nan), np.ones((10, 10), bool))
-    with pytest.raises(A.Missing):
-        A.rank(np.zeros((10, 10)), np.ones((10, 10), bool))
+def test_levels_keep_the_validated_order():
+    rng = np.random.default_rng(0)
+    for _ in range(200):
+        score = np.round(rng.normal(size=(12, 12)), 1)            # ties on purpose
+        want = rng.choice([0.0, 1.0, 2.0, np.nan], size=(12, 12))
+        ok = rng.random((12, 12)) > 0.1
+        cls = D.levels(score, want, ok)
+        assert not cls[~ok].any()
+        _monotone(cls, score, ok)
 
 
-def test_a_tie_is_never_promoted():
-    s = np.r_[np.full(30, 5.0), np.arange(70) / 100.0].reshape(10, 10)
-    c = A.rank(s, np.ones((10, 10), bool))
-    assert (c == A.TOP10).sum() == 0 and (c >= A.TOP25).sum() == 0
+def test_levels_follow_the_physical_measure_where_the_order_allows():
+    score = -np.arange(100.0).reshape(10, 10)                    # row 0 lowest ground: floods first
+    want = np.zeros((10, 10))
+    want[:2], want[2:4] = D.FIRST, D.CAN
+    cls = D.levels(score, want, np.ones((10, 10), bool))
+    assert (cls[:2] == D.FIRST).all() and (cls[2:4] == D.CAN).all() and not cls[4:].any()
+    score[0, 0] = np.nan                                          # no score: no level
+    assert D.levels(score, want, np.ones((10, 10), bool))[0, 0] == D.NONE
+    assert not D.levels(np.zeros((10, 10)), want, np.ones((10, 10), bool)).any()    # a tie is never split
+
+
+def test_a_hilltop_shows_no_red(land, monkeypatch):
+    """No river or stream near a hill: its lowest ground still ranks first, but nothing reaches a level."""
+    def hill(bbox, terrain):
+        w = window(bbox, terrain)
+        H, WW = w["dem"].shape
+        r, c = np.ogrid[:H, :WW]
+        z = 1500.0 - 0.5 * np.hypot(r - H / 2, c - WW / 2)
+        return dict(w, dem=z, fill=z, upa=np.full(z.shape, 0.5), slope=np.full(z.shape, 20.0))
+    from validation import inputs as I
+    monkeypatch.setattr(D, "window", lambda bbox: hill(bbox, I.terrain))
+    for m in ("fluvial", "flash_flood", "pluvial", "waterlogging", "snowmelt_ice_jam", "ice_jam"):
+        o = A.by_elevation(BBOX, 30.0, module=m)
+        assert o["value"]["first_cells"] == 0 and (o["_cls"] != D.FIRST).all(), m
+
+
+def test_baseline_levels_keep_lower_ground_first(land):
+    o = A.by_elevation(BBOX, 30.0, module="pluvial")
+    g = o["_grid"]
+    from validation import inputs as I
+    _monotone(o["_cls"], -I.terrain(g)["elevation_m"], A.inside(g, BBOX))
+    assert [x["label"] for x in o["map"]["legend"]] == ["Floods first", "Can flood"]
+
+
+# Measured at Patna (25.6205 N, 85.17 E, 2 km2) on 11 Dec 2026.
+PATNA = {"wet_share": 0.42, "stream_upa_km2": 723490.4, "slope_deg": 1.14, "lowest_m": 41.5, "built_share": 0.20,
+         "relief_m": 20.2, "river_km": 0.0, "heavy_rain_days": 1.6, "snow_months": 0, "coldest_month_c": 16.4,
+         "osm_river_km": 0.0, "river_name": "Ganges", "coast_km": 449.17, "lake_km": None, "lake_reach_km": 22.7}
+
+
+def test_patna_fits_river_first_and_not_snowmelt_flash_or_ice_jam():
+    t = D.fits(PATNA)
+    assert not t["snowmelt_ice_jam"]["fits"] and not t["flash_flood"]["fits"] and not t["ice_jam"]["fits"]
+    assert not t["coastal"]["fits"] and not t["debris_flow_glof"]["fits"]
+    assert D.ranked(t) == ["fluvial", "waterlogging", "pluvial"]
+
+
+def test_a_missing_fact_is_never_evidence():
+    t = D.fits({})
+    assert not any(v["fits"] for v in t.values())
+    assert D.fits(dict(PATNA, osm_river_km=None))["fluvial"]["fits"]          # MERIT still finds the river
+
+
+def test_one_failed_source_never_fails_the_panel(land, monkeypatch):
+    def down(bbox):
+        raise RuntimeError("Overpass is down")
+    monkeypatch.setattr(D, "SOURCES", {"terrain": lambda bbox: {k: PLACE[k] for k in PLACE if k != "osm_river_km"},
+                                       "rivers": down})
+    st = {}
+
+    def staged(key, fn):
+        st[key] = stage(key, fn)
+        return st[key]
+    out = A.outputs(BBOX, MV, staged)
+    assert st["flood:relevance"]["status"] == "ok" and st["flood:relevance"]["value"]["facts"]["missing"] == ["rivers"]
+    assert out["fluvial"]["value"] is not None and out["fluvial"]["place"]["rank"] >= 1
+    monkeypatch.setattr(D, "SOURCES", {"all": down})                       # nothing known: nothing fits, nothing fails
+    out = A.outputs(BBOX, MV, stage)
+    assert all(o["value"] is None for o in out.values())
+    assert all(o.get("place") is None or not o["place"]["fits"] for o in out.values())
+
+
+def test_the_panel_ranks_merges_and_says_where(land):
+    out = A.outputs(BBOX, MV, stage)
+    ranks = {m: o["place"]["rank"] for m, o in out.items() if (o.get("place") or {}).get("rank")}
+    assert sorted(ranks.values()) == list(range(1, len(ranks) + 1)) and set(ranks) <= {m for m, o in out.items() if o["value"]}
+    assert all(out[m]["value"]["first_cells"] + out[m]["value"]["can_cells"] > 0 for m in ranks)
+    # snowmelt and ice jam ship the same method on the same cells: one map
+    assert "ice_jam" in out["snowmelt_ice_jam"]["same_map_as"] and "snowmelt_ice_jam" in out["ice_jam"]["same_map_as"]
+    for m in ranks:
+        assert out[m]["where"] is None or out[m]["where"].startswith(("Floods first: ", "Can flood: "))
+        assert not {"_cls", "_grid", "_px"} & set(out[m])
+
+
+def test_where_names_the_strip_between_the_river_and_a_road():
+    import shapely
+    g = G.box_grid(85.17, 25.62, 2000, 30)
+    H, W = g["shape"]
+    cls = np.zeros((H, W), np.uint8)
+    cls[-5:] = D.WATER                                            # the river along the south
+    cls[-9:-5] = D.FIRST
+    lon, lat = G.cell_lonlat(g)
+    bbox = (float(lon.min()), float(lat.min()), float(lon.max()), float(lat.max()))
+    from pyproj import Transformer
+    f = Transformer.from_crs(4326, g["crs"], always_xy=True).transform
+    x0, y0 = f(float(lon.min()), float(lat[-10, 0]))
+    x1, y1 = f(float(lon.max()), float(lat[-10, 0]))
+    roads = {"crs": g["crs"], "ways": [("Ganga Path", shapely.LineString([(x0, y0), (x1, y1)]))]}
+    assert D.where(cls, g, bbox, "Ganges", roads) == "Floods first: the strip between the Ganges and Ganga Path."
+    assert D.where(cls, g, bbox) == "Floods first: the strip along the river."
+    cls[cls == D.WATER] = D.NONE
+    assert D.where(cls, g, bbox) == "Floods first: the south side of the area."
+    assert D.where(np.zeros((H, W), np.uint8), g, bbox) is None
 
 
 def test_a_failed_stage_is_unavailable_never_a_value(land):
@@ -245,7 +365,7 @@ def test_stored_results_are_served_only_under_the_record_that_made_them(land):
 
 
 def test_the_pipeline_serves_the_areas_floods(land):
-    d = {**S.deps(), "flood_area": lambda bbox, mv, st: A.outputs(bbox, mv, st)}
+    d = {**S.deps(), "flood_area": lambda bbox, mv, st, roads: A.outputs(bbox, mv, st, roads=roads)}
     r, _ = S.run(deps=d)
     o = r["outputs"]["susceptibility"]
     assert o["fluvial"]["validation_status"] == "validated" and o["fluvial"]["spatial"] is True
@@ -329,8 +449,10 @@ def test_coastal_ships_the_tested_method(monkeypatch):
         return {"elevation_m": np.where(land, z, np.nan), "land": land}
     monkeypatch.setattr(I, "terrain", terrain)
     monkeypatch.setattr(I, "jrc", lambda g: np.zeros(g["shape"]))
+    monkeypatch.setattr(D, "want", lambda m, g, bbox: np.zeros(g["shape"]))
+    monkeypatch.setattr(D, "water", lambda g, bbox: (np.zeros(g["shape"], bool), False))
     o = A.coastal(BBOX)
-    assert o["value"]["kind"] == "ranking" and "GTSM" in o["method"] and o["event"]["level_m"] > 0
+    assert o["value"]["kind"] == "levels" and "GTSM" in o["method"] and o["event"]["level_m"] > 0
 
 
 def test_glof_volumes_and_scenario(monkeypatch):
@@ -351,6 +473,7 @@ def test_glof_volumes_and_scenario(monkeypatch):
     monkeypatch.setattr(I, "pixels", pixels)
     monkeypatch.setattr(I, "fabdem", lambda: Img())
     monkeypatch.setattr(A, "lakes", lambda: [k, none])
+    monkeypatch.setattr(D, "water", lambda g, bbox: (np.zeros(g["shape"], bool), False))
     o = A.glof((77.615, 33.615, 77.63, 33.625))
     assert o["value"]["lakes"] == 1 and o["value"]["cells"] > 0 and o["lakes_without_volume"] == ["N"]
     monkeypatch.setattr(A, "lakes", lambda: [none])
@@ -360,21 +483,21 @@ def test_glof_volumes_and_scenario(monkeypatch):
 
 def test_the_map_is_only_sent_with_a_passed_type():
     js = """
-import { floodRows, floodSummary } from './web/src/lib/flood.js'
+import { floodOptions, floodSummary } from './web/src/lib/flood.js'
 const rec = {type: 'fluvial', outcome: 'validated_baseline', n_events: 20, means: {candidate: .8, baseline: .82}, url: 'u', reason: 'r'}
-const ok = {value: {kind: 'ranking', cells: 64, cell_m: 250}, status: 'available', validation_status: 'validated_baseline',
-  record: rec, map: {png: 'x'}, data_sources: ['s'], method: 'm'}
-const out = floodRows({fluvial: ok, coastal: {...ok, validation_status: 'unvalidated'}, pluvial: {...ok, record: null},
+const place = {fits: true, strength: 1, rank: 1, facts: {}}
+const ok = {value: {kind: 'levels', cells: 64, cell_m: 250}, status: 'available', validation_status: 'validated_baseline',
+  record: rec, map: {png: 'x'}, data_sources: ['s'], method: 'm', place}
+const out = floodOptions({fluvial: ok, coastal: {...ok, validation_status: 'unvalidated'}, pluvial: {...ok, place: {...place, fits: false}},
+  waterlogging: {...ok, place: {...place, rank: undefined}},
   debris_flow_glof: {value: null, status: 'unavailable', validation_status: 'unavailable', reason: 'why', data_sources: ['none: x']},
   tsunami: {offered: false}})
-console.log(JSON.stringify([out.map((r) => [r.key, r.available, r.mapped, r.reason]), JSON.stringify(out), floodSummary({fluvial: ok})]))
+console.log(JSON.stringify([out.map((r) => r.key), JSON.stringify(out), floodSummary({fluvial: ok})]))
 """
     p = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, cwd=ROOT)
     assert p.returncode == 0, p.stderr
-    rows, text, summary = json.loads(p.stdout)
-    assert [r[:3] for r in rows] == [["fluvial", True, True], ["coastal", False, False], ["pluvial", False, False],
-                                     ["debris_flow_glof", False, False]]
-    assert rows[3][3] == "why" and "not a forecast" in summary
+    keys, text, summary = json.loads(p.stdout)
+    assert keys == ["fluvial"] and summary == "Main flood risk here: river."
     assert not any(w in text for w in ("0.82", "AUC", "\"u\""))                   # no record numbers or links
 
 
@@ -417,7 +540,7 @@ def test_waterlogging_ships_its_first_record_while_its_30m_record_is_unavailable
 def test_the_late_type_is_pending_until_change_is_over(land, monkeypatch):
     # Waterlogging is the late type (analysis/run.py).
     seen = []
-    d = {**S.deps(), "flood_area": lambda bbox, mv, st: A.outputs(bbox, mv, st)}
+    d = {**S.deps(), "flood_area": lambda bbox, mv, st, roads: A.outputs(bbox, mv, st, roads=roads)}
     r, _ = S.run(deps=d, progress=lambda e: seen.append(e))
     groups = [e["outputs"]["susceptibility"]["waterlogging"]["reason"] for e in seen if "susceptibility" in e.get("outputs", {})]
     assert groups[0] == "still being computed" and "look-up failed" in groups[-1]
@@ -458,6 +581,8 @@ def test_a_passed_part_b_record_moves_the_type_to_30m_and_ships_what_it_says(tmp
         seen.append(ty)
         return g, sc, np.ones(sc.shape, bool), -sc
     monkeypatch.setattr(VB, "area_score", area_score)
+    monkeypatch.setattr(D, "want", lambda m, g, bbox: np.zeros(g["shape"]))
+    monkeypatch.setattr(D, "water", lambda g, bbox: (np.zeros(g["shape"], bool), False))
     o = A.compute("fluvial", rec, BBOX)
     assert seen == ["fluvial"] and o["method"] == A.METHOD["fluvial_30mb_baseline"] and o["value"]["cell_m"] == 30.0
     assert A.compute("fluvial", dict(rec, ships="model"), BBOX)["method"] == A.METHOD["fluvial_30mb_model"]

@@ -2,8 +2,9 @@
 The shipped flood methods on a user's area (FLOOD_FINAL_PLAN.md step 4).
 
 A type is computed only when its signed record (results/<type>.json) passed, with exactly the method that passed:
-the candidate for `validated`, plain elevation for `validated_baseline`. The output is a ranking of the area's own
-cells, top 10 % / top 25 % / the rest. It isn't a probability, a depth or a forecast, and the rest isn't "safe".
+the candidate for `validated`, plain elevation for `validated_baseline`; and only when it fits the place
+(analysis/flood_display.py). Its score is shown as two levels, "Floods first" and "Can flood": cuts of the method's own
+order of cells, placed by a physical measure. It isn't a probability, a depth or a forecast.
 
 M6 is a scenario: where water would run if a lake in the GLOF v4.2 database failed. It covers the path length that
 was tested and nothing further.
@@ -23,23 +24,22 @@ import threading
 import numpy as np
 
 from analysis import contract as C
+from analysis import flood_display as D
 from analysis import flood_records as R
 from analysis.flood_context import SOURCES as X_SOURCES
 from validation import grid as G
 from validation import protocol as P
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "flood")
-MIN_CELLS = 10                  # below this "the top 10 %" is less than one cell
-REST, TOP25, TOP10 = 1, 2, 3    # map classes; 0 = no data
-COLOURS = {TOP10: (215, 48, 39, 190), TOP25: (253, 174, 97, 165), REST: (69, 117, 180, 70)}
-CORRIDOR = (215, 48, 39, 190)
+COLOURS = {D.FIRST: (215, 48, 39, 190), D.CAN: (253, 174, 97, 165), D.WATER: (49, 130, 189, 200)}
+LEGEND = {D.FIRST: "Floods first", D.CAN: "Can flood"}
 M6_PATH_CELLS = 535             # the longest path in the M6 test (Gya), 30 m cells
 M6_MARGIN_M = 1000.0            # the domain margin of the M6 test
-CELL = {"fluvial": 250.0, "flash_flood": 250.0, "snowmelt_ice_jam": 250.0, "coastal": 250.0, "pluvial": 30.0,
-        "waterlogging": 30.0}
+CELL = {"fluvial": 250.0, "flash_flood": 250.0, "snowmelt_ice_jam": 250.0, "ice_jam": 250.0, "coastal": 250.0,
+        "pluvial": 30.0, "waterlogging": 30.0}
 COAST_BOX_M = 20000.0           # the M5 test's box
 METHOD = {
-    "elevation": "Lower ground ranks higher (FABDEM elevation, {cell:.0f} m cells). No rain, river or drainage data is used, "
+    "elevation": "Lower ground floods sooner (FABDEM elevation, {cell:.0f} m cells). No rain, river or drainage data is used, "
                  "and it doesn't say whether this kind of flood can happen here.",
     "coastal": "Ground that connects to the sea below the area's highest sea level of 2005–2024 (GTSM, {level:.2f} m, "
                "{km:.0f} km away) ranks first, the lowest highest; other ground ranks below it.",
@@ -127,25 +127,8 @@ def inside(g, bbox):
     return (lon >= w) & (lon <= e) & (lat >= s) & (lat <= n)
 
 
-def rank(score, mask):
-    """Classes of the masked cells: TOP10, TOP25, REST; 0 where there's no score. Tied cells share the better class
-    only when all of them fit in it."""
-    s = np.asarray(score, np.float64)
-    ok = mask & np.isfinite(s)
-    n = int(ok.sum())
-    if n < MIN_CELLS:
-        raise Missing(f"only {n} cells of the area could be ranked, {MIN_CELLS} are needed")
-    v = s[ok]
-    if v.min() == v.max():
-        raise Missing("every cell of the area has the same value, so nothing can be ranked")
-    share = (n - np.searchsorted(np.sort(v), v, side="left")) / n        # cells at least this high, ties included
-    out = np.zeros(s.shape, np.uint8)
-    out[ok] = np.where(share <= 0.10, TOP10, np.where(share <= 0.25, TOP25, REST))
-    return out
-
-
-def picture(cls, g, bbox, colours=COLOURS, width=512) -> str:
-    """The classes as a Web Mercator PNG of the box (a data URI). No data is transparent."""
+def picture(cls, g, bbox, width=512):
+    """(the classes as a Web Mercator PNG of the box, a data URI; the classes per pixel). No data is transparent."""
     from PIL import Image
     from pyproj import Transformer
     w, s, e, n = bbox
@@ -161,23 +144,36 @@ def picture(cls, g, bbox, colours=COLOURS, width=512) -> str:
     k = np.zeros((H, W), np.uint8)
     k[ok] = cls[r[ok], c[ok]]
     rgba = np.zeros((H, W, 4), np.uint8)
-    for v, col in colours.items():
+    for v, col in COLOURS.items():
         rgba[k == v] = col
     buf = io.BytesIO()
     Image.fromarray(rgba).save(buf, format="PNG", optimize=True)
-    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), k
 
 
-def ranking(score, g, bbox, keep, cell_m, method, sources, **extra) -> dict:
+def drawn(cls, g, bbox, river) -> dict:
+    """The map of a type: its levels and the water already there, with a legend in plain words."""
+    png, px = picture(cls, g, bbox)
+    legend = [{"label": LEGEND[v], "rgba": COLOURS[v]} for v in (D.FIRST, D.CAN)]
+    if (cls == D.WATER).any():
+        legend.append({"label": "River" if river else "Water", "rgba": COLOURS[D.WATER]})
+    return {"map": {"bbox": list(bbox), "png": png, "legend": legend}, "_cls": cls, "_grid": g, "_px": px}
+
+
+def ranking(module, score, g, bbox, keep, cell_m, method, sources, **extra) -> dict:
+    """The method's own score on the area as levels (analysis/flood_display.py), permanent water drawn as water."""
     mask = inside(g, bbox)
-    cls = rank(score, mask & keep)
-    n = int((cls > 0).sum())
-    return {"value": {"kind": "ranking", "cells": n, "cell_m": cell_m, "top10_cells": int((cls == TOP10).sum()),
-                      "top25_cells": int((cls >= TOP25).sum())},
+    ok = mask & keep & np.isfinite(np.asarray(score, np.float64))
+    if not ok.any():
+        raise Missing("no cell of the area has every input")
+    cls = D.levels(score, D.want(module, g, bbox), ok)
+    wet, river = D.water(g, bbox)
+    cls[mask & wet & ~ok] = D.WATER
+    n = int(ok.sum())
+    return {"value": {"kind": "levels", "cells": n, "cell_m": cell_m, "first_cells": int((cls == D.FIRST).sum()),
+                      "can_cells": int((cls == D.CAN).sum())},
             "observed": n / max(1, int(mask.sum())), "method": method, "sources": sources,
-            "map": {"bbox": list(bbox), "png": picture(cls, g, bbox), "legend": [
-                {"label": "top 10 %", "rgba": COLOURS[TOP10]}, {"label": "top 25 %", "rgba": COLOURS[TOP25]},
-                {"label": "rest of the area", "rgba": COLOURS[REST]}]}, **extra}
+            **drawn(cls, g, bbox, river), **extra}
 
 
 def dry_land(g, land):
@@ -195,10 +191,10 @@ def terrain(bbox, cell_m):
     return g, t, dry_land(g, np.asarray(t["land"], bool))
 
 
-def by_elevation(bbox, cell_m, shared=None) -> dict:
+def by_elevation(bbox, cell_m, shared=None, module="fluvial") -> dict:
     from validation.methods.common import baseline
     g, t, keep = (shared or terrain)(bbox, cell_m)
-    return ranking(baseline(t), g, bbox, keep, cell_m, METHOD["elevation"].format(cell=cell_m),
+    return ranking(module, baseline(t), g, bbox, keep, cell_m, METHOD["elevation"].format(cell=cell_m),
                    ["FABDEM v1-2 elevation", "MERIT Hydro land mask", "JRC Global Surface Water 1.4"])
 
 
@@ -231,7 +227,7 @@ def coastal(bbox) -> dict:
         raise NotApplicable("there is no sea within the 20 km box around the area")
     lv = sea_level(lon, lat)
     sc = M.candidate({"elevation_m": t["elevation_m"], "land": land, "water_level_m": lv["level_m"]})
-    return ranking(sc, g, bbox, dry_land(g, land), CELL["coastal"],
+    return ranking("coastal", sc, g, bbox, dry_land(g, land), CELL["coastal"],
                    METHOD["coastal"].format(level=lv["level_m"], km=lv["km"]),
                    ["FABDEM v1-2 elevation", "MERIT Hydro land mask", "JRC Global Surface Water 1.4",
                     "GTSM v3 ERA5 reanalysis, daily maximum total water level 2005–2024 (Copernicus CDS)"],
@@ -302,7 +298,7 @@ def waterlogging(bbox) -> dict:
     j = a["jrc_pct"]
     keep = np.isfinite(j) & (np.nan_to_num(j, nan=100.0) < P.JRC_PERMANENT_PCT)
     ev = a["event"]
-    return ranking(a["score"], g, bbox, keep, CELL["waterlogging"],
+    return ranking("waterlogging", a["score"], g, bbox, keep, CELL["waterlogging"],
                    METHOD["waterlogging"].format(y0=ev["years"][0], date=ev["date"], mm=ev["mm"]),
                    ["frozen round-3 model anc_elev_lgbm_wl", "Copernicus DEM GLO-30", "HydroSHEDS", "JRC Global Surface Water 1.4",
                     "Sentinel-1", "Sentinel-2", "ESA WorldCover", "GHSL", "SoilGrids", "CHIRPS", "IMERG V07", "ERA5-Land",
@@ -397,13 +393,13 @@ def glof(bbox) -> dict:
         raise NotApplicable("no corridor from a lake in the GLOF v4.2 database reaches the area within the path "
                             "length the method covers")
     a = inside(gb, bbox)
-    cls = (total & a).astype(np.uint8)
-    return {"value": {"kind": "scenario", "lakes": len(hit), "cells": int(cls.sum()), "cell_m": 30.0},
+    cls = np.where(total & a, D.FIRST, D.NONE).astype(np.uint8)
+    wet, river = D.water(gb, bbox)
+    cls[a & wet & ~total] = D.WATER
+    return {"value": {"kind": "scenario", "lakes": len(hit), "cells": int((cls == D.FIRST).sum()), "cell_m": 30.0},
             "observed": 1.0, "method": METHOD["debris_flow_glof"], "lakes": hit,
             "lakes_without_volume": sorted(set(unknown)),
-            "sources": ["GLOF database v4.2 (CC BY 4.0)", "FABDEM v1-2 elevation"],
-            "map": {"bbox": list(bbox), "png": picture(cls, gb, bbox, {1: CORRIDOR}),
-                    "legend": [{"label": "water would run here if the lake failed", "rgba": CORRIDOR}]}}
+            "sources": ["GLOF database v4.2 (CC BY 4.0)", "FABDEM v1-2 elevation"], **drawn(cls, gb, bbox, river)}
 
 
 def river_v2(bbox) -> dict:
@@ -413,7 +409,7 @@ def river_v2(bbox) -> dict:
         g, sc, ok = V2.area_score("fluvial", bbox)
     except V2.Missing as ex:
         raise Missing(str(ex)) from ex
-    return ranking(sc, g, bbox, ok, CELL["fluvial"], METHOD["fluvial_v2"],
+    return ranking("fluvial", sc, g, bbox, ok, CELL["fluvial"], METHOD["fluvial_v2"],
                    ["frozen v2 river model (validation/v2/models/fluvial.npz)", "FABDEM v1-2 elevation", "MERIT Hydro",
                     "JRC Global Surface Water 1.4", "SoilGrids 2.0 clay", "Dynamic World V1"])
 
@@ -426,7 +422,7 @@ def snowmelt_v21(bbox) -> dict:
         g, sc, ok = V21.area_score("snowmelt", bbox)
     except V21.Missing as ex:
         raise Missing(str(ex)) from ex
-    return ranking(sc, g, bbox, ok, CELL["snowmelt_ice_jam"], METHOD["snowmelt_v21"],
+    return ranking("snowmelt_ice_jam", sc, g, bbox, ok, CELL["snowmelt_ice_jam"], METHOD["snowmelt_v21"],
                    ["frozen v2.1 snowmelt model (validation/v21/models/snowmelt.npz)", "FABDEM v1-2 elevation",
                     "MERIT Hydro", "HydroSHEDS", "JRC Global Surface Water 1.4", "SoilGrids 2.0 clay", "GHSL GHS-BUILT-S",
                     "ERA5-Land"])
@@ -441,7 +437,7 @@ def rain_30m(bbox) -> dict:
         g, sc, ok = V30.area_score("pluvial", bbox)
     except V30.Missing as ex:
         raise Missing(str(ex)) from ex
-    return ranking(sc, g, bbox, ok, CELL["pluvial"], METHOD["pluvial_30m"],
+    return ranking("pluvial", sc, g, bbox, ok, CELL["pluvial"], METHOD["pluvial_30m"],
                    ["frozen 30 m rain model (validation/v30m/models/pluvial.npz)", "FABDEM v1-2 elevation", "MERIT Hydro",
                     "JRC Global Surface Water", "SoilGrids clay", "GHSL built-up"])
 
@@ -481,7 +477,7 @@ def part_b(module, bbox, ship) -> dict:
         if module == "coastal" and not sea_near(bbox):
             raise NotApplicable("there is no sea within the 8 km window around the area") from ex
         raise Missing(str(ex)) from ex
-    return ranking(sc if ship == "model" else base, g, bbox, ok, 30.0, METHOD[f"{module}_30mb_{ship}"],
+    return ranking(module, sc if ship == "model" else base, g, bbox, ok, 30.0, METHOD[f"{module}_30mb_{ship}"],
                    SOURCES_30MB[module] if ship == "model" else SOURCES_30MB[f"{module}_baseline"])
 
 
@@ -494,7 +490,7 @@ def compute(module, rec, bbox, shared=None) -> dict:
     if R.is_v30mb(rec):
         return part_b(module, bbox, R.ships(rec))
     if R.ships(rec) == "baseline":
-        return by_elevation(bbox, CELL[module], shared)
+        return by_elevation(bbox, CELL[module], shared, module)
     if module not in CANDIDATE:
         raise Missing("the method that passed is not in the app")
     return CANDIDATE[module](bbox)
@@ -506,19 +502,30 @@ def context(module, bbox, terrain_250):
     return X.dam(bbox) if module == "embankment_dam_breach" else X.tsunami(bbox, terrain_250)
 
 
-def outputs(bbox, mv, stage, root=None) -> dict:
-    """Every flood type of one area. `stage(key, fn, *args)` runs a step with its time limit and records it."""
+def outputs(bbox, mv, stage, root=None, roads=None) -> dict:
+    """Every flood type of one area. `stage(key, fn, *args)` runs a step with its time limit and records it. `roads`:
+    the area's named roads, for saying where it floods first (flood_display.where)."""
     out = R.outputs(mv, root)
-    cache = {}
+    pl = stage("flood:relevance", lambda: D.relevance(bbox))
+    place = pl["value"]["types"] if pl["status"] == "ok" else None
+    facts = pl["value"]["facts"] if place else {}
+    cache, shown = {}, {}
 
     def shared(b, cell):
         if cell not in cache:
             cache[cell] = terrain(b, cell)
         return cache[cell]
-    for fid, t in C.FLOOD_TAXONOMY.items():
-        m = t["module"]
+    for m, first in list(out.items()):
         rec = R.load(R.record_name(m), root)
         if m in R.CONTEXT or rec is None or rec["outcome"] not in (R.VALIDATED, R.BASELINE):
+            continue
+        base = dict(flood_type=first["flood_type"], tier=None, offered=True, record=R.summary(rec, root))
+        fit = place[m] if place else None
+        if fit is None or not fit["fits"]:
+            out[m] = C.absent("not_applicable" if fit else "unavailable",
+                              reason="it doesn't fit this place" if fit else "the place could not be checked",
+                              validation_status=R.UNAVAILABLE, data_sources=["none: no score is computed for this area"],
+                              model_version=mv, spatial=False, place=fit, **base)
             continue
 
         def work(m=m, rec=rec):
@@ -527,7 +534,6 @@ def outputs(bbox, mv, stage, root=None) -> dict:
             except (Missing, NotApplicable) as ex:
                 return {"absent": "not_applicable" if isinstance(ex, NotApplicable) else "unavailable", "reason": str(ex)}
         o = stage(f"flood:{m}", work)
-        base = dict(flood_type=fid, tier=None, offered=True, record=R.summary(rec, root))
         v = o["value"] if o["status"] == "ok" else None
         if v is None or "absent" in v:
             why = v["reason"] if v else ("an input took too long to read" if o["status"] == "timeout"
@@ -535,12 +541,21 @@ def outputs(bbox, mv, stage, root=None) -> dict:
                                          else "an input could not be read")
             out[m] = C.absent(v["absent"] if v else "unavailable", reason=why, validation_status=R.UNAVAILABLE,
                               data_sources=["none: no score is computed for this area"], model_version=mv,
-                              spatial=False, **base)
+                              spatial=False, place=fit, **base)
             continue
         extra = {k: v[k] for k in ("method", "map", "event", "lakes", "lakes_without_volume") if k in v}
         out[m] = C.output(v["value"], validation_status=rec["outcome"],
                           coverage=C.coverage(min(1.0, v["observed"]), "share of the area's cells that could be ranked"),
-                          data_sources=v["sources"], model_version=mv, spatial=True, **extra, **base)
+                          data_sources=v["sources"], model_version=mv, spatial=True, place=dict(fit), **extra, **base)
+        shown[m] = v
+    # the panel: the strongest evidence first, of the types whose map marks some ground; where each floods first;
+    # maps that agree are one option
+    order = [m for m in D.ranked(place or {}) if m in shown and np.isin(shown[m]["_cls"], (D.FIRST, D.CAN)).any()]
+    for i, m in enumerate(order):
+        v = shown[m]
+        out[m]["place"]["rank"] = i + 1
+        out[m]["where"] = D.where(v["_cls"], v["_grid"], bbox, facts.get("river_name"), roads)
+        out[m]["same_map_as"] = [x for x in order if x != m and D.same_map(v["_px"], shown[x]["_px"])]
     for m in R.CONTEXT:        # one stage each: the dam note's OpenStreetMap look-up can fail on its own
         o = stage(f"flood:context:{m}", lambda m=m: context(m, bbox, lambda b: shared(b, 250.0)))
         if o["status"] == "ok":

@@ -96,9 +96,9 @@ def _default_deps():
         from analysis.flood_area import prefetch
         prefetch(bbox, reads=reads)
 
-    def flood_area(bbox, mv, stage):
+    def flood_area(bbox, mv, stage, roads=None):
         from analysis.flood_area import outputs
-        return outputs(bbox, mv, stage)
+        return outputs(bbox, mv, stage, roads=roads)
 
     def fetch_cause_counts(layer, transform, shape, window, cloud_cover_threshold):
         from analysis.observability import fetch_cause_counts as f
@@ -289,7 +289,7 @@ def _background(fn, *args):
 
 # ── the run ─────────────────────────────────────────────────────────────
 
-def _flood_runner(bbox, mv, stage, emit, flood_provider):
+def _flood_runner(bbox, mv, stage, emit, flood_provider, roads=None):
     """Step 4, the flood types: what each signed record says; where it passed, the method that passed, run on the
     area. M3's reads (started with the road layer) take minutes, so it's collected last; the rest is served first."""
     def run():
@@ -306,9 +306,9 @@ def _flood_runner(bbox, mv, stage, emit, flood_provider):
             if key not in done:
                 done[key] = stage(key, fn, timeout_key=key if late else "flood")
             return done[key]
-        emit({"outputs": {"susceptibility": flood_provider(bbox, mv, flood_stage)}})
+        emit({"outputs": {"susceptibility": flood_provider(bbox, mv, flood_stage, roads)}})
         late_ok = True
-        hz = flood_provider(bbox, mv, flood_stage)
+        hz = flood_provider(bbox, mv, flood_stage, roads)
         emit({"outputs": {"susceptibility": hz}})
         return hz
     return run
@@ -370,7 +370,8 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     # waiting on Earth Engine, so they run beside the chain below (after the road layer, the memory peak).
     epochs = change_epochs(window)
     change_result = _background(stage, "change", deps["run_change"], layer, epochs)
-    flood_result = _background(_flood_runner(bbox, mv, stage, emit, flood_provider))
+    roads = {"crs": layer.crs, "ways": [(w.name, w.line) for w in layer.ways if w.name]}
+    flood_result = _background(_flood_runner(bbox, mv, stage, emit, flood_provider, roads))
     as_of = datetime.now(timezone.utc).date()      # the run's date (UTC)
     years = [as_of.year - 5, as_of.year]
     if annual_provider:

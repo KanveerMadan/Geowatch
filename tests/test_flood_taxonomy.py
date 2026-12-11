@@ -11,9 +11,9 @@ MV = C.model_version({"producer": "abc"}, commit={"commit": "deadbeef", "dirty":
 def test_every_type_is_an_unavailable_output_until_it_has_a_record(tmp_path):
     hz = H.hazard_outputs(MV, str(tmp_path))
     assert list(C.FLOOD_TAXONOMY) == ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M11"]
-    assert set(hz) == {t["module"] for t in C.FLOOD_TAXONOMY.values()} and len(hz) == 9
+    assert set(hz) == {t["module"] for t in C.FLOOD_TAXONOMY.values()} | {"ice_jam"} and len(hz) == 10
     assert not {"compound", "groundwater"} & set(hz)
-    assert C.check_result({"model_version": MV, "outputs": {"susceptibility": hz}}) == 9
+    assert C.check_result({"model_version": MV, "outputs": {"susceptibility": hz}}) == 10
     for m, o in hz.items():
         assert o["value"] is None and o["tier"] is None, m
         assert o["validation_status"] == "unavailable", m

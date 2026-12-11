@@ -133,6 +133,7 @@ class Way:
     nodes: list
     line: LineString            # UTM, NOT clipped (topology needs the whole way)
     clipped: object             # UTM, clipped to the AOI (LineString/MultiLineString/empty)
+    name: str | None = None
 
     @property
     def length_m(self) -> float:
@@ -362,7 +363,7 @@ def build_road_layer(name: str, bbox, *, highways: dict, footprints_4326: list,
         tags = el.get("tags", {})
         ways.append(Way(id=el["id"], highway=tags.get("highway", ""),
                         surface=tags.get("surface"), nodes=list(el.get("nodes", [])),
-                        line=line, clipped=line.intersection(aoi)))
+                        line=line, clipped=line.intersection(aoi), name=tags.get("name:en") or tags.get("name")))
 
     fps = []
     for p in footprints_4326:

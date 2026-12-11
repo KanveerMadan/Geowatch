@@ -33,7 +33,7 @@ def test_chain_order_is_all_present(run):
     o = result["outputs"]
     assert set(o) == {"fractions", "observability", "estimate_quality", "osm_coverage",
                       "susceptibility", "change", "aggregation"}
-    assert set(o["susceptibility"]) == {t["module"] for t in C.FLOOD_TAXONOMY.values()}
+    assert set(o["susceptibility"]) == {t["module"] for t in C.FLOOD_TAXONOMY.values()} | {"ice_jam"}
 
 
 def test_osm_coverage_for_an_aoi_outside_the_reference_set(run):
