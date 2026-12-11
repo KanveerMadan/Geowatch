@@ -264,26 +264,35 @@ def _take(key, fn, *args):
     return box["value"]
 
 
-def prefetch(bbox, root=None, reads=("imerg", "waterlogging")):
-    """Start the slow reads of the shipped types in the background: flash's IMERG record (one request) and M3's
-    inputs (arrays, so the run starts them after its memory peak). Their stages for the same area wait for them."""
+def prefetch(bbox, root=None, reads=("imerg", "waterlogging_rain", "waterlogging")):
+    """Start the slow reads of the shipped types in the background: flash's IMERG record (one request), M3's rain
+    reads (Earth Engine time, little memory) and the rest of M3's inputs (arrays, so the run starts them after its
+    memory peak). Their stages for the same area wait for them."""
     from susceptibility import waterlogging_r3 as W
     from validation.v30mb import statics
     w, s, e, n = bbox
     lon, lat = (w + e) / 2, (s + n) / 2
     rec = R.load("waterlogging", root)
-    if "waterlogging" in reads and rec is not None and rec["outcome"] == R.VALIDATED:
-        _start(("waterlogging", tuple(bbox)), W.area_score, lon, lat)
+    if rec is not None and rec["outcome"] == R.VALIDATED:
+        if "waterlogging_rain" in reads:
+            _start(("waterlogging_rain", tuple(bbox)), W.rain_reads, lon, lat)
+        if "waterlogging" in reads:
+            _start(("waterlogging", tuple(bbox)), _m3, bbox)
     rec = R.load("flash_flood", root)
     if "imerg" in reads and rec is not None and rec["outcome"] in (R.VALIDATED, R.BASELINE) and R.is_v30mb(rec) \
             and R.ships(rec) == "model":
         _start(("imerg", tuple(bbox)), statics.imerg_point, lon, lat)
 
 
-def _scored(bbox):
+def _m3(bbox):
     from susceptibility import waterlogging_r3 as W
     w, s, e, n = bbox
-    return _take(("waterlogging", tuple(bbox)), W.area_score, (w + e) / 2, (s + n) / 2)
+    lon, lat = (w + e) / 2, (s + n) / 2
+    return W.area_score(lon, lat, rain=lambda: _take(("waterlogging_rain", tuple(bbox)), W.rain_reads, lon, lat))
+
+
+def _scored(bbox):
+    return _take(("waterlogging", tuple(bbox)), _m3, bbox)
 
 
 def waterlogging(bbox) -> dict:

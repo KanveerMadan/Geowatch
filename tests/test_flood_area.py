@@ -41,7 +41,7 @@ def land(monkeypatch):
         return {"elevation_m": z, "hand_m": z, "upa_km2": z + 1, "land": np.ones((H, WW), bool)}
     monkeypatch.setattr(I, "terrain", terrain)
     monkeypatch.setattr(I, "jrc", lambda g: np.zeros(g["shape"]))
-    monkeypatch.setattr(W, "area_score", lambda *a: (_ for _ in ()).throw(W.Missing("the OpenStreetMap look-up failed (canals)")))
+    monkeypatch.setattr(W, "area_score", lambda *a, **k: (_ for _ in ()).throw(W.Missing("the OpenStreetMap look-up failed (canals)")))
     monkeypatch.setattr(A, "lakes", lambda: [])
     from validation import grid as G
     from validation.v2 import area as V2
@@ -260,6 +260,21 @@ def test_a_hilltop_shows_no_red(land, monkeypatch):
     for m in ("fluvial", "flash_flood", "pluvial", "waterlogging", "snowmelt_ice_jam", "ice_jam"):
         o = A.by_elevation(BBOX, 30.0, module=m)
         assert o["value"]["first_cells"] == 0 and (o["_cls"] != D.FIRST).all(), m
+
+
+def test_a_coarse_cell_takes_the_highest_level_in_it(land, monkeypatch):
+    """At 250 m a cell's centre misses a 30 m river strip in a steep valley; the cells holding it still flood first."""
+    def gorge(bbox, terrain):
+        w = window(bbox, terrain)
+        H, WW = w["dem"].shape
+        z = 3.0 * np.abs(np.arange(H) - (H // 2 + 10))[:, None] + np.zeros((1, WW))
+        return dict(w, dem=z, fill=z)
+    from validation import inputs as I
+    monkeypatch.setattr(D, "window", lambda bbox: gorge(bbox, I.terrain))
+    w, s, e, n = BBOX
+    g = G.box_grid((w + e) / 2, (s + n) / 2, 2000, 250)
+    lv = D.want("snowmelt_ice_jam", g, BBOX)
+    assert (lv == D.FIRST).any(axis=1).sum() == 1 and (lv == D.FIRST).sum() == g["shape"][1]
 
 
 def test_baseline_levels_keep_lower_ground_first(land):
@@ -504,15 +519,17 @@ console.log(JSON.stringify([out.map((r) => r.key), JSON.stringify(out), floodSum
 def test_reads_started_early_are_used_once_and_their_failure_is_kept(monkeypatch):
     calls = []
 
-    def score(*a):
-        calls.append(a)
+    def score(lon, lat, rain=None):
+        calls.append(rain())
         raise W.Missing("input not available here: x")
     monkeypatch.setattr(W, "area_score", score)
+    monkeypatch.setattr(W, "rain_reads", lambda lon, lat: ({"date": "2020-09-29"}, "rain layers"))
     monkeypatch.setattr(statics, "imerg_point", lambda lon, lat: 12.5)
     A.prefetch(BBOX)
     with pytest.raises(A.Missing, match="input not available here: x"):
         A.waterlogging(BBOX)
-    assert len(calls) == 1 and ("waterlogging", tuple(BBOX)) not in A._STARTED
+    assert calls == [({"date": "2020-09-29"}, "rain layers")]
+    assert not {("waterlogging", tuple(BBOX)), ("waterlogging_rain", tuple(BBOX))} & set(A._STARTED)
     assert A._take(("imerg", tuple(BBOX)), lambda *a: 1 / 0, 0, 0) == 12.5
     with pytest.raises(A.Missing):
         A.waterlogging(BBOX)
@@ -520,7 +537,8 @@ def test_reads_started_early_are_used_once_and_their_failure_is_kept(monkeypatch
 
 
 def test_no_reads_start_without_a_passed_record(tmp_path, monkeypatch):
-    monkeypatch.setattr(W, "area_score", lambda *a: 1 / 0)
+    monkeypatch.setattr(W, "area_score", lambda *a, **k: 1 / 0)
+    monkeypatch.setattr(W, "rain_reads", lambda *a: 1 / 0)
     A.prefetch(BBOX, str(tmp_path))
     assert not any(k[1] == tuple(BBOX) for k in A._STARTED)
 

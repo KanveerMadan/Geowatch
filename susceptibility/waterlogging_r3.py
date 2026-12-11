@@ -352,8 +352,8 @@ def box(lon, lat):
     return utm_grid((round(lon - dlon, 6), round(lat - dlat, 6), round(lon + dlon, 6), round(lat + dlat, 6)))
 
 
-def features(t, shape, crs, event: str) -> dict:
-    """{feature: array on the box grid}, for the event date (YYYY-MM-DD)."""
+def features(t, shape, crs, event: str, rain=None) -> dict:
+    """{feature: array on the box grid}, for the event date (YYYY-MM-DD). `rain`: rain_reads' layers, if read."""
     import ee
     from affine import Affine
     from scipy.ndimage import distance_transform_edt
@@ -389,7 +389,8 @@ def features(t, shape, crs, event: str) -> dict:
     # the slow look-ups run side by side: OpenStreetMap (two at a time, as everywhere in the app) and the rain layers
     pad = 0.02
     pool, net = ThreadPoolExecutor(1), ThreadPoolExecutor(2)
-    rain_f = pool.submit(fetch_hydro_rasters, ll, t, shape, crs, d.year, rainfall=True, water_history=False)
+    rain_f = pool.submit(lambda: rain if rain is not None else
+                         fetch_hydro_rasters(ll, t, shape, crs, d.year, rainfall=True, water_history=False))
     can_f = net.submit(osm, CANAL_CLAUSE, (ll[0] - pad, ll[1] - pad, ll[2] + pad, ll[3] + pad), "canals")
     wat_f = [net.submit(osm, c, ext, f"water_{n}") for n, c in WATER_CLAUSES.items()]
     pool.shutdown(wait=False)
@@ -448,10 +449,21 @@ def features(t, shape, crs, event: str) -> dict:
     return {f: np.asarray(v, np.float32) for f, v in out.items()}       # round 3's tables are float32
 
 
-def area_score(lon, lat, today=None) -> dict:
+def rain_reads(lon, lat, today=None):
+    """(the wettest days, the rain layers for them): minutes of Earth Engine time and little memory."""
+    from susceptibility.hydro_rasters import fetch_hydro_rasters, grid_lonlat_bounds
     ev = wettest_3_days(lon, lat, today)
     t, shape, crs = box(lon, lat)
-    f = features(t, shape, crs, ev["date"])
+    year = dt.date.fromisoformat(ev["date"]).year
+    return ev, fetch_hydro_rasters(grid_lonlat_bounds(t, shape, crs), t, shape, crs, year, rainfall=True,
+                                   water_history=False)
+
+
+def area_score(lon, lat, today=None, rain=None) -> dict:
+    """`rain`: a callable giving rain_reads(lon, lat, today), when a run has started those reads earlier."""
+    ev, r = rain() if rain else (wettest_3_days(lon, lat, today), None)
+    t, shape, crs = box(lon, lat)
+    f = features(t, shape, crs, ev["date"], rain=r)
     s = score(f, load_model()).reshape(shape)
     return {"score": s, "grid": {"crs": crs, "transform": list(t)[:6], "shape": list(shape)},
             "jrc_pct": f["jrc_occurrence"], "event": ev}

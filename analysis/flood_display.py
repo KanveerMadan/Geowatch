@@ -413,10 +413,29 @@ def on_grid(a, src, g):
     return out
 
 
+def _highest_within(a, src, g):
+    """Per cell of grid `g`, the highest value of `a` among the `src` cells whose centres fall in it (NaN if none)."""
+    from pyproj import Transformer
+    lon, lat = G.cell_lonlat(src)
+    x, y = Transformer.from_crs(4326, g["crs"], always_xy=True).transform(lon, lat)
+    t = g["transform"]
+    c, r = np.floor((x - t[2]) / t[0]).astype(int), np.floor((y - t[5]) / t[4]).astype(int)
+    H, W = g["shape"]
+    v = np.asarray(a, np.float64)
+    ok = (r >= 0) & (r < H) & (c >= 0) & (c < W) & np.isfinite(v)
+    out = np.full(H * W, np.nan)
+    np.fmax.at(out, (r * W + c)[ok], v[ok])
+    return out.reshape(H, W)
+
+
 def want(module, g, bbox):
     """The physical level of every cell of grid `g` for one type."""
     w = window(bbox)
-    return on_grid(_measure(module, w), w["grid"], g)
+    m = _measure(module, w)
+    if g["transform"][0] >= 2 * w["grid"]["transform"][0]:
+        # a 250 m cell's centre almost never lands on a narrow river strip: the cell takes the highest level in it
+        return _highest_within(m, w["grid"], g)
+    return on_grid(m, w["grid"], g)
 
 
 def water(g, bbox):

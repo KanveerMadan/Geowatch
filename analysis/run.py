@@ -364,8 +364,8 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     ee = stage("ee_init", deps["init_ee"], timeout_key="context")
     if ee["status"] != "ok":
         raise RuntimeError(f"satellite archive {ee['status']}: {ee.get('error')}")
-    if flood_prefetch:          # flash's IMERG record is one request of a minute or two, and needs only the area
-        flood_prefetch(bbox, ("imerg",))
+    if flood_prefetch:          # flash's IMERG record and M3's rain reads: minutes of Earth Engine time, little memory
+        flood_prefetch(bbox, ("imerg", "waterlogging_rain"))
 
     # 1. item 19: the vector layer. Everything downstream reads it.
     lo = stage("road_layer", deps["load_layer"], name, tuple(bbox))
