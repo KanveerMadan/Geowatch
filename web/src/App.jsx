@@ -20,7 +20,7 @@ import DrawTool from './components/DrawTool.jsx'
 import AreaStatus from './components/AreaStatus.jsx'
 import GroundPanel from './components/GroundPanel.jsx'
 import FloodPanel from './components/FloodPanel.jsx'
-import { floodRows } from './lib/flood.js'
+import { floodOptions } from './lib/flood.js'
 import AnnualChange, { defaultPair } from './components/AnnualChange.jsx'
 import ChangePanel from './components/ChangePanel.jsx'
 import ChangeHistory from './components/ChangeHistory.jsx'
@@ -339,12 +339,12 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, cellsShown, features, tilted])
 
-  // Floods: the chosen type's picture, the first mapped one by default.
-  const floodMaps = useMemo(() => floodRows(outputs.susceptibility).filter((r) => r.mapped), [outputs.susceptibility])
+  // Floods: the chosen option's picture, the main risk by default.
+  const floodMaps = useMemo(() => floodOptions(outputs.susceptibility).slice(0, 3), [outputs.susceptibility])
   const floodType = floodChoice ?? floodMaps[0]?.key ?? null
   useEffect(() => {
     if (!map) return
-    setFloodPicture(map, tab === 'flood' ? floodMaps.find((r) => r.key === floodType)?.map ?? null : null)
+    setFloodPicture(map, tab === 'flood' ? floodMaps.find((r) => r.keys.includes(floodType))?.map ?? null : null)
   }, [map, tab, floodMaps, floodType])
   useEffect(() => setFloodType(null), [bbox])
 

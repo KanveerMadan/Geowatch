@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { AnimatePresence, motion as m, useReducedMotion } from 'motion/react'
 import { motion } from '../design/tokens.js'
-import { trustOf } from '../lib/contract.js'
+import { HIDDEN_LABELS, trustOf } from '../lib/contract.js'
 
 /** The one trust badge. Hover, focus or tap opens a plain sentence; a
  *  validated output adds its scope note. */
@@ -10,6 +10,7 @@ export default function TrustBadge({ of, compact = false }) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const reduce = useReducedMotion()
+  if (HIDDEN_LABELS.includes(t.key)) return null
   return (
     <span className="trust-wrap" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button

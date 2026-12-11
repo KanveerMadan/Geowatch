@@ -17,6 +17,7 @@ const S = await lib('stages.js')
 const F = await lib('flood.js')
 const CH = await lib('change.js')
 const O = await lib('overlay.js')
+const N = await lib('notes.js')
 
 let n = 0
 const test = (name, fn) => { fn(); n += 1 }
@@ -59,7 +60,7 @@ test('a measured zero is 0.0%; absent is never a number', () => {
     assert.ok(!/\d/.test(f.display), `${st} rendered as ${f.display}`)
   }
   assert.equal(C.fmtFraction(undefined).measured, false)
-  assert.equal(C.fmtFraction(null).display, 'Not measured')
+  assert.equal(C.fmtFraction(null).display, 'Not yet measured')
 })
 test('a measured share too small for the precision shown is never a zero', () => {
   assert.equal(C.fmtFraction(out(0.0002)).display, '<0.1%')
@@ -208,49 +209,66 @@ test('a box opened from a link is never called "Drawn area"', () => {
   assert.equal(p.region, '1.311° S, 36.785° E')
 })
 
-// ── Flood tab: records only (FLOOD_FINAL_PLAN.md) ──
+// ── Flood tab: one headline, up to two options (analysis/flood_display.py) ──
 const gone = (reason, extra = {}) => out(null, 'unavailable', 'unavailable', { reason, ...extra })
+const map = (png) => ({ png, legend: [{ label: 'Floods first', rgba: [1, 2, 3, 4] }] })
+const fits = (rank, extra = {}) => out({ kind: 'levels', cells: 10, cell_m: 30 }, 'available', 'validated',
+  { record: { outcome: 'validated' }, place: { fits: true, strength: 1 - rank / 10, rank, facts: { river_km: 0.2 } },
+    map: map(`p${rank}`), offered: true, where: `Floods first: place ${rank}.`, ...extra })
 const hz = {
-  fluvial: gone('validation in progress'), coastal: gone('mean AUC 0.62, bar 0.70'),
-  waterlogging: out({ kind: 'ranking', cells: 10, cell_m: 30, top10_cells: 1 }, 'available', 'validated_baseline', { record: { outcome: 'validated_baseline' } }),
+  fluvial: fits(1, { same_map_as: [] }), pluvial: fits(3), waterlogging: fits(2),
+  snowmelt_ice_jam: fits(4, { same_map_as: ['ice_jam'] }), ice_jam: fits(5, { same_map_as: ['snowmelt_ice_jam'] }),
+  flash_flood: out(null, 'not_applicable', 'unavailable', { reason: "it doesn't fit this place", offered: true,
+    record: { outcome: 'validated' }, place: { fits: false, strength: 0.2 } }),
+  coastal: gone('an input could not be read', { offered: true, record: {}, place: { fits: true, strength: 0.9 } }),
   tsunami: out(null, 'not_applicable', 'unavailable', { reason: 'untested context, not a score', offered: false,
     context: 'Low coastal ground in a region with recorded tsunamis. Tsunami flooding is not assessed here.' }),
   embankment_dam_breach: out(null, 'not_applicable', 'unavailable', { offered: false, context: null }),
 }
-test('a flood type is its record: unavailable keeps its reason and never a number', () => {
-  const rows = F.floodRows(hz)
-  assert.deepEqual(rows.map((r) => r.key), ['fluvial', 'coastal', 'waterlogging'])
-  assert.equal(rows[0].available, false); assert.equal(rows[0].value, null)
-  assert.equal(rows[0].reason, 'validation in progress')
-  assert.equal(rows[1].reason, 'mean AUC 0.62, bar 0.70')
-  assert.equal(rows[2].available, true)
+test('the strongest type that fits is the headline; two others are options; the rest are hidden', () => {
+  const v = F.floodView(hz)
+  assert.equal(v.head.name, 'River'); assert.equal(v.head.where, 'Floods first: place 1.')
+  assert.deepEqual(v.also.map((o) => o.name), ['Waterlogging', 'Surface water'])
+  assert.deepEqual(F.floodOptions(hz).map((o) => o.key), ['fluvial', 'waterlogging', 'pluvial', 'snowmelt_ice_jam'])
+  assert.deepEqual(F.floodView(hz, 'pluvial').also.map((o) => o.key), ['fluvial', 'waterlogging'])
+  assert.equal(F.floodView(hz, 'pluvial').head.key, 'pluvial')
 })
-test('context notes are never rows and appear only when they fired', () => {
-  const notes = F.contextNotes(hz)
-  assert.deepEqual(notes.map((n) => [n.key, n.name]), [['tsunami', 'Tsunami']])
-  assert.match(notes[0].text, /not assessed here\.$/)
-  assert.doesNotMatch(JSON.stringify(notes), /safe/i)
+test('types with the same map are one option with a joined name', () => {
+  const o = F.floodOptions(hz).at(-1)
+  assert.deepEqual(o.keys, ['snowmelt_ice_jam', 'ice_jam']); assert.equal(o.name, 'Snowmelt and ice jam')
 })
-test('strength and scale labels read from the record', () => {
-  const rec = { outcome: 'validated', strength: 'validated, few events (n = 3)', ships: 'baseline', n_events: 3,
-    ship_note: 'the trained model beat elevation on 1 of 3 test events; no evidence it beats elevation',
-    means: { candidate: 0.797, baseline: 0.783 } }
-  assert.equal(F.strengthText(rec), 'Validated, few events (n = 3); the trained model beat elevation on 1 of 3 test events; no evidence it beats elevation.')
-  assert.match(F.recordText(rec), /mean AUC 0\.78,/)
-  assert.equal(F.scaleText({ scale_label: 'validated on 30 m cells in 8 km areas; not tested in 2 km areas' }),
-    'Validated on 30 m cells in 8 km areas; not tested in 2 km areas.')
-  assert.match(F.scaleText({ scale_label: 'neighbourhood-scale ranking (proven at 250 m, not at 30 m)' }), /^Shown as a neighbourhood/)
+test('no type that fits: nothing stands out, no map; a place that was never checked says so', () => {
+  const none = { flash_flood: hz.flash_flood, tsunami: hz.tsunami }
+  assert.equal(F.floodView(none).head, null)
+  assert.equal(F.floodSummary(none), 'No flood type stands out for this area.')
+  assert.equal(F.placeChecked(none), true)
+  assert.equal(F.placeChecked({ fluvial: gone('the place could not be checked', { offered: true, record: {}, place: null }) }), false)
 })
 test('a score without a passing record is not shown', () => {
   for (const k of ['failed', 'placeholder', 'unvalidated', 'unavailable', 'great']) {
-    const [r] = F.floodRows({ fluvial: out(0.9, 'available', k) })
-    assert.equal(r.available, false, k); assert.equal(r.value, null, k)
+    assert.equal(F.floodView({ fluvial: fits(1, { validation_status: k }) }).head, null, k)
   }
 })
-test('the flood summary has no tier and never says safe', () => {
-  assert.match(F.floodSummary({ fluvial: hz.fluvial }), /^No flood type is available here\./)
-  assert.match(F.floodSummary(hz), /^Available here: waterlogging\./)
-  assert.doesNotMatch(F.floodSummary({ fluvial: hz.fluvial }), /low|safe|\d/i)
+test('the flood words: no percentiles, cell counts, sources or chances on screen', () => {
+  const words = [F.floodSummary(hz), F.FOOTNOTE, F.NOTHING, ...F.floodOptions(hz).map((o) => o.name + (o.blurb ?? ''))].join(' ')
+  assert.doesNotMatch(words, /%|top 10|cells|FABDEM|km box|probab|most likely|forecast, a depth/i)
+  assert.equal(F.FOOTNOTE, 'Shows where water is likely to reach first. It doesn’t predict when a flood will happen.')
+  assert.equal(F.floodSummary(hz), 'Main flood risk here: river. Floods first: place 1. Also possible here: waterlogging and surface water.')
+})
+test('context notes are never options and appear only when they fired', () => {
+  const notes = F.contextNotes(hz)
+  assert.deepEqual(notes.map((n) => [n.key, n.name]), [['tsunami', 'Tsunami']])
+  assert.match(notes[0].text, /not assessed here\.$/)
+})
+test('the road note appears only when roads are genuinely missing', () => {
+  const r = (cov) => N.areaNotes({ outputs: { osm_coverage: { coverage_regime_flag: 'low', topology_metrics_suppressed: true, ...cov } } })
+  assert.deepEqual(r({ road_km_per_km2: 18.2, footprints_per_road_km: { value: 300 } }), [])
+  assert.match(r({ road_km_per_km2: 1.2, footprints_per_road_km: { value: 400 } })[0].text, /^Road map incomplete here/)
+  assert.deepEqual(r({ road_km_per_km2: 1.2, footprints_per_road_km: { value: 3 } }), [])
+  assert.match(r({ coverage_regime_flag: 'not_measurable' })[0].text, /could not be read/)
+})
+test('"Not validated" and "Placeholder" are never shown as badges', () => {
+  assert.deepEqual(C.HIDDEN_LABELS, ['unvalidated', 'placeholder'])
 })
 test('the retired word is in no label', () => {
   assert.doesNotMatch(JSON.stringify(C.TRUST), /experimental/i)

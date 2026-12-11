@@ -374,7 +374,13 @@ button.flrow-main { cursor: pointer; border-radius: var(--r-control); }
 .flrow-scope-note { grid-area: scope; font-size: var(--t-caption-size); line-height: var(--t-caption-lh); color: var(--c-trust-validated); text-wrap: pretty; }
 .fldetail { grid-column: 1 / -1; margin: 0 var(--s-3) var(--s-2); text-wrap: pretty; }
 .flnotes { margin: var(--s-2) var(--s-3); padding-left: 1.1em; text-wrap: pretty; }
-.fllegend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
+.flhead { display: grid; gap: 2px; margin-bottom: var(--s-2); }
+.flhead-kicker { font-size: var(--t-caption-size); color: var(--c-text3); }
+.flhead-name { font-size: var(--t-lead-size); font-weight: 600; letter-spacing: var(--t-lead-track); }
+.flalso { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); margin: var(--s-2) 0 var(--s-3); }
+.flalso-btn { font-size: var(--t-caption-size); padding: 2px var(--s-2); border-radius: var(--r-control); background: var(--c-raised); box-shadow: inset 0 0 0 1px var(--c-hairline); cursor: pointer; }
+.flalso-btn:hover { box-shadow: inset 0 0 0 1px var(--c-hairlineStrong); }
+.fllegend { margin-bottom: var(--s-2); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
 .fllegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 .flrow-failed .flrow-val { color: var(--c-text2); }
 .tier-meter { display: inline-grid; grid-template-columns: repeat(5, 8px); gap: 2px; justify-self: end; }

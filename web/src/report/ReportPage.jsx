@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowSquareOut, Printer } from '@phosphor-icons/react'
 import { color } from '../design/tokens.js'
-import { TRUST, fmtPct1, fractionRows, groundSummary, trustOf } from '../lib/contract.js'
-import { contextNotes, floodRows, floodSummary } from '../lib/flood.js'
+import { HIDDEN_LABELS, TRUST, fmtPct1, fractionRows, groundSummary, trustOf } from '../lib/contract.js'
+import { FOOTNOTE, contextNotes, floodSummary, floodView } from '../lib/flood.js'
 import { changeRows, changeSummary } from '../lib/change.js'
 import { historyStates, historyText, num, periodText, stateName, summaryOf } from '../lib/changeHistory.js'
 import { DynamicWorldCredit } from '../components/ChangeHistory.jsx'
@@ -22,7 +22,7 @@ const coord = (v, pos, neg) => `${Math.abs(v).toFixed(4)}° ${v >= 0 ? pos : neg
 /** A printed badge: the label, and for a validated output its scope. */
 function Badge({ of }) {
   const t = trustOf(of)
-  return <span className={`rbadge rbadge-${t.key}`}>{t.label}</span>
+  return HIDDEN_LABELS.includes(t.key) ? null : <span className={`rbadge rbadge-${t.key}`}>{t.label}</span>
 }
 function Scope({ of }) {
   const t = trustOf(of)
@@ -80,14 +80,14 @@ export default function ReportPage({ resultId, name }) {
   const bbox = r.request.bbox
   const title = name ?? r.request.aoi_label.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   const fRows = fractionRows(o.fractions)
-  const hRows = floodRows(o.susceptibility)
+  const flood = floodView(o.susceptibility)
   const history = o.change?.history
   const summary = summaryOf(history)
   const cRows = history ? [] : changeRows(o.change)
   const changeKey = cRows.find((c) => c.measured)?.key
   const notes = areaNotes(r)
   const labelsUsed = [...new Set([...fRows, ...cRows, ...(history ? [{ trust: trustOf(history) }] : [])].map((x) => x.trust.key))].sort((a, b) => Object.keys(TRUST).indexOf(a) - Object.keys(TRUST).indexOf(b))
-    .filter((k) => TRUST[k])
+    .filter((k) => TRUST[k] && !HIDDEN_LABELS.includes(k))
   const sources = [...new Set([
     ...sourcesOf(o.fractions), ...sourcesOf(o.susceptibility), ...sourcesOf(o.change), ...sourcesOf(o.observability),
   ])]
@@ -148,19 +148,22 @@ export default function ReportPage({ resultId, name }) {
       <section className="rsec">
         <SectionHead title="Floods" />
         <p className="rlead">{floodSummary(o.susceptibility)}</p>
-        <table className="rtable">
-          <thead><tr><th scope="col">Type</th><th scope="col">What it says</th></tr></thead>
-          <tbody>
-            {hRows.map((x) => (
-              <tr key={x.key}>
-                <th scope="row">{x.name}</th>
-                <td className="rmuted">{x.available ? x.text : x.reason} {x.method}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        {flood.main && (
+          <table className="rtable">
+            <thead><tr><th scope="col">Flood type</th><th scope="col">Where it floods first</th><th scope="col">How it is mapped</th></tr></thead>
+            <tbody>
+              {[flood.main, ...flood.also].map((x) => (
+                <tr key={x.key}>
+                  <th scope="row">{x.name}</th>
+                  <td>{x.where ?? 'No part of the area reaches the first level.'}</td>
+                  <td className="rmuted">{x.method} {x.facts.map(([k, v]) => `${k}: ${v}.`).join(' ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
         {contextNotes(o.susceptibility).map((n) => <p key={n.key} className="rcap"><strong>{n.name}:</strong> {n.text}</p>)}
-        <p className="rcap">An unavailable type, or ground outside the top 25 %, does not mean the place is safe.</p>
+        <p className="rcap">{FOOTNOTE}</p>
       </section>
 
       <section className="rsec">

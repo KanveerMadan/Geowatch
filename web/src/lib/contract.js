@@ -42,6 +42,9 @@ export const TRUST = {
   },
 }
 
+// Not shown as badges: a measured value speaks for itself, and these read as warnings about nothing in particular.
+export const HIDDEN_LABELS = ['unvalidated', 'placeholder']
+
 const UNLABELLED = {
   key: 'unlabelled',
   label: 'Unlabelled',
@@ -117,7 +120,7 @@ export const fmtPct0 = (v) => (v > 0 && v < 0.005 ? `<${PCT0.format(0.01)}` : PC
 /** A fraction in [0, 1] as a percentage: 0 is "0.0%", absent is never a number. */
 export function fmtFraction(o) {
   const r = readOutput(o)
-  if (!r.measured) return { ...r, display: r.text }
+  if (!r.measured) return { ...r, display: 'Not yet measured' }
   return { ...r, display: fmtPct1(r.value) }
 }
 

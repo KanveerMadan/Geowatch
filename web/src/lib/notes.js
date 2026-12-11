@@ -1,5 +1,5 @@
 /*
- * Notes about the area being viewed, in plain language: road-map coverage,
+ * Notes about the area being viewed, in plain language: missing roads,
  * how much of it the imagery saw, where the buildings come from. Each note
  * has a main sentence and, one click deeper, the figures behind it. Built
  * only from this result, never from other places.
@@ -8,6 +8,10 @@ import { fmtPct0, readOutput } from './contract.js'
 
 // Fixed 2026-10-29: below this observed share the imagery note warns.
 export const LOW_OBSERVED_SHARE = 0.6
+// Fixed 2026-12-11: fewer mapped roads than this per km2, with more buildings than this per road km, is a gap in the
+// road map rather than a place without roads.
+export const FEW_ROADS_KM_PER_KM2 = 3
+export const MANY_BUILDINGS_PER_ROAD_KM = 100
 
 const pct = fmtPct0
 const num2 = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 })
@@ -16,30 +20,20 @@ export function areaNotes(result) {
   const o = result?.outputs ?? {}
   const notes = []
 
+  // Only roads that are genuinely missing are worth a note: buildings mapped, few roads between them.
   const cov = o.osm_coverage
-  if (cov) {
-    const regime = cov.coverage_regime_flag
-    let text, tone
-    if (regime === 'adequate') {
-      text = 'Road map looks complete here.'
-      tone = 'ok'
-    } else if (regime === 'not_measurable') {
-      text = 'Road map coverage could not be judged here: road-access results hidden.'
-      tone = 'warn'
-    } else {
-      text = cov.topology_metrics_suppressed
-        ? 'Road map incomplete here: road-access results hidden.'
-        : 'Road map looks incomplete here: road-based results are less reliable.'
-      tone = 'warn'
-    }
+  const roads = cov?.road_km_per_km2
+  const missing = typeof roads === 'number' && roads < FEW_ROADS_KM_PER_KM2
+    && (cov.footprints_per_road_km?.value ?? 0) > MANY_BUILDINGS_PER_ROAD_KM
+  if (cov && (missing || cov.coverage_regime_flag === 'not_measurable')) {
     const r = readOutput(cov)
     notes.push({
-      id: 'roads', tone, text, trust: cov,
+      id: 'roads', tone: 'warn',
+      text: missing ? 'Road map incomplete here: few roads are mapped between the buildings.'
+        : 'Road map could not be read here: road-access results hidden.',
       details: [
+        typeof roads === 'number' && ['Mapped roads per square kilometre', `${num2.format(roads)} km`],
         r.measured && ['Narrow-path density, percentile among reference places', `${Math.round(r.value)}`],
-        typeof cov.narrow_pedestrian_km_per_km2 === 'number'
-          && ['Narrow paths per square kilometre', `${num2.format(cov.narrow_pedestrian_km_per_km2)} km`],
-        cov.reference_set_size && ['Reference places compared against', String(cov.reference_set_size)],
         ...(cov.regime_reasons ?? []).map((x) => ['Why', x]),
       ].filter(Boolean),
     })

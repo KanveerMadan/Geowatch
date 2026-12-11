@@ -158,6 +158,7 @@ def score_layer(layer, reference=None, *, region=None, footprint_count=None) -> 
         "low_coverage_warning": regime in LOW_COVERAGE_REGIMES,
         "regime_reasons": reasons,
         "narrow_pedestrian_km_per_km2": round(narrow_density, 4),
+        "road_km_per_km2": round(L["all"] / area if area else 0.0, 4),
         "broad_pedestrian_km_per_km2": round(L["broad_pedestrian"] / area if area else 0.0, 4),
         "arterial_to_pedestrian_ratio": {**{k: (round(v, 3) if isinstance(v, float) else v)
                                             for k, v in arterial_ratio.items()},

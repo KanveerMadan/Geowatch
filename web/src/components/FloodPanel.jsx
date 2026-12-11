@@ -1,72 +1,81 @@
-import { contextNotes, floodRows, floodSummary } from '../lib/flood.js'
+import { FOOTNOTE, NOTHING, contextNotes, floodView, placeChecked } from '../lib/flood.js'
 import { groupState, outputsOf } from '../lib/stages.js'
 import { Skeleton } from './bits.jsx'
-import { Reveal } from './PanelBits.jsx'
+import { Disclosure, Reveal } from './PanelBits.jsx'
 
 const rgba = ([r, g, b, a]) => `rgba(${r}, ${g}, ${b}, ${a / 255})`
 
-/** Each flood type: where its record passed, the area's ranking or scenario.
- *  No record, no result. */
+/** The figures behind the headline, one click deeper. */
+function Figures({ o }) {
+  return (
+    <Disclosure label="Figures and sources">
+      <dl className="kv">
+        {o.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        {o.method && <div><dt>Method</dt><dd>{o.method}</dd></div>}
+        {o.lakes.length > 0 && (
+          <div><dt>Lakes</dt><dd>{o.lakes.slice(0, 6).map((k) => `${k.name} (${(k.volume_m3 / 1e6).toFixed(2)} million m³, ${k.volume_rule})`).join('; ')}</dd></div>
+        )}
+        {o.value?.cell_m && <div><dt>Map cells</dt><dd>{o.value.cell_m} m</dd></div>}
+        <div><dt>Sources</dt><dd>{o.sources.map((s) => <span key={s} className="kv-src">{s}</span>)}</dd></div>
+      </dl>
+    </Disclosure>
+  )
+}
+
+/** The flood type that fits this place best, where it floods first, and up to two others that also fit. */
 export default function FloodPanel({ job, type, onType }) {
   if (!job) return null
   const outputs = outputsOf(job)
   const state = groupState(job, 'susceptibility')
-  const rows = floodRows(outputs.susceptibility)
-  const notes = contextNotes(outputs.susceptibility)
-  const shown = rows.find((r) => r.key === type && r.mapped)
+  const s = outputs.susceptibility
+  const { head, main, also } = floodView(s, type)
+  const notes = contextNotes(s)
+  const checked = placeChecked(s)
   return (
     <section aria-busy={state === 'waiting'}>
       <h3 className="section-title">Floods</h3>
       {state === 'waiting' && (
-        <div className="skeleton-rows">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={52} />)}</div>
+        <div className="skeleton-rows">{[0, 1, 2].map((i) => <Skeleton key={i} h={52} />)}</div>
       )}
-      {state === 'failed' && !outputs.susceptibility && (
-        <p className="muted">The flood types could not be read in this run. Retry to try again.</p>
+      {state === 'failed' && !s && (
+        <p className="muted">The flood check could not run in this run. Retry to try again.</p>
       )}
-      {outputs.susceptibility && (
+      {s && (
         <Reveal k="flood">
-          <p className="lead summary">{floodSummary(outputs.susceptibility)}</p>
-          {shown && (
-            <p className="caption fllegend">
-              {shown.name}:
-              {shown.map.legend.map((l) => (
-                <span key={l.label}><i style={{ background: rgba(l.rgba) }} aria-hidden="true" /> {l.label}</span>
-              ))}
-            </p>
+          {head ? (
+            <>
+              <p className="flhead">
+                <span className="flhead-kicker">{head === main ? 'Main flood risk here' : 'Also possible here'}</span>
+                <span className="flhead-name">{head.name}</span>
+              </p>
+              {head.where && <p className="lead summary">{head.where}</p>}
+              <p className="caption fllegend">
+                {head.map.legend.map((l) => (
+                  <span key={l.label}><i style={{ background: rgba(l.rgba) }} aria-hidden="true" /> {l.label}</span>
+                ))}
+              </p>
+              {head.blurb && <p className="caption">{head.blurb}</p>}
+              {also.length > 0 && (
+                <div className="flalso">
+                  <span className="caption">{head === main ? 'Also possible here:' : 'Other options:'}</span>
+                  {also.map((o) => (
+                    <button key={o.key} type="button" className="flalso-btn" onClick={() => onType(o.key)}>
+                      {o.name}{o === main ? ' (main risk)' : ''}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <Figures o={head} />
+            </>
+          ) : state !== 'waiting' && (
+            <p className="lead summary">{checked === false ? 'The place could not be checked in this run. Retry to try again.' : NOTHING}</p>
           )}
-          <ul className="flrows">
-            {rows.map((r) => {
-              const body = (
-                <>
-                  <span className="flrow-name">{r.name}</span>
-                  <span className="flrow-blurb">{r.blurb}</span>
-                  <span className="flrow-scope-note muted">{r.available ? r.text : r.reason}</span>
-                </>
-              )
-              return (
-                <li key={r.key} className={`flrow${r.available ? '' : ' frow-absent'}${shown?.key === r.key ? ' frow-on' : ''}`}>
-                  {r.mapped
-                    ? <button type="button" className="flrow-main" aria-pressed={shown?.key === r.key}
-                      onClick={() => onType(shown?.key === r.key ? 'none' : r.key)}>{body}</button>
-                    : <div className="flrow-main">{body}</div>}
-                  {shown?.key === r.key && (
-                    <div className="caption fldetail">
-                      <p>{r.method}</p>
-                      {r.lakes.length > 0 && (
-                        <p>{r.lakes.slice(0, 6).map((k) => `${k.name} (${(k.volume_m3 / 1e6).toFixed(2)} million m³, ${k.volume_rule})`).join('; ')}</p>
-                      )}
-                    </div>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
           {notes.length > 0 && (
-            <ul className="flnotes caption" aria-label="Untested context">
+            <ul className="flnotes caption" aria-label="Other warnings">
               {notes.map((n) => <li key={n.key}><strong>{n.name}:</strong> {n.text}</li>)}
             </ul>
           )}
-          <p className="caption">An unavailable type, or ground outside the top 25 %, does not mean the place is safe.</p>
+          <p className="caption">{FOOTNOTE}</p>
         </Reveal>
       )}
     </section>
