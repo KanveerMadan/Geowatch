@@ -265,6 +265,15 @@ def _trim_heap():
         pass
 
 
+def _few_heap_arenas():
+    """Cap glibc at two heap arenas. Stages run side by side on threads, and an arena per thread keeps each
+    thread's freed buffers: the Patna 4 km² job peaked at 423 MiB with the default and 372 MiB with two."""
+    try:
+        ctypes.CDLL("libc.so.6").mallopt(-8, 2)          # M_ARENA_MAX
+    except (OSError, AttributeError):
+        pass
+
+
 def _background(fn, *args):
     """Start fn(*args) on a daemon thread (it never holds the process open); the returned callable waits for its
     value and raises its error."""
@@ -330,6 +339,7 @@ def run_analysis(bbox, window: dict, *, name: str, producer=None, boundary_id: s
     from vector.fractions import PIXEL_M, grid_for
 
     t0 = time.time()
+    _few_heap_arenas()
     producer = producer or StandInFractions()
     # Injected providers keep offline analyses independent of live Earth Engine.
     defaults = _default_deps()

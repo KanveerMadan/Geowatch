@@ -155,25 +155,28 @@ def _above(z, src):
 
 def _fill(z, seeds):
     H, W = z.shape
-    out = np.full(z.shape, np.inf)
-    zz = np.where(np.isfinite(z), z, np.inf)
-    pq = []
-    for r, c in zip(*np.nonzero(seeds & np.isfinite(z))):
-        out[r, c] = zz[r, c]
-        heapq.heappush(pq, (zz[r, c], r, c))
+    zz = np.where(np.isfinite(z), z, np.inf).ravel()
+    out = np.full(zz.size, np.inf)
+    # one flat index per queue entry, not (row, column): the same pop order, a fraction of the memory
+    pq = [(float(zz[i]), int(i)) for i in np.flatnonzero((seeds & np.isfinite(z)).ravel())]
+    out[[i for _, i in pq]] = [v for v, _ in pq]
+    heapq.heapify(pq)
     while pq:
-        lev, r, c = heapq.heappop(pq)
-        if lev > out[r, c]:
+        lev, i = heapq.heappop(pq)
+        if lev > out[i]:
             continue
+        r, c = divmod(i, W)
         for dr, dc in N8:
             rr, cc = r + dr, c + dc
-            if 0 <= rr < H and 0 <= cc < W and np.isfinite(zz[rr, cc]):
-                nl = max(zz[rr, cc], lev)
-                if nl < out[rr, cc]:
-                    out[rr, cc] = nl
-                    heapq.heappush(pq, (nl, rr, cc))
+            if 0 <= rr < H and 0 <= cc < W:
+                j = rr * W + cc
+                if zz[j] < np.inf:
+                    nl = max(float(zz[j]), lev)
+                    if nl < out[j]:
+                        out[j] = nl
+                        heapq.heappush(pq, (nl, j))
     out[~np.isfinite(out)] = np.nan
-    return out
+    return out.reshape(H, W)
 
 
 def _d8(z):
@@ -218,8 +221,8 @@ def terrain_features(z, water, hs, occ, dist_coast) -> dict:
     z = np.asarray(z, np.float32).astype(np.float64)       # round 3 cached the elevation as float32
     k = MARGIN
 
-    def crop(a):
-        return a[k:a.shape[0] - k, k:a.shape[1] - k]
+    def crop(a):                    # a copy, so the margin-sized array can be freed
+        return a[k:a.shape[0] - k, k:a.shape[1] - k].copy()
     size = 2 * MARGIN + 1
     zb = crop(z)
     out = {"slope_glo30": crop(_slope(z)), "curv_glo30": crop(_laplacian(z) * 1000.0),
@@ -399,6 +402,7 @@ def features(t, shape, crs, event: str) -> dict:
         ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select("occurrence").unmask(0).rename("occ")]), te, she, crs, "m3 margin")
     can, wat = can_f.result(), [e for f in wat_f for e in f.result()]
     water = _water(wat, te, she, crs) | ~(np.isfinite(m["occ"]) & (m["occ"] < 80.0))
+    del wat                         # the job's memory peak is here: drop each input once it's used
     region = ee.Geometry.Rectangle(list(ll)).buffer(COASTAL_SEARCH_RADIUS_KM * 1000.0)
     land = (ee.FeatureCollection(MAINLANDS_ASSET).merge(ee.FeatureCollection(BIG_ISLANDS_ASSET))
             .merge(ee.FeatureCollection(SMALL_ISLANDS_ASSET)).filterBounds(region))
@@ -433,11 +437,12 @@ def features(t, shape, crs, event: str) -> dict:
         if v is None:
             raise Missing(f"input not available here: {name}")
         rain[f] = v
-    out = terrain_features(m["dem"], water, m["hs"], m["occ"], x["dist_coast_m"])
+    out = terrain_features(m.pop("dem"), water, m.pop("hs"), m["occ"], x["dist_coast_m"])
     c = slice(k, k + shape[0]), slice(k, k + shape[1])
     out["dist_water_m"] = np.minimum(distance_transform_edt(~water) * PIXEL_M, k * PIXEL_M)[c] if water.any() \
         else np.full(shape, k * PIXEL_M)
-    out["jrc_occurrence"] = m["occ"][c]
+    out["jrc_occurrence"] = m.pop("occ")[c].copy()
+    del water
     out["wl_canal_dist_m"], out["wl_canal_len_250"] = canals(can, t, shape, crs)
     out.update(b, **e, **x, **rain)
     return {f: np.asarray(v, np.float32) for f, v in out.items()}       # round 3's tables are float32
