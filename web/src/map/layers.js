@@ -169,7 +169,7 @@ export function showFootprints(map, on) {
 
 // ── floods: one type's picture over the analysed box ──
 
-/** `picture` is {bbox, png} or null. Cells are crisp: a ranking has no in-between. */
+/** `picture` is {bbox, png} or null. No 'nearest' resampling: MapLibre 5.16 draws such an image source black. */
 export function setFloodPicture(map, picture) {
   if (map.getLayer('flood-picture')) map.removeLayer('flood-picture')
   if (map.getSource('flood-picture')) map.removeSource('flood-picture')
@@ -178,6 +178,6 @@ export function setFloodPicture(map, picture) {
   map.addSource('flood-picture', { type: 'image', url: picture.png, coordinates: [[w, n], [e, n], [e, s], [w, s]] })
   map.addLayer({
     id: 'flood-picture', type: 'raster', source: 'flood-picture',
-    paint: { 'raster-resampling': 'nearest', 'raster-fade-duration': 0 },
+    paint: { 'raster-fade-duration': 0 },
   }, map.getLayer('aoi-casing') ? 'aoi-casing' : undefined)
 }
