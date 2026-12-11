@@ -4,7 +4,8 @@ M3 waterlogging as it was validated (results/waterlogging.json): the frozen roun
 
 The inputs are round 3's own (experiments flood_learned/fetch.py, features.py, flood_round2/features_r2.py and
 flood_round3/wl_feats.py at 9e371a8), kept to the 44 the model reads. The date-dependent ones use the end of the
-area's wettest 3 days in the last 20 full years (IMERG). Rule 4 of FLOOD_FINAL_PLAN.md: a look-up that fails or a
+area's wettest 3 days in the last 20 full years (IMERG) that fall in the Sentinel-2 era: the model reads Sentinel-2 in
+the year before, and its record was scored on each flood's own date, not the wettest days on record. Rule 4 of FLOOD_FINAL_PLAN.md: a look-up that fails or a
 feature with no value anywhere raises `Missing`; nothing is filled, and "no canals" is only ever read from a
 successful look-up.
 
@@ -29,6 +30,7 @@ FROZEN_SHA = "4e3f87381f725e4ac0b4d2a1067d81e72c97984693c478f87cd3a0a0b60e29a5"
 SIDE_M, PIXEL_M = 8000.0, 30.0
 MARGIN = math.ceil(2000.0 / PIXEL_M)
 YEARS = 20
+S2_FROM = 2016                  # the first year whose year before has Sentinel-2 images (from June 2015)
 N8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 # NaN is the model's own encoding in these, not missing data: no sea inland, never water in the JRC record.
 STRUCTURAL = ("sea_spill_m", "shield_depth_m", "sea_conn_1m", "sea_conn_2m", "sea_conn_3m", "jrc_recurrence")
@@ -260,10 +262,10 @@ def terrain_features(z, water, hs, occ, dist_coast) -> dict:
 
 # ── the area's date ─────────────────────────────────────────────────────
 def wettest_3_days(lon, lat, today=None) -> dict:
-    """The end date of the area's largest 3-day IMERG total in the last 20 full calendar years."""
+    """The end date of the area's largest 3-day IMERG total in the last 20 full calendar years, from S2_FROM."""
     import ee
     y1 = (today or dt.date.today()).year - 1
-    y0 = y1 - YEARS + 1
+    y0 = max(y1 - YEARS + 1, S2_FROM)
     pt = ee.Geometry.Point([lon, lat])
     c = ee.ImageCollection("NASA/GPM_L3/IMERG_V07").select("precipitation")
 
